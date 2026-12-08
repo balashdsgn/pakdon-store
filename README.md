@@ -2,6 +2,8 @@
 
 Клиентская демоверсия по макетам Figma. Можно выбирать упаковку по размеру и материалу, рассчитать свой пакет, собрать корзину и пройти оформление. Заказы, промокоды и оплата работают в демонстрационном режиме. Сайт по умолчанию закрыт от индексации.
 
+Постоянная ссылка для клиента работает с телефона и компьютера без регистрации. [Открыть магазин](https://pakdon.balash-design.ru/)
+
 ## Запуск
 
 Для разработки нужны Node.js 24 LTS и pnpm 11.25.0. Сборка также декларирует поддержку Node.js от 22.13. Проверен Node.js 24. При необходимости установите менеджер пакетов командой `npm install --global pnpm@11.25.0`.
@@ -29,11 +31,14 @@ pnpm start
 
 ```caddyfile
 demo.example.org {
+    header X-Robots-Tag "noindex, nofollow"
     reverse_proxy 127.0.0.1:3000
 }
 ```
 
-На Node-хостинге установите зависимости, выполните `pnpm build`, затем запустите `DEMO_HOST=0.0.0.0 pnpm start` с портом платформы. Для развёртывания из артефакта скопируйте `.next/standalone`, `.next/static` и `public` по схеме в Dockerfile. Публичный домен в рамках этой работы не создавался.
+Демо на Timeweb запущено через Docker Compose в `/opt/pakdon-store`. Caddy обслуживает HTTPS и добавляет заголовок `X-Robots-Tag: noindex, nofollow` для страниц и файлов. В сборке установлены `NEXT_PUBLIC_SITE_URL=https://pakdon.balash-design.ru`, `NEXT_PUBLIC_DEMO=true` и `DATA_SOURCE=mock`. [Результаты проверки публичного адреса](docs/quality/public-deployment.json)
+
+На другом Node-хостинге установите зависимости, выполните `pnpm build`, затем запустите `DEMO_HOST=0.0.0.0 pnpm start` с портом платформы. Для развёртывания из артефакта скопируйте `.next/standalone`, `.next/static` и `public` по схеме в Dockerfile.
 
 ## Переменные
 

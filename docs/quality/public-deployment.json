@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-12-08T09:16:00+04:00",
+  "sourceRevision": "d322c00b1e5c3bf83ab94d1a41bc33f6827807a1",
+  "origin": "https://pakdon.balash-design.ru",
+  "getHttpRedirect": 308,
+  "certificate": {
+    "dns": "pakdon.balash-design.ru",
+    "issuer": "Let's Encrypt",
+    "notAfter": "Mar  8 04:16:33 2027 GMT"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru"
+    },
+    {
+      "path": "/catalog",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/catalog"
+    },
+    {
+      "path": "/catalog/paket-vpp",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/catalog/paket-vpp"
+    },
+    {
+      "path": "/product/paket-vpp",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/product/paket-vpp"
+    },
+    {
+      "path": "/cart",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/cart"
+    },
+    {
+      "path": "/calculator",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/calculator"
+    },
+    {
+      "path": "/articles",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/articles"
+    },
+    {
+      "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/articles/kak-vybrat-razmer-puzyrchatogo-paketa"
+    },
+    {
+      "path": "/wholesale",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/wholesale"
+    },
+    {
+      "path": "/search?q=kraft",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/search"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/privacy"
+    },
+    {
+      "path": "/offer",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html",
+      "meta": "noindex, nofollow",
+      "canonical": "https://pakdon.balash-design.ru/offer"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/plain"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "application/xml"
+    },
+    {
+      "path": "/docs/wholesale-catalog.pdf",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "application/pdf"
+    },
+    {
+      "path": "/api/factories",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "application/json"
+    },
+    {
+      "path": "/_next/image?url=%2Fimages%2Fcheckout%2Fmap.webp&w=640&q=75",
+      "status": 200,
+      "robotsHeader": "noindex, nofollow",
+      "type": "image/jpeg"
+    }
+  ],
+  "robotsTxt": {
+    "userAgent": "*",
+    "disallow": "/",
+    "sitemap": "https://pakdon.balash-design.ru/sitemap.xml"
+  },
+  "mobileBrowsers": [
+    {
+      "label": "iPhone",
+      "engine": "webkit",
+      "viewport": 390,
+      "documentWidth": 390,
+      "product": "Пакет ВПП из белого крафта 150×210 мм",
+      "errorCount": 0,
+      "failedResponses": 0
+    },
+    {
+      "label": "Android",
+      "engine": "chromium",
+      "viewport": 412,
+      "documentWidth": 412,
+      "product": "Пакет ВПП из белого крафта 150×210 мм",
+      "errorCount": 0,
+      "failedResponses": 0
+    }
+  ],
+  "playwright": {
+    "profiles": [
+      "desktop",
+      "mobile"
+    ],
+    "scenarios": [
+      "каталог, фильтр, вариант, корзина и восстановление URL",
+      "промокод, согласие и самовывоз с наличными"
+    ],
+    "status": "passed",
+    "failedTests": []
+  }
+}
