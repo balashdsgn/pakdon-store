@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Search/Yandex" clip-path="url(#clip0_0_64)">
+<path id="Vector" d="M0 8C0 3.58172 3.58172 0 8 0H33C37.4183 0 41 3.58172 41 8V33C41 37.4183 37.4183 41 33 41H8C3.58172 41 0 37.4183 0 33V8Z" fill="#FC3F1D"/>
+<path id="Vector_2" d="M26.9302 31.8889H22.9486V12.1952H21.1765C17.9238 12.1952 16.2201 13.8193 16.2201 16.2474C16.2201 19.0012 17.3954 20.2768 19.8258 21.9008L21.8279 23.2516L16.072 31.8843H11.7898L16.9717 24.1763C13.9924 22.0489 12.3159 19.9738 12.3159 16.4683C12.3159 12.0904 15.3682 9.11111 21.1469 9.11111H26.9028V31.8821H26.9302V31.8889Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_64">
+<rect width="41" height="41" fill="white"/>
+</clipPath>
+</defs>
+</svg>

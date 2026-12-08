@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#273668" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Стрейч-плёнка</title>
+  <g transform="translate(0 1) rotate(26 12 12)">
+    <rect x="5" y="5" width="8" height="14" rx="2"/>
+    <path d="M9 2.25V5m0 14v2.75"/>
+    <path d="M13 7c2.6 0 3.8-1.8 6-1.8v11.6c-2.2 0-3.4 1.8-6 1.8"/>
+  </g>
+</svg>
