@@ -24,16 +24,16 @@ const fixture = {
   variantExternalId1C: null,
   priceTiers: bag.priceTiers,
 };
-async function cart(page: Page) {
-  await page.addInitScript((line) => {
+async function cart(page: Page, initialLines: (typeof fixture)[] = [fixture]) {
+  await page.addInitScript((lines) => {
     if (!sessionStorage.getItem("test-pad-checkout")) {
       localStorage.setItem(
         "pad-shop-cart-v1",
-        JSON.stringify({ state: { lines: [line] }, version: 0 }),
+        JSON.stringify({ state: { lines }, version: 0 }),
       );
       sessionStorage.setItem("test-pad-checkout", "1");
     }
-  }, fixture);
+  }, initialLines);
   await page.goto("/cart");
   await expect(
     page.getByRole("heading", { name: "Состав заказа" }),
@@ -65,39 +65,20 @@ const submit = (page: Page) =>
 test("количество, удаление и отмена", async ({ page }, info) => {
   await cart(page);
   await page.getByRole("button", { name: /Увеличить количество/ }).click();
-  await expect(page.locator(".ck-step")).toContainText("2 уп.");
-  if (info.project.name === "mobile") {
-    const front = page.locator(".ck-line-front");
-    const bounds = await front.boundingBox();
-    if (!bounds) throw new Error("Строка корзины скрыта");
-    const cdp = await page.context().newCDPSession(page);
-    const y = bounds.y + bounds.height / 2,
-      x = bounds.x + bounds.width - 15;
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [{ x, y }],
-    });
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchMove",
-      touchPoints: [{ x: x - 100, y }],
-    });
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-    await cdp.detach();
-    await page
-      .getByRole("button", { name: "Удалить " + fixture.name, exact: true })
-      .click();
+  await expect(page.locator(".ck-line .stepper")).toContainText("2 уп.");
+  if (info.project.use.isMobile) {
+    await page.getByRole("button", { name: /Уменьшить количество/ }).click();
+    await page.getByRole("button", { name: /Уменьшить количество/ }).click();
   } else {
-    await page.locator(".ck-line").first().hover();
     await page.getByRole("button", { name: /Удалить позицию/ }).click();
   }
   await expect(
     page.getByRole("heading", { name: "В корзине пока пусто" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Отменить", exact: true }).click();
-  await expect(page.locator(".ck-step")).toContainText("2 уп.");
+  await expect(page.locator(".ck-line .stepper")).toContainText(
+    info.project.use.isMobile ? "1 уп." : "2 уп.",
+  );
 });
 
 test("промокод, согласие и самовывоз с наличными", async ({ page }) => {
@@ -117,7 +98,7 @@ test("промокод, согласие и самовывоз с наличны
   await contacts(page);
   await submit(page);
   await expect(
-    page.getByText("Для оформления заказа нужно ваше согласие"),
+    page.getByText("Нужно согласие на обработку данных"),
   ).toBeVisible();
   await agree(page);
   await submit(page);
@@ -236,7 +217,7 @@ test("сбой отправки сохраняет форму и ключ зак
   const retry = page.waitForRequest(
     (req) => req.url().endsWith("/api/orders") && req.method() === "POST",
   );
-  await submit(page);
+  await page.getByRole("button", { name: "Повторить", exact: true }).click();
   expect((await retry).postDataJSON().idempotencyKey).toBe(first);
   await expect(page).toHaveURL(/\/order\/success\//);
 });
@@ -500,4 +481,127 @@ test("смешанный заказ сохраняет промокоды и х�
     id,
   );
   expect(authoritative.lines).toEqual(saved.lines);
+});
+
+test("свайп строки, вертикальная прокрутка и отмена на прежнее место", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile);
+  const items = [1, 2, 3].map((n) => ({
+    ...fixture,
+    id: "row-" + n,
+    name: "Позиция " + n,
+    packs: n,
+  }));
+  await cart(page, items);
+  const row = page.locator('[data-line-id="row-2"]');
+  async function drag(fraction: number, vertical = false) {
+    const front = row.locator(".ck-line-front");
+    await front.scrollIntoViewIfNeeded();
+    const box = await front.boundingBox();
+    if (!box) throw new Error("Строка не видна");
+    const x = box.x + box.width * 0.85,
+      y = box.y + box.height * 0.2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 8; i++) {
+      await page.mouse.move(
+        x - ((vertical ? 2 : box.width * fraction) * i) / 8,
+        y + ((vertical ? 70 : 1) * i) / 8,
+      );
+      await page.waitForTimeout(32);
+    }
+    await page.mouse.up();
+  }
+  await drag(0.25, true);
+  await expect(row).toHaveAttribute("data-open", "false");
+  await drag(0.25);
+  await expect(row).toHaveAttribute("data-open", "true");
+  await expect(
+    row.getByRole("button", { name: "Удалить Позиция 2", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("heading", { name: "Состав заказа" }).click();
+  await expect(row).toHaveAttribute("data-open", "false");
+  await drag(0.6);
+  await expect(row).toHaveCount(0);
+  await page.getByRole("button", { name: "Отменить", exact: true }).click();
+  await expect(page.locator(".ck-line-body p")).toHaveText(
+    items.map((i) => i.name),
+  );
+  await expect(row.locator(".stepper")).toContainText("2 уп.");
+  await page.reload();
+  await expect(page.locator(".ck-line-body p")).toHaveText(
+    items.map((i) => i.name),
+  );
+});
+
+test("ошибки ведут к полю, проверка ИНН сохраняет правки в черновике", async ({
+  page,
+}) => {
+  await cart(page);
+  await submit(page);
+  const errors = page
+    .getByRole("status")
+    .filter({ hasText: "Заполните 4 поля" });
+  await expect(errors).toBeVisible();
+  await errors.getByRole("button", { name: "Показать" }).click();
+  const name = page.getByRole("textbox", { name: "ФИО", exact: true });
+  await expect(name).toBeFocused();
+  await name.fill("Демо покупатель");
+  await expect(name).not.toHaveAttribute("aria-invalid", "true");
+  await page
+    .getByRole("textbox", { name: "Почта", exact: true })
+    .fill("demo@example.org");
+  await expect(page.getByText("Чек придёт на эту почту")).toBeVisible();
+  await expect(
+    page.getByText(/После оформления откроется защищённая/),
+  ).toBeVisible();
+  await page.getByRole("checkbox", { name: "Оплата при получении" }).check();
+  await expect(
+    page.getByText("Оплатите картой при получении заказа."),
+  ).toBeVisible();
+  await pick(page, "Способы оплаты", "СБП");
+  await expect(page.getByText(/После оформления покажем QR-код/)).toBeVisible();
+  await pick(page, "Способы оплаты", "Счёт");
+  const inn = page.getByRole("textbox", { name: "ИНН", exact: true });
+  await inn.fill("6122017155");
+  await expect(
+    page.getByText("Проверьте ИНН — не сходится контрольное число"),
+  ).toBeVisible();
+  await inn.fill("6122017154");
+  await expect(page.getByText("Найдено", { exact: true })).toBeVisible();
+  await expect(page.getByText("Счёт придёт на эту почту")).toBeVisible();
+  const legal = page.getByRole("textbox", { name: "Юридический адрес" });
+  await expect(legal).toHaveValue(/Ленинаван/);
+  await legal.fill("Ростов-на-Дону, ул. Садовая, 7");
+  await page.reload();
+  await expect(page.getByText("Найдено", { exact: true })).toBeVisible();
+  await expect(legal).toHaveValue("Ростов-на-Дону, ул. Садовая, 7");
+  await inn.fill("7704217370");
+  await expect(
+    page.getByRole("textbox", { name: "Название организации или ИП" }),
+  ).toHaveValue(/^ООО «/);
+  await expect(legal).not.toHaveValue("Ростов-на-Дону, ул. Садовая, 7");
+});
+
+test("панель оформления освобождает место для экранной клавиатуры", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile);
+  await cart(page);
+  const field = page.getByRole("textbox", { name: "ФИО", exact: true });
+  await field.focus();
+  await page.evaluate(() => {
+    const viewport = window.visualViewport!;
+    Object.defineProperty(viewport, "height", {
+      value: window.innerHeight * 0.55,
+      configurable: true,
+    });
+    viewport.dispatchEvent(new Event("resize"));
+  });
+  await expect(page.locator(".ck-fixed-submit")).toBeHidden();
+  await field.blur();
+  await expect(page.locator(".ck-fixed-submit")).toBeVisible();
 });

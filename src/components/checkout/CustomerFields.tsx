@@ -10,6 +10,7 @@ type TextFieldName =
   | "inn"
   | "kpp"
   | "companyName"
+  | "legalAddress"
   | "address"
   | "apartment"
   | "driverComment";
@@ -43,7 +44,7 @@ export default function CustomerFields() {
     control,
     formState: { errors },
   } = useFormContext<CheckoutValues>();
-  const invoice = useWatch({ control, name: "paymentMethod" }) === "invoice";
+  const method = useWatch({ control, name: "paymentMethod" });
   return (
     <div className="ck-fields">
       <TextField name="fullName" title="ФИО" required autoComplete="name" />
@@ -69,7 +70,13 @@ export default function CustomerFields() {
         title="Почта"
         required
         autoComplete="email"
-        hint={invoice ? "Счёт придёт на эту почту" : undefined}
+        hint={
+          method === "invoice"
+            ? "Счёт придёт на эту почту"
+            : method === "cash"
+              ? undefined
+              : "Чек придёт на эту почту"
+        }
       />
     </div>
   );

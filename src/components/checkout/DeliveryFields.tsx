@@ -20,6 +20,7 @@ import {
   useDialog,
 } from "@/components/ui";
 import type { MapLocation } from "./AddressMap";
+import { MethodContent } from "./MethodContent";
 import CustomerFields, { TextField } from "./CustomerFields";
 import MethodCards, {
   carrierLabels,
@@ -30,7 +31,7 @@ import MethodCards, {
 const AddressMap = dynamic(() => import("./AddressMap"), {
   ssr: false,
   loading: () => (
-    <div className="ck-map" aria-label="Загружаем карту">
+    <div className="ck-map" role="status" aria-label="Загружаем карту">
       <MapPreview />
     </div>
   ),
@@ -138,7 +139,7 @@ export default function DeliveryFields({
   );
   const title = factory ? "Адрес завода" : "Адрес ПВЗ";
   return (
-    <section className="ck-panel">
+    <section className="ck-panel ck-method-panel">
       <h2>Способ получения</h2>
       <MethodCards
         name="delivery"
@@ -148,7 +149,7 @@ export default function DeliveryFields({
         selected={method}
         onChange={setMethod}
       />
-      <div className="ck-fields ck-enter" key={method}>
+      <MethodContent method={method}>
         {pickup && (
           <button
             className="ck-select-row"
@@ -246,6 +247,8 @@ export default function DeliveryFields({
               : "В этих городах доставка бесплатна от 10 000 ₽. Стоимость доставки по вашему адресу уточнит менеджер."}
           </p>
         )}
+      </MethodContent>
+      <div className="ck-fields">
         <CustomerFields />
         <Controller
           name="consent"

@@ -194,7 +194,12 @@ export default function AddressMap({
     preview[preview.length - 1] = selectedPoint;
   return (
     <div>
-      <div className="ck-map" ref={area} aria-label="Карта адресов">
+      <div
+        className="ck-map"
+        role="region"
+        ref={area}
+        aria-label="Карта адресов"
+      >
         <MapPreview />
         <div
           ref={mount}

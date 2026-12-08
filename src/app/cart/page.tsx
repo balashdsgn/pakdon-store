@@ -5,6 +5,7 @@ import Checkout from "@/components/checkout/Checkout";
 import { catalog } from "@/lib/api/catalog";
 import { checkout } from "@/lib/checkout/server";
 import "@/styles/checkout.css";
+import "@/styles/checkout-interactions.css";
 
 export const metadata = pageMeta(
   "Корзина",

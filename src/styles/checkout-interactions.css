@@ -1,0 +1,232 @@
+.ck-method-panel {
+  container: checkout-methods / inline-size;
+}
+.ck-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+.ck-choices-payment[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container checkout-methods (min-width: 22.75rem) {
+  .ck-choices-payment[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ck-choices .ck-method,
+.ck-choices .ck-method.selected {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-spring);
+}
+.ck-choices .ck-method::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  clip-path: circle(0 at 50% 50%);
+  transition: clip-path var(--dur-base) var(--ease-out);
+}
+.ck-choices .ck-method.selected {
+  color: var(--color-surface);
+  transition-delay: var(--dur-press), var(--dur-press);
+}
+.ck-choices .ck-method.selected::before {
+  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  transition-duration: var(--dur-slow);
+}
+.ck-choices .ck-method:active {
+  transform: scale(0.97);
+}
+.ck-method-transition {
+  display: grid;
+}
+.ck-method-transition > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.ck-payment-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.ck-payment-info .icon {
+  flex: none;
+  margin-top: 0.08rem;
+}
+.ck-demo-inn {
+  width: fit-content;
+  color: var(--color-primary-text);
+  font-size: var(--text-caption);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-align: left;
+}
+.ck-company-found {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
+}
+.ck-company-found > span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-success);
+  font-size: var(--text-caption);
+}
+.ck-company-found small {
+  font-size: var(--text-caption);
+}
+.ck-grid [name],
+.ck-grid [data-invalid] {
+  scroll-margin-block: calc(var(--head-visible) + 1rem) 5rem;
+}
+.ck-grid .ck-fixed-wrap[data-keyboard="true"] {
+  display: none;
+}
+.ck-total,
+.ck-total strong {
+  font-weight: var(--font-semibold);
+}
+.ck-total strong,
+.ck-fixed-submit strong {
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 6ch;
+  text-align: end;
+}
+.ck-money-change {
+  animation: ck-price-in var(--dur-fast) var(--ease-out);
+}
+@keyframes ck-price-in {
+  from {
+    opacity: 0.15;
+  }
+}
+.ck-line {
+  display: grid;
+  grid-template-rows: 1fr;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+.ck-line-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.ck-swipe-track {
+  position: relative;
+}
+.ck-line .ck-line-front {
+  transform: translate3d(0, 0, 0);
+  padding-block: 0.65rem;
+  touch-action: pan-y;
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.ck-line[data-dragging] .ck-line-front {
+  transition: none;
+}
+.ck-line[data-exit] {
+  pointer-events: none;
+}
+.ck-line[data-exit="slide"] .ck-line-front {
+  transition: transform var(--dur-swipe, var(--dur-overlay))
+    var(--ease-in);
+}
+.ck-line[data-exit="collapse"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+.ck-line .ck-swipe-delete {
+  position: absolute;
+  inset: 0 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-danger);
+  color: var(--color-surface);
+}
+.ck-line .ck-swipe-delete .icon {
+  transform: scale(var(--swipe-icon-scale, 0.8));
+}
+.ck-line .ck-desktop-delete {
+  position: static;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  opacity: 1;
+  color: var(--color-muted);
+  background: var(--color-surface-muted);
+}
+.ck-line .ck-desktop-delete .icon {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+}
+@media (hover: hover) {
+  .ck-line .ck-desktop-delete:hover {
+    color: var(--color-danger);
+    background: color-mix(
+      in srgb,
+      var(--color-danger) 9%,
+      var(--color-surface)
+    );
+  }
+}
+@media (min-width: 64em) {
+  .ck-summary {
+    top: calc(var(--head-visible) + 1rem);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+  .ck-summary[data-stuck="true"] {
+    box-shadow: var(--shadow-float);
+  }
+}
+@media (max-width: 47.9375em) {
+  .ck-line .ck-desktop-delete {
+    display: none;
+  }
+  .ck-swipe-track {
+    background: var(--color-danger);
+  }
+  .ck-line .ck-swipe-delete {
+    display: flex;
+    visibility: visible;
+  }
+  .ck-choices .ck-method {
+    padding-inline: 0.5rem;
+    font-size: var(--text-label);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-choices .ck-method,
+  .ck-choices .ck-method::before,
+  .ck-line .ck-line-front,
+  .ck-line[data-exit],
+  .ck-summary {
+    transition: none;
+  }
+  .ck-money-change {
+    animation: none;
+  }
+}

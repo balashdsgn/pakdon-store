@@ -31,6 +31,9 @@ export function FieldMessage({
   error?: string;
   hint?: string;
 }) {
+  const message = error || hint;
+  const [last, setLast] = useState(message);
+  if (message && message !== last) setLast(message);
   return (
     <div
       id={id}
@@ -39,7 +42,7 @@ export function FieldMessage({
       data-error={Boolean(error)}
       aria-live="polite"
     >
-      <div>{error || hint ? <span>{error || hint}</span> : null}</div>
+      <div aria-hidden={!message}>{last && <span>{last}</span>}</div>
     </div>
   );
 }

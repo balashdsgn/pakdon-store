@@ -83,7 +83,7 @@ export default function PromoCode({
                 }
               }}
             />
-            <Button tone="secondary" loading={busy} onClick={apply}>
+            <Button size="m" tone="secondary" loading={busy} onClick={apply}>
               Применить промокод
             </Button>
           </>

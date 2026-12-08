@@ -20,18 +20,14 @@ import {
   type PromoResult,
 } from "./pricing";
 
-type Company = {
-  inn: string;
-  name: string;
-  kpp?: string;
-  legalAddress?: string;
-};
+import { demoCompany, type CompanyDetails } from "./demo-company";
+
 type Query = { city?: string; carrier?: Carrier };
 interface CheckoutRepository {
   getFactories(): Promise<Factory[]>;
   getPickupPoints(params: Query): Promise<PickupPoint[]>;
   validatePromo(code: string, subtotal?: number): Promise<PromoResult>;
-  findCompanyByInn(inn: string): Promise<Company | null>;
+  findCompanyByInn(inn: string): Promise<CompanyDetails | null>;
   createLead(dto: LeadDto): Promise<{ ok: true }>;
   createOrder(dto: CreateOrderDto): Promise<CreateOrderResult>;
   getReceipt(id: string): Promise<OrderReceipt | null>;
@@ -43,11 +39,6 @@ const orders =
   shelf.__padDemoOrders && typeof shelf.__padDemoOrders.previous === "function"
     ? shelf.__padDemoOrders
     : (shelf.__padDemoOrders = new DemoOrders());
-const fixtures = [
-  { inn: "6122017154", name: "ООО «ПолиАэрПак-Дон»", kpp: "612201001" },
-  { inn: "7707083893", name: "ПАО Сбербанк", kpp: "773601001" },
-  { inn: "500100732259", name: "ИП Иванов И. И." },
-];
 const delay = async () => {
   if (process.env.MOCK_LATENCY === "true")
     await new Promise((resolve) =>
@@ -73,7 +64,7 @@ const mock: CheckoutRepository = {
   },
   async findCompanyByInn(inn) {
     await delay();
-    return fixtures.find((c) => c.inn === inn) ?? null;
+    return demoCompany(inn);
   },
   async createLead() {
     await delay();

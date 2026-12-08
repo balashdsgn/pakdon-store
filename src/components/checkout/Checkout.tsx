@@ -14,7 +14,7 @@ import { BottomBar, useDialog } from "@/components/ui";
 import { ProductRail } from "@/components/catalog/ProductRail";
 import { useCart, useCartReady, type CartLine } from "@/store/cart";
 import type { Factory, PickupPoint, ProductListItem } from "@/lib/api/types";
-import { money } from "@/lib/money";
+import { money, plural } from "@/lib/money";
 import {
   orderSchema,
   checkoutFormSchema,
@@ -40,6 +40,7 @@ import {
 import { customProductName } from "@/lib/checkout/item-name";
 import type { OrderReceipt } from "@/lib/checkout/order-memory";
 import DeliveryFields from "./DeliveryFields";
+import { useKeyboard } from "./useKeyboard";
 import CartSummary from "./CartSummary";
 import PaymentFields from "./PaymentFields";
 import PromoCode from "./PromoCode";
@@ -73,6 +74,7 @@ function orderPayment(v: CheckoutValues): CreateOrderDto["payment"] {
         inn: v.inn,
         kpp: v.inn.length === 10 && v.kpp ? v.kpp : undefined,
         name: v.companyName,
+        legalAddress: v.legalAddress || undefined,
       },
     };
   if (v.paymentMethod === "card")
@@ -162,7 +164,9 @@ export default function Checkout({
     { toast } = useDialog(),
     lines = useCart((s) => s.lines);
   const cartReady = useCartReady();
+  const keyboard = useKeyboard();
   const [placed, setPlaced] = useState(false);
+  const [exitingCart, setExitingCart] = useState(false);
   const [hydrated, setHydrated] = useState(false),
     [offer, setOffer] = useState<PromoResult | null>(null),
     [busy, setBusy] = useState(false),
@@ -174,8 +178,9 @@ export default function Checkout({
   const form = useForm<CheckoutValues>({
     resolver: zodResolver(checkoutFormSchema),
     defaultValues: defaults,
-    mode: "onBlur",
-    shouldFocusError: false,
+    mode: "onTouched",
+    reValidateMode: "onChange",
+    shouldFocusError: true,
   });
   const all = useWatch({ control: form.control });
   const method = all.deliveryMethod ?? defaults.deliveryMethod,
@@ -239,26 +244,35 @@ export default function Checkout({
   }
   function invalid(fields: FieldErrors<CheckoutValues>) {
     const key = Object.keys(fields)[0] as keyof CheckoutValues | undefined;
-    requestAnimationFrame(() => {
-      const first = document
-        .getElementById("ck-order")
-        ?.querySelector<HTMLElement>(
-          '[aria-invalid="true"],button[data-invalid="true"]',
-        );
-      const target =
-        first ??
-        (key
-          ? (document.getElementById("ck-" + key) ??
-            document.querySelector<HTMLElement>('[name="' + key + '"]'))
-          : null);
-      target?.scrollIntoView({
-        block: "center",
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
+    function focusFirst() {
+      requestAnimationFrame(() => {
+        const first = document
+          .getElementById("ck-order")
+          ?.querySelector<HTMLElement>(
+            '[aria-invalid="true"],button[data-invalid="true"]',
+          );
+        const target =
+          first ??
+          (key
+            ? (document.getElementById("ck-" + key) ??
+              document.querySelector<HTMLElement>('[name="' + key + '"]'))
+            : null);
+        if (!target) return;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({
+          block: "center",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
       });
-      target?.focus({ preventScroll: true });
-    });
+    }
+    const count = Object.keys(fields).length;
+    toast(
+      "Заполните " + count + " " + plural(count, ["поле", "поля", "полей"]),
+      { tone: "danger", action: { label: "Показать", onClick: focusFirst } },
+    );
+    focusFirst();
   }
   async function submit(v: CheckoutValues) {
     if (lock.current || done.current || !lines.length) return;
@@ -342,12 +356,22 @@ export default function Checkout({
     } catch (error) {
       const message =
         error instanceof Error &&
-        error.name !== "ZodError" &&
-        error.message !== "Failed to fetch"
+        !["TypeError", "SyntaxError", "AbortError", "ZodError"].includes(
+          error.name,
+        )
           ? error.message
           : "Не удалось оформить заказ. Проверьте соединение и попробуйте ещё раз.";
       setServerError(message);
-      toast(message);
+      toast(message, {
+        tone: "danger",
+        action: {
+          label: "Повторить",
+          onClick: () =>
+            document
+              .querySelector<HTMLFormElement>("#ck-order")
+              ?.requestSubmit(),
+        },
+      });
     } finally {
       lock.current = false;
       setBusy(false);
@@ -390,7 +414,7 @@ export default function Checkout({
       </section>
     );
   }
-  if (!lines.length) {
+  if (!lines.length && !exitingCart) {
     if (placed) return <LoadingCart />;
     const image = popular[0]?.images[0];
     return (
@@ -457,8 +481,10 @@ export default function Checkout({
           offer={offer}
           busy={busy}
           error={serverError}
+          onRemovingLast={() => setExitingCart(true)}
+          onExitComplete={() => setExitingCart(false)}
         />
-        <div className="ck-fixed-wrap">
+        <div className="ck-fixed-wrap" data-keyboard={keyboard}>
           <BottomBar className="ck-bottom-bar">
             <button
               type="submit"
@@ -467,7 +493,9 @@ export default function Checkout({
               disabled={busy}
             >
               <span>{busy ? "Оформляем заказ…" : "Оформить заказ"}</span>
-              <strong>{money(totals.total, 0)}</strong>
+              <strong key={totals.total} className="ck-money-change">
+                {money(totals.total, 0)}
+              </strong>
             </button>
           </BottomBar>
         </div>

@@ -32,14 +32,14 @@ export const russianPhone = z
   .max(28)
   .refine(
     (v) => /^[78]\d{10}$/.test(v.replace(/\D/g, "")) && !/[^\d+()\s-]/.test(v),
-    "Введите номер полностью, например +7 (999) 123-45-67",
+    "Укажите телефон",
   );
 const fullName = z
   .string()
   .trim()
   .min(2, "Введите ФИО")
   .max(140, "Сократите ФИО до 140 символов");
-const email = z.email("Введите почту в формате name@example.ru").max(254);
+const email = z.email("Почта в формате name@mail.ru").max(254);
 export function validInn(value: string) {
   if (!/^\d{10}(\d{2})?$/.test(value) || /^0+$/.test(value)) return false;
   const digits = [...value].map(Number);
@@ -199,6 +199,8 @@ export const checkoutFormSchema = z
     inn: z.string().max(12),
     kpp: z.string().max(9),
     companyName: short,
+    legalAddress: z.string().trim().max(350),
+    companyLookupInn: z.string().max(12),
     payOnPickup: z.boolean(),
     consent: z.boolean(),
   })
@@ -215,14 +217,18 @@ export const checkoutFormSchema = z
       fail("paymentMethod", "Выберите способ оплаты");
     if (values.paymentMethod === "invoice") {
       if (!validInn(values.inn))
-        fail("inn", "Проверьте ИНН и контрольные цифры");
+        fail(
+          "inn",
+          [10, 12].includes(values.inn.length)
+            ? "Проверьте ИНН — не сходится контрольное число"
+            : "Укажите ИНН, 10 или 12 цифр",
+        );
       if (values.companyName.trim().length < 2)
         fail("companyName", "Введите название организации или ИП");
       if (values.inn.length === 10 && values.kpp && !/^\d{9}$/.test(values.kpp))
         fail("kpp", "В КПП должно быть 9 цифр");
     }
-    if (!values.consent)
-      fail("consent", "Для оформления заказа нужно ваше согласие");
+    if (!values.consent) fail("consent", "Нужно согласие на обработку данных");
   });
 export type CheckoutValues = z.infer<typeof checkoutFormSchema>;
 export const defaults: CheckoutValues = {
@@ -240,6 +246,8 @@ export const defaults: CheckoutValues = {
   inn: "",
   kpp: "",
   companyName: "",
+  legalAddress: "",
+  companyLookupInn: "",
   payOnPickup: false,
   consent: false,
 };

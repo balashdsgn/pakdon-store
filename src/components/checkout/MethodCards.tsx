@@ -51,12 +51,32 @@ export default function MethodCards<T extends string>({
   onChange: (code: T) => void;
 }) {
   return (
-    <fieldset className="ck-choices">
+    <fieldset
+      className={"ck-choices ck-choices-" + name}
+      data-count={values.length}
+    >
       <legend className="ck-sr">{legend}</legend>
       {values.map((code) => (
         <label
           key={code}
-          className={"ck-method" + (selected === code ? " selected" : "")}
+          className={
+            "ck-method pressable" + (selected === code ? " selected" : "")
+          }
+          onPointerDown={(event) => {
+            const box = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty(
+              "--x",
+              event.clientX - box.left + "px",
+            );
+            event.currentTarget.style.setProperty(
+              "--y",
+              event.clientY - box.top + "px",
+            );
+          }}
+          onKeyDown={(event) => {
+            event.currentTarget.style.removeProperty("--x");
+            event.currentTarget.style.removeProperty("--y");
+          }}
         >
           <input
             type="radio"
