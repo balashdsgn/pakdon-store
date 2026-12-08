@@ -49,8 +49,8 @@ export function LeadForm({
   if (sent)
     return (
       <div className="stack">
-        <h3>Спасибо за заявку!</h3>
-        <p>Менеджер свяжется в течение 15 минут в рабочее время.</p>
+        <h3>Спасибо за заявку!</h3>
+        <p>Менеджер свяжется в течение 15 минут в рабочее время.</p>
         {kind === "wholesale" && (
           <a
             className="btn primary"
@@ -109,7 +109,7 @@ export function LeadForm({
         )}
       />
       <fieldset className="stack">
-        <legend>Как удобнее связаться</legend>
+        <legend>Как удобнее связаться</legend>
         <div className="row">
           {(["WhatsApp", "Telegram", "Звонок"] as const).map((x) => (
             <button
@@ -150,7 +150,7 @@ export function LeadForm({
               <>
                 Я даю{" "}
                 <Link href="/personal-data">
-                  согласие на обработку персональных данных
+                  согласие на обработку персональных данных
                 </Link>
               </>
             }

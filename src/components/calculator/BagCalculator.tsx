@@ -223,7 +223,7 @@ export function BagCalculator({
               )
             }
           >
-            Помощь с подбором
+            Помощь с подбором
           </Button>
         </div>
       </div>

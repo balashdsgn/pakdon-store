@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { IMaskInput } from "react-imask";
+import { typo } from "@/lib/format/typo";
 
 type Common = {
   label: string;
@@ -41,7 +42,7 @@ export function FieldMessage({
       data-error={Boolean(error)}
       aria-live="polite"
     >
-      <div aria-hidden={!message}>{last && <span>{last}</span>}</div>
+      <div aria-hidden={!message}>{last && <span>{typo(last)}</span>}</div>
     </div>
   );
 }

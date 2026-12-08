@@ -13,6 +13,8 @@ export default async function Home() {
     catalog.getDiscounted(),
     getBanners(),
   ]);
+  const delivery = banners.find((b) => b.id === "delivery"),
+    finance = banners.find((b) => b.id === "finance");
   return (
     <RouteTransition>
       <div className="home-stack">
@@ -22,9 +24,9 @@ export default async function Home() {
         <Hero banners={banners} />
         <CategoryTiles categories={categories} />
         <ProductRail priority title="Самые популярные" products={popular} />
-        {banners[1] && <PromoBanner banner={banners[1]} />}
-        <ProductRail title="Скидки до 20%" products={discount} />
-        {banners[0] && <PromoBanner banner={banners[0]} />}
+        {delivery && <PromoBanner banner={delivery} />}
+        <ProductRail title="Скидки до 20%" products={discount} />
+        {finance && <PromoBanner banner={finance} />}
       </div>
     </RouteTransition>
   );

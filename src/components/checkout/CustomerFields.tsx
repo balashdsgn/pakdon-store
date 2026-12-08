@@ -1,5 +1,5 @@
 "use client";
-import { Controller, useFormContext, useWatch } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import type { ComponentProps } from "react";
 import { Field, PhoneField } from "@/components/ui";
 import type { CheckoutValues } from "@/lib/schemas/checkout";
@@ -44,7 +44,6 @@ export default function CustomerFields() {
     control,
     formState: { errors },
   } = useFormContext<CheckoutValues>();
-  const method = useWatch({ control, name: "paymentMethod" });
   return (
     <div className="ck-fields">
       <TextField name="fullName" title="ФИО" required autoComplete="name" />
@@ -70,13 +69,6 @@ export default function CustomerFields() {
         title="Почта"
         required
         autoComplete="email"
-        hint={
-          method === "invoice"
-            ? "Счёт придёт на эту почту"
-            : method === "cash"
-              ? undefined
-              : "Чек придёт на эту почту"
-        }
       />
     </div>
   );

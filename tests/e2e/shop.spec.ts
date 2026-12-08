@@ -3,7 +3,11 @@ test("каталог, фильтр, вариант, корзина и восст
   page,
 }, info) => {
   await page.goto("/");
-  await page.locator(".tile-paket-vpp").click();
+  await page
+    .locator('.cat-tiles .cat-tile[href$="/catalog/paket-vpp"]')
+    .filter({ visible: true })
+    .first()
+    .click();
   await expect(page).toHaveURL(/catalog\/paket-vpp/);
   await page.getByRole("button", { name: "Белый крафт", exact: true }).click();
   await expect(page).toHaveURL(/cover=kraft/);
@@ -37,7 +41,7 @@ test("калькулятор конфигурирует тираж и заказ
   await page.goto("/cart");
   await expect(page.locator(".ck-line")).toContainText("30×40");
   await expect(page.locator(".ck-line")).toContainText(/1\s?000/);
-  await page.getByRole("button", { name: /Увеличить количество/ }).click();
+  await page.getByRole("button", { name: /Увеличить\sколичество/ }).click();
   await expect(page.locator(".ck-line")).toContainText(/1\s?100/);
 });
 test("поиск с клавиатуры, синонимы и пустая выдача", async ({ page }) => {
@@ -51,7 +55,7 @@ test("поиск с клавиатуры, синонимы и пустая вы�
   await expect(page).toHaveURL(/product/);
   await page.goto("/search?q=ыыыыыррр");
   await expect(
-    page.getByRole("heading", { name: /ничего не нашлось/ }),
+    page.getByRole("heading", { name: /ничего\sне\sнашлось/ }),
   ).toBeVisible();
 });
 test("кабинет, промокод и работающая форма оптового каталога", async ({
@@ -71,7 +75,7 @@ test("кабинет, промокод и работающая форма опт
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Отправить заявку" }).click();
   await expect(
-    page.getByRole("link", { name: /Скачать каталог PDF/ }),
+    page.getByRole("link", { name: /Скачать\sкаталог\sPDF/ }),
   ).toBeVisible();
 });
 test("ошибка 404 и переход на главную", async ({ page }) => {
@@ -89,7 +93,7 @@ test("фильтры открываются, сбрасываются, кноп�
   await page.goto("/catalog/paket-vpp");
   await page.getByRole("button", { name: "Фильтры", exact: true }).click();
   await page.getByLabel("Цена до, ₽").fill("0.01");
-  await page.getByRole("button", { name: /Показать [\d ]+ товар/ }).click();
+  await page.getByRole("button", { name: /Показать\s[\d\s]+\sтовар/ }).click();
   await expect(
     page.getByRole("heading", { name: "Нет товаров с такими фильтрами" }),
   ).toBeVisible();

@@ -104,7 +104,7 @@ export default async function SearchPage({
                   ))}
                 </div>
                 <Link className="btn primary" href="/catalog">
-                  Перейти в каталог
+                  Перейти в каталог
                 </Link>
               </section>
               <ProductRail

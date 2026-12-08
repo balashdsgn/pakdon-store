@@ -25,17 +25,8 @@
   max-height: 70dvh;
 }
 @media (min-width: 48em) and (max-width: 74.9375em) {
-  .all-tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .promo-banner {
-    min-height: 13rem;
-  }
   .site-grid main {
     min-width: 0;
-  }
-  .hero-copy {
-    max-width: 67%;
   }
 }
 @media (max-width: 47.9375em) {

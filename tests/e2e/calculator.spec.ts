@@ -6,17 +6,17 @@ test("калькулятор сохраняет масштаб пакета, м�
 }) => {
   await page.goto("/calculator");
   const calculator = page.locator(".calculator"),
-    drawing = calculator.getByRole("img", { name: /Пакет ВПП/ });
+    drawing = calculator.getByRole("img", { name: /Пакет\sВПП/ });
   await expect(drawing).toBeVisible();
   const layer = drawing.locator("image").first();
   const original = await layer.boundingBox();
   expect(original).toBeTruthy();
   await calculator.getByRole("spinbutton", { name: "Ширина, см" }).fill("30");
   await calculator.getByRole("spinbutton", { name: "Длина, см" }).fill("40");
-  await expect(drawing).toHaveAccessibleName(/Ширина 30 см, длина 40 см/);
+  await expect(drawing).toHaveAccessibleName(/Ширина\s30\sсм,\sдлина\s40\sсм/);
   expect(await layer.boundingBox()).toEqual(original);
   const control = calculator.getByRole(isMobile ? "button" : "combobox", {
-    name: /^Клеевой клапан/,
+    name: /^Клеевой\sклапан/,
   });
   await control.click();
   const option = page.getByRole(isMobile ? "button" : "option", {
@@ -49,10 +49,8 @@ test("калькулятор сохраняет масштаб пакета, м�
   await expect(line).toContainText(/1\s?000/);
   await expect(line).toContainText("30×40");
   await expect(line).toContainText("без клапана", { ignoreCase: true });
-  await expect(line.locator("img").first()).toHaveAttribute(
-    "src",
-    /without-flap/,
-  );
+  // Order lines show name, quantity and price only — no photo.
+  await expect(line.locator("img")).toHaveCount(0);
 });
 
 test("помощь с подбором получает текущий расчёт или открывает форму заявки", async ({

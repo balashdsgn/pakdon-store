@@ -1,15 +1,16 @@
 /* Dev · 390:39621, 390:40703, 390:41559, 390:43910, 390:45381. */
 @theme static {
-  --color-hit: #b9e8fb;
+  --color-hit: #cfe6f8;
   --color-sale: #ffe5ef;
   --color-new: #d7efe5;
   --color-benefit-ink: #25583b;
   --color-benefit: #bceacf;
   --color-super-benefit: #e2c1ee;
   --color-super-ink: #593476;
-  --color-primary: #00a0e3;
-  --color-primary-hover: #008ecb;
-  --color-primary-pressed: #087cae;
+  /* The fill used by every button, chip and bar in the mockups (#479EDD). */
+  --color-primary: #479edd;
+  --color-primary-hover: #3c90d0;
+  --color-primary-pressed: #3384c3;
   --color-ink: #23376c;
   --color-secondary: #52637b;
   --color-muted: #596a88;
@@ -22,8 +23,8 @@
   --color-purple: #5f236c;
   --color-star: #fcaf17;
   --color-overlay: rgb(35 55 108 / 46%);
-  --color-primary-soft: #d9f3ff;
-  --color-selection: #b3e8fa;
+  --color-primary-soft: #deeefa;
+  --color-selection: #c8e2f6;
   --color-success-soft: #d7f0db;
   --color-purple-soft: #ebd9fd;
   --color-warning-soft: #fff0c8;
@@ -54,10 +55,12 @@
   --text-h3--letter-spacing: -0.04em;
   --text-price-l: 1.25rem;
   --text-price-l--line-height: 1.2;
-  --text-price-l--letter-spacing: -0.04em;
+  --text-price-l--letter-spacing: -0.05em;
   --text-price-m: 1.125rem;
   --text-price-m--line-height: 1.2;
-  --text-price-m--letter-spacing: -0.04em;
+  --text-price-m--letter-spacing: -0.05em;
+  /* Prices: tight tracking and proportional digits, as in the mockups. */
+  --tracking-price: -0.05em;
   --text-body-l: 1rem;
   --text-body-l--line-height: 1.2;
   --text-body-l--letter-spacing: -0.02em;

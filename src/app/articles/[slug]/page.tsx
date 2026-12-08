@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (withExamples)
     items.splice(2, 0, {
       id: "primery-iz-kataloga",
-      title: "Примеры из каталога",
+      title: "Примеры из каталога",
     });
 
   const pathname = "/articles/" + slug;
@@ -162,7 +162,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     {withExamples && (
                       <div className="ed-examples" id="primery-iz-kataloga">
                         <ProductRail
-                          title="Примеры из каталога"
+                          title="Примеры из каталога"
                           products={products.items}
                         />
                       </div>

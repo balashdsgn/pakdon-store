@@ -47,13 +47,13 @@ export default async function CategoryPage({ params }: Props) {
           />
         ) : (
           <div className="surface empty-state">
-            <h2>Скоро в каталоге</h2>
+            <h2>Скоро в каталоге</h2>
             <p>
-              Оставьте контакт, чтобы узнать о поступлении или обсудить размер
+              Оставьте контакт, чтобы узнать о поступлении или обсудить размер
               упаковки.
             </p>
-            <LeadButton title={"Узнать о поступлении · " + c.name}>
-              Узнать о поступлении
+            <LeadButton title={"Узнать о поступлении · " + c.name}>
+              Узнать о поступлении
             </LeadButton>
           </div>
         )}

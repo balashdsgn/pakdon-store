@@ -28,6 +28,7 @@ import MethodCards, {
   CheckoutIcon,
   deliveryLabels,
 } from "./MethodCards";
+import { typo } from "@/lib/format/typo";
 
 const AddressMap = dynamic(() => import("./AddressMap"), {
   ssr: false,
@@ -178,7 +179,9 @@ export default function DeliveryFields({
               <span>
                 {factory ? "Адрес завода" : "Адрес пункта выдачи заказов"}
                 {(factory ? plant : point) && (
-                  <small>{factory ? plant?.address : point?.address}</small>
+                  <small>
+                    {typo(factory ? plant?.address : point?.address)}
+                  </small>
                 )}
               </span>
               <CheckoutIcon name="chevron" />
@@ -193,8 +196,8 @@ export default function DeliveryFields({
         {!factory && !pickup && (
           <>
             <CourierAddress suggestions={suggestions} />
-            <TextField name="apartment" title="Квартира или офис" />
-            <TextField name="driverComment" title="Комментарий для водителя" />
+            <TextField name="apartment" title="Квартира или офис" />
+            <TextField name="driverComment" title="Комментарий для водителя" />
           </>
         )}
         <AddressMap
@@ -259,7 +262,7 @@ export default function DeliveryFields({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    согласие на обработку персональных данных
+                    согласие на обработку персональных данных
                   </a>{" "}
                   в соответствии с{" "}
                   <a href="/privacy" target="_blank" rel="noopener noreferrer">
@@ -307,7 +310,7 @@ export default function DeliveryFields({
         <div className={"ck-modal-body" + (pickup ? " ck-pickup-sheet" : "")}>
           {pickup && (
             <Field
-              label="Поиск по адресу"
+              label="Поиск по адресу"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -315,7 +318,7 @@ export default function DeliveryFields({
           )}
           {shown.length === 0 ? (
             <p>
-              Пункты выдачи не найдены. Проверьте адрес или выберите другую
+              Пункты выдачи не найдены. Проверьте адрес или выберите другую
               службу.
             </p>
           ) : mapView ? (
@@ -344,7 +347,7 @@ export default function DeliveryFields({
                 >
                   <span>
                     <strong>{p.label}</strong>
-                    <span>{p.address}</span>
+                    <span>{typo(p.address)}</span>
                     {pickup && (
                       <small className={p.free ? "free" : "at-cost"}>
                         {p.free
@@ -359,7 +362,7 @@ export default function DeliveryFields({
           )}
           {shown.length > 0 && (
             <button
-              className="ck-button soft"
+              className="ck-button"
               type="button"
               onClick={() => setMapView(!mapView)}
             >

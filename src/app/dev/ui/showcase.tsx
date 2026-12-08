@@ -84,7 +84,7 @@ function ControlExamples({ profile }: { profile: "desktop" | "mobile" }) {
       <section>
         <h3>Выбор</h3>
         <Checkbox
-          label="Только в наличии"
+          label="Только в наличии"
           checked={checked}
           onCheckedChange={setChecked}
         />
@@ -95,7 +95,7 @@ function ControlExamples({ profile }: { profile: "desktop" | "mobile" }) {
           disabled
         />
         <Checkbox
-          label="Согласие на обработку данных"
+          label="Согласие на обработку данных"
           checked={false}
           onCheckedChange={setChecked}
           error="Подтвердите согласие"
@@ -118,7 +118,7 @@ function ControlExamples({ profile }: { profile: "desktop" | "mobile" }) {
         />
       </section>
       <section>
-        <h3>Товар и корзина</h3>
+        <h3>Товар и корзина</h3>
         <div className="row">
           <span className="badge">
             <Icon name="fire" size={16} />

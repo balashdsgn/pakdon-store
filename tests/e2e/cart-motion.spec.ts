@@ -94,7 +94,7 @@ test("способ оплаты изменяет высоту постепенн
   await expect(checkbox).toHaveAttribute("data-ui", "checkbox");
   await checkbox.check();
   await expect(checkbox).toBeChecked();
-  const consent = page.getByRole("checkbox", { name: /Я даю/ });
+  const consent = page.getByRole("checkbox", { name: /Я\sдаю/ });
   await expect(consent).toHaveAttribute("data-ui", "checkbox");
   await expect(page.locator(".ck-desktop-delete")).toHaveCount(0);
 });

@@ -29,8 +29,8 @@ test("ссылки и реквизиты футера следуют колон�
     const data = footer.getByRole("link", {
       name: "Обработка персональных данных",
     });
-    const inn = footer.getByText(/^ИНН\s+[\d ]+$/);
-    const ogrn = footer.getByText(/^ОГРН\s+[\d ]+$/);
+    const inn = footer.getByText(/^ИНН\s+[\d\s]+$/);
+    const ogrn = footer.getByText(/^ОГРН\s+[\d\s]+$/);
     if (isMobile) {
       const coordinates = await Promise.all([
         position(privacy),

@@ -13,8 +13,12 @@ const roundCurrency = new Intl.NumberFormat("ru-RU", {
 });
 const numbers = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const rules = new Intl.PluralRules("ru-RU");
+/** Kopecks are shown only when they are not zero: 4,99 ₽ but 1 320 ₽. */
 export const money = (value: number, decimals: 0 | 2 = 2) =>
-  (decimals === 0 ? roundCurrency : currency).format(value);
+  (decimals === 0 || Math.round(value * 100) % 100 === 0
+    ? roundCurrency
+    : currency
+  ).format(value);
 export const formatMoney = money;
 export const formatNumber = (value: number) => numbers.format(value);
 type Forms = readonly [one: string, few: string, many: string];

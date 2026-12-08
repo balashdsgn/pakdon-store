@@ -423,7 +423,7 @@
 @media (max-width: 47.9375em) {
   .form-field,
   .form-select {
-    --form-height: var(--control-h, 3.125rem);
+    --form-height: 3.75rem;
     --form-pad: 0.8rem;
   }
   .form-field input,
@@ -466,4 +466,29 @@ input::-webkit-calendar-picker-indicator {
   .form-check-box .form-check-mark path {
     transition: none;
   }
+}
+
+/* Choice groups in forms («Как удобнее связаться»): a clear gap between
+   the caption and the options. */
+form fieldset > legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+form fieldset > legend + .row {
+  margin-top: 0;
+}
+
+/* Checkbox: no dark outline once checked (also under the cursor);
+   labels use the same size as text in fields. */
+.form-check-box[data-state="checked"],
+.form-check-box[data-state="checked"]:hover {
+  border-color: transparent;
+}
+.form-check,
+.form-radio-row {
+  font-size: var(--field-text);
+  line-height: 1.3;
+}
+.form-check:has(.form-check-box[data-state="checked"]) .form-check-box {
+  box-shadow: none;
 }

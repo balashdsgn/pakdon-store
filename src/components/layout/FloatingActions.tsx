@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui";
 import { cartTotal, useCart } from "@/store/cart";
 import { money } from "@/lib/money";
@@ -11,7 +11,28 @@ export function FloatingActions() {
   const path = usePathname(),
     lines = useCart((s) => s.lines),
     total = cartTotal(lines),
-    dock = useRef<HTMLDivElement>(null);
+    packs = lines.reduce((sum, line) => sum + line.packs, 0),
+    dock = useRef<HTMLDivElement>(null),
+    previous = useRef<number | null>(null),
+    [gain, setGain] = useState<{ n: number; key: number } | null>(null);
+  // Restoring the cart from storage (page load, another tab) is not an
+  // addition: re-base the counter so no "+N" flashes.
+  useEffect(
+    () =>
+      useCart.persist.onFinishHydration((state) => {
+        previous.current = state.lines.reduce((sum, l) => sum + l.packs, 0);
+      }),
+    [],
+  );
+  // "+1" over the cart replaces the "added to cart" toast.
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = packs;
+    if (before === null || packs <= before) return;
+    setGain({ n: packs - before, key: Date.now() });
+    const t = setTimeout(() => setGain(null), 700);
+    return () => clearTimeout(t);
+  }, [packs]);
   useLayoutEffect(() => {
     const el = dock.current;
     if (!el) return;
@@ -39,13 +60,20 @@ export function FloatingActions() {
           aria-label={"Корзина, " + money(total, 0)}
         >
           <Icon name="cart" />
-          {money(total, 0)}
+          <span key={total} className="dock-sum">
+            {money(total, 0)}
+          </span>
+          {gain && (
+            <span key={gain.key} className="dock-gain" aria-hidden="true">
+              +{gain.n}
+            </span>
+          )}
         </Link>
       )}
       <button
         type="button"
         className="dock-chat"
-        aria-label="Чат с консультантом"
+        aria-label="Чат с консультантом"
         aria-disabled={!assistantEnabled}
         disabled={!assistantEnabled}
         onClick={

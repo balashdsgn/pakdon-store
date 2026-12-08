@@ -4,7 +4,11 @@ import { content } from "@/lib/content";
 import { formatPack, formatPriceUnit } from "@/lib/format/pack";
 import type { Suggestion } from "@/components/layout/SearchBox";
 export const searchInput = z.string().trim().min(2).max(120);
-const norm = (s: string) => s.toLocaleLowerCase("ru").replace(/ё/g, "е");
+const norm = (s: string) =>
+  s
+    .toLocaleLowerCase("ru")
+    .replace(/ё/g, "е")
+    .replace(/\u00a0/g, " ");
 const en = "qwertyuiop[]asdfghjkl;'zxcvbnm,.",
   ru = "йцукенгшщзхъфывапролджэячсмитьбю";
 function corrected(q: string) {

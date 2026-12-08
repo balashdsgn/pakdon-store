@@ -66,8 +66,9 @@
     overflow: hidden;
     overscroll-behavior: none;
   }
-  html[data-product-sheet="open"] .shop-page-base,
-  html[data-product-sheet="open"] .site-head {
+  /* The header stays put: the product screen slides in over it and away
+     again, so the header never disappears or pops back on return. */
+  html[data-product-sheet="open"] .shop-page-base {
     transform: translateX(calc((var(--sheet-close) - 1) * 20%));
   }
   html[data-product-sheet="open"] .floating-dock {
@@ -128,9 +129,6 @@
   html:has(.canonical-product):not([data-product-sheet="open"]) .site-grid {
     padding-top: 1rem;
   }
-  html[data-page="product"] main:has(.canonical-product) {
-    padding-bottom: var(--section);
-  }
   html[data-product-sheet="open"] main {
     padding-bottom: 0;
   }
@@ -139,5 +137,47 @@
   ::view-transition-old(catalog-content),
   ::view-transition-new(catalog-content) {
     animation: none;
+  }
+}
+
+/* Desktop: the product opens like a panel laid over the list — it slides
+   in from the right while the list stays in place and gently dims; going
+   back, the product slides away to the right and the list fades in. */
+@media (width >= 48em) {
+  ::view-transition-old(catalog-content) {
+    animation: catalog-stay 340ms var(--ease-out) both;
+  }
+  ::view-transition-new(catalog-content) {
+    animation: catalog-panel-in 340ms var(--ease-out) both;
+  }
+  html[data-product-direction="back"]::view-transition-old(catalog-content) {
+    animation: catalog-panel-out 280ms var(--ease-in-out) both;
+    mix-blend-mode: plus-lighter;
+  }
+  html[data-product-direction="back"]::view-transition-new(catalog-content) {
+    animation: catalog-return 280ms var(--ease-out) both;
+    mix-blend-mode: plus-lighter;
+  }
+}
+@keyframes catalog-stay {
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes catalog-panel-in {
+  from {
+    transform: translateX(4rem);
+    opacity: 0;
+  }
+}
+@keyframes catalog-panel-out {
+  to {
+    transform: translateX(4rem);
+    opacity: 0;
+  }
+}
+@keyframes catalog-return {
+  from {
+    opacity: 0;
   }
 }

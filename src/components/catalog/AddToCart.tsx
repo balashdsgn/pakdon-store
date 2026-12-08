@@ -24,8 +24,9 @@ export function AddToCart({
     const cart = useCart.getState(),
       index = cart.lines.findIndex((x) => x.id === line.id);
     if (index < 0) {
+      // No toast: the button turns into a counter and the floating cart
+      // shows "+1", so a toast would only cover the control just tapped.
       await cart.add(line, Math.max(1, n));
-      toast("Товар добавлен в корзину");
       return;
     }
     const removed = cart.lines[index];
@@ -54,7 +55,7 @@ export function AddToCart({
             )
           }
         >
-          Под заказ
+          Под заказ
         </Button>
       </div>
     );
@@ -68,6 +69,7 @@ export function AddToCart({
         </div>
         <div className="buy-number" inert={!qty}>
           <Stepper
+            key={qty > 0 ? "filled" : "empty"}
             value={qty || 1}
             editable={editable}
             max={editable ? 9999 : 999}
@@ -78,7 +80,7 @@ export function AddToCart({
       </div>
       {showLink && qty > 0 && (
         <Link href="/cart" className="plain-link">
-          В корзине · Перейти
+          В корзине · Перейти
         </Link>
       )}
     </div>

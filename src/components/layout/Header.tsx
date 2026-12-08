@@ -200,7 +200,7 @@ export function Header({
       </Dialog.Root>
       <Overlay
         open={phones}
-        title="Позвонить на завод"
+        title="Позвонить на завод"
         onClose={() => {
           setPhones(false);
           phoneSource.current?.focus({ preventScroll: true });

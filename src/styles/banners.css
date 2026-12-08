@@ -1,0 +1,187 @@
+/* Home banners, built from the mockup screenshots:
+   - title at the top, subtitle in a softer white (max two lines),
+     the button pinned to the bottom (space-between);
+   - the illustration is large and runs off the right and bottom edges,
+     in the same box on every banner, never under the text;
+   - gradient from ink to the primary blue, as in the mockups. */
+.hero-carousel {
+  position: relative;
+  min-width: 0;
+}
+.hero-window {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: var(--radius-l);
+}
+.hero-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  backface-visibility: hidden;
+}
+.hero-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.promo-banner {
+  --banner-h: 11.25rem;
+  --banner-pad: 1rem;
+  --copy-w: 60%;
+  --art-h: 118%;
+  --art-w: 52%;
+  --art-right: -0.75rem;
+  --art-bottom: -1.25rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  /* min-height: a longer title never pushes the button out of the box. */
+  min-height: var(--banner-h);
+  padding: var(--banner-pad);
+  border-radius: var(--radius-l);
+  background: linear-gradient(100deg, var(--color-ink), var(--color-primary));
+  color: var(--color-surface);
+}
+.promo-copy {
+  position: relative;
+  z-index: 1;
+  max-width: var(--copy-w);
+}
+.promo-copy h2 {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: var(--font-medium);
+  text-wrap: balance;
+}
+.promo-copy p {
+  margin-top: 0.375rem;
+  font-size: var(--text-body);
+  line-height: 1.25;
+  /* Softer than the title, for hierarchy. */
+  color: rgb(255 255 255 / 72%);
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.promo-banner .btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: fit-content;
+  min-width: 8.5rem;
+}
+.promo-art {
+  position: absolute;
+  z-index: -1;
+  right: var(--art-right);
+  bottom: var(--art-bottom);
+  height: var(--art-h);
+  width: auto;
+  max-width: var(--art-w);
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+/* Carousel banners: the picture keeps its top inside the banner. */
+.hero-banner {
+  --banner-h: 10.5rem;
+  --art-h: 104%;
+  --art-w: 46%;
+  --art-bottom: -1.25rem;
+}
+.hero-banner .promo-copy {
+  --copy-w: 58%;
+}
+.hero-banner .promo-copy p {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Indicators: white dots over the banner, active one a short bar. */
+.hero-dots.slide-dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0.25rem;
+  transform: translateX(-50%);
+  color: var(--color-surface);
+}
+
+/* Arrows: square, the same size as other icon buttons; desktop only. */
+.hero-prev,
+.hero-next {
+  display: none;
+}
+@media (width >= 48em) {
+  .promo-banner {
+    --banner-h: 13.3125rem;
+    --banner-pad: 1.75rem 2.25rem;
+    --copy-w: 56%;
+    --art-h: 100%;
+    --art-w: 46%;
+    --art-right: 1.5rem;
+    --art-bottom: -1.75rem;
+  }
+  .promo-copy h2 {
+    line-height: 1.15;
+  }
+  .promo-copy p {
+    font-size: var(--text-body-l);
+  }
+  .hero-banner {
+    --banner-h: 13.8125rem;
+    --banner-pad: 1.75rem 5.5rem;
+    --art-right: 4.5rem;
+  }
+  .hero-prev,
+  .hero-next {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--icon-button);
+    height: var(--icon-button);
+    aspect-ratio: 1;
+    border-radius: var(--radius-s);
+    background: rgb(255 255 255 / 92%);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-float);
+    transform: translateY(-50%);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
+  }
+  .hero-prev {
+    left: 1rem;
+  }
+  .hero-next {
+    right: 1rem;
+  }
+  .hero-prev:active,
+  .hero-next:active {
+    transform: translateY(-50%) scale(0.96);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-window {
+    cursor: grab;
+  }
+  .hero-window:active {
+    cursor: grabbing;
+  }
+  .hero-prev:hover,
+  .hero-next:hover {
+    background: var(--color-surface);
+    transform: translateY(-50%) scale(0.98);
+  }
+}

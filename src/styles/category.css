@@ -263,8 +263,13 @@
 .catalog-grid .product-card {
   height: 100%;
 }
+/* Dim only if a filter takes a while; quick updates must not blink. */
+.catalog-grid {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
 .catalog-grid[aria-busy="true"] {
   opacity: 0.6;
+  transition: opacity var(--dur-base) var(--ease-out) 300ms;
 }
 @media (width < 48em) {
   .category-hero {
@@ -294,9 +299,6 @@
 }
 
 @media (width >= 75em) {
-  .crumbs {
-    margin-bottom: 0.875rem;
-  }
   .category-hero {
     grid-template-rows: minmax(5.1rem, auto) auto;
   }
@@ -304,20 +306,6 @@
   .category-hero[data-category] img {
     height: 5.1rem;
     align-self: center;
-  }
-  .tile-window.bleed-scroll {
-    row-gap: 0.75rem;
-  }
-  .home-stack > .promo-banner {
-    height: 13.3125rem;
-  }
-}
-@media (width < 48em) {
-  .home-stack > .promo-banner {
-    height: 9.4375rem;
-  }
-  .hero-banner {
-    height: 11.25rem;
   }
 }
 
@@ -472,5 +460,30 @@
   }
   .category-page .category-hero dd {
     font-size: var(--text-body);
+  }
+}
+
+/* Cover: title at the same size as the home banners; specs hug their
+   content with an even, generous gap and stay left-aligned. Selectors
+   match the older ones above so these win. */
+.category-page .category-hero[data-category] h1 {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+}
+.category-page .category-hero[data-category] dl {
+  column-gap: 2.5rem;
+  row-gap: 0.5rem;
+}
+.category-page .category-hero[data-category] dl > div {
+  flex: none;
+  max-width: none;
+}
+@media (width < 48em) {
+  .category-page .category-hero[data-category] {
+    padding: 1rem;
+  }
+  .category-page .category-hero[data-category] dl {
+    column-gap: 1.5rem;
   }
 }

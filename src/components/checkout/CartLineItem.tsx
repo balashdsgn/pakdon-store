@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef, type PointerEvent } from "react";
 import { usePresence } from "motion/react";
 import { Icon, Stepper, useDialog } from "@/components/ui";
@@ -8,6 +7,7 @@ import { formatLineQuantity } from "@/lib/format/pack";
 import { linePrices } from "@/lib/checkout/pricing";
 import { swipeAxis, swipeOffset, swipeOutcome } from "@/lib/checkout/swipe";
 import { useCart, type CartLine } from "@/store/cart";
+import { typo } from "@/lib/format/typo";
 
 type Gesture = {
   id: number;
@@ -213,11 +213,8 @@ export default function CartLineItem({
             onPointerCancel={(e) => end(e, true)}
             onLostPointerCapture={(e) => end(e, true)}
           >
-            <div className="ck-line-image">
-              <Image fill sizes="5.75rem" src={line.image} alt="" />
-            </div>
             <div className="ck-line-body">
-              <p>{line.shortName || line.name}</p>
+              <p>{typo(line.shortName || line.name)}</p>
               <small>{formatLineQuantity(line, line.packs)}</small>
               <div className="ck-line-lower">
                 <Stepper

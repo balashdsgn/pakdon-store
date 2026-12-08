@@ -147,15 +147,6 @@ export default function PaymentFields() {
                 />
               )}
             />
-            {process.env.NEXT_PUBLIC_DEMO === "true" && (
-              <button
-                className="ck-demo-inn"
-                type="button"
-                onClick={() => changeInn("6122017154")}
-              >
-                Демо: подставить ИНН 6122017154
-              </button>
-            )}
             {current?.company && (
               <div className="ck-company-found" role="status">
                 <span>
@@ -177,12 +168,12 @@ export default function PaymentFields() {
             )}
             {current?.status === "error" && (
               <p className="ck-note" role="status">
-                Не удалось получить реквизиты. Заполните их вручную.
+                Не удалось получить реквизиты. Заполните их вручную.
               </p>
             )}
             <TextField
               name="companyName"
-              title="Название организации или ИП"
+              title="Название организации или ИП"
               autoComplete="organization"
               required
               highlighted={!!inn && highlighted === inn}
@@ -211,7 +202,7 @@ export default function PaymentFields() {
                 control={control}
                 render={({ field }) => (
                   <Checkbox
-                    label="Оплата при получении"
+                    label="Оплата при получении"
                     name={field.name}
                     ref={field.ref}
                     onBlur={field.onBlur}
