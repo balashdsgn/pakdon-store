@@ -483,24 +483,7 @@
   background: var(--color-primary);
   color: var(--color-surface);
 }
-.btn.primary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in srgb, var(--color-surface) 24%, transparent),
-    transparent 65%
-  );
-  transition: opacity var(--dur-fast);
-}
 @media (hover: hover) and (pointer: fine) {
-  .btn.primary:hover:not(:disabled)::before {
-    opacity: 1;
-  }
   .btn.primary:hover:not(:disabled) {
     background-color: var(--color-action-hover);
     filter: none;
@@ -623,11 +606,6 @@ html[data-input="keyboard"] .field input:focus-visible {
 @media (width < 48em) {
   .ui-showcase {
     grid-template-columns: 1fr;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn.primary::before {
-    display: none;
   }
 }
 

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 export type ToastOptions = {
   tone?: "danger" | "normal";
   action?: { label: string; onClick: () => void };
@@ -42,9 +43,8 @@ export function Toast({
     };
   }, [item.id, paused, dismiss]);
   return (
-    <motion.div
+    <m.div
       role="status"
-      layout
       className="toast"
       data-tone={item.tone}
       initial={{ opacity: 0, y: reduced ? 0 : 12 }}
@@ -93,6 +93,6 @@ export function Toast({
           />
         </>
       )}
-    </motion.div>
+    </m.div>
   );
 }

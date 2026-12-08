@@ -20,6 +20,16 @@ export function useSmallScreen() {
   }, []);
   return small;
 }
+function SheetTitle({
+  title,
+  drawer = false,
+}: {
+  title: string;
+  drawer?: boolean;
+}) {
+  const Title = drawer ? Drawer.Title : Dialog.Title;
+  return <Title className="sheet-title">{title}</Title>;
+}
 export function Overlay({
   open,
   onClose,
@@ -49,7 +59,15 @@ export function Overlay({
       trigger.current.focus({ preventScroll: true });
     }
   };
-  const close = <IconButton icon="close" label="Закрыть" tone="primary" className="close-btn" onClick={onClose} />;
+  const close = (
+    <IconButton
+      icon="close"
+      label="Закрыть"
+      tone="primary"
+      className="close-btn"
+      onClick={onClose}
+    />
+  );
   if (mobile && placement !== "menu")
     return (
       <Drawer.Root
@@ -68,10 +86,10 @@ export function Overlay({
           >
             <div className="handle" />
             <header>
-              <Drawer.Title>{title}</Drawer.Title>
+              <SheetTitle title={title} drawer />
               {close}
             </header>
-            <div className="dialog-body">{children}</div>
+            <div className="dialog-body scroll-area">{children}</div>
           </Drawer.Content>
         </Drawer.Portal>
       </Drawer.Root>
@@ -91,10 +109,10 @@ export function Overlay({
           aria-describedby={undefined}
         >
           <header>
-            <Dialog.Title>{title}</Dialog.Title>
+            <SheetTitle title={title} />
             {close}
           </header>
-          <div className="dialog-body">{children}</div>
+          <div className="dialog-body scroll-area">{children}</div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

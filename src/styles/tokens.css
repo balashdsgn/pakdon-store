@@ -29,13 +29,11 @@
   --color-warning-soft: #fff0c8;
   --color-warning-ink: #654f1c;
   --color-primary-text: #006994;
-  --color-action: var(--color-primary-pressed);
-  --color-action-hover: var(--color-primary-text);
-  --color-action-pressed: color-mix(
-    in srgb,
-    var(--color-ink) 35%,
-    var(--color-primary-text)
-  );
+  --color-action: var(--color-primary);
+  --color-action-hover: var(--color-primary-hover);
+  --color-action-pressed: var(--color-primary-pressed);
+  --color-chip: rgb(255 255 255 / 64%);
+  --color-chip-hover: rgb(255 255 255 / 90%);
   --color-light: #f6f8fa;
   --color-skeleton: #e1e7eb;
   --color-line-light: #dce4e9;

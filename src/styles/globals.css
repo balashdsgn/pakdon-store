@@ -147,9 +147,7 @@ summary {
   h1 {
     font-size: var(--text-h3);
   }
-  h2 {
-    font-size: var(--text-price-l);
-  }
+
   .surface {
     padding: 1rem;
   }

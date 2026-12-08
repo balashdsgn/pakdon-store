@@ -20,30 +20,33 @@ export function InteractionModality() {
     const pointer = () => {
       root.dataset.input = "pointer";
     };
-    const glow = (event: PointerEvent) => {
+    const linkOrigin = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || !(event.target instanceof Element))
         return;
-      const button = event.target.closest<HTMLElement>(
-        ".btn.primary:not(:disabled)",
+      const link = event.target.closest<HTMLElement>(
+        ".crumbs a,.footer-tel,.footer-legal a,.nav-phones a,.plain-link",
       );
-      if (!button) return;
-      const box = button.getBoundingClientRect();
-      button.style.setProperty(
-        "--pointer-x",
-        ((event.clientX - box.left) / box.width) * 100 + "%",
-      );
-      button.style.setProperty(
-        "--pointer-y",
-        ((event.clientY - box.top) / box.height) * 100 + "%",
+      if (
+        !link ||
+        (event.relatedTarget instanceof Node &&
+          link.contains(event.relatedTarget))
+      )
+        return;
+      const rect = link.getBoundingClientRect();
+      link.style.setProperty(
+        "--underline-origin",
+        Math.max(0, Math.min(rect.width, event.clientX - rect.left)) + "px",
       );
     };
     document.addEventListener("keydown", keyboard, true);
     document.addEventListener("pointerdown", pointer, true);
-    document.addEventListener("pointermove", glow, { passive: true });
+    document.addEventListener("pointerover", linkOrigin);
+    document.addEventListener("pointerout", linkOrigin);
     return () => {
       document.removeEventListener("keydown", keyboard, true);
       document.removeEventListener("pointerdown", pointer, true);
-      document.removeEventListener("pointermove", glow);
+      document.removeEventListener("pointerover", linkOrigin);
+      document.removeEventListener("pointerout", linkOrigin);
     };
   }, []);
   return null;

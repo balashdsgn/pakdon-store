@@ -8,6 +8,7 @@ import "@/styles/shop.css";
 import "@/styles/category.css";
 import "@/styles/states.css";
 import "@/styles/motion.css";
+import "@/styles/interactions.css";
 const onest = localFont({
   src: [
     { path: "./fonts/Medium.woff2", weight: "500" },

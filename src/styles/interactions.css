@@ -1,0 +1,126 @@
+.btn,
+.chip,
+.segment {
+  transition:
+    background-color var(--dur-base),
+    transform var(--dur-base) var(--ease-spring);
+}
+.btn.primary {
+  background: var(--color-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled),
+  .chip:hover,
+  .segment:hover:not(:disabled) {
+    transform: scale(0.98);
+    filter: none;
+  }
+  .btn.primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+}
+.btn:active:not(:disabled),
+.chip:active,
+.segment:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.chip:not(.selected):not([aria-pressed="true"]),
+.ed-filterbar > button:not(.ed-filter-icon):not([aria-pressed="true"]) {
+  background: var(--color-chip);
+  border: 0;
+  border-radius: var(--radius-m);
+}
+@media (hover: hover) {
+  .chip:not(.selected):hover,
+  .ed-filterbar > button:not(.ed-filter-icon):not([aria-pressed="true"]):hover {
+    background: var(--color-chip-hover);
+  }
+}
+.product-rail h2,
+.dialog .sheet-title,
+.sheet .sheet-title {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+:is(
+  .scroll-area,
+  .search-screen-body,
+  .suggest,
+  .select-popup,
+  [role="listbox"]
+) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+:is(
+  .scroll-area,
+  .search-screen-body,
+  .suggest,
+  .select-popup,
+  [role="listbox"]
+)::-webkit-scrollbar {
+  width: 0.25rem;
+  height: 0.25rem;
+}
+:is(
+  .scroll-area,
+  .search-screen-body,
+  .suggest,
+  .select-popup,
+  [role="listbox"]
+)::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-m);
+  background: var(--color-primary);
+}
+.overlay[data-state="closed"] {
+  animation: fade-out var(--dur-base) var(--ease-in-out) both;
+}
+.sheet[data-vaul-drawer][data-state="closed"] {
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-in-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.crumbs a, .footer-tel, .footer-legal a, .nav-phones a, .plain-link) {
+    position: relative;
+    width: fit-content;
+  }
+  :is(
+    .crumbs a,
+    .footer-tel,
+    .footer-legal a,
+    .nav-phones a,
+    .plain-link
+  )::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.1em;
+    height: 1px;
+    background: currentColor;
+    transform-origin: var(--underline-origin, center) center;
+    transform: scaleX(0);
+    transition: transform var(--dur-base) var(--ease-out);
+    pointer-events: none;
+  }
+  :is(
+    .crumbs a,
+    .footer-tel,
+    .footer-legal a,
+    .nav-phones a,
+    .plain-link
+  ):hover {
+    text-decoration: none;
+  }
+  :is(
+      .crumbs a,
+      .footer-tel,
+      .footer-legal a,
+      .nav-phones a,
+      .plain-link
+    ):hover::after {
+    transform: scaleX(1);
+  }
+}
+.site-grid {
+  padding-bottom: var(--section);
+}

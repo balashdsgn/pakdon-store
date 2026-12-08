@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
 import { Toast, type ToastItem, type ToastOptions } from "./Toast";
 type Active = { kind: string; detail?: string };
 type Actions = {
@@ -68,18 +68,20 @@ export function UiProvider({ children }: { children: ReactNode }) {
         toast,
       }}
     >
-      {children}
-      <div
-        className="toast-region"
-        aria-live="polite"
-        aria-relevant="additions"
-      >
-        <AnimatePresence initial={false}>
-          {notices.map((item) => (
-            <Toast key={item.id} item={item} dismiss={dismiss} />
-          ))}
-        </AnimatePresence>
-      </div>
+      <LazyMotion features={domAnimation}>
+        {children}
+        <div
+          className="toast-region"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <AnimatePresence initial={false}>
+            {notices.map((item) => (
+              <Toast key={item.id} item={item} dismiss={dismiss} />
+            ))}
+          </AnimatePresence>
+        </div>
+      </LazyMotion>
     </Dialogs.Provider>
   );
 }

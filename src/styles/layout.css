@@ -534,7 +534,7 @@ html {
   grid-row: 1/4;
   grid-column: 2;
   display: grid;
-  justify-items: end;
+  justify-items: center;
   gap: 0.25rem;
 }
 .phone-factories span a {
@@ -560,8 +560,8 @@ html {
 }
 .dock-chat {
   width: var(--control-h);
-  background: var(--color-surface);
-  color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
   display: grid;
   place-items: center;
 }
@@ -580,17 +580,17 @@ html {
 .toast-region {
   display: grid;
   align-content: end;
-  justify-items: end;
+  justify-items: center;
   gap: 0.5rem;
   bottom: calc(
     var(--bottom-bar-h, 0rem) + var(--dock-h, 3rem) + 1.25rem +
       env(safe-area-inset-bottom)
   );
-  left: var(--gutter);
-  right: var(--gutter);
-  width: auto;
+  left: 50%;
+  right: auto;
+  width: min(calc(100vw - 2 * var(--gutter)), 24rem);
   max-width: none;
-  transform: none;
+  transform: translateX(-50%);
 }
 .toast {
   position: relative;
