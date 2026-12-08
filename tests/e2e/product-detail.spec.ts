@@ -23,6 +23,7 @@ test("сервер сразу отдаёт выбранный размер бе�
 
 test("выбор, условия скидки, характеристики и недоступные сертификаты", async ({
   page,
+  isMobile,
 }) => {
   await page.goto(url);
   const filters = page.locator(".variants fieldset");
@@ -43,6 +44,26 @@ test("выбор, условия скидки, характеристики и �
     3,
   );
   await expect(page.locator(".certificates a")).toHaveCount(0);
+  const certificates = page.locator(".certificates");
+  if (isMobile) {
+    await certificates.evaluate((el) => {
+      el.scrollLeft = el.scrollWidth;
+    });
+    await expect
+      .poll(() => certificates.evaluate((el) => el.scrollLeft))
+      .toBeGreaterThan(0);
+  }
+  await expect
+    .poll(() =>
+      certificates.evaluate((el) => {
+        const last = el
+          .querySelector("button:last-child")!
+          .getBoundingClientRect();
+        const rail = el.getBoundingClientRect();
+        return last.right <= rail.right + 1 && last.left >= rail.left - 1;
+      }),
+    )
+    .toBe(true);
 });
 
 test("галерея синхронизирует миниатюры, клавиатуру, зум и фокус", async ({

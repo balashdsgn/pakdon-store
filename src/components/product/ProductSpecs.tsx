@@ -75,7 +75,11 @@ export function ProductSpecs({
           </div>
         )}
       </section>
-      <div className="certificates bleed-scroll" aria-label="Сертификаты">
+      <div
+        className="certificates bleed-scroll"
+        aria-label="Сертификаты"
+        data-edge-ok=""
+      >
         <div className="certificate-track">
           {product.certificates.map((c) => (
             <button
