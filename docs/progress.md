@@ -19,3 +19,5 @@
 - [x] 08. Категории, фильтры, пагинация и калькулятор. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/08.png).
 
 - [x] 09. Страница товара, галерея, варианты и кнопка покупки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/09.png).
+
+- [x] 10. Корзина, получение, оплата и подтверждение заказа. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/10.png).

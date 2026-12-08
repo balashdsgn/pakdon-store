@@ -98,3 +98,5 @@ export interface CatalogRepository {
   getDiscounted(): Promise<ProductListItem[]>;
   getContacts(): Promise<Contacts>;
 }
+
+export type { AddressDto, CalculatorConfig, CreateOrderDto, CreateOrderResult } from '@/lib/schemas/checkout';
