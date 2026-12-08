@@ -21,7 +21,7 @@ export function Stepper({
   editable?: boolean;
   step?: number;
   max?: number;
-  onLimit?:()=>void;
+  onLimit?: () => void;
 }) {
   const [shown, setShown] = useState(value),
     [input, setInput] = useState<string | null>(null),
@@ -31,7 +31,7 @@ export function Stepper({
     active = useRef(false),
     debounce = useRef<ReturnType<typeof setTimeout> | null>(null),
     field = useRef<HTMLInputElement>(null),
-    display = useRef<HTMLButtonElement>(null),
+    cancelBlur = useRef(false),
     change = useRef(onChange);
   useEffect(() => {
     change.current = onChange;
@@ -74,61 +74,68 @@ export function Stepper({
   function end(save: boolean) {
     if (input === null) return;
     if (save && /^\d+$/.test(input)) {
-      if (Number(input)>max) onLimit?.();
-      const next = Math.max(1, Math.min(max, Number(input)));
+      if (Number(input) > max) onLimit?.();
+      const next = Math.max(0, Math.min(max, Number(input)));
       number.current = next;
       setShown(next);
       flush();
     }
     setInput(null);
-    display.current?.focus({ preventScroll: true });
   }
   return (
     <div className={`stepper stepper--${variant}${light ? " light" : ""}`}>
       <button type="button" aria-label="Уменьшить количество" {...keys(-1)}>
         <Icon name="minus" size={20} />
       </button>
-      {editable && input !== null ? (
-        <input
-          ref={field}
-          aria-label="Количество упаковок"
-          inputMode="numeric"
-          value={input}
-          onChange={(e) =>
-            setInput(e.target.value.replace(/\D/g, "").slice(0, 8))
-          }
-          onBlur={() => end(true)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === "Escape") {
-              e.preventDefault();
-              end(e.key === "Enter");
+      {editable && (
+        <label className="editable-count">
+          <input
+            ref={field}
+            aria-label="Количество упаковок"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            style={{ width: Math.max(2, String(input ?? shown).length) + "ch" }}
+            value={input ?? String(shown)}
+            onFocus={(e) => {
+              setInput(String(number.current));
+              e.currentTarget.select();
+            }}
+            onChange={(e) =>
+              setInput(e.target.value.replace(/\D/g, "").slice(0, 8))
             }
-          }}
-        />
-      ) : editable ? (
-        <button
-          ref={display}
-          type="button"
-          className="step-count"
-          aria-label={"Изменить количество, " + shown}
-          onClick={() => {
-            setInput(String(shown));
-            requestAnimationFrame(() => {
-              field.current?.focus();
-              field.current?.select();
-            });
-          }}
-        >
-          {shown.toLocaleString("ru-RU")} {label}
-        </button>
-      ) : (
-        <span aria-live="polite" className="step-count">
-          <i key={shown} data-direction={direction}>
-            {shown.toLocaleString("ru-RU")}
-          </i>{" "}
-          {label}
-        </span>
+            onBlur={() => {
+              end(!cancelBlur.current);
+              cancelBlur.current = false;
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" || e.key === "Enter") {
+                e.preventDefault();
+                cancelBlur.current = e.key === "Escape";
+                e.currentTarget.blur();
+              } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                e.preventDefault();
+                const delta =
+                  (e.key === "ArrowUp" ? 1 : -1) * (e.shiftKey ? 10 : 1);
+                setInput(
+                  String(
+                    Math.max(0, Math.min(max, Number(input ?? shown) + delta)),
+                  ),
+                );
+              }
+            }}
+          />
+          <span aria-hidden="true">{label}</span>
+        </label>
       )}
+      <span
+        aria-live="polite"
+        className={"step-count" + (editable ? " coarse-count" : "")}
+      >
+        <i key={shown} data-direction={direction}>
+          {shown.toLocaleString("ru-RU")}
+        </i>{" "}
+        {label}
+      </span>
       <button
         type="button"
         aria-label="Увеличить количество"

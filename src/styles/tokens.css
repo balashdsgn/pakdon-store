@@ -1,5 +1,12 @@
 /* Dev · 390:39621, 390:40703, 390:41559, 390:43910, 390:45381. */
 @theme static {
+  --color-hit: #b9e8fb;
+  --color-sale: #ffe5ef;
+  --color-new: #d7efe5;
+  --color-benefit-ink: #25583b;
+  --color-benefit: #bceacf;
+  --color-super-benefit: #e2c1ee;
+  --color-super-ink: #593476;
   --color-primary: #00a0e3;
   --color-primary-hover: #008ecb;
   --color-primary-pressed: #087cae;

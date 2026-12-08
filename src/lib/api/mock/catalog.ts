@@ -1,3 +1,4 @@
+import { productItem } from "@/lib/catalog/variant";
 import { filterValue as sizeForFilter } from "@/lib/catalog/filter-grid";
 import productData from "@/data/mock/products.json";
 import categoryData from "@/data/mock/categories.json";
@@ -10,7 +11,6 @@ import type {
   Product,
   ProductListItem,
   ProductQuery,
-  ProductVariant,
 } from "../types";
 
 const products = productData as Product[];
@@ -18,41 +18,8 @@ const contacts = contactData as Contacts;
 const synonyms: Record<string, string> = synonymData;
 const numberFormat = new Intl.Collator("ru", { numeric: true });
 
-function tile(product: Product, variant: ProductVariant): ProductListItem {
-  const query = new URLSearchParams();
-  const { width, length, valve } = variant.options;
-  if (width) query.set("w", width);
-  if (length) query.set("l", length);
-  if (valve) query.set("valve", valve);
-  query.set("v", variant.id);
-  return {
-    id: product.id,
-    slug: product.slug,
-    categoryId: product.categoryId,
-    name: variant.name,
-    shortName: variant.shortName,
-    art: variant.art,
-    measurements: variant.measurements,
-    packDetails: variant.packDetails,
-    variantId: variant.id,
-    article: variant.article,
-    externalId1C: product.externalId1C,
-    variantExternalId1C: variant.externalId1C,
-    images: variant.images,
-    pricePerUnit: variant.pricePerUnit,
-    oldPricePerUnit: variant.oldPricePerUnit,
-    packQty: variant.packQty,
-    inStock: variant.available,
-    unit: product.unit,
-    packUnitLabel: product.packUnitLabel,
-    badges: variant.badges,
-    href: `/product/${product.slug}?${query}`,
-    options: variant.options,
-    priceTiers: product.priceTiers,
-  };
-}
 const tiles = products.flatMap((product) =>
-  product.variants.map((variant) => tile(product, variant)),
+  product.variants.map((variant) => productItem(product, variant)),
 );
 const rank = new Map(
   products.flatMap((product) =>

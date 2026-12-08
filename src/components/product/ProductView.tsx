@@ -1,110 +1,158 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Accordion, Tooltip } from "radix-ui";
-import type { Product, ProductListItem, ProductVariant } from "@/lib/api/types";
+import { Popover } from "radix-ui";
+import type {
+  Product,
+  ProductVariant,
+  PriceTier,
+  PackUnit,
+} from "@/lib/api/types";
+import { formatPack, formatPriceUnit } from "@/lib/format/pack";
 import { money } from "@/lib/money";
+import {
+  matchingOption,
+  productItem,
+  selectVariant,
+} from "@/lib/catalog/variant";
 import { toCartLine } from "@/lib/pricing/cart-line";
 import { lineUnitPrice } from "@/lib/pricing/calculator";
 import { useCart } from "@/store/cart";
 import { Icon, Button, BottomBar, useDialog, Stepper } from "@/components/ui";
-import { AddToCart } from "@/components/catalog/AddToCart";
-import { badges } from "@/components/catalog/ProductCard";
-const Fullscreen = dynamic(
-  () => import("./FullscreenGallery").then((m) => m.FullscreenGallery),
-  { ssr: false },
-);
-import { hasProductOrigin } from "@/lib/product-navigation";
-function chosen(p: Product, params: URLSearchParams) {
-  const fallback = p.variants.find((v) => v.available) ?? p.variants[0]!;
-  const id = params.get("v");
-  if (id) return p.variants.find((v) => v.id === id) ?? fallback;
-  const entries = [...params.entries()]
-    .map(
-      ([key, v]) =>
-        [key === "w" ? "width" : key === "l" ? "length" : key, v] as const,
-    )
-    .filter(([k]) => p.variantAxes.some((a) => a.code === k));
-  return entries.length
-    ? (p.variants.find((v) =>
-        entries.every(([k, val]) => v.options[k] === val),
-      ) ?? fallback)
-    : fallback;
+import { ProductGallery } from "./ProductGallery";
+import { ProductSpecs } from "./ProductSpecs";
+
+function TierTags({
+  tiers,
+  qty,
+  unit,
+}: {
+  tiers: PriceTier[];
+  qty: number;
+  unit: PackUnit;
+}) {
+  const active = tiers
+    .filter((t) => qty >= t.minPacks)
+    .sort((a, b) => b.discountPercent - a.discountPercent)[0];
+  const units =
+    unit === "кор." ? "коробок" : unit === "рул." ? "рулонов" : "упаковок";
+  return (
+    <div className="product-tier-tags">
+      {tiers.map((t) => (
+        <Popover.Root key={t.minPacks}>
+          <Popover.Trigger
+            type="button"
+            className={`badge ${t.tone}`}
+            data-active={active?.minPacks === t.minPacks}
+            aria-label={`${t.label} · скидка ${t.discountPercent}%`}
+          >
+            <Icon
+              name={t.tone === "green" ? "thumb-up" : "percent"}
+              size={16}
+            />
+            {t.label}
+          </Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content
+              className="product-tier-tip"
+              sideOffset={7}
+              collisionPadding={14}
+            >
+              −{t.discountPercent}% при заказе от {t.minPacks} {units}
+              <Popover.Arrow />
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+      ))}
+    </div>
+  );
 }
-export function ProductView({ product: p }: { product: Product }) {
+function VariantLocation({
+  product,
+  onChange,
+}: {
+  product: Product;
+  onChange: (v: ProductVariant) => void;
+}) {
+  const params = useSearchParams();
+  useEffect(() => {
+    if (params) onChange(selectVariant(product, params));
+  }, [product, params, onChange]);
+  return null;
+}
+export function ProductView({
+  product: p,
+  initialVariantId,
+}: {
+  product: Product;
+  initialVariantId: string;
+}) {
+  const [v, setVariant] = useState(
+    () =>
+      p.variants.find((item) => item.id === initialVariantId) ?? p.variants[0]!,
+  );
+  const pick = useCallback(
+    (target: ProductVariant) => {
+      setVariant(target);
+      window.history.replaceState(null, "", productItem(p, target).href);
+    },
+    [p],
+  );
   const router = useRouter(),
     { toast, open, setProductCategory } = useDialog();
-  const [v, setV] = useState(() => chosen(p, new URLSearchParams())),
-    [photo, setPhoto] = useState(0),
-    [full, setFull] = useState(false),
-    [sticky, setSticky] = useState(false),
-    [expanded, setExpanded] = useState(false);
-  const buy = useRef<HTMLDivElement>(null),
-    touch = useRef<number | null>(null),
-    swiped = useRef(false);
+  const [sticky, setSticky] = useState(false),
+    buy = useRef<HTMLDivElement>(null);
   const qty = useCart((s) => s.lines.find((x) => x.id === v.id)?.packs ?? 0);
+  const item = productItem(p, v),
+    line = toCartLine(item),
+    packLabel = formatPack(item);
+  const unitPrice = lineUnitPrice(v.pricePerUnit, qty, p.priceTiers),
+    packPrice = money(unitPrice * v.packQty, 0);
   useEffect(() => {
     setProductCategory(p.categoryId);
     return () => setProductCategory(null);
   }, [p.categoryId, setProductCategory]);
   useEffect(() => {
-    const read = () => {
-      setV(chosen(p, new URLSearchParams(location.search)));
-      setPhoto(0);
-    };
-    read();
-    window.addEventListener("popstate", read);
-    return () => window.removeEventListener("popstate", read);
-  }, [p]);
-  useEffect(() => {
     const el = buy.current;
     if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry)
-          setSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-      },
-      { rootMargin: "-80px 0px 0px" },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
+    let ob: IntersectionObserver | undefined;
+    const refresh = () => {
+      ob?.disconnect();
+      const header =
+        document
+          .querySelector<HTMLElement>(".site-head")
+          ?.getBoundingClientRect().bottom ?? 0;
+      ob = new IntersectionObserver(
+        ([entry]) => {
+          if (entry)
+            setSticky(
+              !entry.isIntersecting &&
+                entry.boundingClientRect.height > 0 &&
+                entry.boundingClientRect.bottom <= header,
+            );
+        },
+        { rootMargin: `-${Math.round(header)}px 0px 0px` },
+      );
+      ob.observe(el);
+    };
+    const headState = new MutationObserver(refresh);
+    headState.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-head"],
+    });
+    refresh();
+    window.addEventListener("resize", refresh);
+    return () => {
+      ob?.disconnect();
+      headState.disconnect();
+      window.removeEventListener("resize", refresh);
+    };
   }, []);
-  const pick = useCallback((next: ProductVariant) => {
-    setV(next);
-    setPhoto(0);
-    const params = new URLSearchParams();
-    if (next.options.width) params.set("w", next.options.width);
-    if (next.options.length) params.set("l", next.options.length);
-    if (next.options.valve) params.set("valve", next.options.valve);
-    params.set("v", next.id);
-    history.replaceState(null, "", "?" + params);
-  }, []);
-  const item: ProductListItem = {
-    ...p,
-    ...{
-      name: v.name,
-      variantId: v.id,
-      variantExternalId1C: v.externalId1C,
-      article: v.article,
-      href: "/product/" + p.slug,
-      options: v.options,
-      images: v.images,
-      pricePerUnit: v.pricePerUnit,
-      packQty: v.packQty,
-      inStock: v.available,
-    },
-  };
-  const line = toCartLine(item);
-  const unitPrice = lineUnitPrice(v.pricePerUnit, qty, p.priceTiers),
-    packPrice = money(unitPrice * v.packQty, 0);
-  const current = v.images[photo] ?? v.images[0];
   async function share() {
     try {
       if (navigator.share) {
-        await navigator.share({ title: v.name, url: location.href });
+        await navigator.share({ title: item.name, url: location.href });
       } else {
         await navigator.clipboard.writeText(location.href);
         toast("Ссылка скопирована");
@@ -114,138 +162,77 @@ export function ProductView({ product: p }: { product: Product }) {
         toast("Скопируйте ссылку из адресной строки");
     }
   }
-  const specs = [
-    ...v.characteristics,
-    ...p.characteristics.filter(
-      (c) => !v.characteristics.some((x) => x.label === c.label),
-    ),
-  ];
+  async function change(n: number) {
+    const cart = useCart.getState(),
+      idx = cart.lines.findIndex((x) => x.id === v.id),
+      current = cart.lines[idx];
+    if (!current) {
+      if (n < 1) return;
+      await cart.add(line, n);
+      toast("Товар добавлен", {
+        action: { label: "В корзину", onClick: () => router.push("/cart") },
+      });
+      return;
+    }
+    await cart.setQuantity(v.id, n);
+    if (n === 0)
+      toast("Товар удалён", {
+        action: {
+          label: "Отменить",
+          onClick: () => {
+            void useCart.getState().restore(current, idx);
+          },
+        },
+      });
+  }
+  const requestOrder = () => open("lead", `Под заказ · ${v.name}`);
+  const onLimit = () =>
+    toast("Максимум 9 999 упаковок. Для большего объёма оставьте заявку.", {
+      action: {
+        label: "Оставить заявку",
+        onClick: () => open("lead", `Крупный заказ · ${v.name}`),
+      },
+    });
+  const controls = () =>
+    !v.available ? (
+      <Button tone="secondary" onClick={requestOrder}>
+        Под заказ
+      </Button>
+    ) : qty > 0 ? (
+      <Stepper
+        variant="line"
+        editable
+        max={9999}
+        value={qty}
+        label={p.packUnitLabel}
+        onChange={change}
+        onLimit={onLimit}
+      />
+    ) : (
+      <Button onClick={() => change(1)}>Добавить в корзину</Button>
+    );
   return (
-    <>
+    <div className="product-page" data-strip={sticky}>
+      <Suspense fallback={null}>
+        <VariantLocation product={p} onChange={setVariant} />
+      </Suspense>
       <div className="product-panel">
-        <div className="gallery">
-          <div className="thumbs">
-            {v.images.map((i, n) => (
-              <button
-                type="button"
-                key={i.src}
-                aria-label={"Фото " + (n + 1)}
-                aria-pressed={n === photo}
-                onClick={() => setPhoto(n)}
-              >
-                <Image src={i.src} width={80} height={80} alt="" />
-              </button>
-            ))}
-          </div>
-          <div className="main-photo">
-            <button
-              type="button"
-              className="photo-open"
-              aria-label="Открыть фотографии товара"
-              onTouchStart={(e) => {
-                touch.current = e.touches[0]?.clientX ?? null;
-                swiped.current = false;
-              }}
-              onTouchEnd={(e) => {
-                const x = e.changedTouches[0]?.clientX;
-                if (
-                  x !== undefined &&
-                  touch.current !== null &&
-                  Math.abs(x - touch.current) > 30
-                ) {
-                  setPhoto(
-                    (photo + (x < touch.current ? 1 : -1) + v.images.length) %
-                      v.images.length,
-                  );
-                  swiped.current = true;
-                }
-              }}
-              onClick={() => {
-                if (!swiped.current) setFull(true);
-                swiped.current = false;
-              }}
-            >
-              {current && (
-                <Image
-                  src={current.src}
-                  alt={current.alt}
-                  preload
-                  fill
-                  sizes="(max-width:767px) 94vw,(max-width:1199px) 45vw,32vw"
-                />
-              )}
-            </button>
-            <div className="photo-tools">
-              <button
-                aria-label="Назад в каталог"
-                className="icon-btn"
-                onClick={() => {
-                  try {
-                    if (hasProductOrigin() && history.length > 1) {
-                      router.back();
-                      return;
-                    }
-                  } catch {}
-                  router.push("/catalog/" + p.categoryId);
-                }}
-              >
-                <Icon name="left" />
-              </button>
-              <button
-                className="icon-btn"
-                aria-label="Поделиться"
-                onClick={share}
-              >
-                <Icon name="share" />
-              </button>
-            </div>
-          </div>
-        </div>
+        <ProductGallery key={v.id} item={item} share={share} />
         <div className="product-info">
-          <div className="product-heading">
-            <h1>{p.name}</h1>
-            <p className="muted">
-              {v.packQty.toLocaleString("ru-RU")} {p.unit}. / {p.packUnitLabel}
-            </p>
+          <div className="product-heading" data-compact={v.name.length <= 24}>
+            <h1>{v.name}</h1>
+            {packLabel && <p>{packLabel}</p>}
           </div>
-          <div className="detail-price">
-            {money(unitPrice)}{" "}
-            {v.oldPricePerUnit && <del>{money(v.oldPricePerUnit)}</del>}
-          </div>
-          <div className="row product-badges">
-            {v.badges.map((b) => (
-              <span className="badge" key={b}>
-                {badges[b]}
-              </span>
-            ))}
-            <Tooltip.Provider delayDuration={100}>
-              {p.priceTiers.map((t) => (
-                <Tooltip.Root key={t.minPacks}>
-                  <Tooltip.Trigger
-                    className={"badge " + t.tone}
-                    aria-label={
-                      t.label + " · скидка " + t.discountPercent + "%"
-                    }
-                  >
-                    {t.label}
-                  </Tooltip.Trigger>
-                  <Tooltip.Portal>
-                    <Tooltip.Content className="tip" sideOffset={4}>
-                      −{t.discountPercent}% при заказе от {t.minPacks} упаковок
-                    </Tooltip.Content>
-                  </Tooltip.Portal>
-                </Tooltip.Root>
-              ))}
-            </Tooltip.Provider>
+          <div className="product-pricing">
+            <div className="detail-price">
+              <strong>{money(unitPrice)}</strong>
+              {v.oldPricePerUnit && <del>{money(v.oldPricePerUnit)}</del>}
+              <span className="price-unit">/ {formatPriceUnit(p.unit)}</span>
+            </div>
+            <TierTags tiers={p.priceTiers} qty={qty} unit={p.packUnitLabel} />
           </div>
           <div className="detail-actions" ref={buy}>
-            <AddToCart
-              line={line}
-              available={v.available}
-              long
-              showLink
-              label={p.packUnitLabel}
-            />
+            <div className="buy-action">{controls()}</div>
             <button
               type="button"
               className="icon-btn"
@@ -256,43 +243,24 @@ export function ProductView({ product: p }: { product: Product }) {
             </button>
           </div>
           <div className="variants">
-            {p.variantAxes
-              .filter((a) => a.values.length > 1)
-              .map((axis) => {
-                const ai = p.variantAxes.indexOf(axis);
-                return (
+            {p.variantAxes.map(
+              (axis, ai) =>
+                axis.values.length > 1 && (
                   <fieldset key={axis.code}>
-                    <legend>
-                      {axis.label}
-                      {axis.unit ? " (" + axis.unit + ")" : ""}
-                    </legend>
+                    <legend>{axis.label}</legend>
                     <div className="segments">
                       {axis.values.map((o) => {
-                        const candidates = p.variants.filter(
-                          (x) =>
-                            x.available &&
-                            x.options[axis.code] === o.value &&
-                            p.variantAxes
-                              .slice(0, ai)
-                              .every(
-                                (a) => x.options[a.code] === v.options[a.code],
-                              ),
-                        );
-                        const score = (x: ProductVariant) =>
-                          Object.keys(x.options).filter(
-                            (k) => x.options[k] === v.options[k],
-                          ).length;
-                        const best = candidates.sort(
-                          (a, b) => score(b) - score(a),
-                        )[0];
+                        const target = matchingOption(p, v, ai, o.value);
                         return (
                           <button
                             key={o.value}
                             type="button"
                             className="segment"
-                            disabled={!best}
+                            disabled={!target}
                             aria-pressed={v.options[axis.code] === o.value}
-                            onClick={() => best && pick(best)}
+                            onClick={() => {
+                              if (target && target.id !== v.id) pick(target);
+                            }}
                           >
                             {o.label}
                           </button>
@@ -300,119 +268,52 @@ export function ProductView({ product: p }: { product: Product }) {
                       })}
                     </div>
                   </fieldset>
-                );
-              })}
+                ),
+            )}
           </div>
-          <section className="detail-specs">
-            <h2>Описание и характеристики</h2>
-            <p>{p.description}</p>
-            <dl>
-              {specs.slice(0, 4).map((s, i) => (
-                <div key={s.label + i}>
-                  <dt>{s.label}</dt>
-                  <dd>{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Accordion.Root
-              type="single"
-              collapsible
-              value={expanded ? "all" : ""}
-              onValueChange={(v) => setExpanded(!!v)}
-            >
-              <Accordion.Item value="all">
-                <Accordion.Content className="extra-specs">
-                  <dl>
-                    {specs.slice(4).map((s, i) => (
-                      <div key={s.label + i}>
-                        <dt>{s.label}</dt>
-                        <dd>{s.value}</dd>
-                      </div>
-                    ))}
-                    <div>
-                      <dt>Артикул</dt>
-                      <dd>{v.article}</dd>
-                    </div>
-                  </dl>
-                </Accordion.Content>
-                <Accordion.Header>
-                  <Accordion.Trigger className="btn secondary small">
-                    {expanded ? "Свернуть" : "Показать полностью"}{" "}
-                    <Icon name="down" size={16} />
-                  </Accordion.Trigger>
-                </Accordion.Header>
-              </Accordion.Item>
-            </Accordion.Root>
-          </section>
-          <div className="certificates">
-            {p.certificates.map((c) => (
-              <a
-                href={c.fileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                key={c.fileUrl}
-              >
-                <Icon name="file" />
-                {c.title}
-              </a>
-            ))}
-          </div>
+          <ProductSpecs key={v.id} product={p} variant={v} />
         </div>
       </div>
       {sticky && (
         <div className="product-sticky">
-          {current && (
-            <Image src={v.images[0]!.src} alt="" width={60} height={60} />
+          {item.images[0] && (
+            <Image src={item.images[0].src} alt="" width={60} height={60} />
           )}
-          <div>
-            <b>{p.name}</b>
-            <small>
-              {v.packQty.toLocaleString("ru-RU")} {p.unit}. / {p.packUnitLabel}
-            </small>
+          <div className="strip-copy">
+            <b>{v.name}</b>
+            {packLabel && <small>{packLabel}</small>}
           </div>
-          <AddToCart line={line} available={v.available} long />
+          <div className="strip-price">
+            {money(unitPrice)} <small>/ {formatPriceUnit(p.unit)}</small>
+          </div>
+          <div className="buy-action">{controls()}</div>
         </div>
       )}
       <BottomBar className="product-bottom">
-        {!v.available ? (
-          <Button onClick={() => open("lead", "Под заказ · " + v.name)}>
-            Под заказ
-          </Button>
-        ) : qty ? (
-          <>
+        <div className="product-buy-bar" data-filled={qty > 0}>
+          <div className="bar-add" inert={qty > 0} aria-hidden={qty > 0}>
+            <button
+              type="button"
+              onClick={() => (v.available ? change(1) : requestOrder())}
+            >
+              {v.available ? "Добавить в корзину" : "Под заказ"}
+            </button>
+          </div>
+          <div className="bar-count" inert={!qty} aria-hidden={!qty}>
             <Stepper
-              value={qty}
-              onChange={(n) => {
-                useCart.getState().setQuantity(v.id, n);
-                if (!n)
-                  toast("Товар удалён", () =>
-                    useCart.getState().add(line, qty),
-                  );
-              }}
+              variant="bar"
+              light
+              max={999}
+              value={qty || 1}
+              onChange={change}
               label={p.packUnitLabel}
             />
-            <Link href="/cart">
-              {packPrice} / {p.packUnitLabel} · В корзину
-            </Link>
-          </>
-        ) : (
-          <Button
-            onClick={() => {
-              useCart.getState().add(line, 1);
-              toast("Товар добавлен в корзину");
-            }}
-          >
-            В корзину · {packPrice}
-          </Button>
-        )}
+          </div>
+          <small aria-hidden="true">
+            {packPrice} / {p.packUnitLabel}
+          </small>
+        </div>
       </BottomBar>
-      {full && (
-        <Fullscreen
-          images={v.images}
-          initial={photo}
-          onClose={() => setFull(false)}
-        />
-      )}
-    </>
+    </div>
   );
 }

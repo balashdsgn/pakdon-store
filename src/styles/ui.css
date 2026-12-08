@@ -465,3 +465,6 @@ html[data-input="keyboard"] .field input:focus-visible { outline:0; }
 @media(prefers-reduced-motion:reduce) { .btn.primary::before{display:none;} }
  
 .crumbs{font-size:var(--text-body);line-height:var(--text-body--line-height);margin:0 0 1.5rem;min-width:0;}.crumbs ol,.crumbs li{flex-wrap:nowrap;min-width:0;}.crumbs li:not(:last-child){flex-shrink:0;}.crumbs [aria-current]{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.editable-count{display:none;}
+@media(pointer:fine){.editable-count{display:inline-flex;align-items:center;gap:.2rem;}.editable-count input{field-sizing:content;min-width:2ch;max-width:6ch;}.editable-count+.coarse-count{display:none;}}

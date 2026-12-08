@@ -1,0 +1,126 @@
+import { expect, test } from "@playwright/test";
+const url = "/product/paket-vpp?w=30&l=30&valve=without&v=pad-vpp-30x30-n";
+
+test("сервер сразу отдаёт выбранный размер без JavaScript", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(url);
+    await expect(page.locator("h1")).toHaveText(/30×30/);
+    await expect(
+      page.locator(".photo-open").first().locator("svg text"),
+    ).toHaveText(["30 см", "30 см"]);
+  } finally {
+    await context.close();
+  }
+});
+
+test("выбор, условия скидки, характеристики и недоступные сертификаты", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const filters = page.locator(".variants fieldset");
+  await filters
+    .first()
+    .getByRole("button", { name: "35 см", exact: true })
+    .click();
+  await expect(page.locator("h1")).toContainText("35×");
+  await expect(page).toHaveURL(/[?&]v=pad-vpp-35/);
+  await page.getByRole("button", { name: /Выгода от 5/ }).click();
+  await expect(page.locator(".product-tier-tip")).toHaveText(
+    /−3% при заказе от 5 упаковок/,
+  );
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Показать полностью" }).click();
+  await expect(page.locator(".specs-expand")).toContainText("Артикул");
+  await expect(page.locator(".certificates [aria-disabled=true]")).toHaveCount(
+    3,
+  );
+  await expect(page.locator(".certificates a")).toHaveCount(0);
+});
+
+test("галерея синхронизирует миниатюры, клавиатуру, зум и фокус", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const trigger = page.getByRole("button", {
+    name: "Открыть фотографии товара",
+  });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Фотографии товара" });
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "Предыдущая фотография" }),
+  ).toBeDisabled();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.locator(".lightbox-top span")).toHaveText(/^2 \/ /);
+  await expect(
+    dialog.getByRole("button", { name: "Перейти к фото 2" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const image = dialog.getByRole("button", { name: "Увеличить фото" });
+  await image.focus();
+  await image.press("Enter");
+  await expect(
+    dialog.getByRole("button", { name: "Уменьшить фото" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Фото 2", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(trigger).toBeFocused();
+});
+
+test("покупка с клавиатуры на ПК или через нижнюю панель на телефоне", async ({
+  page,
+}, info) => {
+  await page.goto(url);
+  if (info.project.name === "mobile") {
+    const bar = page.locator(".product-bottom");
+    await bar.getByRole("button", { name: "Добавить в корзину" }).click();
+    await expect(bar.locator(".product-buy-bar")).toHaveAttribute(
+      "data-filled",
+      "true",
+    );
+    await bar.getByRole("button", { name: "Увеличить количество" }).click();
+    await expect(bar.locator(".step-count")).toContainText("2");
+    await bar.locator(".step-count").click();
+    await expect(page).toHaveURL(/\/product\//);
+    return;
+  }
+  await page
+    .locator(".detail-actions")
+    .getByRole("button", { name: "Добавить в корзину" })
+    .click();
+  const field = page
+    .locator(".detail-actions")
+    .getByRole("textbox", { name: "Количество упаковок" });
+  await field.fill("12 уп.");
+  await field.press("Enter");
+  await expect(field).toHaveValue("12");
+  await expect(
+    page.locator(".product-tier-tags [data-active=true]"),
+  ).toContainText("Супервыгода");
+  await field.fill("50");
+  await field.press("Escape");
+  await expect(field).toHaveValue("12");
+  await field.focus();
+  await field.press("Shift+ArrowUp");
+  await field.press("Enter");
+  await expect(field).toHaveValue("22");
+  await field.fill("12345");
+  await field.press("Enter");
+  await expect(field).toHaveValue("9999");
+  await expect(page.getByText(/Максимум 9 999/)).toBeVisible();
+  await field.fill("0");
+  await field.press("Enter");
+  await expect(
+    page.getByRole("button", { name: "Отменить", exact: true }),
+  ).toBeVisible();
+});

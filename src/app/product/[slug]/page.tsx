@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { selectVariant } from "@/lib/catalog/variant";
 import { notFound } from "next/navigation";
 import { catalog } from "@/lib/api/catalog";
 import { ProductView } from "@/components/product/ProductView";
@@ -5,13 +7,13 @@ import { ProductRail } from "@/components/catalog/ProductRail";
 import { pageMeta, siteUrl } from "@/lib/seo/metadata";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import "@/styles/product.css";
-type Props = { params: Promise<{ slug: string }> };
-export const revalidate = 3600;
-export async function generateStaticParams() {
-  return (await catalog.getAllProducts()).map((p) => ({ slug: p.slug }));
-}
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+const productBySlug = cache((slug: string) => catalog.getProduct(slug));
 export async function generateMetadata({ params }: Props) {
-  const p = await catalog.getProduct((await params).slug);
+  const p = await productBySlug((await params).slug);
   return p
     ? pageMeta(
         p.seo.title,
@@ -21,13 +23,22 @@ export async function generateMetadata({ params }: Props) {
       )
     : { title: "Товар не найден" };
 }
-export default async function ProductPage({ params }: Props) {
-  const p = await catalog.getProduct((await params).slug);
+export default async function ProductPage({ params, searchParams }: Props) {
+  const p = await productBySlug((await params).slug);
   if (!p) notFound();
-  const [related, c] = await Promise.all([
+  const [related, c, query] = await Promise.all([
     catalog.getProducts({ category: p.categoryId, pageSize: 8 }),
     catalog.getCategory(p.categoryId),
+    searchParams,
   ]);
+  const initial = selectVariant(
+    p,
+    new URLSearchParams(
+      Object.entries(query).flatMap(([k, v]) =>
+        v === undefined ? [] : [[k, Array.isArray(v) ? (v[0] ?? "") : v]],
+      ),
+    ),
+  );
   return (
     <div className="home-stack">
       <JsonLd
@@ -67,7 +78,7 @@ export default async function ProductPage({ params }: Props) {
           })),
         }}
       />
-      <ProductView product={p} />
+      <ProductView key={initial.id} product={p} initialVariantId={initial.id} />
       <ProductRail title="С этим товаром покупают" products={related.items} />
     </div>
   );

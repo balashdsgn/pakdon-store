@@ -1,78 +1,207 @@
 "use client";
-import { useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import type { ImageAsset } from "@/lib/api/types";
-import { Overlay, Icon } from "@/components/ui";
+import type { ProductListItem } from "@/lib/api/types";
+import { Icon } from "@/components/ui";
+import { ZoomPhoto } from "./ZoomPhoto";
 export function FullscreenGallery({
-  images,
+  item,
   initial,
+  onSelect,
   onClose,
 }: {
-  images: ImageAsset[];
+  item: ProductListItem;
   initial: number;
+  onSelect: (index: number) => void;
   onClose: () => void;
 }) {
-  const [ref, api] = useEmblaCarousel({
-      startIndex: initial,
-      loop: images.length > 1,
-    }),
+  const [start] = useState(initial),
     [index, setIndex] = useState(initial),
-    [zoom, setZoom] = useState(false);
+    [zoomed, setZoomed] = useState(false),
+    zoom = useRef(false);
+  const [viewport, api] = useEmblaCarousel({
+    startIndex: start,
+    loop: false,
+    duration: 25,
+    watchDrag: (_api, evt) =>
+      !zoom.current && !("touches" in evt && evt.touches.length > 1),
+  });
+  const dialog = useRef<HTMLDialogElement>(null),
+    strip = useRef<HTMLDivElement>(null),
+    lastWheel = useRef(0);
+  const setZoom = useCallback((active: boolean) => {
+    zoom.current = active;
+    setZoomed(active);
+  }, []);
+  useLayoutEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    el.showModal();
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      el.close();
+      document.body.style.overflow = before;
+    };
+  }, []);
   useEffect(() => {
     if (!api) return;
-    const sync = () => {
-      setIndex(api.selectedScrollSnap());
+    function sync() {
+      const n = api!.selectedScrollSnap();
+      setIndex(n);
       setZoom(false);
-    };
+      onSelect(n);
+    }
     api.on("select", sync);
     return () => {
       api.off("select", sync);
     };
+  }, [api, onSelect, setZoom]);
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el || !api) return;
+    const wheel = (e: WheelEvent) => {
+      if (
+        e.ctrlKey ||
+        zoom.current ||
+        (e.target instanceof Element && e.target.closest(".lightbox-thumbs"))
+      )
+        return;
+      const delta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) < 3) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel.current < 360) return;
+      lastWheel.current = now;
+      if (delta > 0) api.scrollNext();
+      else api.scrollPrev();
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
   }, [api]);
-  return (
-    <Overlay open title="Фотографии товара" onClose={onClose} placement="full">
-      <div className="viewer">
-        <div className="viewer-window" ref={ref}>
-          <div className="hero-track">
-            {images.map((i) => (
-              <button
-                key={i.src}
-                type="button"
-                className={"viewer-slide " + (zoom ? "zoom" : "")}
-                aria-label={zoom ? "Уменьшить фото" : "Увеличить фото"}
-                aria-pressed={zoom}
-                onClick={() => setZoom(!zoom)}
-              >
-                <Image
-                  src={i.src}
-                  alt={i.alt}
-                  width={i.width}
-                  height={i.height}
-                  sizes="(max-width:767px) 95vw,40rem"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="row">
-          <button
-            className="icon-btn"
-            aria-label="Предыдущая фотография"
-            onClick={() => api?.scrollPrev()}
-          >
-            <Icon name="left" />
-          </button>
-          {index + 1} / {images.length}
-          <button
-            className="icon-btn"
-            aria-label="Следующая фотография"
-            onClick={() => api?.scrollNext()}
-          >
-            <Icon name="right" />
-          </button>
+  useEffect(() => {
+    const list = strip.current,
+      thumb = list?.children[index] as HTMLElement | undefined;
+    if (!list || !thumb) return;
+    list.scrollTo({
+      left:
+        thumb.offsetLeft -
+        list.offsetLeft -
+        (list.clientWidth - thumb.clientWidth) / 2,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }, [index]);
+  return createPortal(
+    <dialog
+      ref={dialog}
+      className="lightbox"
+      aria-label="Фотографии товара"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          if (e.key === "ArrowLeft") api?.scrollPrev();
+          else api?.scrollNext();
+        }
+      }}
+    >
+      <div className="lightbox-top">
+        <span aria-live="polite">
+          {index + 1} / {item.images.length}
+        </span>
+        <button
+          type="button"
+          className="lightbox-control"
+          aria-label="Закрыть"
+          autoFocus
+          onClick={onClose}
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+      <div className="lightbox-window" ref={viewport} data-zoomed={zoomed}>
+        <div className="lightbox-track">
+          {item.images.map((image, n) => (
+            <div
+              key={image.src}
+              className="lightbox-slide"
+              aria-hidden={n !== index}
+              onClick={(e) => {
+                if (e.currentTarget === e.target) onClose();
+              }}
+            >
+              <ZoomPhoto
+                key={n === index ? "active" : "off"}
+                item={item}
+                index={n}
+                active={n === index}
+                near={Math.abs(index - n) <= 1}
+                onZoom={setZoom}
+                onDismiss={onClose}
+              />
+            </div>
+          ))}
         </div>
       </div>
-    </Overlay>
+      <button
+        className="lightbox-control lightbox-prev"
+        type="button"
+        aria-label="Предыдущая фотография"
+        disabled={index === 0}
+        onClick={() => api?.scrollPrev()}
+      >
+        <Icon name="left" />
+      </button>
+      <button
+        className="lightbox-control lightbox-next"
+        type="button"
+        aria-label="Следующая фотография"
+        disabled={index === item.images.length - 1}
+        onClick={() => api?.scrollNext()}
+      >
+        <Icon name="right" />
+      </button>
+      <div
+        className="lightbox-thumbs"
+        ref={strip}
+        aria-label="Миниатюры фотографий"
+      >
+        {item.images.map((image, n) => (
+          <button
+            type="button"
+            key={image.src}
+            aria-label={`Перейти к фото ${n + 1}`}
+            aria-pressed={index === n}
+            onClick={() => api?.scrollTo(n)}
+          >
+            <Image
+              src={image.src}
+              alt=""
+              width={72}
+              height={72}
+              sizes="4.5rem"
+            />
+          </button>
+        ))}
+      </div>
+    </dialog>,
+    document.body,
   );
 }
