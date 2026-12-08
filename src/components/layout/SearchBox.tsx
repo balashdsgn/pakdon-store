@@ -11,6 +11,7 @@ import { flushSync } from "react-dom";
 import { Dialog } from "radix-ui";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { Price } from "@/components/ui/Price";
 import { Icon, useDialog } from "@/components/ui";
 import { rememberProductOrigin } from "@/lib/product-navigation";
 export type Suggestion = {
@@ -18,7 +19,9 @@ export type Suggestion = {
   href: string;
   group: "Товары" | "Категории" | "Статьи" | "Контакты";
   image?: string;
-  note?: string;
+  price?: number;
+  oldPrice?: number;
+  unit?: string;
   pack?: string;
 };
 import hints from "@/data/mock/search-hints.json";
@@ -310,10 +313,19 @@ export function SearchBox({
                   />
                 )}
                 <span>
-                  <Match text={s.label} q={q} />
+                  <span className="suggest-title">
+                    <Match text={s.label} q={q} />
+                  </span>
                   {s.pack && <small>{s.pack}</small>}
                 </span>
-                {s.note && <b>{s.note}</b>}
+                {s.price !== undefined && (
+                  <Price
+                    value={s.price}
+                    old={s.oldPrice}
+                    unit={s.unit}
+                    className="search-price"
+                  />
+                )}
               </button>
             </div>
           ))
@@ -358,7 +370,7 @@ export function SearchBox({
       >
         {field(false)}
         {searching && !full && (
-          <div className="suggest">
+          <div className="suggest scroll-area">
             {results()}
             <button type="button" className="all-results" onClick={() => go()}>
               Все результаты · {total}
@@ -406,7 +418,7 @@ export function SearchBox({
               </form>
               <button onClick={close}>Отмена</button>
             </div>
-            <div className="search-screen-body">
+            <div className="search-screen-body scroll-area">
               {searching ? results() : null}
               {!searching && recent.length > 0 && (
                 <div>

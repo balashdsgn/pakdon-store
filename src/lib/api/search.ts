@@ -2,7 +2,6 @@ import { z } from "zod";
 import { catalog } from "./catalog";
 import { content } from "@/lib/content";
 import { formatPack } from "@/lib/format/pack";
-import { money } from "@/lib/money";
 import type { Suggestion } from "@/components/layout/SearchBox";
 export const searchInput = z.string().trim().min(2).max(120);
 const norm = (s: string) => s.toLocaleLowerCase("ru").replace(/ё/g, "е");
@@ -61,12 +60,14 @@ export async function suggestions(
           },
         ]
       : []),
-    ...result.products.slice(0, 4).map((p) => ({
+    ...result.products.slice(0, 20).map((p) => ({
       group: "Товары" as const,
       label: p.name,
       href: p.href,
       image: p.images[0]?.src,
-      note: money(p.pricePerUnit),
+      price: p.pricePerUnit,
+      oldPrice: p.oldPricePerUnit,
+      unit: p.unit,
       pack: formatPack(p),
     })),
     ...result.categories.slice(0, 3).map((c) => ({

@@ -1,3 +1,5 @@
+import "@/styles/editorial.css";
+import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import Link from "next/link";
 import { catalog } from "@/lib/api/catalog";
@@ -65,15 +67,11 @@ export default async function SearchPage({
               {result.articles.length > 0 && (
                 <section className="stack">
                   <h2>Статьи</h2>
-                  {result.articles.map((a) => (
-                    <Link
-                      className="surface"
-                      href={"/articles/" + a.slug}
-                      key={a.slug}
-                    >
-                      {a.title}
-                    </Link>
-                  ))}
+                  <div className="ed-grid">
+                    {result.articles.map((article) => (
+                      <ArticleCard key={article.slug} article={article} />
+                    ))}
+                  </div>
                 </section>
               )}
             </>
