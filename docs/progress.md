@@ -29,3 +29,5 @@
 - [x] 13. Анимации переходов, карусели и фиксированные элементы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/13.png).
 
 - [x] 14. Проверка качества, сценариев покупки и совпадения с Figma. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/14.png).
+
+- [x] 15. Сборка для показа, Docker и передача проекта. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/15.png).
