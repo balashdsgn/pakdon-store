@@ -15,6 +15,7 @@ for (const name of [
   "silver-with",
   "silver-without",
 ]) {
+  if (process.argv[3] === "calculator" && !name.includes("-")) continue;
   const input = await readFile(path.join(source, name + ".png"));
   const subject = await sharp(input)
     .trim({ background: "#00000000", threshold: 16 })
@@ -32,23 +33,50 @@ for (const name of [
       .toFile(path.join(images, "editorial", name + "-02.webp"));
     continue;
   }
-  const flap = name.endsWith("-with");
-  const width = 728,
-    height = 936,
-    top = flap ? 0 : 184;
+  const reference = path.join(
+    images,
+    "calculator",
+    name.endsWith("-with") ? "with-flap.webp" : "without-flap.webp",
+  );
+  const {
+    data: alpha,
+    info: { width, height },
+  } = await sharp(reference)
+    .ensureAlpha()
+    .extractChannel("alpha")
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  // Align the replacement texture to the original opaque silhouette. Reuse its
+  // antialiased boundary so all six renderings retain exactly the same seams.
+  let left = width,
+    right = 0,
+    top = height,
+    bottom = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (alpha[y * width + x] < 128) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    }
+  }
+  const background = name.startsWith("white") ? "#ecebea" : "#b2b4b6";
   const aligned = await sharp(subject)
-    .resize(width, height - top, { fit: "fill" })
+    .resize(right - left + 1, bottom - top + 1, { fit: "fill" })
+    .flatten({ background })
     .png()
     .toBuffer();
-  await sharp({
-    create: {
-      width,
-      height,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    },
+  const surface = await sharp({
+    create: { width, height, channels: 3, background },
   })
-    .composite([{ input: aligned, top, left: 0 }])
-    .webp({ quality: 90 })
+    .composite([{ input: aligned, top, left }])
+    .removeAlpha()
+    .png()
+    .toBuffer();
+  await sharp(surface)
+    .removeAlpha()
+    .joinChannel(alpha, { raw: { width, height, channels: 1 } })
+    .webp({ quality: 90, alphaQuality: 100, exact: true })
     .toFile(path.join(images, "calculator", name + ".webp"));
 }
