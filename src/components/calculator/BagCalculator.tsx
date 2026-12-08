@@ -1,4 +1,5 @@
 "use client";
+import {openAssistant} from "@/lib/assistant";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { z } from "zod";
@@ -163,7 +164,7 @@ export function BagCalculator({
           </Button>
           <Button
             tone="secondary"
-            onClick={() => open("lead", "Помощь с подбором")}
+            onClick={() => openAssistant({source:"calculator"},()=>open("lead", "Помощь с подбором"))}
           >
             Помощь с подбором
           </Button>

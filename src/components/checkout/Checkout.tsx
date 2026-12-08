@@ -40,7 +40,6 @@ import {
 import { customProductName } from "@/lib/checkout/item-name";
 import type { OrderReceipt } from "@/lib/checkout/order-memory";
 import DeliveryFields from "./DeliveryFields";
-import { useChatClearance } from "./useChatClearance";
 import CartSummary from "./CartSummary";
 import PaymentFields from "./PaymentFields";
 import PromoCode from "./PromoCode";
@@ -185,7 +184,6 @@ export default function Checkout({
     freePoint: point?.freeDelivery,
     address: all.address,
   });
-  useChatClearance(hydrated && lines.length > 0 && !placed);
   const reset = form.reset;
   useEffect(() => {
     if (!cartReady) return;

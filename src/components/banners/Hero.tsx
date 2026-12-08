@@ -57,6 +57,8 @@ export function Hero({ banners }: { banners: Banner[] }) {
     duration: 30,
   });
   const [paused, setPaused] = useState(false);
+  const [selected,setSelected]=useState(0);
+  useEffect(()=>{if(!api)return;const sync=()=>setSelected(api.selectedScrollSnap());sync();api.on("select",sync);return()=>{api.off("select",sync)}},[api]);
   useEffect(() => {
     if (
       !api ||
@@ -84,7 +86,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
       <div ref={ref} className="hero-window" data-edge-ok="">
         <div className="hero-track">
           {banners.map((b, i) => (
-            <div className="hero-slide" key={b.id}>
+            <div className="hero-slide" key={b.id} inert={i!==selected} aria-hidden={i!==selected}>
               <PromoBanner hero priority={!i} banner={b} />
             </div>
           ))}

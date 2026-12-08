@@ -1,4 +1,5 @@
 "use client";
+import {openAssistant} from "@/lib/assistant";
 import Link from "next/link";
 import type { CartLine } from "@/store/cart";
 import { useCart } from "@/store/cart";
@@ -33,7 +34,7 @@ export function AddToCart({
       {!available ? (
         <Button
           tone="secondary"
-          onClick={() => open("lead", "Под заказ · " + line.name)}
+          onClick={() => openAssistant({source:"product",productId:line.productId,variantId:line.variantId},()=>open("lead", "Под заказ · " + line.name))}
         >
           Под заказ
         </Button>

@@ -177,7 +177,7 @@
 .rail-nav {
   display: flex;
   gap: 0.25rem;
-  opacity: 0;
+  opacity: 1;
   transition: opacity var(--dur-fast);
 }
 .product-rail:hover .rail-nav,

@@ -260,7 +260,7 @@ test("кнопка чата не перекрывает нижний бар и �
           ),
       );
       const button = await page
-        .getByRole("button", { name: "Открыть чат" })
+        .getByRole("button", { name: "Чат с консультантом" })
         .boundingBox();
       const target = await (
         mobile

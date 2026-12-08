@@ -308,9 +308,7 @@
   width: 100%;
 }
 @media (max-width: 47.9375em) {
-  html[data-page="product"] .site-head {
-    display: none;
-  }
+  
   .product-panel {
     position: relative;
     gap: 1.5rem;

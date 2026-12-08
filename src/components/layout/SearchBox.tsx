@@ -31,6 +31,7 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
     [items, setItems] = useState<Suggestion[]>([]),
     [index, setIndex] = useState(-1),
     [loaded, setLoaded] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter(),
     id = useId(),
     holder = useRef<HTMLFormElement>(null),
@@ -88,6 +89,7 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
         <Icon name="search" size={20} />
       </button>
       <input
+        ref={inputRef}
         role="combobox"
         name="q"
         aria-label="Поиск по магазину"
@@ -105,7 +107,8 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
         }}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
-            setFocus(false);
+            if (q) setQ("");
+            else setFocus(false);
             e.stopPropagation();
           }
           if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) {
@@ -119,6 +122,20 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
           }
         }}
       />
+      {q && (
+        <button
+          className="search-clear"
+          type="button"
+          aria-label="Очистить поиск"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            setQ("");
+            inputRef.current?.focus();
+          }}
+        >
+          <Icon name="close" size={16} />
+        </button>
+      )}
       {visible && (
         <div
           className="suggest"
@@ -152,7 +169,7 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
             <p>{loaded ? "Совпадений нет" : "Ищем…"}</p>
           )}
           <button type="button" className="all-results" onClick={() => go()}>
-            Все результаты <Icon name="chevron" size={16} />
+            Все результаты · {items.length} <Icon name="chevron" size={16} />
           </button>
         </div>
       )}

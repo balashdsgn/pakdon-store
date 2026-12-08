@@ -8,14 +8,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { AnimatePresence } from "motion/react";
+import { Toast, type ToastItem, type ToastOptions } from "./Toast";
 type Active = { kind: string; detail?: string };
-type Notice = { message: string; undo?: () => void };
 type Actions = {
   productCategory: string | null;
   setProductCategory: (category: string | null) => void;
   open: (kind: string, detail?: string) => void;
   close: () => void;
-  toast: (message: string, undo?: () => void) => void;
+  toast: (message: string, options?: ToastOptions | (() => void)) => void;
   active: Active | null;
 };
 const Dialogs = createContext<Actions>({
@@ -27,23 +28,34 @@ const Dialogs = createContext<Actions>({
   active: null,
 });
 export const useDialog = () => useContext(Dialogs);
+export const useUI = useDialog;
 export function UiProvider({ children }: { children: ReactNode }) {
   const [productCategory, setProductCategory] = useState<string | null>(null);
-  const [active, setActive] = useState<Active | null>(null),
-    [notice, setNotice] = useState<Notice | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const toast = useCallback((message: string, undo?: () => void) => {
-    if (timer.current) clearTimeout(timer.current);
-    setNotice({ message, undo });
-    timer.current = setTimeout(() => setNotice(null), 5000);
-  }, []);
+  const [active, setActive] = useState<Active | null>(null);
+  const [notices, setNotices] = useState<ToastItem[]>([]);
+  const serial = useRef(0);
+  const dismiss = useCallback(
+    (id: number) => setNotices((current) => current.filter((n) => n.id !== id)),
+    [],
+  );
+  const toast = useCallback(
+    (message: string, options: ToastOptions | (() => void) = {}) => {
+      const normalized =
+        typeof options === "function"
+          ? { action: { label: "Отменить", onClick: options } }
+          : options;
+      const item = { ...normalized, id: ++serial.current, message };
+      setNotices((current) =>
+        [...current.filter((n) => n.message !== message), item].slice(-2),
+      );
+    },
+    [],
+  );
   useEffect(() => {
-    const offline = () => toast("Нет соединения с интернетом");
+    const offline = () =>
+      toast("Нет соединения с интернетом", { tone: "danger" });
     window.addEventListener("offline", offline);
-    return () => {
-      window.removeEventListener("offline", offline);
-      if (timer.current) clearTimeout(timer.current);
-    };
+    return () => window.removeEventListener("offline", offline);
   }, [toast]);
   return (
     <Dialogs.Provider
@@ -57,23 +69,16 @@ export function UiProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      <div className="toast-region" role="status" aria-live="polite">
-        {notice && (
-          <div className="toast">
-            {notice.message}
-            {notice.undo && (
-              <button
-                type="button"
-                onClick={() => {
-                  notice.undo?.();
-                  setNotice(null);
-                }}
-              >
-                Отменить
-              </button>
-            )}
-          </div>
-        )}
+      <div
+        className="toast-region"
+        aria-live="polite"
+        aria-relevant="additions"
+      >
+        <AnimatePresence initial={false}>
+          {notices.map((item) => (
+            <Toast key={item.id} item={item} dismiss={dismiss} />
+          ))}
+        </AnimatePresence>
       </div>
     </Dialogs.Provider>
   );

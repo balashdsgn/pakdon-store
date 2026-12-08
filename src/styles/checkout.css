@@ -991,11 +991,7 @@
   min-height: 4rem;
   padding: 0.5rem 1rem;
 }
-@media (min-width: 64em) {
-  html[data-page="cart"] .chat-action {
-    transform: translateY(calc(-1 * var(--ck-chat-lift, 0rem)));
-  }
-}
+
 .ck-panel > .ck-choices + .ck-fields {
   margin-top: -0.75rem;
 }
@@ -1032,12 +1028,4 @@
   justify-content: flex-start;
 }
 
-@media (max-width: 47.9375em) {
-  html[data-page="cart"] .site-head {
-    position: sticky;
-    top: -2.3125rem;
-  }
-  html[data-page="cart"] .site-head.scrolled .mobile-tools {
-    visibility: hidden;
-  }
-}
+
