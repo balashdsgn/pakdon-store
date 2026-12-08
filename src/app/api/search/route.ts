@@ -7,7 +7,7 @@ export async function GET(req: Request) {
       { status: 400 },
     );
   try {
-    return Response.json({ items: await suggestions(q.data) });
+    return Response.json(await suggestions(q.data));
   } catch {
     return Response.json(
       { message: "Поиск временно недоступен" },
