@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Overlay } from "@/components/ui";
+import { SortControl } from "@/components/ui/SortControl";
+import { Icon, Overlay } from "@/components/ui";
 import {
   topics,
   type ArticleListItem,
@@ -31,7 +32,7 @@ export function ArticleFilters({
   const [topic, setTopic] = useState<ArticleTopic | "">("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<Sort>("newest");
-  const [panel, setPanel] = useState<"sort" | "filter" | null>(null);
+  const [panel, setPanel] = useState(false);
   const results = useMemo(
     () =>
       articles
@@ -57,29 +58,20 @@ export function ArticleFilters({
         role="group"
         aria-label="Фильтры статей"
       >
-        <button
-          type="button"
-          className="ed-filter-icon"
-          aria-label="Сортировка статей"
-          aria-haspopup="dialog"
-          aria-expanded={panel === "sort"}
-          onClick={() => setPanel("sort")}
-        >
-          <Image
-            src="/images/editorial/sort.svg"
-            width={20}
-            height={20}
-            alt=""
-          />
-        </button>
+        <SortControl
+          value={sort}
+          options={sorts}
+          onChange={setSort}
+          defaultValue="newest"
+        />
         <button
           type="button"
           className="ed-filter-icon"
           aria-label="Фильтр по категории товара"
           aria-haspopup="dialog"
-          aria-expanded={panel === "filter"}
+          aria-expanded={panel}
           data-active={Boolean(category)}
-          onClick={() => setPanel("filter")}
+          onClick={() => setPanel(true)}
         >
           <Image
             src="/images/editorial/filter.svg"
@@ -99,6 +91,33 @@ export function ArticleFilters({
           </button>
         ))}
       </div>
+      {(topic || category) && (
+        <div className="ed-applied row" aria-label="Применённые фильтры">
+          {topic && (
+            <button
+              className="chip"
+              onClick={() => setTopic("")}
+              aria-label={"Убрать фильтр " + topic}
+            >
+              {topic}
+              <Icon name="close" size={14} />
+            </button>
+          )}
+          {category && (
+            <button
+              className="chip"
+              onClick={() => setCategory("")}
+              aria-label={
+                "Убрать фильтр " +
+                (categories.find((c) => c.slug === category)?.name ?? category)
+              }
+            >
+              {categories.find((c) => c.slug === category)?.name}
+              <Icon name="close" size={14} />
+            </button>
+          )}
+        </div>
+      )}
       <p className="ed-sr" role="status">
         Найдено статей: {results.length}
       </p>
@@ -124,40 +143,24 @@ export function ArticleFilters({
         </section>
       )}
       <Overlay
-        title={panel === "sort" ? "Сортировка статей" : "Категория товара"}
-        open={panel !== null}
-        onClose={() => setPanel(null)}
+        title="Категория товара"
+        open={panel}
+        onClose={() => setPanel(false)}
       >
         <div className="ed-options">
-          {panel === "sort"
-            ? sorts.map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  aria-pressed={item.value === sort}
-                  onClick={() => {
-                    setSort(item.value);
-                    setPanel(null);
-                  }}
-                >
-                  {item.label}
-                </button>
-              ))
-            : [{ slug: "", name: "Все категории" }, ...categories].map(
-                (item) => (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    aria-pressed={category === item.slug}
-                    onClick={() => {
-                      setCategory(item.slug);
-                      setPanel(null);
-                    }}
-                  >
-                    {item.name}
-                  </button>
-                ),
-              )}
+          {[{ slug: "", name: "Все категории" }, ...categories].map((item) => (
+            <button
+              key={item.slug}
+              type="button"
+              aria-pressed={category === item.slug}
+              onClick={() => {
+                setCategory(item.slug);
+                setPanel(false);
+              }}
+            >
+              {item.name}
+            </button>
+          ))}
         </div>
       </Overlay>
     </>

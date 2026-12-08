@@ -867,3 +867,11 @@
 }
 .ed-wholesale-card > p + :is(.wholesale-mobile-prices,.ed-wholesale-table) {margin-top:var(--space-4,1rem);}
 .ed-download legend + .row {margin-top:.75rem;}
+.ed-applied {gap:.5rem;}
+.ed-applied .chip {gap:.5rem;}
+.site-head {transition: border-radius var(--dur-overlay) var(--ease-out),box-shadow var(--dur-overlay);}
+@media (width < 75em) {
+  body:has(.reading-strip) .site-head {border-bottom-left-radius:0;border-bottom-right-radius:0;}
+  .reading-strip {border-radius:0 0 var(--radius-l) var(--radius-l);}
+}
+.sheet .ed-toc .reading-list button {min-height:var(--control-h);font-size:var(--text-body-l);}
