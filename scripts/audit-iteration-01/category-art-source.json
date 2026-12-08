@@ -1,0 +1,66 @@
+{
+  "fileKey": "8WZENfxq9OZOvik4aZWZor",
+  "verified": "2026-12-08",
+  "figmaImageHash": "366afc038aa6e407475b0513240d0d60d8f9e8df",
+  "originalSha256": "322cfdb65e96868f9db43ae91f95dc909138c2e6a7cc50a607f298e838dada0a",
+  "alphaSha256": "05872a44e62c2f579c7f302aa4d6db21a337055a38a6e75f9c2ad2f6e2d3b782",
+  "projectExport": "public/images/banners/category-vpp.webp",
+  "dimensions": {
+    "w": 1074,
+    "h": 540
+  },
+  "nontransparent": {
+    "x": 576,
+    "y": 39,
+    "w": 486,
+    "h": 318
+  },
+  "frames": [
+    {
+      "width": 390,
+      "frame": "390:40703",
+      "hero": "390:40715",
+      "layer": "390:40716",
+      "frameHero": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 180
+      },
+      "frameLayer": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 180
+      },
+      "scaleMode": "FILL",
+      "imageTransform": [
+        [1, 0, 0],
+        [0, 1, 0]
+      ]
+    },
+    {
+      "width": 1440,
+      "frame": "390:44699",
+      "hero": "390:44782",
+      "layer": "390:44784",
+      "frameHero": {
+        "x": 378,
+        "y": 141,
+        "w": 1038,
+        "h": 183
+      },
+      "frameLayer": {
+        "x": 869,
+        "y": 141,
+        "w": 507,
+        "h": 255
+      },
+      "scaleMode": "FILL",
+      "imageTransform": [
+        [1, 0, 0],
+        [0, 1, 0]
+      ]
+    }
+  ]
+}

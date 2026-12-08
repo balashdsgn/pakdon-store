@@ -1,0 +1,167 @@
+{
+  "capturedAt": "2026-12-08T08:30:42.013Z",
+  "base": "http://127.0.0.1:4476",
+  "sourceCommit": null,
+  "nextBuildId": "K4qIXttOkoErfOmns1RmO",
+  "releaseFingerprint": "dfd5c520a1f45b25d5fa9d5eef222ab01d83b032b207ac0b8ab87263a90eff3d",
+  "releaseAssets": [
+    {
+      "path": "/_next/static/chunks/0-5490y8xp5pd.js",
+      "sha256": "db76d3f1f74e3a8de18d76b83161fc7160c9b5f56133c8060f99d7a8431f9e98"
+    },
+    {
+      "path": "/_next/static/chunks/0_ybqeixjnpf9.css",
+      "sha256": "27208e4d08082d310e08381b36dca35e1dca56200e545cd67ee6f99b2f2d4d32"
+    },
+    {
+      "path": "/_next/static/chunks/0crgy-9do_3u_.css",
+      "sha256": "7fcdab1993e6e83bf249a3b216cf50c3d5bea408e318d21ac47e3478e4794c97"
+    },
+    {
+      "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+    },
+    {
+      "path": "/_next/static/chunks/0czs02vpobiyd.js",
+      "sha256": "d9a45f279a8ad54b15644065342aa3590ec82fda4cce7534670a6b2fa95b9289"
+    },
+    {
+      "path": "/_next/static/chunks/0iqg8mc41z8bj.js",
+      "sha256": "048c225b8fb42041e3c3bc83108c47063ac80f56c12a4a8cc9c1c12d75ad0d52"
+    },
+    {
+      "path": "/_next/static/chunks/0jcs08ywr7f5h.js",
+      "sha256": "64f792ff7bcaf672b795f3b8eac85f9ae2dff08b1b44b43ad4a5d4eb445bd11e"
+    },
+    {
+      "path": "/_next/static/chunks/14sxyqy3cyx53.js",
+      "sha256": "5c137e666236048a3bc013d22d874ea2e22b0dc3c1feff82ebb49356ece532b2"
+    },
+    {
+      "path": "/_next/static/chunks/183mjvylag6ex.js",
+      "sha256": "83605c000d26d7518cc8c79136b227c648d454f7c1ff0420b509e7679b5207f2"
+    },
+    {
+      "path": "/_next/static/chunks/1eslch7a2_9gu.js",
+      "sha256": "982728aa7194bb8e49ad775901a724240c50c3a0e07ce5063491c730b51de8b4"
+    },
+    {
+      "path": "/_next/static/chunks/1htq28zkry0ht.js",
+      "sha256": "ba187746ebc8e33dc88248ff3731ba310e2fed087c2d6e9b8832906fd2b7bce2"
+    },
+    {
+      "path": "/_next/static/chunks/1jh8-h9jei9h1.js",
+      "sha256": "cb652d56eb57a9344765bddf17175459419ade5a3efcdc9b2ca59a472a914816"
+    },
+    {
+      "path": "/_next/static/chunks/1nwpw1j6_frx9.js",
+      "sha256": "64a420938ffff634131ffbe84f58d9f05a15c49c05c4cf665c2997c7893a8c13"
+    },
+    {
+      "path": "/_next/static/chunks/24eghyo4cke4k.js",
+      "sha256": "6a126c3bfbf64f043bd03fd7a0f13f5b8ae41d358c59e2b1c3a99cc7456a7bdc"
+    },
+    {
+      "path": "/_next/static/chunks/27rh7ivho1ne8.css",
+      "sha256": "da302a1c7213a5c87bd0e09df33250814b08c2229cac600cdeb05ae633fa2c0a"
+    },
+    {
+      "path": "/_next/static/chunks/2ldxun90cedpb.js",
+      "sha256": "06a50d4bf33ab28e7cc7e52f6f444e9afad9f71298904af9306f14d4314e36cc"
+    },
+    {
+      "path": "/_next/static/chunks/3ddls36ieqd1b.js",
+      "sha256": "b34546fc4e9c1a54649ad723f803e8f27e46fefb58fce7a0f30fc4f85f27bdbd"
+    },
+    {
+      "path": "/_next/static/chunks/3dlnvwq06n2p2.css",
+      "sha256": "1798b4e53b0a84ea55e7033d3344605fc37c3427b25c07cdcb5ed90f30d30ff2"
+    },
+    {
+      "path": "/_next/static/chunks/3go74nicswg9i.js",
+      "sha256": "00f47a85aec9e9f89895de173c36fb3dbab037fc73f680cabeb1eae9d8671f47"
+    },
+    {
+      "path": "/_next/static/chunks/3mtl07i4sizca.css",
+      "sha256": "b5998f4969dfb0d9000dc277ee5db025397eadb0b98698c3227de4f437465ba1"
+    },
+    {
+      "path": "/_next/static/chunks/42m7m68c3rs6u.css",
+      "sha256": "5dc41c81adf7fe4b89a5c5c4bc03aa364740058019e57c085ed4d9d2887362f5"
+    },
+    {
+      "path": "/_next/static/chunks/433sdd3ytbt3x.js",
+      "sha256": "878d946ede9eb2f7b104f03fe487507bc48723ba46877dccdf0bd7a6bea15717"
+    },
+    {
+      "path": "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+      "sha256": "f80041a02fb0d6f7d3006642eadbb231c5a7120f90662c17b6ac84aeb6413c9a"
+    },
+    {
+      "path": "/images/banners/normalized/category-vpp.webp",
+      "sha256": "9ccf86fb55fb47e9abe489b9494a5bc1d0ba7e5dcb5873832aae930bd34b446d"
+    }
+  ],
+  "playwright": "1.61.1",
+  "node": "v24.18.0",
+  "os": "darwin 27.0.0 arm64",
+  "deviceCoverage": "Четыре headless-профиля Playwright. Pixel 7 и iPhone 13 эмулируются. Проверка на физических устройствах не проводилась.",
+  "profiles": [
+    {
+      "name": "desktop-chrome",
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "viewport": [
+        1440,
+        900
+      ],
+      "deviceScaleFactor": 1,
+      "reducedMotion": false,
+      "touchPoints": 0,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.55 Safari/537.36",
+      "bundleFingerprint": "a96662bf3b35eab631142bdc48662bc87597e4a2a95e39ec433857efaec5fbb6"
+    },
+    {
+      "name": "desktop-webkit",
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1440,
+        900
+      ],
+      "deviceScaleFactor": 1,
+      "reducedMotion": false,
+      "touchPoints": 0,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+      "bundleFingerprint": "a96662bf3b35eab631142bdc48662bc87597e4a2a95e39ec433857efaec5fbb6"
+    },
+    {
+      "name": "mobile-chrome",
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "viewport": [
+        412,
+        839
+      ],
+      "deviceScaleFactor": 2.625,
+      "reducedMotion": false,
+      "touchPoints": 1,
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.7827.55 Mobile Safari/537.36",
+      "bundleFingerprint": "a96662bf3b35eab631142bdc48662bc87597e4a2a95e39ec433857efaec5fbb6"
+    },
+    {
+      "name": "mobile-webkit",
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": [
+        390,
+        664
+      ],
+      "deviceScaleFactor": 3,
+      "reducedMotion": false,
+      "touchPoints": 0,
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "bundleFingerprint": "a96662bf3b35eab631142bdc48662bc87597e4a2a95e39ec433857efaec5fbb6"
+    }
+  ]
+}

@@ -32,7 +32,7 @@
   z-index: -1;
   position: absolute;
   inset: 0;
-  background: var(--color-primary);
+  background: var(--color-action);
   clip-path: circle(0 at 50% 50%);
   transition: clip-path var(--dur-base) var(--ease-out);
 }
@@ -140,8 +140,7 @@
   pointer-events: none;
 }
 .ck-line[data-exit="slide"] .ck-line-front {
-  transition: transform var(--dur-swipe, var(--dur-overlay))
-    var(--ease-in);
+  transition: transform var(--dur-swipe, var(--dur-overlay)) var(--ease-in);
 }
 .ck-line[data-exit="collapse"] {
   grid-template-rows: 0fr;
@@ -228,5 +227,13 @@
   }
   .ck-money-change {
     animation: none;
+  }
+}
+.ck-panel.ck-promo {
+  padding-block: 1.03125rem;
+}
+@media (width < 48em) {
+  .ck-panel.ck-promo {
+    padding-block: 0.53125rem;
   }
 }

@@ -249,6 +249,7 @@ export function CategoryResults({
           </button>
         </div>
       )}
+      <h2 className="sr-only">Товары категории</h2>
       <motion.div
         layout={!reduced}
         className="product-grid catalog-grid"

@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 45000,
@@ -10,20 +10,29 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     {
-      name: "mobile",
-      use: {
-        viewport: { width: 375, height: 812 },
-        isMobile: true,
-        hasTouch: true,
-      },
+      name: "desktop-chrome",
+      use: { browserName: "chromium", viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: "desktop-webkit",
+      use: { browserName: "webkit", viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: "mobile-chrome",
+      use: { ...devices["Pixel 7"], browserName: "chromium" },
+    },
+    {
+      name: "mobile-webkit",
+      use: { ...devices["iPhone 13"], browserName: "webkit" },
     },
   ],
-  webServer: {
-    command: "pnpm dev --hostname 127.0.0.1 --port 4368",
-    url: process.env.TEST_URL ?? "http://127.0.0.1:4368",
-    reuseExistingServer: true,
-    timeout: 120000,
-  },
+  webServer: process.env.TEST_URL
+    ? undefined
+    : {
+        command: "pnpm dev --hostname 127.0.0.1 --port 4368",
+        url: "http://127.0.0.1:4368",
+        reuseExistingServer: true,
+        timeout: 120000,
+      },
 });

@@ -7,6 +7,9 @@ type Source = {
   product: string;
 };
 const key = "pakdon:last-product-source";
+const photoKey = "pakdon:opening-product-photo";
+type OpeningPhoto = { variant: string; index: number };
+let openingPhoto: OpeningPhoto | null = null;
 let current: Source | null = null,
   restore: Source | null = null;
 const listeners = new Set<() => void>();
@@ -25,7 +28,12 @@ function source() {
   } catch {}
   return current;
 }
-export function rememberProductOrigin(href: string, variant = "", scope = "") {
+export function rememberProductOrigin(
+  href: string,
+  variant = "",
+  scope = "",
+  photo = 0,
+) {
   const url = new URL(href, location.href);
   if (
     url.origin !== location.origin ||
@@ -41,6 +49,7 @@ export function rememberProductOrigin(href: string, variant = "", scope = "") {
     current.scope
   )
     return;
+  openingPhoto = variant && photo > 0 ? { variant, index: photo } : null;
   current = {
     href: from,
     y: window.scrollY,
@@ -50,6 +59,9 @@ export function rememberProductOrigin(href: string, variant = "", scope = "") {
   };
   try {
     sessionStorage.setItem(key, JSON.stringify(current));
+    if (openingPhoto)
+      sessionStorage.setItem(photoKey, JSON.stringify(openingPhoto));
+    else sessionStorage.removeItem(photoKey);
   } catch {}
   listeners.forEach((f) => f());
 }
@@ -67,16 +79,24 @@ export function isMorphSource(variant: string, scope: string) {
     s?.href === location.pathname + location.search
   );
 }
-export function hasProductOrigin() {
-  return source()?.product === location.pathname;
+// Next can render the destination before it updates location. Use the variant selected
+// by the server, and consume this one-shot value when Embla is ready.
+export function selectedProductPhoto(variant: string, count: number) {
+  if (typeof window === "undefined") return 0;
+  let photo = openingPhoto;
+  if (!photo)
+    try {
+      photo = JSON.parse(sessionStorage.getItem(photoKey) ?? "null");
+    } catch {}
+  return photo?.variant === variant && Number.isInteger(photo.index)
+    ? Math.max(0, Math.min(count - 1, photo.index))
+    : 0;
 }
-export function productReturn(fallback: string) {
-  const s = source();
-  if (s?.product === location.pathname) {
-    restore = s;
-    return s.href;
-  }
-  return fallback;
+export function clearOpeningPhoto() {
+  openingPhoto = null;
+  try {
+    sessionStorage.removeItem(photoKey);
+  } catch {}
 }
 export function restoreListScroll() {
   const s = restore ?? source();

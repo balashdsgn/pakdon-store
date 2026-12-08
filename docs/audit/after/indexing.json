@@ -1,0 +1,400 @@
+{
+  "checkedAt": "2026-12-08T08:26:58.115809+00:00",
+  "iteration": {
+    "base": "http://127.0.0.1:4476",
+    "disallowAll": true,
+    "pages": [
+      {
+        "route": "/",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles/dvuhsloynaya-ili-trehsloynaya-vpp",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles/kraft-lavsan-ili-prozrachnyy",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles/kurerskie-pakety-dlya-marketpleysov",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles/skolko-plyonki-nuzhno-na-pereezd",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/articles/streych-plyonka-ruchnaya-ili-mashinnaya",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/calculator",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/cart",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/kurerskie-pakety",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/paket-vpp",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/pakety-pvd",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/pvd-plenka",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/samokleyashchiesya-karmany",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/skotch",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/stretch",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/teplichnaya-plenka",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/teploizolyaciya",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/vpp-plenka",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/vspenennyj-polietilen",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/catalog/zip-pakety",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/dev/ui",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/nesuschestvuyuschaya-stranitsa",
+        "status": 404,
+        "meta": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/offer",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/order/success/[id]",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/personal-data",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/privacy",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/kleykaya-lenta",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/kurerskiy-paket",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/list-vpp",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/mini-rulon",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/paket-vpp",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/paket-vpp-kraft",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/paket-vpp-lavsan",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/stretch-plenka",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/teploizolyaciya",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/product/vpp-v-rulonah",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/search?q=скотч",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/search?q=ыыыыыррр",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/wholesale",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/dev/ui/states?kind=catalog",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/dev/ui/states?kind=product",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/dev/ui/states?kind=cart",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/dev/ui/states?kind=article",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      },
+      {
+        "route": "/dev/ui/states?kind=error",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": null
+      }
+    ]
+  },
+  "deployedDemo": {
+    "base": "https://pakdon.balash-design.ru",
+    "disallowAll": true,
+    "pages": [
+      {
+        "route": "/",
+        "status": 200,
+        "meta": [
+          "noindex, nofollow"
+        ],
+        "header": "noindex, nofollow"
+      }
+    ]
+  }
+}

@@ -28,11 +28,19 @@ export function ProductRail({
   const [ends, setEnds] = useState([false, true]);
   useEffect(() => {
     if (!api) return;
-    const sync = () => setEnds([!api.canScrollPrev(), !api.canScrollNext()]);
+    function sync() {
+      if (!api) return;
+      setEnds([!api.canScrollPrev(), !api.canScrollNext()]);
+      const visible = new Set(api.slidesInView());
+      if (visible.size)
+        api.slideNodes().forEach((el, i) => {
+          el.inert = !visible.has(i);
+        });
+    }
     sync();
-    api.on("select", sync).on("reInit", sync);
+    api.on("select", sync).on("slidesInView", sync).on("reInit", sync);
     return () => {
-      api.off("select", sync).off("reInit", sync);
+      api.off("select", sync).off("slidesInView", sync).off("reInit", sync);
     };
   }, [api]);
   if (!products.length) return null;

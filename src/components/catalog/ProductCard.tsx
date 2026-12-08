@@ -74,7 +74,7 @@ export function ProductCard({
           (e.target as Element).closest("a")
         )
           flushSync(() =>
-            rememberProductOrigin(item.href, item.variantId, scope),
+            rememberProductOrigin(item.href, item.variantId, scope, photo),
           );
       }}
     >
@@ -108,15 +108,7 @@ export function ProductCard({
         >
           <div className="card-photo-track">
             {item.images.map((image, index) => (
-              <Link
-                draggable={false}
-                key={image.src}
-                className="card-photo-slide"
-                href={item.href}
-                tabIndex={-1}
-                aria-label={item.name}
-                transitionTypes={["nav-forward"]}
-              >
+              <div className="card-photo-slide" key={image.src}>
                 {index === 0 ? (
                   <MeasuredImage
                     item={item}
@@ -133,7 +125,15 @@ export function ProductCard({
                     loading="lazy"
                   />
                 )}
-              </Link>
+                <Link
+                  className="photo-link"
+                  draggable={false}
+                  tabIndex={-1}
+                  aria-label={item.name}
+                  href={item.href}
+                  transitionTypes={["nav-forward"]}
+                />
+              </div>
             ))}
           </div>
           {item.badges[0] && (
@@ -145,9 +145,16 @@ export function ProductCard({
         </div>
       </ViewTransition>
       <div className="card-body">
-        <div className="photo-dots" aria-hidden="true">
-          {item.images.map((im, i) => (
-            <i key={im.src} className={photo === i ? "on" : ""} />
+        <div className="photo-dots" role="group" aria-label="Фотографии товара">
+          {item.images.map((image, i) => (
+            <button
+              type="button"
+              className={photo === i ? "on" : ""}
+              key={image.src}
+              aria-pressed={photo === i}
+              aria-label={"Фото " + (i + 1)}
+              onClick={() => api?.scrollTo(i)}
+            />
           ))}
         </div>
         <h3>

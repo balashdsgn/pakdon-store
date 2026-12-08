@@ -1,0 +1,222 @@
+{
+  "source": {
+    "fileKey": "8WZENfxq9OZOvik4aZWZor",
+    "verified": "2026-12-08",
+    "figmaImageHash": "366afc038aa6e407475b0513240d0d60d8f9e8df",
+    "originalSha256": "322cfdb65e96868f9db43ae91f95dc909138c2e6a7cc50a607f298e838dada0a",
+    "alphaSha256": "05872a44e62c2f579c7f302aa4d6db21a337055a38a6e75f9c2ad2f6e2d3b782",
+    "projectExport": "public/images/banners/category-vpp.webp",
+    "dimensions": {
+      "w": 1074,
+      "h": 540
+    },
+    "nontransparent": {
+      "x": 576,
+      "y": 39,
+      "w": 486,
+      "h": 318
+    },
+    "frames": [
+      {
+        "width": 390,
+        "frame": "390:40703",
+        "hero": "390:40715",
+        "layer": "390:40716",
+        "frameHero": {
+          "x": 16,
+          "y": 184,
+          "w": 358,
+          "h": 180
+        },
+        "frameLayer": {
+          "x": 16,
+          "y": 184,
+          "w": 358,
+          "h": 180
+        },
+        "scaleMode": "FILL",
+        "imageTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 1440,
+        "frame": "390:44699",
+        "hero": "390:44782",
+        "layer": "390:44784",
+        "frameHero": {
+          "x": 378,
+          "y": 141,
+          "w": 1038,
+          "h": 183
+        },
+        "frameLayer": {
+          "x": 869,
+          "y": 141,
+          "w": 507,
+          "h": 255
+        },
+        "scaleMode": "FILL",
+        "imageTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "views": [
+    {
+      "width": 390,
+      "frame": "390:40703",
+      "file": "figma/390-40703-category-illustration.webp",
+      "expected": {
+        "x": 208,
+        "y": 197,
+        "w": 162,
+        "h": 106
+      },
+      "actual": {
+        "x": 210.84375,
+        "y": 196.7250349162011,
+        "w": 159.1875,
+        "h": 104.04993016759776
+      },
+      "deltaOnPage": {
+        "x": 2.84,
+        "y": -0.27,
+        "w": -2.81,
+        "h": -1.95
+      },
+      "designInBanner": {
+        "x": 192,
+        "y": 13,
+        "w": 162,
+        "h": 106
+      },
+      "buildInBanner": {
+        "x": 194.859375,
+        "y": 13.03753491620111,
+        "w": 159.1875,
+        "h": 104.04993016759776
+      },
+      "deltaInBanner": {
+        "x": 2.86,
+        "y": 0.04,
+        "w": -2.81,
+        "h": -1.95
+      },
+      "asset": {
+        "image": {
+          "w": 179,
+          "h": 117
+        },
+        "opaque": {
+          "x": 0,
+          "y": 0,
+          "w": 179,
+          "h": 117
+        },
+        "layer": {
+          "x": 210.84375,
+          "y": 196.671875,
+          "w": 159.1875,
+          "h": 104.15625
+        },
+        "hero": {
+          "x": 15.984375,
+          "y": 183.6875,
+          "w": 358.03125,
+          "h": 179.984375
+        },
+        "fit": "contain",
+        "objectPosition": "50% 50%",
+        "bitmap": "/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Fcategory-vpp.webp&w=384&q=75"
+      }
+    },
+    {
+      "width": 1440,
+      "frame": "390:44699",
+      "file": "figma/390-44699-category-illustration.webp",
+      "expected": {
+        "x": 1140.9166666666667,
+        "y": 159.41666666666666,
+        "w": 229.5,
+        "h": 150.16666666666666
+      },
+      "actual": {
+        "x": 1141.1640946502057,
+        "y": 159.35095164609052,
+        "w": 228.74993569958846,
+        "h": 149.21154835390945
+      },
+      "deltaOnPage": {
+        "x": 0.25,
+        "y": -0.07,
+        "w": -0.75,
+        "h": -0.96
+      },
+      "designInBanner": {
+        "x": 762.9166666666667,
+        "y": 18.416666666666657,
+        "w": 229.5,
+        "h": 150.16666666666666
+      },
+      "buildInBanner": {
+        "x": 763.1953446502057,
+        "y": 18.60095164609052,
+        "w": 228.74993569958846,
+        "h": 149.21154835390945
+      },
+      "deltaInBanner": {
+        "x": 0.28,
+        "y": 0.18,
+        "w": -0.75,
+        "h": -0.96
+      },
+      "asset": {
+        "image": {
+          "w": 371,
+          "h": 243
+        },
+        "opaque": {
+          "x": 0,
+          "y": 1,
+          "w": 371,
+          "h": 242
+        },
+        "layer": {
+          "x": 1141.046875,
+          "y": 158.734375,
+          "w": 228.984375,
+          "h": 149.828125
+        },
+        "hero": {
+          "x": 377.96875,
+          "y": 140.75,
+          "w": 1038.046875,
+          "h": 182.984375
+        },
+        "fit": "contain",
+        "objectPosition": "50% 50%",
+        "bitmap": "/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Fcategory-vpp.webp&w=640&q=75"
+      }
+    }
+  ]
+}

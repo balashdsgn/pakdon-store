@@ -1,5 +1,6 @@
+import { bindShortWords } from "@/lib/format/typography";
 import { RouteTransition } from "@/components/layout/RouteTransition";
-import { Fragment } from "react";
+import { Children, Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +19,11 @@ interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
+function bindParagraph(children: ReactNode) {
+  return Children.map(children, (child) =>
+    typeof child === "string" ? bindShortWords(child) : child,
+  );
+}
 export async function generateStaticParams() {
   return (await content.getArticles()).map(({ slug }) => ({ slug }));
 }
@@ -128,20 +134,28 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               preload
               sizes="(max-width:1199px) 94vw, 46vw"
             />
-            <h1>{article.title}</h1>
+            <h1>{bindShortWords(article.title)}</h1>
           </header>
           <ArticleToc items={items} minutes={article.readingTime} />
           <div className="ed-story-content">
             {article.sections.map((section, index) => (
               <Fragment key={section.id}>
                 <section className="ed-prose" id={section.id}>
-                  <h2>{section.title}</h2>
+                  <h2>{bindShortWords(section.title)}</h2>
                   {section.format === "local-mdx" ? (
-                    <MDXRemote source={section.source} />
+                    <MDXRemote
+                      source={section.source}
+                      components={{
+                        p: ({ children }) => <p>{bindParagraph(children)}</p>,
+                        li: ({ children }) => (
+                          <li>{bindParagraph(children)}</li>
+                        ),
+                      }}
+                    />
                   ) : (
                     section.source
                       .split(/\n\s*\n/)
-                      .map((part, i) => <p key={i}>{part}</p>)
+                      .map((part, i) => <p key={i}>{bindShortWords(part)}</p>)
                   )}
                 </section>
                 {index === 1 && (

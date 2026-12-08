@@ -257,13 +257,13 @@
 }
 .segments .segment[aria-pressed="true"] {
   color: var(--color-on-primary);
-  background: var(--color-primary);
+  background: var(--color-action);
 }
 .segments .segment:disabled {
   opacity: 0.55;
 }
 .detail-specs {
-  gap: 1rem;
+  gap: 0.8rem;
 }
 .detail-specs h2 {
   font-size: var(--text-h2);
@@ -416,6 +416,7 @@
   }
   .thumbs {
     flex-direction: row;
+    width: 100%;
     max-width: 100%;
     max-height: none;
   }
@@ -527,7 +528,7 @@
   }
   .certificate-track {
     display: flex;
-    padding-inline: var(--gutter);
+    padding-inline: 0;
     width: max-content;
   }
   .certificates {
@@ -541,7 +542,7 @@
   .product-page .product-bottom {
     display: block;
     padding: 0 0 env(safe-area-inset-bottom);
-    background: var(--color-primary);
+    background: var(--color-action);
     border-radius: var(--radius-l) var(--radius-l) 0 0;
     color: var(--color-on-primary);
   }
@@ -753,5 +754,18 @@
   .product-buy-bar .bar-add,
   .product-buy-bar .bar-count {
     transition: none;
+  }
+}
+
+.product-gallery-slide {
+  position: relative;
+}
+.photo-open {
+  position: absolute;
+  inset: 0;
+}
+@media (width >= 48em) {
+  .certificates button {
+    min-height: 6.1875rem;
   }
 }

@@ -31,7 +31,7 @@ export function PromoBanner({
         preload={priority}
       />
       <div className="promo-copy">
-        <h2>{banner.title}</h2>
+        <h2>{bindShortWords(banner.title)}</h2>
         <p>{bindShortWords(banner.description)}</p>
       </div>
       <Button

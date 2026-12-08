@@ -45,7 +45,7 @@ export function SelectField({
     id,
     disabled,
     ref: trigger,
-    "aria-labelledby": labelId + " " + valueId,
+    "aria-label": [label, selected?.label].filter(Boolean).join(" "),
     "aria-invalid": !!error,
     "aria-describedby": error ? labelId + "-error" : undefined,
     className: "form-select",

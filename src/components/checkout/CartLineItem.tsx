@@ -224,6 +224,7 @@ export default function CartLineItem({
                   step={step}
                   label={line.custom ? "шт." : line.packUnitLabel || "уп."}
                   max={line.custom ? 9_999_900 : 9_999_999}
+                  light
                   variant="line"
                   onChange={(quantity) => {
                     if (!present || removing.current) return;

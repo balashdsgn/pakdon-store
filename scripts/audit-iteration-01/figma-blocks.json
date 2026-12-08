@@ -1,0 +1,1250 @@
+[
+  {
+    "frame": "390:39621",
+    "node": "390:39937",
+    "block": "Лента товаров со скидкой",
+    "selector": ".product-rail:has(h2:text-is(\"Скидки до 20%\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1079,
+      "w": 358,
+      "h": 371
+    }
+  },
+  {
+    "frame": "390:39621",
+    "node": "390:40081",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:40115",
+    "node": "390:40431",
+    "block": "Лента товаров со скидкой",
+    "selector": ".product-rail:has(h2:text-is(\"Скидки до 20%\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1079,
+      "w": 358,
+      "h": 371
+    }
+  },
+  {
+    "frame": "390:40115",
+    "node": "390:40591",
+    "block": "Поле поиска",
+    "selector": ".menu-dialog .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:40703",
+    "node": "390:41151",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:41185",
+    "node": "390:41252",
+    "block": "Параметры варианта",
+    "selector": ".variants",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 570,
+      "w": 358,
+      "h": 249
+    }
+  },
+  {
+    "frame": "390:41185",
+    "node": "390:41286",
+    "block": "Описание и характеристики",
+    "selector": ".detail-specs",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 843,
+      "w": 358,
+      "h": 282
+    }
+  },
+  {
+    "frame": "390:41185",
+    "node": "390:41324",
+    "block": "Сертификаты",
+    "selector": ".certificates",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1149,
+      "w": 358,
+      "h": 81
+    }
+  },
+  {
+    "frame": "390:41358",
+    "node": "390:41366",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:41358",
+    "node": "390:41418",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 801
+    }
+  },
+  {
+    "frame": "390:41358",
+    "node": "390:41489",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1528,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:41358",
+    "node": "390:41529",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1769,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:41358",
+    "node": "390:41535",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:41358",
+    "node": "390:41554",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1810,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:41559",
+    "node": "390:41567",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:41559",
+    "node": "390:41619",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 757
+    }
+  },
+  {
+    "frame": "390:41559",
+    "node": "390:41690",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1484,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:41559",
+    "node": "390:41730",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1725,
+      "w": 358,
+      "h": 187
+    }
+  },
+  {
+    "frame": "390:41559",
+    "node": "390:41742",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:41559",
+    "node": "390:41761",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1936,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:41766",
+    "node": "390:41774",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:41766",
+    "node": "390:41826",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 801
+    }
+  },
+  {
+    "frame": "390:41766",
+    "node": "390:41876",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1528,
+      "w": 358,
+      "h": 255
+    }
+  },
+  {
+    "frame": "390:41766",
+    "node": "390:41920",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1807,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:41766",
+    "node": "390:41926",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:41766",
+    "node": "390:41945",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1848,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:41950",
+    "node": "390:41958",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 471
+    }
+  },
+  {
+    "frame": "390:41950",
+    "node": "390:42009",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 679,
+      "w": 358,
+      "h": 801
+    }
+  },
+  {
+    "frame": "390:41950",
+    "node": "390:42057",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1504,
+      "w": 358,
+      "h": 157
+    }
+  },
+  {
+    "frame": "390:41950",
+    "node": "390:42093",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1685,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:41950",
+    "node": "390:42099",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:41950",
+    "node": "390:42118",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1726,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:42123",
+    "node": "390:42131",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:42123",
+    "node": "390:42183",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 801
+    }
+  },
+  {
+    "frame": "390:42123",
+    "node": "390:42231",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1528,
+      "w": 358,
+      "h": 157
+    }
+  },
+  {
+    "frame": "390:42123",
+    "node": "390:42267",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1709,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:42123",
+    "node": "390:42273",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:42123",
+    "node": "390:42292",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1750,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:42297",
+    "node": "390:42305",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:42297",
+    "node": "390:42364",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 861
+    }
+  },
+  {
+    "frame": "390:42297",
+    "node": "390:42441",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1588,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:42297",
+    "node": "390:42481",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1829,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:42297",
+    "node": "390:42487",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:42297",
+    "node": "390:42506",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1870,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:42511",
+    "node": "390:42519",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:42511",
+    "node": "390:42578",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 861
+    }
+  },
+  {
+    "frame": "390:42511",
+    "node": "390:42655",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1588,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:42511",
+    "node": "390:42695",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1829,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:42511",
+    "node": "390:42701",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:42511",
+    "node": "390:42720",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1870,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:42725",
+    "node": "390:42733",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 147,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:42725",
+    "node": "390:42785",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 666,
+      "w": 358,
+      "h": 861
+    }
+  },
+  {
+    "frame": "390:42725",
+    "node": "390:42862",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1551,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:42725",
+    "node": "390:42902",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1792,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:42725",
+    "node": "390:42908",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 16,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:42725",
+    "node": "390:42927",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1833,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:42932",
+    "node": "390:42940",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:42932",
+    "node": "390:42992",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 757
+    }
+  },
+  {
+    "frame": "390:42932",
+    "node": "390:43042",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1484,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:42932",
+    "node": "390:43082",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1725,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:42932",
+    "node": "390:43088",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:42932",
+    "node": "390:43102",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 740,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:43128",
+    "node": "390:43136",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:43128",
+    "node": "390:43188",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 817
+    }
+  },
+  {
+    "frame": "390:43128",
+    "node": "390:43265",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1544,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:43128",
+    "node": "390:43305",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1785,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:43128",
+    "node": "390:43311",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:43128",
+    "node": "390:43325",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 740,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:43403",
+    "node": "390:43411",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:43403",
+    "node": "390:43463",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 817
+    }
+  },
+  {
+    "frame": "390:43403",
+    "node": "390:43560",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1544,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:43403",
+    "node": "390:43600",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1785,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:43403",
+    "node": "390:43606",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:43403",
+    "node": "390:43620",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 1870,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:43625",
+    "node": "390:43633",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495
+    }
+  },
+  {
+    "frame": "390:43625",
+    "node": "390:43685",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 703,
+      "w": 358,
+      "h": 817
+    }
+  },
+  {
+    "frame": "390:43625",
+    "node": "390:43762",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1544,
+      "w": 358,
+      "h": 217
+    }
+  },
+  {
+    "frame": "390:43625",
+    "node": "390:43802",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1785,
+      "w": 358,
+      "h": 61
+    }
+  },
+  {
+    "frame": "390:43625",
+    "node": "390:43808",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:43625",
+    "node": "390:43822",
+    "block": "Нижняя панель заказа",
+    "selector": ".ck-bottom-bar",
+    "axes": "xwh",
+    "expected": {
+      "x": 0,
+      "y": 740,
+      "w": 390,
+      "h": 80
+    }
+  },
+  {
+    "frame": "390:45381",
+    "node": "390:45450",
+    "block": "Параметры варианта",
+    "selector": ".variants",
+    "axes": "xywh",
+    "expected": {
+      "x": 925,
+      "y": 605,
+      "w": 475,
+      "h": 285
+    }
+  },
+  {
+    "frame": "390:45381",
+    "node": "390:45484",
+    "block": "Описание и характеристики",
+    "selector": ".detail-specs",
+    "axes": "xywh",
+    "expected": {
+      "x": 925,
+      "y": 914,
+      "w": 475,
+      "h": 278
+    }
+  },
+  {
+    "frame": "390:45381",
+    "node": "390:45522",
+    "block": "Сертификаты",
+    "selector": ".certificates",
+    "axes": "xywh",
+    "expected": {
+      "x": 925,
+      "y": 1216,
+      "w": 475,
+      "h": 99
+    }
+  },
+  {
+    "frame": "390:45763",
+    "node": "390:45772",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 378,
+      "y": 141,
+      "w": 566,
+      "h": 881
+    }
+  },
+  {
+    "frame": "390:45763",
+    "node": "390:45828",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 378,
+      "y": 1046,
+      "w": 566,
+      "h": 313
+    }
+  },
+  {
+    "frame": "390:45763",
+    "node": "390:45872",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 378,
+      "y": 1383,
+      "w": 566,
+      "h": 77
+    }
+  },
+  {
+    "frame": "390:45763",
+    "node": "390:45877",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 968,
+      "y": 141,
+      "w": 448,
+      "h": 643
+    }
+  },
+  {
+    "frame": "390:46137",
+    "node": "390:46367",
+    "block": "Содержание",
+    "selector": ".ed-toc-desktop",
+    "axes": "xywh",
+    "expected": {
+      "x": 1052,
+      "y": 141,
+      "w": 364,
+      "h": 201
+    }
+  },
+  {
+    "frame": "390:46876",
+    "node": "390:46885",
+    "block": "Способ получения",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способ получения\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 378,
+      "y": 141,
+      "w": 566,
+      "h": 881
+    }
+  },
+  {
+    "frame": "390:46876",
+    "node": "390:46941",
+    "block": "Способы оплаты",
+    "selector": ".ck-panel:has(>h2:text-is(\"Способы оплаты\"))",
+    "axes": "xywh",
+    "expected": {
+      "x": 378,
+      "y": 1046,
+      "w": 566,
+      "h": 313
+    }
+  },
+  {
+    "frame": "390:46876",
+    "node": "390:46985",
+    "block": "Промокод",
+    "selector": ".ck-promo",
+    "axes": "xywh",
+    "expected": {
+      "x": 378,
+      "y": 1383,
+      "w": 566,
+      "h": 77
+    }
+  },
+  {
+    "frame": "390:46876",
+    "node": "390:46990",
+    "block": "Состав заказа целиком",
+    "selector": ".ck-summary",
+    "axes": "xywh",
+    "expected": {
+      "x": 968,
+      "y": 141,
+      "w": 448,
+      "h": 643
+    }
+  },
+  {
+    "frame": "390:47271",
+    "node": "390:47425",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  },
+  {
+    "frame": "390:47444",
+    "node": "390:47526",
+    "block": "Текст статьи",
+    "selector": ".ed-story-content",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 409,
+      "w": 358,
+      "h": 1365
+    }
+  },
+  {
+    "frame": "390:47444",
+    "node": "390:47667",
+    "block": "Связанные статьи",
+    "selector": ".ed-related",
+    "axes": "xywh",
+    "expected": {
+      "x": 16,
+      "y": 1798,
+      "w": 358,
+      "h": 1247
+    }
+  },
+  {
+    "frame": "390:47444",
+    "node": "390:47713",
+    "block": "Поле поиска",
+    "selector": ".site-head .searchbox",
+    "axes": "xwh",
+    "expected": {
+      "x": 16,
+      "y": 53,
+      "w": 358,
+      "h": 50
+    }
+  }
+]

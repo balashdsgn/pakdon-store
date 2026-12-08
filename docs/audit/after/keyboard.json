@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "404",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "404",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 8,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 21,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 60,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 59,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kraft-lavsan-ili-prozrachnyy",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kraft-lavsan-ili-prozrachnyy",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 59,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 60,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 60,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 37,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "calculator",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "calculator",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 19,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 74,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-kurerskie-pakety",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-kurerskie-pakety",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 139,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 251,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-pakety-pvd",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-pakety-pvd",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-pvd-plenka",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-pvd-plenka",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-samokleyashchiesya-karmany",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-samokleyashchiesya-karmany",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-skotch",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-skotch",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 85,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-stretch",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-stretch",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 32,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-teplichnaya-plenka",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-teplichnaya-plenka",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-teploizolyaciya",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-teploizolyaciya",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 44,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-vpp-plenka",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-vpp-plenka",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 133,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-vspenennyj-polietilen",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-vspenennyj-polietilen",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-zip-pakety",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-zip-pakety",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "checkout",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "checkout",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 33,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "empty-cart",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "empty-cart",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 64,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "empty-search",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "empty-search",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 9,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "home",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "home",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 121,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "offer",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "offer",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 18,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "order-success",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "order-success",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 14,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "personal-data",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "personal-data",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 17,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "privacy",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "privacy",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 18,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-kleykaya-lenta",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-kleykaya-lenta",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 79,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-kurerskiy-paket",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-kurerskiy-paket",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 83,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-list-vpp",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-list-vpp",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 62,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-mini-rulon",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-mini-rulon",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 62,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 70,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp-kraft",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp-kraft",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 70,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp-lavsan",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp-lavsan",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 70,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-stretch-plenka",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-stretch-plenka",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 42,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-teploizolyaciya",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-teploizolyaciya",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 51,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-vpp-v-rulonah",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-vpp-v-rulonah",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 73,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "search",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "search",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 80,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "ui",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "ui",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 55,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "wholesale",
+    "width": 390,
+    "part": "Шапка и поиск",
+    "visited": 12,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "wholesale",
+    "width": 390,
+    "part": "Основное содержимое",
+    "visited": 26,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "404",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 43,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 39,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 79,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 78,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kraft-lavsan-ili-prozrachnyy",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 78,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 79,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 79,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 56,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "calculator",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 37,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 62,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-kurerskie-pakety",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 157,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 269,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-pakety-pvd",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 30,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-pvd-plenka",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 30,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-samokleyashchiesya-karmany",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 30,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-skotch",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 103,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-stretch",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 50,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-teplichnaya-plenka",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 30,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-teploizolyaciya",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 62,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-vpp-plenka",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 151,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-vspenennyj-polietilen",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 30,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "catalog-zip-pakety",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 30,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "checkout",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 54,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "empty-cart",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 52,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "empty-search",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 56,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "home",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 91,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "offer",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 36,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "order-success",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 32,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "personal-data",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 35,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "privacy",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 36,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-kleykaya-lenta",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 72,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-kurerskiy-paket",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 81,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-list-vpp",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 61,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-mini-rulon",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 59,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 69,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp-kraft",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 69,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-paket-vpp-lavsan",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 70,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-stretch-plenka",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 58,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-teploizolyaciya",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 62,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "product-vpp-v-rulonah",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 70,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "search",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 98,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "ui",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 73,
+    "cycled": true,
+    "findings": []
+  },
+  {
+    "id": "wholesale",
+    "width": 1440,
+    "part": "Страница",
+    "visited": 44,
+    "cycled": true,
+    "findings": []
+  }
+]

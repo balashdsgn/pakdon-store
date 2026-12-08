@@ -13,6 +13,7 @@
     "lint": "eslint src scripts tests --no-warn-ignored && node scripts/quality.mjs css",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "playwright test",
     "test:e2e": "playwright test",
     "test:visual": "node scripts/screenshots.mjs",
     "spellcheck": "node scripts/spellcheck.mjs",

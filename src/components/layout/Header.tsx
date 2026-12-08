@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { Dialog } from "radix-ui";
 import { useRef, useState, type CSSProperties } from "react";
@@ -31,7 +32,8 @@ export function Header({
     [anchor, setAnchor] = useState<CSSProperties>({});
   const head = useRef<HTMLElement>(null),
     burger = useRef<HTMLButtonElement>(null),
-    phoneSource = useRef<HTMLElement | null>(null);
+    phoneSource = useRef<HTMLElement | null>(null),
+    redirectingFocus = useRef(false);
   const { open, active, toast } = useDialog(),
     total = cartTotal(useCart((s) => s.lines));
   useScrollDirection(head, menu || phones || !!active);
@@ -41,7 +43,9 @@ export function Header({
       type="button"
       aria-expanded={phones}
       onClick={(e) => {
-        phoneSource.current = e.currentTarget;
+        phoneSource.current = menu ? burger.current : e.currentTarget;
+        redirectingFocus.current = menu;
+        if (menu) setMenu(false);
         setPhones(true);
       }}
     >
@@ -55,7 +59,10 @@ export function Header({
       className="mobile-icon account"
       aria-label="Личный кабинет"
       onClick={() => {
-        if (close) setMenu(false);
+        if (close) {
+          redirectingFocus.current = true;
+          setMenu(false);
+        }
         open("account");
       }}
     >
@@ -134,7 +141,9 @@ export function Header({
             aria-describedby={undefined}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
-              burger.current?.focus({ preventScroll: true });
+              if (!redirectingFocus.current)
+                burger.current?.focus({ preventScroll: true });
+              redirectingFocus.current = false;
             }}
           >
             <Dialog.Title className="sr-only">Меню</Dialog.Title>
@@ -151,7 +160,21 @@ export function Header({
               <Bars open={menu} />
             </button>
             <div className="menu-body">
-              <SearchBox onNavigate={() => setMenu(false)} />
+              <button
+                type="button"
+                className="searchbox menu-search-open"
+                aria-label="Поиск по магазину"
+                onClick={() => {
+                  redirectingFocus.current = true;
+                  flushSync(() => setMenu(false));
+                  head.current
+                    ?.querySelector<HTMLInputElement>("input")
+                    ?.focus({ preventScroll: true });
+                }}
+              >
+                <Icon name="search" size={20} />
+                <span>Поиск по магазину</span>
+              </button>
               <Navigation
                 contacts={contacts}
                 categories={categories}

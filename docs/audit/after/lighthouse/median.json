@@ -1,0 +1,58 @@
+[
+  {
+    "id": "home",
+    "path": "/",
+    "validRuns": 3,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1277.7403749999999,
+    "cls": 0,
+    "tbt": 20.5
+  },
+  {
+    "id": "category",
+    "path": "/catalog/paket-vpp",
+    "validRuns": 3,
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 1278.8877,
+    "cls": 0,
+    "tbt": 58.50000000000091
+  },
+  {
+    "id": "product",
+    "path": "/product/paket-vpp",
+    "validRuns": 3,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1428.654,
+    "cls": 0.003772343420126671,
+    "tbt": 14
+  },
+  {
+    "id": "cart",
+    "path": "/cart",
+    "validRuns": 3,
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 3184.1894,
+    "cls": 0.004253694581280788,
+    "tbt": 0
+  }
+]

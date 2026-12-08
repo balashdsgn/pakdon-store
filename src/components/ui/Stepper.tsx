@@ -58,6 +58,18 @@ export function Stepper({
         held ? step : 0,
         Math.min(max, number.current + dir * step),
       );
+      if (dir > 0 && next === max && number.current !== max) {
+        navigator.vibrate?.(10);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+          field.current?.parentElement?.animate(
+            [
+              { transform: "scale(1)" },
+              { transform: "scale(1.05)" },
+              { transform: "scale(1)" },
+            ],
+            { duration: 160 },
+          );
+      }
       if (next === number.current) return false;
       number.current = next;
       setShown(next);

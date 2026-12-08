@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 320,
+    "h": 740,
+    "file": "320/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        320,
+        740
+      ],
+      "document": [
+        320,
+        1290
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 13.1282,
+      "gridWidth": 320
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 375,
+    "h": 812,
+    "file": "375/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        375,
+        812
+      ],
+      "document": [
+        375,
+        1511
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.3846,
+      "gridWidth": 375
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 390,
+    "h": 844,
+    "file": "390/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        1571
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 390
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 430,
+    "h": 932,
+    "file": "430/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        430,
+        932
+      ],
+      "document": [
+        430,
+        1732
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17.641,
+      "gridWidth": 430
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 768,
+    "h": 1024,
+    "file": "768/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "document": [
+        768,
+        1335
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17,
+      "gridWidth": 768
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 1024,
+    "h": 768,
+    "file": "1024/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "document": [
+        1024,
+        1245
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.8613,
+      "gridWidth": 1024
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 1200,
+    "h": 900,
+    "file": "1200/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        1200,
+        900
+      ],
+      "document": [
+        1200,
+        976
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14,
+      "gridWidth": 1200
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 1280,
+    "h": 800,
+    "file": "1280/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "document": [
+        1280,
+        990
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14.2222,
+      "gridWidth": 1280
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 1366,
+    "h": 768,
+    "file": "1366/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        1057
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.1778,
+      "gridWidth": 1366
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        1114
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 1440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 1920,
+    "h": 1080,
+    "file": "1920/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1485
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 21.3333,
+      "gridWidth": 1920
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 2560,
+    "h": 1440,
+    "file": "2560/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "document": [
+        2560,
+        1980
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 28.4444,
+      "gridWidth": 2560
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 3440,
+    "h": 1440,
+    "file": "3440/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        3440,
+        1440
+      ],
+      "document": [
+        3440,
+        2424
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 38.2222,
+      "gridWidth": 3440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-article",
+    "path": "/dev/ui/states?kind=article",
+    "w": 3840,
+    "h": 2160,
+    "file": "3840/state-article.webp",
+    "diagnostics": {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "document": [
+        3840,
+        2970
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 42.6666,
+      "gridWidth": 3840
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 320,
+    "h": 740,
+    "file": "320/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        320,
+        740
+      ],
+      "document": [
+        320,
+        1140
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 13.1282,
+      "gridWidth": 320
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 375,
+    "h": 812,
+    "file": "375/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        375,
+        812
+      ],
+      "document": [
+        375,
+        1335
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.3846,
+      "gridWidth": 375
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 390,
+    "h": 844,
+    "file": "390/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        1388
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 390
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 430,
+    "h": 932,
+    "file": "430/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        430,
+        932
+      ],
+      "document": [
+        430,
+        1530
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17.641,
+      "gridWidth": 430
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 768,
+    "h": 1024,
+    "file": "768/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "document": [
+        768,
+        1293
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17,
+      "gridWidth": 768
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 1024,
+    "h": 768,
+    "file": "1024/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "document": [
+        1024,
+        1206
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.8613,
+      "gridWidth": 1024
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 1200,
+    "h": 900,
+    "file": "1200/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        1200,
+        900
+      ],
+      "document": [
+        1200,
+        976
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14,
+      "gridWidth": 1200
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 1280,
+    "h": 800,
+    "file": "1280/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "document": [
+        1280,
+        990
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14.2222,
+      "gridWidth": 1280
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 1366,
+    "h": 768,
+    "file": "1366/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        1057
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.1778,
+      "gridWidth": 1366
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        1114
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 1440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 1920,
+    "h": 1080,
+    "file": "1920/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1485
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 21.3333,
+      "gridWidth": 1920
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 2560,
+    "h": 1440,
+    "file": "2560/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "document": [
+        2560,
+        1980
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 28.4444,
+      "gridWidth": 2560
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 3440,
+    "h": 1440,
+    "file": "3440/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        3440,
+        1440
+      ],
+      "document": [
+        3440,
+        2331
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 38.2222,
+      "gridWidth": 3440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-cart",
+    "path": "/dev/ui/states?kind=cart",
+    "w": 3840,
+    "h": 2160,
+    "file": "3840/state-cart.webp",
+    "diagnostics": {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "document": [
+        3840,
+        2970
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 42.6666,
+      "gridWidth": 3840
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 320,
+    "h": 740,
+    "file": "320/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        320,
+        740
+      ],
+      "document": [
+        320,
+        2024
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 13.1282,
+      "gridWidth": 320
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 375,
+    "h": 812,
+    "file": "375/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        375,
+        812
+      ],
+      "document": [
+        375,
+        2372
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.3846,
+      "gridWidth": 375
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 390,
+    "h": 844,
+    "file": "390/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        2466
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 390
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 430,
+    "h": 932,
+    "file": "430/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        430,
+        932
+      ],
+      "document": [
+        430,
+        2719
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17.641,
+      "gridWidth": 430
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 768,
+    "h": 1024,
+    "file": "768/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "document": [
+        768,
+        2211
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17,
+      "gridWidth": 768
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 1024,
+    "h": 768,
+    "file": "1024/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "document": [
+        1024,
+        2578
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.8613,
+      "gridWidth": 1024
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 1200,
+    "h": 900,
+    "file": "1200/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        1200,
+        900
+      ],
+      "document": [
+        1200,
+        1305
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14,
+      "gridWidth": 1200
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 1280,
+    "h": 800,
+    "file": "1280/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "document": [
+        1280,
+        1376
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14.2222,
+      "gridWidth": 1280
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 1366,
+    "h": 768,
+    "file": "1366/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        1469
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.1778,
+      "gridWidth": 1366
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        1548
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 1440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 1920,
+    "h": 1080,
+    "file": "1920/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        2065
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 21.3333,
+      "gridWidth": 1920
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 2560,
+    "h": 1440,
+    "file": "2560/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "document": [
+        2560,
+        2753
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 28.4444,
+      "gridWidth": 2560
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 3440,
+    "h": 1440,
+    "file": "3440/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        3440,
+        1440
+      ],
+      "document": [
+        3440,
+        3699
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 38.2222,
+      "gridWidth": 3440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-catalog",
+    "path": "/dev/ui/states?kind=catalog",
+    "w": 3840,
+    "h": 2160,
+    "file": "3840/state-catalog.webp",
+    "diagnostics": {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "document": [
+        3840,
+        4129
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 42.6666,
+      "gridWidth": 3840
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 320,
+    "h": 740,
+    "file": "320/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        320,
+        740
+      ],
+      "document": [
+        320,
+        1140
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 13.1282,
+      "gridWidth": 320
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 375,
+    "h": 812,
+    "file": "375/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        375,
+        812
+      ],
+      "document": [
+        375,
+        1335
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.3846,
+      "gridWidth": 375
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 390,
+    "h": 844,
+    "file": "390/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        1388
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 390
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 430,
+    "h": 932,
+    "file": "430/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        430,
+        932
+      ],
+      "document": [
+        430,
+        1530
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17.641,
+      "gridWidth": 430
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 768,
+    "h": 1024,
+    "file": "768/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "document": [
+        768,
+        1293
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17,
+      "gridWidth": 768
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 1024,
+    "h": 768,
+    "file": "1024/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "document": [
+        1024,
+        1206
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.8613,
+      "gridWidth": 1024
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 1200,
+    "h": 900,
+    "file": "1200/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        1200,
+        900
+      ],
+      "document": [
+        1200,
+        976
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14,
+      "gridWidth": 1200
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 1280,
+    "h": 800,
+    "file": "1280/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "document": [
+        1280,
+        990
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14.2222,
+      "gridWidth": 1280
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 1366,
+    "h": 768,
+    "file": "1366/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        1057
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.1778,
+      "gridWidth": 1366
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        1114
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 1440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 1920,
+    "h": 1080,
+    "file": "1920/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1485
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 21.3333,
+      "gridWidth": 1920
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 2560,
+    "h": 1440,
+    "file": "2560/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "document": [
+        2560,
+        1980
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 28.4444,
+      "gridWidth": 2560
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 3440,
+    "h": 1440,
+    "file": "3440/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        3440,
+        1440
+      ],
+      "document": [
+        3440,
+        2331
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 38.2222,
+      "gridWidth": 3440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-error",
+    "path": "/dev/ui/states?kind=error",
+    "w": 3840,
+    "h": 2160,
+    "file": "3840/state-error.webp",
+    "diagnostics": {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "document": [
+        3840,
+        2970
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 42.6666,
+      "gridWidth": 3840
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 320,
+    "h": 740,
+    "file": "320/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        320,
+        740
+      ],
+      "document": [
+        320,
+        1473
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 13.1282,
+      "gridWidth": 320
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 375,
+    "h": 812,
+    "file": "375/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        375,
+        812
+      ],
+      "document": [
+        375,
+        1725
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.3846,
+      "gridWidth": 375
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 390,
+    "h": 844,
+    "file": "390/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        1794
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 390
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 430,
+    "h": 932,
+    "file": "430/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        430,
+        932
+      ],
+      "document": [
+        430,
+        1978
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17.641,
+      "gridWidth": 430
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 768,
+    "h": 1024,
+    "file": "768/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "document": [
+        768,
+        1908
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 17,
+      "gridWidth": 768
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 1024,
+    "h": 768,
+    "file": "1024/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "document": [
+        1024,
+        2087
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.8613,
+      "gridWidth": 1024
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 1200,
+    "h": 900,
+    "file": "1200/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        1200,
+        900
+      ],
+      "document": [
+        1200,
+        1605
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14,
+      "gridWidth": 1200
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 1280,
+    "h": 800,
+    "file": "1280/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "document": [
+        1280,
+        1690
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 14.2222,
+      "gridWidth": 1280
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 1366,
+    "h": 768,
+    "file": "1366/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        1804
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 15.1778,
+      "gridWidth": 1366
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        1902
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 16,
+      "gridWidth": 1440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 1920,
+    "h": 1080,
+    "file": "1920/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        2536
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 21.3333,
+      "gridWidth": 1920
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 2560,
+    "h": 1440,
+    "file": "2560/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "document": [
+        2560,
+        3381
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 28.4444,
+      "gridWidth": 2560
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 3440,
+    "h": 1440,
+    "file": "3440/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        3440,
+        1440
+      ],
+      "document": [
+        3440,
+        4543
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 38.2222,
+      "gridWidth": 3440
+    },
+    "errors": []
+  },
+  {
+    "id": "state-product",
+    "path": "/dev/ui/states?kind=product",
+    "w": 3840,
+    "h": 2160,
+    "file": "3840/state-product.webp",
+    "diagnostics": {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "document": [
+        3840,
+        5071
+      ],
+      "overflow": false,
+      "h1": 1,
+      "cartRows": 0,
+      "title": "ПолиАэрПак-Дон — упаковка от завода",
+      "missing": [],
+      "clippedTitles": [],
+      "bannerOverlap": [],
+      "rootFont": 42.6666,
+      "gridWidth": 3840
+    },
+    "errors": []
+  }
+]

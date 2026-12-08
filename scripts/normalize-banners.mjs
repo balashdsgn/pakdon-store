@@ -26,3 +26,10 @@ for (const id of ["finance", "discount", "delivery"]) {
     .webp({ quality: 90 })
     .toFile(path.join(directory, "normalized", id + ".webp"));
 }
+
+// The category export includes the whole 358 × 180 Figma banner at 3×.
+// Only its nontransparent illustration belongs in the responsive image column.
+await sharp(path.join(directory, "category-vpp.webp"))
+  .extract({ left: 576, top: 39, width: 486, height: 318 })
+  .webp({ lossless: true })
+  .toFile(path.join(directory, "normalized", "category-vpp.webp"));

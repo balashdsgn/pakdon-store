@@ -12,7 +12,7 @@ export default async function NotFound() {
         <p>
           Возможно, её переместили. Попробуйте поиск или вернитесь в каталог.
         </p>
-        <SearchBox />
+        <SearchBox landmark="Поиск со страницы ошибки" />
         <div className="action-group">
           <Link className="btn primary" href="/">
             На главную

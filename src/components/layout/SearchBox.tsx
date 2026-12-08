@@ -21,6 +21,7 @@ export type Suggestion = {
   note?: string;
   pack?: string;
 };
+import hints from "@/data/mock/search-hints.json";
 const examples = [
   "Пакеты ВПП",
   "Стрейч-плёнка",
@@ -51,7 +52,13 @@ function Match({ text, q }: { text: string; q: string }) {
     </>
   );
 }
-export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
+export function SearchBox({
+  onNavigate,
+  landmark = "Поиск в шапке",
+}: {
+  onNavigate?: () => void;
+  landmark?: string;
+}) {
   const [q, setQ] = useState(""),
     [focus, setFocus] = useState(false),
     [full, setFull] = useState(false),
@@ -73,8 +80,8 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
     if (active || q || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     const tick = setInterval(() => {
-      if (!document.hidden) setHint((v) => (v + 1) % examples.length);
-    }, 3200);
+      if (!document.hidden) setHint((v) => (v + 1) % hints.length);
+    }, 3000);
     return () => clearInterval(tick);
   }, [active, q]);
   useEffect(() => {
@@ -142,6 +149,7 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
     if (restore.current) return;
     setFocus(true);
     if (!full && matchMedia("(max-width:767px)").matches) {
+      if (local.current?.value && !q) setQ(local.current.value);
       setRecent(readRecent());
       history.pushState(
         { ...history.state, pakdonSearch: id },
@@ -236,7 +244,7 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
           />
           {!q && !active && (
             <span key={hint} className="search-hint" aria-hidden="true">
-              {examples[hint]}
+              {hints[hint]}
             </span>
           )}
         </span>
@@ -340,6 +348,7 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
       <form
         className="searchbox"
         role="search"
+        aria-label={landmark}
         aria-hidden={full || undefined}
         onSubmit={submit}
         onBlur={(e) => {
@@ -387,7 +396,12 @@ export function SearchBox({ onNavigate }: { onNavigate?: () => void }) {
           >
             <Dialog.Title className="sr-only">Поиск по магазину</Dialog.Title>
             <div className="search-screen-head">
-              <form role="search" className="searchbox" onSubmit={submit}>
+              <form
+                role="search"
+                aria-label="Полноэкранный поиск"
+                className="searchbox"
+                onSubmit={submit}
+              >
                 {field(true)}
               </form>
               <button onClick={close}>Отмена</button>

@@ -9,7 +9,7 @@ export function LoadingView({
       role="status"
       aria-busy="true"
     >
-      <span className="sr-only">Загрузка страницы</span>
+      <h1 className="sr-only">Загрузка страницы</h1>
       {kind === "catalog" ? (
         <>
           <div className="skeleton loading-banner" />

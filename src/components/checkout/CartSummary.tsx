@@ -67,7 +67,11 @@ export default function CartSummary({
     };
   }, []);
   return (
-    <aside className="ck-panel ck-summary" ref={summary}>
+    <aside
+      aria-label="Состав заказа"
+      className="ck-panel ck-summary"
+      ref={summary}
+    >
       <h2>Состав заказа</h2>
       <ul className="ck-lines">
         <AnimatePresence initial={false} onExitComplete={onExitComplete}>

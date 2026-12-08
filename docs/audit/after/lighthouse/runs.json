@@ -1,0 +1,461 @@
+[
+  {
+    "id": "home",
+    "path": "/",
+    "round": 1,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1277.979625,
+    "cls": 0,
+    "tbt": 21.000000000000455,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "category",
+    "path": "/catalog/paket-vpp",
+    "round": 1,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 1429.3069249999999,
+    "cls": 0,
+    "tbt": 58,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "max-potential-fid",
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "product",
+    "path": "/product/paket-vpp",
+    "round": 1,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1428.9705,
+    "cls": 0.003772343420126671,
+    "tbt": 15,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "cart",
+    "path": "/cart",
+    "round": 1,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": 3,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 3182.5967999999993,
+    "cls": 0.004253694581280788,
+    "tbt": 0,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "largest-contentful-paint",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "home",
+    "path": "/",
+    "round": 2,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1277.6544999999999,
+    "cls": 0,
+    "tbt": 20.5,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "category",
+    "path": "/catalog/paket-vpp",
+    "round": 2,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 1278.8784,
+    "cls": 0,
+    "tbt": 59.99999999999909,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "max-potential-fid",
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "product",
+    "path": "/product/paket-vpp",
+    "round": 2,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1427.6145,
+    "cls": 0.003772343420126671,
+    "tbt": 14,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "cart",
+    "path": "/cart",
+    "round": 2,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": 3,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 3184.9746000000005,
+    "cls": 0.004253694581280788,
+    "tbt": 0,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "largest-contentful-paint",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "home",
+    "path": "/",
+    "round": 3,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1277.7403749999999,
+    "cls": 0,
+    "tbt": 19.5,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "category",
+    "path": "/catalog/paket-vpp",
+    "round": 3,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 1278.8877,
+    "cls": 0,
+    "tbt": 58.50000000000091,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "max-potential-fid",
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "product",
+    "path": "/product/paket-vpp",
+    "round": 3,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": null,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1428.654,
+    "cls": 0.003772343420126671,
+    "tbt": 14,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "interactive",
+      "target-size",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "cart",
+    "path": "/cart",
+    "round": 3,
+    "formFactor": "mobile",
+    "width": 375,
+    "rows": 3,
+    "version": "13.7.0",
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 3184.1894,
+    "cls": 0.004253694581280788,
+    "tbt": 0,
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "warnings": [],
+    "findings": [
+      "largest-contentful-paint",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

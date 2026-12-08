@@ -93,7 +93,7 @@ export default async function SearchPage({
                     ? "Проверьте раскладку или попробуйте название материала."
                     : "Введите название, размер или артикул."}
                 </p>
-                <SearchBox />
+                <SearchBox landmark="Поиск в результатах" />
                 <div className="row">
                   {["Пакет ВПП", "Плёнка", "Скотч"].map((v) => (
                     <Link

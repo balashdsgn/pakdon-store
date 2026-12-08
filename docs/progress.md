@@ -40,17 +40,17 @@
 
 Порядок работ задан разделом 14 десктопного ревью. Для каждого отмеченного этапа выполнены lint, typecheck, unit, production build и браузерные тесты.
 
-- [x] 01. Прототип консультанта — [отчёт](assistant-prototype.md), коммит `b895add`.
-- [x] 02. Дизайн-система и базовые компоненты
-- [x] 03. Автоскейл и адаптив
-- [x] 04. Шапка, навигация, док и карусели
-- [x] 05. Товарные карточки, фасовка и фотографии
-- [x] 06. Главная, каталог и фильтры
-- [x] 07. Товар, галерея и количество
-- [x] 08. Корзина и оформление
-- [x] 09. Мобильный поиск
-- [x] 10. Калькулятор, опт, статьи и футер
-- [x] 11. Переходы между страницами
-- [ ] 12. Итоговые проверки и отчёт
+- [x] 01. Прототип консультанта — [отчёт](assistant-prototype.md) · [`b895add`](https://github.com/balashdsgn/pakdon-store/commit/b895add608bb653c3c65e65c5c3a5a48781c87de)
+- [x] 02. Дизайн-система и базовые компоненты · [`f06001a`](https://github.com/balashdsgn/pakdon-store/commit/f06001a798651bece346050d175c4a15a91392e9)
+- [x] 03. Автоскейл и адаптив · [`37b9340`](https://github.com/balashdsgn/pakdon-store/commit/37b9340dc34ef65692cce353b35e904388872b3b)
+- [x] 04. Шапка, навигация, док и карусели · [`f1ef0df`](https://github.com/balashdsgn/pakdon-store/commit/f1ef0df295189bc857f0624fa6bcd69119795383)
+- [x] 05. Товарные карточки, фасовка и фотографии · [`1c12049`](https://github.com/balashdsgn/pakdon-store/commit/1c12049f44cd3a756c501f07a0e1b574a5d3fd44)
+- [x] 06. Главная, каталог и фильтры · [`6bcf296`](https://github.com/balashdsgn/pakdon-store/commit/6bcf29683799cb4cfd88c11d5db726702fbb6fc7)
+- [x] 07. Товар, галерея и количество · [`5233e92`](https://github.com/balashdsgn/pakdon-store/commit/5233e9229e6af700af8dd060b65405ece98ecf57)
+- [x] 08. Корзина и оформление · [`e0b511f`](https://github.com/balashdsgn/pakdon-store/commit/e0b511fc90d262ea8a2422d8dfd3903bcc49b552)
+- [x] 09. Мобильный поиск · [`dc84cfa`](https://github.com/balashdsgn/pakdon-store/commit/dc84cfa8a677e26b24dd55b50d51c83564182c39)
+- [x] 10. Калькулятор, опт, статьи и футер · [`872bc12`](https://github.com/balashdsgn/pakdon-store/commit/872bc1238ce89a122f9755c6eb3bcfadcf522766)
+- [x] 11. Переходы между страницами · [`ceeaf05`](https://github.com/balashdsgn/pakdon-store/commit/ceeaf050b215cb5a6721e3c76e8facec66e13d24)
+- [x] 12. Итоговые проверки и отчёт
 
-[Исходные скриншоты](audit/before/index.html)
+На последнем этапе прошли 36 модульных тестов и 165 браузерных сценариев. В отчёте приведены результаты каждого этапа, 25 сравнений с Figma и ограничения по заводским фотографиям. [Итоговый отчёт](../REVIEW_ITERATION_01.md) · [Проверки по этапам](audit/after/checks.json) · [Исходные скриншоты](audit/before/index.html) · [Снимки после правок](audit/responsive/index.html)

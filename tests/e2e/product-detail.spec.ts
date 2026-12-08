@@ -14,7 +14,7 @@ test("сервер сразу отдаёт выбранный размер бе�
     await page.goto(url);
     await expect(page.locator("h1")).toHaveText(/30×30/);
     await expect(
-      page.locator(".photo-open").first().locator("svg text"),
+      page.locator(".product-photo-surface").first().locator("svg text"),
     ).toHaveText(["30 см", "30 см"]);
   } finally {
     await context.close();
@@ -72,7 +72,9 @@ test("галерея синхронизирует миниатюры, клави
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Фото 2", exact: true }),
+    page
+      .locator(".gallery")
+      .getByRole("button", { name: "Фото 2", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(trigger).toBeFocused();
 });
@@ -81,7 +83,7 @@ test("покупка с клавиатуры на ПК или через ниж�
   page,
 }, info) => {
   await page.goto(url);
-  if (info.project.name === "mobile") {
+  if (info.project.use.isMobile) {
     const bar = page.locator(".product-bottom");
     await bar.getByRole("button", { name: "Добавить в корзину" }).click();
     await expect(bar.locator(".product-buy-bar")).toHaveAttribute(
@@ -123,4 +125,20 @@ test("покупка с клавиатуры на ПК или через ниж�
   await expect(
     page.getByRole("button", { name: "Отменить", exact: true }),
   ).toBeVisible();
+});
+
+test("страница товара сохраняет фотографию, выбранную в карточке", async ({
+  page,
+}) => {
+  await page.goto("/catalog/paket-vpp");
+  const card = page.locator(".product-grid .product-card").first();
+  const second = card.getByRole("button", { name: "Фото 2", exact: true });
+  await second.click();
+  await expect(second).toHaveAttribute("aria-pressed", "true");
+  await card.locator("h3 a").click();
+  await expect(page).toHaveURL(/\/product\//);
+  await expect(page.locator(".gallery .thumbs button").nth(1)).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 });

@@ -1,3 +1,4 @@
+import { bindShortWords } from "@/lib/format/typography";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,10 +64,11 @@ export default async function WholesalePage() {
         <Breadcrumbs items={[{ label: "Оптовый каталог" }]} />
         <header className="ed-wholesale-hero">
           <div>
-            <h1>Оптовые поставки от завода</h1>
+            <h1>{bindShortWords("Оптовые поставки от завода")}</h1>
             <p>
-              Отсрочка 0% до 30 дней для юрлиц. Доставка до 3 дней. Производство
-              по вашим размерам от 5 дней.
+              {bindShortWords(
+                "Отсрочка 0% до 30 дней для юрлиц. Доставка до 3 дней. Производство по вашим размерам от 5 дней.",
+              )}
             </p>
             <a className="ed-primary" href="#catalog-request">
               Скачать каталог
@@ -84,23 +86,23 @@ export default async function WholesalePage() {
         <div className="ed-wholesale-features">
           {features.map((feature) => (
             <section
-              key={feature.title}
+              key={bindShortWords(feature.title)}
               className="ed-wholesale-card ed-feature"
             >
               <span>
                 <Icon name={feature.icon} size={20} />
               </span>
-              <h2>{feature.title}</h2>
-              <p>{feature.text}</p>
+              <h2>{bindShortWords(feature.title)}</h2>
+              <p>{bindShortWords(feature.text)}</p>
             </section>
           ))}
         </div>
         <section className="ed-wholesale-card">
-          <h2>Скидка за объём</h2>
+          <h2>{bindShortWords("Скидка за объём")}</h2>
           <p>
-            Пример расчёта для партии одного варианта. Количество штук в
-            упаковке указано в карточке. Индивидуальные условия согласует
-            менеджер.
+            {bindShortWords(
+              "Пример расчёта для партии одного варианта. Количество штук в упаковке указано в карточке. Индивидуальные условия согласует менеджер.",
+            )}
           </p>
           <div className="wholesale-mobile-prices">
             {rows.map((entry) => (
@@ -149,18 +151,20 @@ export default async function WholesalePage() {
           </div>
         </section>
         <section className="ed-wholesale-card ed-download" id="catalog-request">
-          <h2>Скачать каталог крупного опта</h2>
+          <h2>{bindShortWords("Скачать каталог крупного опта")}</h2>
           <p>
-            Оставьте телефон и выберите, как с вами связаться. После отправки
-            заявки откроется PDF с ассортиментом и условиями поставки.
+            {bindShortWords(
+              "Оставьте телефон и выберите, как с вами связаться. После отправки заявки откроется PDF с ассортиментом и условиями поставки.",
+            )}
           </p>
           <LeadForm title="Скачать каталог крупного опта" kind="wholesale" />
         </section>
         <section className="ed-wholesale-card">
-          <h2>Работаем по 44-ФЗ и 223-ФЗ</h2>
+          <h2>{bindShortWords("Работаем по 44-ФЗ и 223-ФЗ")}</h2>
           <p>
-            Для подбора продукции укажите требования к упаковке, объём партии и
-            город поставки.
+            {bindShortWords(
+              "Для подбора продукции укажите требования к упаковке, объём партии и город поставки.",
+            )}
           </p>
         </section>
       </div>

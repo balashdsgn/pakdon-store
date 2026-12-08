@@ -23,7 +23,7 @@ export async function Shell({ children }: { children: ReactNode }) {
       </a>
       <Header categories={categories} contacts={contacts} />
       <div className="site-grid">
-        <aside className="side">
+        <aside className="side" aria-label="Разделы каталога">
           <Navigation categories={categories} contacts={contacts} />
         </aside>
         <main id="main">

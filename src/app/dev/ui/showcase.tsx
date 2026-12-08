@@ -15,6 +15,15 @@ import { Checkbox } from "@/components/ui/Checkbox";
 import { Radio, RadioGroup } from "@/components/ui/Radio";
 import { Accordion } from "@/components/ui/Accordion";
 export function Showcase() {
+  return (
+    <div className="surface ui-showcase">
+      <h1>Компоненты магазина</h1>
+      <ControlExamples profile="desktop" />
+      <ControlExamples profile="mobile" />
+    </div>
+  );
+}
+function ControlExamples({ profile }: { profile: "desktop" | "mobile" }) {
   const [dialog, setDialog] = useState(false),
     [n, setN] = useState(1),
     [material, setMaterial] = useState("clear"),
@@ -23,10 +32,10 @@ export function Showcase() {
     [phone, setPhone] = useState("");
   const { toast } = useDialog();
   return (
-    <div className="surface ui-showcase">
-      <h1>Компоненты магазина</h1>
+    <div className={"ui-profile ui-profile-" + profile}>
+      <h2>{profile === "desktop" ? "Десктоп" : "Телефон"}</h2>
       <section>
-        <h2>Кнопки</h2>
+        <h3>Кнопки</h3>
         <div className="row">
           {(["primary", "secondary", "ghost"] as const).map((t) => (
             <Button key={t} tone={t} onClick={() => setDialog(true)}>
@@ -46,6 +55,15 @@ export function Showcase() {
           ))}
         </div>
         <div className="row">
+          <Button className="example-hover" onClick={() => setDialog(true)}>
+            Наведение
+          </Button>
+          <Button className="example-pressed" onClick={() => setDialog(true)}>
+            Нажатие
+          </Button>
+          <Button className="example-focused" onClick={() => setDialog(true)}>
+            Фокус
+          </Button>
           <Button loading>Сохранить</Button>
           <Button disabled>Недоступно</Button>
           <IconButton
@@ -56,7 +74,7 @@ export function Showcase() {
         </div>
       </section>
       <section>
-        <h2>Поля</h2>
+        <h3>Поля</h3>
         <Field label="Ширина, см" />
         <Field label="Длина, см" defaultValue="20" />
         <Field label="Ширина клапана" error="Введите число от 1 до 10" />
@@ -64,7 +82,7 @@ export function Showcase() {
         <PhoneField label="Телефон" value={phone} onValueChange={setPhone} />
       </section>
       <section>
-        <h2>Выбор</h2>
+        <h3>Выбор</h3>
         <Checkbox
           label="Только в наличии"
           checked={checked}
@@ -76,9 +94,18 @@ export function Showcase() {
           onCheckedChange={() => {}}
           disabled
         />
+        <Checkbox
+          label="Согласие на обработку данных"
+          checked={false}
+          onCheckedChange={setChecked}
+          error="Подтвердите согласие"
+        />
         <RadioGroup label="Получение" value={radio} onValueChange={setRadio}>
           <Radio value="pickup">Самовывоз</Radio>
           <Radio value="pvz">Пункт выдачи</Radio>
+          <Radio value="delivery" disabled>
+            Доставка заводом
+          </Radio>
         </RadioGroup>
         <SelectField
           label="Материал"
@@ -91,7 +118,7 @@ export function Showcase() {
         />
       </section>
       <section>
-        <h2>Товар и корзина</h2>
+        <h3>Товар и корзина</h3>
         <div className="row">
           <span className="badge">
             <Icon name="fire" size={16} />
@@ -118,23 +145,25 @@ export function Showcase() {
             Открыть окно
           </Button>
         </div>
-        <div className="skeleton" aria-label="Загрузка" />
+        <div className="skeleton" role="status" aria-label="Загрузка" />
       </section>
-      <section className="ui-icons">
-        <h2>Иконки</h2>
-        <ul className="ui-icon-list">
-          {iconNames.map((name) => (
-            <li key={name}>
-              <span className="row">
-                {[16, 20, 24].map((size) => (
-                  <Icon key={size} size={size} name={name} />
-                ))}
-              </span>
-              <small>{name}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {profile === "desktop" && (
+        <section className="ui-icons">
+          <h3>Иконки</h3>
+          <ul className="ui-icon-list">
+            {iconNames.map((name) => (
+              <li key={name}>
+                <span className="row">
+                  {[16, 20, 24].map((size) => (
+                    <Icon key={size} size={size} name={name} />
+                  ))}
+                </span>
+                <small>{name}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <Overlay
         open={dialog}
         onClose={() => setDialog(false)}

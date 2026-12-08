@@ -11,6 +11,7 @@ export function Footer({ contacts }: { contacts: Contacts }) {
           <Image
             unoptimized
             src="/images/brand/footer.svg"
+            loading="eager"
             width={316}
             height={60}
             alt="ПолиАэрПак"

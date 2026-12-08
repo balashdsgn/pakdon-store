@@ -18,7 +18,7 @@ test("каталог, фильтр, вариант, корзина и восст
     .getByRole("button", { pressed: false });
   await sizes.first().click();
   await expect(page).toHaveURL(/[?&]v=/);
-  if (info.project.name === "mobile")
+  if (info.project.use.isMobile)
     await page.locator(".product-bottom button").first().click();
   else
     await page
@@ -43,6 +43,7 @@ test("калькулятор конфигурирует тираж и заказ
 test("поиск с клавиатуры, синонимы и пустая выдача", async ({ page }) => {
   await page.goto("/");
   const input = page.getByRole("combobox", { name: "Поиск по магазину" });
+  await input.click();
   await input.fill("пупырка");
   await expect(page.getByRole("option").first()).toBeVisible();
   await input.press("ArrowDown");

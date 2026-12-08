@@ -6,7 +6,11 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import type { ProductListItem } from "@/lib/api/types";
-import { navigateBackWithMorph } from "@/lib/product-navigation";
+import {
+  navigateBackWithMorph,
+  selectedProductPhoto,
+  clearOpeningPhoto,
+} from "@/lib/product-navigation";
 import { Icon } from "@/components/ui";
 import { badges } from "@/components/catalog/ProductCard";
 import { ProductPhoto } from "./ProductPhoto";
@@ -29,18 +33,31 @@ export function ProductGallery({
   item: ProductListItem;
   share: () => void;
 }) {
+  const [initialPhoto] = useState(() =>
+    selectedProductPhoto(item.variantId, item.images.length),
+  );
   const [viewport, api] = useEmblaCarousel({
     loop: false,
     align: "start",
     duration: 25,
+    startIndex: initialPhoto,
   });
-  const [index, setIndex] = useState(0),
+  const [index, setIndex] = useState(initialPhoto),
     [full, setFull] = useState(false),
     [morph, setMorph] = useState(false);
   const gallery = useRef<HTMLDivElement>(null),
     thumbs = useRef<HTMLDivElement>(null),
     panel = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  useEffect(() => {
+    if (!api) return;
+    const requested = selectedProductPhoto(item.variantId, item.images.length);
+    if (requested > 0) {
+      api.scrollTo(requested, true);
+      setIndex(requested);
+    }
+    clearOpeningPhoto();
+  }, [api, item.variantId, item.images.length]);
   useEffect(() => {
     if (!api) return;
     const sync = () => setIndex(api.selectedScrollSnap());
@@ -164,6 +181,35 @@ export function ProductGallery({
                 key={image.src}
                 aria-hidden={n !== index}
               >
+                <ViewTransition
+                  name={
+                    n === index && !full
+                      ? "product-" + item.variantId
+                      : undefined
+                  }
+                  share="morph"
+                  default="none"
+                >
+                  <span
+                    className="product-photo-surface"
+                    data-product-photo={
+                      n === index && !full ? item.variantId : undefined
+                    }
+                    style={{
+                      viewTransitionName:
+                        n === index && morph && !full
+                          ? "lightbox-photo"
+                          : undefined,
+                    }}
+                  >
+                    <ProductPhoto
+                      item={item}
+                      index={n}
+                      sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
+                      priority={n === 0}
+                    />
+                  </span>
+                </ViewTransition>
                 <button
                   type="button"
                   className="photo-open"
@@ -173,37 +219,7 @@ export function ProductGallery({
                   onClick={(e) => {
                     if (!e.defaultPrevented) open();
                   }}
-                >
-                  <ViewTransition
-                    name={
-                      n === index && !full
-                        ? "product-" + item.variantId
-                        : undefined
-                    }
-                    share="morph"
-                    default="none"
-                  >
-                    <span
-                      className="product-photo-surface"
-                      data-product-photo={
-                        n === index && !full ? item.variantId : undefined
-                      }
-                      style={{
-                        viewTransitionName:
-                          n === index && morph && !full
-                            ? "lightbox-photo"
-                            : undefined,
-                      }}
-                    >
-                      <ProductPhoto
-                        item={item}
-                        index={n}
-                        sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
-                        priority={n === 0}
-                      />
-                    </span>
-                  </ViewTransition>
-                </button>
+                />
               </div>
             ))}
           </div>

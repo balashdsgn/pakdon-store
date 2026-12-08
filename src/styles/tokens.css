@@ -29,6 +29,13 @@
   --color-warning-soft: #fff0c8;
   --color-warning-ink: #654f1c;
   --color-primary-text: #006994;
+  --color-action: var(--color-primary-pressed);
+  --color-action-hover: var(--color-primary-text);
+  --color-action-pressed: color-mix(
+    in srgb,
+    var(--color-ink) 35%,
+    var(--color-primary-text)
+  );
   --color-light: #f6f8fa;
   --color-skeleton: #e1e7eb;
   --color-line-light: #dce4e9;
@@ -37,36 +44,36 @@
   --font-sans: var(--onest), Arial, sans-serif;
   --text-display: 3rem;
   --text-display--line-height: 1.2;
-  --text-display--letter-spacing: -.04em;
+  --text-display--letter-spacing: -0.04em;
   --text-h1: 2.25rem;
   --text-h1--line-height: 1.2;
-  --text-h1--letter-spacing: -.04em;
+  --text-h1--letter-spacing: -0.04em;
   --text-h2: 1.75rem;
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -.04em;
+  --text-h2--letter-spacing: -0.04em;
   --text-h3: 1.5rem;
   --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -.04em;
+  --text-h3--letter-spacing: -0.04em;
   --text-price-l: 1.25rem;
   --text-price-l--line-height: 1.2;
-  --text-price-l--letter-spacing: -.04em;
+  --text-price-l--letter-spacing: -0.04em;
   --text-price-m: 1.125rem;
   --text-price-m--line-height: 1.2;
-  --text-price-m--letter-spacing: -.04em;
+  --text-price-m--letter-spacing: -0.04em;
   --text-body-l: 1rem;
   --text-body-l--line-height: 1.2;
-  --text-body-l--letter-spacing: -.02em;
+  --text-body-l--letter-spacing: -0.02em;
   --text-body: 0.875rem;
   --text-body--line-height: 1.2;
-  --text-body--letter-spacing: -.02em;
+  --text-body--letter-spacing: -0.02em;
   --text-label: 0.75rem;
   --text-label--line-height: 1.2;
-  --text-label--letter-spacing: -.02em;
+  --text-label--letter-spacing: -0.02em;
   --text-caption: 0.6875rem;
   --text-caption--line-height: 1.2;
-  --text-caption--letter-spacing: -.02em;
-  --radius-xs: .25rem;
-  --radius-s: .5rem;
+  --text-caption--letter-spacing: -0.02em;
+  --radius-xs: 0.25rem;
+  --radius-s: 0.5rem;
   --radius-m: 1rem;
   --radius-l: 1rem;
   --breakpoint-md: 48rem;
@@ -86,9 +93,13 @@
   --icon-button: 3rem;
   --gutter: 1.5rem;
   --section: 2.5rem;
-  --shadow-hover: 0 .25rem .875rem color-mix(in srgb,var(--color-ink) 12%,transparent);
-  --shadow-float: 0 .25rem 1rem color-mix(in srgb,var(--color-ink) 10%,transparent),0 .0625rem .1875rem color-mix(in srgb,var(--color-ink) 6%,transparent);
-  --shadow-pop: 0 .5rem 1.5rem color-mix(in srgb,var(--color-ink) 18%,transparent);
+  --shadow-hover: 0 0.25rem 0.875rem
+    color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --shadow-float:
+    0 0.25rem 1rem color-mix(in srgb, var(--color-ink) 10%, transparent),
+    0 0.0625rem 0.1875rem color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --shadow-pop: 0 0.5rem 1.5rem
+    color-mix(in srgb, var(--color-ink) 18%, transparent);
   --z-sticky: 10;
   --z-header: 20;
   --z-floating: 30;
@@ -96,10 +107,10 @@
   --z-overlay: 50;
   --z-modal: 60;
   --z-toast: 70;
-  --ease-out: cubic-bezier(.22,1,.36,1);
-  --ease-spring: cubic-bezier(.34,1.56,.64,1);
-  --ease-in: cubic-bezier(.4,0,1,1);
-  --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-press: 120ms;
   --dur-fast: 160ms;
   --dur-pop: 180ms;
@@ -109,10 +120,10 @@
   --dur-slow: 360ms;
   --dur-spinner: 700ms;
   --dur-shimmer: 1.2s;
-  --dur-reduced: .01ms;
+  --dur-reduced: 0.01ms;
   --root-base: 16px;
-  --root-phone: clamp(13.128px,4.102564vw,20px);
-  --root-tablet: clamp(14.75px, calc(22.333px - .632vw), 17px);
+  --root-phone: clamp(13.128px, 4.102564vw, 20px);
+  --root-tablet: clamp(14.75px, calc(22.333px - 0.632vw), 17px);
   --root-desktop: max(14px, 1.111111vw);
   --bottom-bar-h: 0rem;
   --head-h: 5.375rem;
@@ -127,9 +138,13 @@
     --control-h: 3.125rem;
     --control-h-s: 2.375rem;
     --icon-button: var(--tap-min);
-    --field-text: max(16px,var(--text-body-l));
+    --field-text: max(16px, var(--text-body-l));
   }
 }
 @media (prefers-contrast: more) {
-  :root { --color-primary: #006994; --color-muted: #394b67; --color-secondary: #394b67; }
+  :root {
+    --color-primary: #006994;
+    --color-muted: #394b67;
+    --color-secondary: #394b67;
+  }
 }

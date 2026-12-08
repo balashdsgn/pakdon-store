@@ -226,7 +226,7 @@ test("кнопка чата не перекрывает нижний бар и �
   page,
 }, info) => {
   await cart(page);
-  const mobile = info.project.name === "mobile";
+  const mobile = info.project.use.isMobile;
   for (const width of mobile ? [375, 390] : [1200, 1440]) {
     await page.setViewportSize({ width, height: mobile ? 812 : 760 });
     for (const dy of [0, 250, 650, 1100]) {

@@ -52,7 +52,11 @@ export function ArticleFilters({
 
   return (
     <>
-      <div className="ed-filterbar" aria-label="Фильтры статей">
+      <div
+        className="ed-filterbar bleed-scroll"
+        role="group"
+        aria-label="Фильтры статей"
+      >
         <button
           type="button"
           className="ed-filter-icon"

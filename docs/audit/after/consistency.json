@@ -1,0 +1,2278 @@
+[
+  {
+    "width": 390,
+    "type": "Вторичная кнопка",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "404",
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "ui"
+        ],
+        "examples": [
+          "Помощь с подбором",
+          "Сбросить",
+          "В каталог",
+          "Второстепенная",
+          "Показать уведомление"
+        ],
+        "total": 11
+      },
+      {
+        "values": {
+          "height": 36,
+          "radius": "7.99999px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-kurerskie-pakety",
+          "catalog-skotch",
+          "search"
+        ],
+        "examples": [
+          "Под заказ"
+        ],
+        "total": 3
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Вторичная кнопка",
+    "preset": "soft",
+    "variants": [
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout/factory",
+          "empty-cart"
+        ],
+        "examples": [
+          "Калькулятор пакетов",
+          "Выбрать на карте"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Закрытие окна",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Закрыть"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Иконка-кнопка",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 48,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgba(236, 240, 242, 0.92)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah"
+        ],
+        "examples": [
+          "Назад в каталог",
+          "Поделиться"
+        ],
+        "total": 20
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "7.99999px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "0px",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka"
+        ],
+        "examples": [
+          "Сортировка",
+          "Фильтры"
+        ],
+        "total": 14
+      },
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Закрыть"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Поиск"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Основная кнопка",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 40.8,
+          "radius": "7.99999px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+          "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+          "articles-kraft-lavsan-ili-prozrachnyy",
+          "articles-kurerskie-pakety-dlya-marketpleysov",
+          "articles-skolko-plyonki-nuzhno-na-pereezd",
+          "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+          "catalog",
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka",
+          "empty-cart",
+          "empty-search",
+          "home",
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah",
+          "search"
+        ],
+        "examples": [
+          "В корзину"
+        ],
+        "total": 329
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "404",
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-pakety-pvd",
+          "catalog-pvd-plenka",
+          "catalog-samokleyashchiesya-karmany",
+          "catalog-teplichnaya-plenka",
+          "catalog-vspenennyj-polietilen",
+          "catalog-zip-pakety",
+          "empty-search",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Добавить в корзину",
+          "Показать\n44\nтовара",
+          "Узнать о поступлении",
+          "Отправить заявку",
+          "Перейти в каталог"
+        ],
+        "total": 23
+      },
+      {
+        "values": {
+          "height": 38,
+          "radius": "7.99999px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "home"
+        ],
+        "examples": [
+          "Узнать условия",
+          "Зарегистрироваться"
+        ],
+        "total": 5
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "empty-cart",
+          "order-success"
+        ],
+        "examples": [
+          "Перейти в каталог",
+          "Вернуться в каталог"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 40.8,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "S"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 58,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "L"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(0, 105, 148)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Наведение"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 48.5,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "color(srgb 0.0480392 0.343137 0.52549)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Нажатие"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Переключатель",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 1,
+          "radius": "0px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "ПВЗ",
+          "Доставка",
+          "СБП",
+          "Счёт",
+          "Наличными"
+        ],
+        "total": 10
+      },
+      {
+        "values": {
+          "height": 22,
+          "radius": "50%",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(89, 106, 136)"
+        },
+        "pages": [
+          "checkout/factory",
+          "ui"
+        ],
+        "examples": [
+          "Краснодар\nКраснодарский край, г. Краснодар, ул. Сормовс",
+          "Пункт выдачи",
+          "Доставка заводом"
+        ],
+        "total": 5
+      },
+      {
+        "values": {
+          "height": 1,
+          "radius": "0px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Самовывоз",
+          "По карте"
+        ],
+        "total": 4
+      },
+      {
+        "values": {
+          "height": 22,
+          "radius": "50%",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(0, 160, 227)"
+        },
+        "pages": [
+          "checkout/factory",
+          "ui"
+        ],
+        "examples": [
+          "Ростов-на-Дону\nРостовская обл., Мясниковский р-н, х. Ле",
+          "Самовывоз"
+        ],
+        "total": 3
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Поле",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgba(0, 0, 0, 0)"
+        },
+        "pages": [
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "checkout",
+          "checkout/factory",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Ширина, см",
+          "Длина, см",
+          "Тираж, шт.",
+          "Промокод",
+          "Цена от, ₽"
+        ],
+        "total": 30
+      },
+      {
+        "values": {
+          "height": 19.2,
+          "radius": "0px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "404",
+          "empty-search",
+          "wholesale"
+        ],
+        "examples": [
+          "Сайт",
+          "Поиск по магазину"
+        ],
+        "total": 3
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(177, 45, 66)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Ширина клапана"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Сегмент",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "12px",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah"
+        ],
+        "examples": [
+          "10 см",
+          "20 см",
+          "25 см",
+          "30 см",
+          "35 см"
+        ],
+        "total": 119
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "12px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah"
+        ],
+        "examples": [
+          "15 см",
+          "20 см",
+          "С клапаном",
+          "150 мм",
+          "210 мм"
+        ],
+        "total": 26
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Способ получения или оплаты",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 80,
+          "radius": "16px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "7.99999px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "ПВЗ",
+          "Доставка",
+          "СБП",
+          "Счёт",
+          "Наличными"
+        ],
+        "total": 10
+      },
+      {
+        "values": {
+          "height": 80,
+          "radius": "16px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "7.99999px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Самовывоз",
+          "По карте"
+        ],
+        "total": 4
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Текстовое поле",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 68,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "12.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "wholesale"
+        ],
+        "examples": [
+          "Комментарий, если нужен"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Флажок",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 28,
+          "radius": "7.99999px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(89, 106, 136)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "checkout",
+          "checkout/factory",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Только в наличии",
+          "Я даю согласие на обработку персональных данных",
+          "Я даю согласие на обработку персональных данных в соотв",
+          "Оплата при получении",
+          "Недоступно"
+        ],
+        "total": 8
+      },
+      {
+        "values": {
+          "height": 28,
+          "radius": "0px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "checkout",
+          "checkout/factory",
+          "wholesale"
+        ],
+        "examples": [],
+        "total": 6
+      },
+      {
+        "values": {
+          "height": 28,
+          "radius": "7.99999px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(0, 160, 227)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Только в наличии"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 28,
+          "radius": "7.99999px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(177, 45, 66)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Согласие на обработку данных"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Чип",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 38,
+          "radius": "16px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "empty-search",
+          "search",
+          "wholesale"
+        ],
+        "examples": [
+          "Прозрачный",
+          "Белый крафт",
+          "Металлизированный",
+          "Лист",
+          "С клапаном"
+        ],
+        "total": 44
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "7.99999px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "20px",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka"
+        ],
+        "examples": [
+          "Прозрачный",
+          "Белый крафт",
+          "Металлизированный",
+          "Лист",
+          "Стандартный"
+        ],
+        "total": 22
+      },
+      {
+        "values": {
+          "height": 38,
+          "radius": "16px",
+          "font": "12px",
+          "line": "14.4px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "wholesale"
+        ],
+        "examples": [
+          "Звонок"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "type": "Шеврон",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 17.6,
+          "radius": "0px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "0px",
+          "background": "rgb(35, 55, 108)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Вторичная кнопка",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "7.99999px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "404",
+          "articles",
+          "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+          "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+          "articles-kraft-lavsan-ili-prozrachnyy",
+          "articles-kurerskie-pakety-dlya-marketpleysov",
+          "articles-skolko-plyonki-nuzhno-na-pereezd",
+          "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+          "calculator",
+          "catalog",
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-pakety-pvd",
+          "catalog-pvd-plenka",
+          "catalog-samokleyashchiesya-karmany",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teplichnaya-plenka",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka",
+          "catalog-vspenennyj-polietilen",
+          "catalog-zip-pakety",
+          "checkout",
+          "checkout/factory",
+          "empty-cart",
+          "empty-search",
+          "home",
+          "offer",
+          "order-success",
+          "personal-data",
+          "privacy",
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah",
+          "search",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Личный кабинет"
+        ],
+        "total": 45
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "404",
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "ui"
+        ],
+        "examples": [
+          "Помощь с подбором",
+          "Сбросить",
+          "В каталог",
+          "Второстепенная",
+          "Показать уведомление"
+        ],
+        "total": 8
+      },
+      {
+        "values": {
+          "height": 48,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-kurerskie-pakety",
+          "catalog-skotch",
+          "search"
+        ],
+        "examples": [
+          "Под заказ"
+        ],
+        "total": 3
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Второстепенная",
+          "Показать уведомление",
+          "Открыть окно"
+        ],
+        "total": 3
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Вторичная кнопка",
+    "preset": "soft",
+    "variants": [
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "empty-cart"
+        ],
+        "examples": [
+          "Калькулятор пакетов"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 58.8,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout/factory"
+        ],
+        "examples": [
+          "Выбрать на карте"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Закрытие окна",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 48,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters"
+        ],
+        "examples": [
+          "Закрыть"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 47,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "checkout/factory"
+        ],
+        "examples": [
+          "Закрыть"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Иконка-кнопка",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 64,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka"
+        ],
+        "examples": [
+          "Сортировка",
+          "Фильтры"
+        ],
+        "total": 14
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah"
+        ],
+        "examples": [
+          "Поделиться товаром"
+        ],
+        "total": 10
+      },
+      {
+        "values": {
+          "height": 40,
+          "radius": "7.99999px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(89, 106, 136)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Удалить позицию Пакет ВПП 15×20 см",
+          "Удалить позицию Пакет ВПП 20×20 см",
+          "Удалить позицию Пакет ВПП 10×10 см"
+        ],
+        "total": 6
+      },
+      {
+        "values": {
+          "height": 40,
+          "radius": "7.99999px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "color(srgb 1 1 1 / 0.35)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "home"
+        ],
+        "examples": [
+          "Предыдущий баннер",
+          "Следующий баннер"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 48,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "home"
+        ],
+        "examples": [
+          "Предыдущие категории",
+          "Следующие категории"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 48,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters"
+        ],
+        "examples": [
+          "Закрыть"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 47,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "checkout/factory"
+        ],
+        "examples": [
+          "Закрыть"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 48,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Поиск"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Поиск"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Основная кнопка",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 43.2,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+          "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+          "articles-kraft-lavsan-ili-prozrachnyy",
+          "articles-kurerskie-pakety-dlya-marketpleysov",
+          "articles-skolko-plyonki-nuzhno-na-pereezd",
+          "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+          "catalog",
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka",
+          "empty-cart",
+          "empty-search",
+          "home",
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah",
+          "search"
+        ],
+        "examples": [
+          "В корзину"
+        ],
+        "total": 329
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "7.99999px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "404",
+          "articles",
+          "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+          "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+          "articles-kraft-lavsan-ili-prozrachnyy",
+          "articles-kurerskie-pakety-dlya-marketpleysov",
+          "articles-skolko-plyonki-nuzhno-na-pereezd",
+          "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+          "calculator",
+          "catalog",
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-pakety-pvd",
+          "catalog-pvd-plenka",
+          "catalog-samokleyashchiesya-karmany",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teplichnaya-plenka",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka",
+          "catalog-vspenennyj-polietilen",
+          "catalog-zip-pakety",
+          "checkout",
+          "checkout/factory",
+          "empty-cart",
+          "empty-search",
+          "home",
+          "offer",
+          "order-success",
+          "personal-data",
+          "privacy",
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah",
+          "search",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Корзина",
+          "Корзина, 12 675 ₽"
+        ],
+        "total": 45
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "404",
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-pakety-pvd",
+          "catalog-pvd-plenka",
+          "catalog-samokleyashchiesya-karmany",
+          "catalog-teplichnaya-plenka",
+          "catalog-vspenennyj-polietilen",
+          "catalog-zip-pakety",
+          "checkout",
+          "checkout/factory",
+          "empty-cart",
+          "empty-search",
+          "order-success",
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Добавить в корзину",
+          "Показать\n44\nтовара",
+          "Узнать о поступлении",
+          "Отправить заявку",
+          "Перейти в каталог"
+        ],
+        "total": 32
+      },
+      {
+        "values": {
+          "height": 40,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "home"
+        ],
+        "examples": [
+          "Узнать условия",
+          "Зарегистрироваться"
+        ],
+        "total": 5
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Основная",
+          "M",
+          "Фокус",
+          "Недоступно"
+        ],
+        "total": 5
+      },
+      {
+        "values": {
+          "height": 40.8,
+          "radius": "16px",
+          "font": "14px",
+          "line": "16.8px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "S"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 68,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "L"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(0, 105, 148)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Наведение"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 58.2,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "color(srgb 0.0480392 0.343137 0.52549)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Нажатие"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 58,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "L"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(0, 105, 148)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Наведение"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 48.5,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "color(srgb 0.0480392 0.343137 0.52549)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Нажатие"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Переключатель",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 1,
+          "radius": "0px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "ПВЗ",
+          "Доставка",
+          "СБП",
+          "Счёт",
+          "Наличными"
+        ],
+        "total": 10
+      },
+      {
+        "values": {
+          "height": 1,
+          "radius": "0px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Самовывоз",
+          "По карте"
+        ],
+        "total": 4
+      },
+      {
+        "values": {
+          "height": 22,
+          "radius": "50%",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(89, 106, 136)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Пункт выдачи",
+          "Доставка заводом"
+        ],
+        "total": 4
+      },
+      {
+        "values": {
+          "height": 22,
+          "radius": "50%",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(0, 160, 227)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Самовывоз"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 21.5,
+          "radius": "50%",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(0, 160, 227)"
+        },
+        "pages": [
+          "checkout/factory"
+        ],
+        "examples": [
+          "Ростов-на-Дону\nРостовская обл., Мясниковский р-н, х. Ле"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 21.5,
+          "radius": "50%",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(89, 106, 136)"
+        },
+        "pages": [
+          "checkout/factory"
+        ],
+        "examples": [
+          "Краснодар\nКраснодарский край, г. Краснодар, ул. Сормовс"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Поле",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgba(0, 0, 0, 0)"
+        },
+        "pages": [
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "checkout",
+          "checkout/factory",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Ширина, см",
+          "Длина, см",
+          "Тираж, шт.",
+          "Промокод",
+          "Цена от, ₽"
+        ],
+        "total": 26
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgba(0, 0, 0, 0)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Ширина, см",
+          "Длина, см",
+          "Артикул",
+          "Телефон"
+        ],
+        "total": 4
+      },
+      {
+        "values": {
+          "height": 19.2,
+          "radius": "0px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "404",
+          "empty-search",
+          "wholesale"
+        ],
+        "examples": [
+          "Сайт",
+          "Поиск по магазину"
+        ],
+        "total": 3
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(177, 45, 66)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Ширина клапана"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(177, 45, 66)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Ширина клапана"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Сегмент",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "15.2px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah"
+        ],
+        "examples": [
+          "10 см",
+          "20 см",
+          "25 см",
+          "30 см",
+          "35 см"
+        ],
+        "total": 119
+      },
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "15.2px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "product-kleykaya-lenta",
+          "product-kurerskiy-paket",
+          "product-list-vpp",
+          "product-mini-rulon",
+          "product-paket-vpp",
+          "product-paket-vpp-kraft",
+          "product-paket-vpp-lavsan",
+          "product-stretch-plenka",
+          "product-teploizolyaciya",
+          "product-vpp-v-rulonah"
+        ],
+        "examples": [
+          "15 см",
+          "20 см",
+          "С клапаном",
+          "150 мм",
+          "210 мм"
+        ],
+        "total": 26
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Список выбора",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 60,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgba(0, 0, 0, 0)"
+        },
+        "pages": [
+          "calculator",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "ui"
+        ],
+        "examples": [
+          "Клеевой клапан Клапан + клеевой слой",
+          "Плотность, г/м² 50 г/м²",
+          "Цвет Прозрачный",
+          "Материал Прозрачный"
+        ],
+        "total": 10
+      },
+      {
+        "values": {
+          "height": 50,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgba(0, 0, 0, 0)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Материал Прозрачный"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Способ получения или оплаты",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 100,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "12px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "ПВЗ",
+          "Доставка",
+          "СБП",
+          "Счёт",
+          "Наличными"
+        ],
+        "total": 10
+      },
+      {
+        "values": {
+          "height": 100,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "12px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [
+          "Самовывоз",
+          "По карте"
+        ],
+        "total": 4
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Текстовое поле",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 68,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "wholesale"
+        ],
+        "examples": [
+          "Комментарий, если нужен"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Флажок",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 28,
+          "radius": "7.99999px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(89, 106, 136)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "checkout",
+          "checkout/factory",
+          "ui",
+          "wholesale"
+        ],
+        "examples": [
+          "Только в наличии",
+          "Я даю согласие на обработку персональных данных",
+          "Я даю согласие на обработку персональных данных в соотв",
+          "Оплата при получении",
+          "Недоступно"
+        ],
+        "total": 8
+      },
+      {
+        "values": {
+          "height": 28,
+          "radius": "0px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "checkout",
+          "checkout/factory",
+          "wholesale"
+        ],
+        "examples": [],
+        "total": 6
+      },
+      {
+        "values": {
+          "height": 28,
+          "radius": "7.99999px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(0, 160, 227)",
+          "border": "rgb(0, 160, 227)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Только в наличии"
+        ],
+        "total": 2
+      },
+      {
+        "values": {
+          "height": 28,
+          "radius": "7.99999px",
+          "font": "12px",
+          "line": "15.6px",
+          "padding": "0px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(177, 45, 66)"
+        },
+        "pages": [
+          "ui"
+        ],
+        "examples": [
+          "Согласие на обработку данных"
+        ],
+        "total": 2
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Чип",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(236, 240, 242)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters",
+          "empty-search",
+          "search",
+          "wholesale"
+        ],
+        "examples": [
+          "Прозрачный",
+          "Белый крафт",
+          "Металлизированный",
+          "Лист",
+          "С клапаном"
+        ],
+        "total": 43
+      },
+      {
+        "values": {
+          "height": 64,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "20px",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-kurerskie-pakety",
+          "catalog-paket-vpp",
+          "catalog-paket-vpp/filters",
+          "catalog-skotch",
+          "catalog-stretch",
+          "catalog-teploizolyaciya",
+          "catalog-vpp-plenka"
+        ],
+        "examples": [
+          "Прозрачный",
+          "Белый крафт",
+          "Металлизированный",
+          "Лист",
+          "Стандартный"
+        ],
+        "total": 22
+      },
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(220, 228, 233)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "catalog-paket-vpp/filters"
+        ],
+        "examples": [
+          "10 см"
+        ],
+        "total": 1
+      },
+      {
+        "values": {
+          "height": 44,
+          "radius": "16px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "16px",
+          "background": "rgb(8, 124, 174)",
+          "border": "rgb(255, 255, 255)"
+        },
+        "pages": [
+          "wholesale"
+        ],
+        "examples": [
+          "Звонок"
+        ],
+        "total": 1
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "type": "Шеврон",
+    "preset": "стандарт",
+    "variants": [
+      {
+        "values": {
+          "height": 17.6,
+          "radius": "0px",
+          "font": "16px",
+          "line": "19.2px",
+          "padding": "0px",
+          "background": "rgb(35, 55, 108)",
+          "border": "rgb(35, 55, 108)"
+        },
+        "pages": [
+          "checkout",
+          "checkout/factory"
+        ],
+        "examples": [],
+        "total": 2
+      }
+    ]
+  }
+]
