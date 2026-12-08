@@ -1,17 +1,16 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { Characteristic, Product, ProductVariant } from "@/lib/api/types";
 import { productSpecs } from "@/lib/catalog/variant";
 import { Icon } from "@/components/ui";
+import { Stat } from "@/components/ui/Stat";
+import { VariantValue } from "./VariantValue";
 
 function Rows({ rows }: { rows: Characteristic[] }) {
   return (
     <dl>
       {rows.map((row, i) => (
-        <div key={`${row.label}-${i}`}>
-          <dt>{row.label}</dt>
-          <dd>{row.value}</dd>
-        </div>
+        <Stat key={row.label + i} label={row.label} value={row.value} />
       ))}
     </dl>
   );
@@ -25,26 +24,41 @@ export function ProductSpecs({
 }) {
   const [expanded, setExpanded] = useState(false),
     id = useId();
+  const region = useRef<HTMLDivElement>(null),
+    content = useRef<HTMLDivElement>(null);
   const specs = productSpecs(variant),
     rest = specs.slice(4);
+  useLayoutEffect(() => {
+    const outer = region.current,
+      inner = content.current;
+    if (!outer || !inner) return;
+    const measure = () => {
+      const row = inner.querySelector("dl > div");
+      const peek = row ? row.getBoundingClientRect().height * 0.86 : 0;
+      outer.style.height = (expanded ? inner.offsetHeight : peek) + "px";
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, [expanded, variant.id]);
   return (
     <>
       <section className="detail-specs">
         <h2>Описание и характеристики</h2>
         <p>{product.description}</p>
-        <Rows rows={specs.slice(0, 4)} />
+        <VariantValue version={variant.id}>
+          <Rows rows={specs.slice(0, 4)} />
+        </VariantValue>
         {rest.length > 0 && (
           <div className="specs-disclosure" data-expanded={expanded}>
-            <div className="specs-preview" aria-hidden="true">
-              <Rows rows={rest.slice(0, 2)} />
-            </div>
             <div
+              ref={region}
               id={id}
-              className="specs-expand"
+              className="specs-fog"
               aria-hidden={!expanded}
-              inert={!expanded}
             >
-              <div>
+              <div ref={content}>
                 <Rows rows={rest} />
               </div>
             </div>

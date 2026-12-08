@@ -1,5 +1,8 @@
 "use client";
-import { ViewTransition } from "react";
+import { useContext } from "react";
+import dynamic from "next/dynamic";
+import { ProductBack } from "./ProductBack";
+import { formatPack } from "@/lib/format/pack";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
@@ -7,14 +10,17 @@ import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import type { ProductListItem } from "@/lib/api/types";
 import {
-  navigateBackWithMorph,
+  navigateBack,
   selectedProductPhoto,
   clearOpeningPhoto,
 } from "@/lib/product-navigation";
 import { Icon } from "@/components/ui";
-import { badges } from "@/components/catalog/ProductCard";
 import { ProductPhoto } from "./ProductPhoto";
-import { FullscreenGallery } from "./FullscreenGallery";
+const FullscreenGallery = dynamic(
+  () =>
+    import("./FullscreenGallery").then((module) => module.FullscreenGallery),
+  { ssr: false },
+);
 
 function transition(update: () => void) {
   if (
@@ -49,13 +55,12 @@ export function ProductGallery({
     thumbs = useRef<HTMLDivElement>(null),
     panel = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const closeScreen = useContext(ProductBack);
   useEffect(() => {
     if (!api) return;
     const requested = selectedProductPhoto(item.variantId, item.images.length);
-    if (requested > 0) {
-      api.scrollTo(requested, true);
-      setIndex(requested);
-    }
+    api.scrollTo(requested, true);
+    setIndex(requested);
     clearOpeningPhoto();
   }, [api, item.variantId, item.images.length]);
   useEffect(() => {
@@ -102,14 +107,9 @@ export function ProductGallery({
         document
           .querySelector<HTMLElement>(".site-head")
           ?.getBoundingClientRect().bottom ?? 0;
-      const strip =
-        document
-          .querySelector<HTMLElement>(".product-sticky")
-          ?.getBoundingClientRect().height ?? 0;
       el.dataset.fits = String(
         el.getBoundingClientRect().height +
           head +
-          strip +
           parseFloat(style.fontSize) * 1.5 <=
           window.innerHeight,
       );
@@ -117,18 +117,10 @@ export function ProductGallery({
     const res = new ResizeObserver(update);
     res.observe(el);
     if (el.parentElement) res.observe(el.parentElement);
-    const parent = el.closest(".product-page");
-    const watch = new MutationObserver(update);
-    if (parent)
-      watch.observe(parent, {
-        attributes: true,
-        attributeFilter: ["data-strip"],
-      });
     window.addEventListener("resize", update);
     update();
     return () => {
       res.disconnect();
-      watch.disconnect();
       window.removeEventListener("resize", update);
     };
   }, []);
@@ -140,7 +132,7 @@ export function ProductGallery({
     [api],
   );
   const open = () => {
-    // Name only the active image while changing the lightbox. Inter-page navigation owns product-image.
+    // The lightbox owns its transition independently of route navigation.
     flushSync(() => setMorph(true));
     transition(() => setFull(true));
   };
@@ -181,35 +173,33 @@ export function ProductGallery({
                 key={image.src}
                 aria-hidden={n !== index}
               >
-                <ViewTransition
-                  name={
-                    n === index && !full
-                      ? "product-" + item.variantId
-                      : undefined
+                <span
+                  className="product-photo-surface"
+                  data-product-photo={
+                    n === index && !full ? item.variantId : undefined
                   }
-                  share="morph"
-                  default="none"
+                  style={{
+                    viewTransitionName:
+                      n === index && morph && !full
+                        ? "lightbox-photo"
+                        : undefined,
+                  }}
                 >
-                  <span
-                    className="product-photo-surface"
-                    data-product-photo={
-                      n === index && !full ? item.variantId : undefined
-                    }
-                    style={{
-                      viewTransitionName:
-                        n === index && morph && !full
-                          ? "lightbox-photo"
-                          : undefined,
-                    }}
-                  >
-                    <ProductPhoto
-                      item={item}
-                      index={n}
-                      sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
-                      priority={n === 0}
-                    />
-                  </span>
-                </ViewTransition>
+                  <ProductPhoto
+                    item={item}
+                    index={n}
+                    sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
+                    priority={n === 0}
+                  />
+                </span>
+                {n === 0 && (
+                  <div className="gallery-product-heading">
+                    <span role="heading" aria-level={1}>
+                      {item.shortName || item.name}
+                    </span>
+                    <p>{formatPack(item)}</p>
+                  </div>
+                )}
                 <button
                   type="button"
                   className="photo-open"
@@ -230,7 +220,8 @@ export function ProductGallery({
             className="icon-btn"
             aria-label="Назад в каталог"
             onClick={() => {
-              navigateBackWithMorph(router, `/catalog/${item.categoryId}`);
+              if (closeScreen) closeScreen();
+              else navigateBack(router, `/catalog/${item.categoryId}`);
             }}
           >
             <Icon name="left" />
@@ -244,15 +235,6 @@ export function ProductGallery({
             <Icon name="share" />
           </button>
         </div>
-        {index === 0 && (
-          <div className="product-photo-badges">
-            {item.badges.map((b) => (
-              <span className={`badge ${b}`} key={b}>
-                {b === "hit" && <Icon name="fire" size={14} />} {badges[b]}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
       {full && (
         <FullscreenGallery

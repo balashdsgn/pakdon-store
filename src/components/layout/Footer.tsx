@@ -2,7 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Contacts } from "@/lib/api/types";
 import { LeadButton } from "@/components/ui";
-export function Footer({ contacts }: { contacts: Contacts }) {
+export function Footer({
+  contacts,
+  anchored = true,
+}: {
+  contacts: Contacts;
+  anchored?: boolean;
+}) {
   const c = contacts.company;
   return (
     <footer className="footer">
@@ -76,7 +82,7 @@ export function Footer({ contacts }: { contacts: Contacts }) {
           </div>
         </section>
       </div>
-      <div className="footer-legal" id="company">
+      <div className="footer-legal" id={anchored ? "company" : undefined}>
         <Link href="/privacy">Политика конфиденциальности</Link>
         <Link href="/personal-data">Обработка персональных данных</Link>
         <div className="footer-ids">

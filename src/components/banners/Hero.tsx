@@ -150,6 +150,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
         </div>
       </div>
       <Dots
+        disabled={!api}
         count={banners.length}
         active={selected}
         label="Баннер"

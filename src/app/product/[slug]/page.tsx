@@ -1,18 +1,14 @@
 import { RouteTransition } from "@/components/layout/RouteTransition";
-import { cache } from "react";
-import { selectVariant } from "@/lib/catalog/variant";
-import { notFound } from "next/navigation";
 import { catalog } from "@/lib/api/catalog";
-import { ProductView } from "@/components/product/ProductView";
-import { ProductRail } from "@/components/catalog/ProductRail";
+import { ProductContent } from "@/components/product/ProductContent";
+import {
+  getProductScreen,
+  productBySlug,
+  type ProductRouteProps as Props,
+} from "@/lib/catalog/product-screen";
 import { pageMeta, siteUrl } from "@/lib/seo/metadata";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import "@/styles/product.css";
-type Props = {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-const productBySlug = cache((slug: string) => catalog.getProduct(slug));
 export async function generateMetadata({ params }: Props) {
   const p = await productBySlug((await params).slug);
   return p
@@ -24,25 +20,13 @@ export async function generateMetadata({ params }: Props) {
       )
     : { title: "Товар не найден" };
 }
-export default async function ProductPage({ params, searchParams }: Props) {
-  const p = await productBySlug((await params).slug);
-  if (!p) notFound();
-  const [related, c, query] = await Promise.all([
-    catalog.getProducts({ category: p.categoryId, pageSize: 8 }),
-    catalog.getCategory(p.categoryId),
-    searchParams,
-  ]);
-  const initial = selectVariant(
-    p,
-    new URLSearchParams(
-      Object.entries(query).flatMap(([k, v]) =>
-        v === undefined ? [] : [[k, Array.isArray(v) ? (v[0] ?? "") : v]],
-      ),
-    ),
-  );
+export default async function ProductPage(props: Props) {
+  const data = await getProductScreen(props);
+  const p = data.product,
+    c = await catalog.getCategory(p.categoryId);
   return (
     <RouteTransition>
-      <div className="home-stack">
+      <div className="canonical-product">
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -81,12 +65,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
             })),
           }}
         />
-        <ProductView
-          key={initial.id}
-          product={p}
-          initialVariantId={initial.id}
-        />
-        <ProductRail title="С этим товаром покупают" products={related.items} />
+        <ProductContent data={data} />
       </div>
     </RouteTransition>
   );

@@ -11,6 +11,7 @@ import "@/styles/motion.css";
 import "@/styles/interactions.css";
 import "@/styles/catalog-controls.css";
 import "@/styles/merchandising.css";
+import "@/styles/product-navigation.css";
 const onest = localFont({
   src: [
     { path: "./fonts/Medium.woff2", weight: "500" },
@@ -45,7 +46,13 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: "#ecf0f2",
 };
-export default async function Layout({ children }: { children: ReactNode }) {
+export default async function Layout({
+  children,
+  sheet,
+}: {
+  children: ReactNode;
+  sheet?: ReactNode;
+}) {
   const c = await catalog.getContacts();
   return (
     <html lang="ru" className={onest.variable}>
@@ -62,7 +69,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
             address: c.company.legalAddress,
           }}
         />
-        <Shell>{children}</Shell>
+        <Shell sheet={sheet}>{children}</Shell>
       </body>
     </html>
   );

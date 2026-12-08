@@ -45,7 +45,9 @@ test("возврат со страницы товара восстанавлив
 }, info) => {
   await page.goto("/search?q=скотч");
   await page.locator(".product-card h3 a").first().click();
-  await expect(page.locator(".product-panel h1")).toBeVisible();
+  await expect(
+    page.locator(".product-panel").getByRole("heading", { level: 1 }),
+  ).toBeVisible();
   if (info.project.use.isMobile)
     await page.getByRole("button", { name: "Назад в каталог" }).click();
   else await page.goBack();

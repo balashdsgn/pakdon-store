@@ -38,7 +38,7 @@ test("выбор, условия скидки, характеристики и �
   );
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Показать полностью" }).click();
-  await expect(page.locator(".specs-expand")).toContainText("Артикул");
+  await expect(page.locator(".specs-fog")).toContainText("Артикул");
   await expect(page.locator(".certificates [aria-disabled=true]")).toHaveCount(
     3,
   );

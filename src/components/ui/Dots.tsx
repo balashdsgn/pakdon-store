@@ -1,5 +1,6 @@
 interface DotsProps {
   count: number;
+  disabled?: boolean;
   active: number;
   onSelect?: (index: number) => void;
   label?: string;
@@ -7,6 +8,7 @@ interface DotsProps {
 }
 export function Dots({
   count,
+  disabled = false,
   active,
   onSelect,
   label = "Фото",
@@ -25,6 +27,7 @@ export function Dots({
           <button
             key={index}
             type="button"
+            disabled={disabled}
             aria-label={label + " " + (index + 1)}
             aria-pressed={active === index}
             onClick={() => onSelect(index)}

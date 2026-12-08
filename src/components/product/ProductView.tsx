@@ -1,7 +1,8 @@
 "use client";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
+import { Price } from "@/components/ui/Price";
+import { VariantValue } from "./VariantValue";
 import { Popover } from "radix-ui";
 import type {
   Product,
@@ -47,10 +48,6 @@ function TierTags({
             data-active={active?.minPacks === t.minPacks}
             aria-label={`${t.label} · скидка ${t.discountPercent}%`}
           >
-            <Icon
-              name={t.tone === "green" ? "thumb-up" : "percent"}
-              size={16}
-            />
             {t.label}
           </Popover.Trigger>
           <Popover.Portal>
@@ -84,9 +81,13 @@ function VariantLocation({
 export function ProductView({
   product: p,
   initialVariantId,
+  active = true,
+  syncLocation = true,
 }: {
   product: Product;
   initialVariantId: string;
+  active?: boolean;
+  syncLocation?: boolean;
 }) {
   const [v, setVariant] = useState(
     () =>
@@ -101,8 +102,6 @@ export function ProductView({
   );
   const router = useRouter(),
     { toast, open, setProductCategory } = useDialog();
-  const [sticky, setSticky] = useState(false),
-    buy = useRef<HTMLDivElement>(null);
   const qty = useCart((s) => s.lines.find((x) => x.id === v.id)?.packs ?? 0);
   const item = productItem(p, v),
     line = toCartLine(item),
@@ -110,45 +109,10 @@ export function ProductView({
   const unitPrice = lineUnitPrice(v.pricePerUnit, qty, p.priceTiers),
     packPrice = money(unitPrice * v.packQty, 0);
   useEffect(() => {
+    if (!active) return;
     setProductCategory(p.categoryId);
     return () => setProductCategory(null);
-  }, [p.categoryId, setProductCategory]);
-  useEffect(() => {
-    const el = buy.current;
-    if (!el) return;
-    let ob: IntersectionObserver | undefined;
-    const refresh = () => {
-      ob?.disconnect();
-      const header =
-        document
-          .querySelector<HTMLElement>(".site-head")
-          ?.getBoundingClientRect().bottom ?? 0;
-      ob = new IntersectionObserver(
-        ([entry]) => {
-          if (entry)
-            setSticky(
-              !entry.isIntersecting &&
-                entry.boundingClientRect.height > 0 &&
-                entry.boundingClientRect.bottom <= header,
-            );
-        },
-        { rootMargin: `-${Math.round(header)}px 0px 0px` },
-      );
-      ob.observe(el);
-    };
-    const headState = new MutationObserver(refresh);
-    headState.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-head"],
-    });
-    refresh();
-    window.addEventListener("resize", refresh);
-    return () => {
-      ob?.disconnect();
-      headState.disconnect();
-      window.removeEventListener("resize", refresh);
-    };
-  }, []);
+  }, [active, p.categoryId, setProductCategory]);
   async function share() {
     try {
       if (navigator.share) {
@@ -212,26 +176,31 @@ export function ProductView({
       <Button onClick={() => change(1)}>Добавить в корзину</Button>
     );
   return (
-    <div className="product-page" data-strip={sticky}>
+    <div className="product-page">
       <Suspense fallback={null}>
-        <VariantLocation product={p} onChange={setVariant} />
+        {active && syncLocation && (
+          <VariantLocation product={p} onChange={setVariant} />
+        )}
       </Suspense>
       <div className="product-panel">
-        <ProductGallery key={v.id} item={item} share={share} />
+        <ProductGallery item={item} share={share} />
         <div className="product-info">
-          <div className="product-heading" data-compact={v.name.length <= 24}>
+          <VariantValue version={v.id} className="product-heading">
             <h1>{v.name}</h1>
             {packLabel && <p>{packLabel}</p>}
-          </div>
+          </VariantValue>
           <div className="product-pricing">
-            <div className="detail-price">
-              <strong>{money(unitPrice)}</strong>
-              {v.oldPricePerUnit && <del>{money(v.oldPricePerUnit)}</del>}
-              <span className="price-unit">/ {formatPriceUnit(p.unit)}</span>
-            </div>
+            <VariantValue version={v.id + ":" + unitPrice}>
+              <Price
+                className="detail-price"
+                value={unitPrice}
+                old={v.oldPricePerUnit}
+                unit={formatPriceUnit(p.unit)}
+              />
+            </VariantValue>
             <TierTags tiers={p.priceTiers} qty={qty} unit={p.packUnitLabel} />
           </div>
-          <div className="detail-actions" ref={buy}>
+          <div className="detail-actions">
             <div className="buy-action">{controls()}</div>
             <button
               type="button"
@@ -271,24 +240,9 @@ export function ProductView({
                 ),
             )}
           </div>
-          <ProductSpecs key={v.id} product={p} variant={v} />
+          <ProductSpecs product={p} variant={v} />
         </div>
       </div>
-      {sticky && (
-        <div className="product-sticky">
-          {item.images[0] && (
-            <Image src={item.images[0].src} alt="" width={60} height={60} />
-          )}
-          <div className="strip-copy">
-            <b>{v.name}</b>
-            {packLabel && <small>{packLabel}</small>}
-          </div>
-          <div className="strip-price">
-            {money(unitPrice)} <small>/ {formatPriceUnit(p.unit)}</small>
-          </div>
-          <div className="buy-action">{controls()}</div>
-        </div>
-      )}
       <BottomBar className="product-bottom">
         <div className="product-buy-bar" data-filled={qty > 0}>
           <div className="bar-add" inert={qty > 0} aria-hidden={qty > 0}>

@@ -150,13 +150,6 @@
 ::view-transition-new(bottom-bar) {
   animation: none;
 }
-::view-transition-group(.morph) {
-  animation-duration: var(--dur-page);
-  animation-timing-function: var(--ease-out);
-}
-::view-transition-image-pair(.morph) {
-  isolation: isolate;
-}
 ::view-transition-old(.nav-forward),
 ::view-transition-old(.nav-back),
 ::view-transition-old(.route-fade) {

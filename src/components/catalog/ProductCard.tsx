@@ -1,17 +1,7 @@
 "use client";
-import {
-  useEffect,
-  useState,
-  useSyncExternalStore,
-  ViewTransition,
-} from "react";
-import { flushSync } from "react-dom";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  subscribeToCard,
-  isMorphSource,
-  rememberProductOrigin,
-} from "@/lib/product-navigation";
+import { rememberProductOrigin } from "@/lib/product-navigation";
 import useEmblaCarousel from "embla-carousel-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -33,12 +23,7 @@ export function ProductCard({
   priority?: boolean;
   scope?: string;
 }) {
-  const router = useRouter(),
-    active = useSyncExternalStore(
-      subscribeToCard,
-      () => isMorphSource(item.variantId, scope),
-      () => false,
-    );
+  const router = useRouter();
   const [ref, api] = useEmblaCarousel({
     loop: false,
     align: "start",
@@ -73,76 +58,74 @@ export function ProductCard({
           !e.shiftKey &&
           (e.target as Element).closest("a")
         )
-          flushSync(() =>
-            rememberProductOrigin(item.href, item.variantId, scope, photo),
-          );
+          rememberProductOrigin(item.href, item.variantId, photo);
       }}
     >
-      <ViewTransition
-        name={active ? "product-" + item.variantId : undefined}
-        share="morph"
-        default="none"
+      <div
+        className="card-picture"
+        data-gallery=""
+        data-photo-slider=""
+        ref={ref}
+        onPointerMove={(e) => {
+          if (
+            !api ||
+            e.pointerType !== "mouse" ||
+            e.buttons ||
+            !matchMedia("(hover: hover) and (pointer: fine)").matches
+          )
+            return;
+          const b = e.currentTarget.getBoundingClientRect();
+          const i = Math.min(
+            item.images.length - 1,
+            Math.max(
+              0,
+              Math.floor(((e.clientX - b.left) / b.width) * item.images.length),
+            ),
+          );
+          if (i !== api.selectedScrollSnap()) api.scrollTo(i, true);
+        }}
+        onPointerLeave={(e) => {
+          if (
+            e.pointerType === "mouse" &&
+            matchMedia("(hover: hover) and (pointer: fine)").matches
+          )
+            api?.scrollTo(0, true);
+        }}
       >
-        <div
-          className="card-picture"
-          data-gallery=""
-          data-photo-slider=""
-          ref={ref}
-          onPointerMove={(e) => {
-            if (!api || e.pointerType !== "mouse" || e.buttons) return;
-            const b = e.currentTarget.getBoundingClientRect();
-            const i = Math.min(
-              item.images.length - 1,
-              Math.max(
-                0,
-                Math.floor(
-                  ((e.clientX - b.left) / b.width) * item.images.length,
-                ),
-              ),
-            );
-            if (i !== api.selectedScrollSnap()) api.scrollTo(i, true);
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === "mouse") api?.scrollTo(0, true);
-          }}
-        >
-          <div className="card-photo-track">
-            {item.images.map((image, index) => (
-              <div className="card-photo-slide" key={image.src}>
-                {index === 0 ? (
-                  <MeasuredImage
-                    item={item}
-                    sizes={sizes}
-                    priority={priority}
-                  />
-                ) : (
-                  <Image
-                    draggable={false}
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes={sizes}
-                    loading="lazy"
-                  />
-                )}
-                <Link
-                  className="photo-link"
+        <div className="card-photo-track">
+          {item.images.map((image, index) => (
+            <div className="card-photo-slide" key={image.src}>
+              {index === 0 ? (
+                <MeasuredImage item={item} sizes={sizes} priority={priority} />
+              ) : (
+                <Image
                   draggable={false}
-                  tabIndex={-1}
-                  aria-label={item.name}
-                  href={item.href}
-                  transitionTypes={["nav-forward"]}
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes={sizes}
+                  loading="lazy"
                 />
-              </div>
-            ))}
-          </div>
-          {item.badges[0] && (
-            <span className="badge">{badges[item.badges[0]]}</span>
-          )}
+              )}
+              <Link
+                className="photo-link"
+                draggable={false}
+                tabIndex={-1}
+                aria-label={item.name}
+                href={item.href}
+                scroll={false}
+                transitionTypes={["nav-forward"]}
+              />
+            </div>
+          ))}
         </div>
-      </ViewTransition>
+        {item.badges[0] && (
+          <span className="badge">{badges[item.badges[0]]}</span>
+        )}
+      </div>
       <div className="card-body">
         <Dots
+          disabled={!api}
           count={item.images.length}
           active={photo}
           label="Фото"
@@ -151,6 +134,7 @@ export function ProductCard({
         />
         <h3>
           <Link
+            scroll={false}
             transitionTypes={["nav-forward"]}
             href={item.href}
             title={item.name}
