@@ -13,14 +13,14 @@
 .site-grid,
 .footer-grid,
 .footer-legal {
-  max-width: 90rem;
+  width: 100%;
   margin: auto;
 }
 .head-inner {
   height: 5.375rem;
   display: grid;
   align-items: center;
-  grid-template-columns: 21.375rem minmax(0, 1fr) 11.375rem 11.375rem;
+  grid-template-columns: minmax(12rem, 21.375rem) minmax(0, 1fr) 11.375rem 11.375rem;
   gap: 0.75rem;
   padding: 0 1.5rem;
 }
@@ -131,7 +131,10 @@
 }
 .side {
   position: sticky;
-  top: 6.875rem;
+  top: calc(var(--head-visible) + 1.5rem);
+  max-height: calc(100dvh - var(--head-visible) - 2.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .nav-card {
   padding: 1.5rem 1rem 1.5rem 1.5rem;
@@ -439,3 +442,5 @@
     min-height: 20rem;
   }
 }
+
+.head-inner .head-cart,.head-inner .head-account { white-space:nowrap; }

@@ -48,7 +48,7 @@ export function CategoryTiles({
           width={120}
           height={120}
           alt=""
-          sizes="7rem"
+          sizes="(max-width: 767px) 25vw, 8vw"
         />
       </Link>
     );

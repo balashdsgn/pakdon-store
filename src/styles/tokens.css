@@ -105,8 +105,8 @@
   --dur-reduced: .01ms;
   --root-base: 16px;
   --root-phone: clamp(13.128px,4.102564vw,20px);
-  --root-tablet: clamp(16px,2.08333vw,18px);
-  --root-desktop: clamp(13.333px,1.111111vw,21.333px);
+  --root-tablet: clamp(14.75px, calc(22.333px - .632vw), 17px);
+  --root-desktop: max(14px, 1.111111vw);
   --bottom-bar-h: 0rem;
   --head-h: 5.375rem;
   --head-visible: var(--head-h);
