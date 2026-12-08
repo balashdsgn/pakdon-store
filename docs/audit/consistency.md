@@ -34,6 +34,6 @@
 | 1440 | Чип | стандарт | catalog-paket-vpp/filters, empty-search, search, wholesale и ещё 6 | Вариантов оформления — 4 |
 | 1440 | Шеврон | стандарт | checkout, checkout/factory | Совпадают |
 
-[Значения и примеры элементов](after/consistency.json) · [Результаты обхода клавишей Tab](after/keyboard.json)
+[Значения и примеры элементов](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/consistency.json) · [Результаты обхода клавишей Tab](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/keyboard.json)
 
 На мобильной ширине первый обход проходит через шапку и окно поиска. Второй начинается с перехода по ссылке «Перейти к содержанию» клавишей Enter. Обход клавишей Tab дал 129 записей. В 0 случаях найдены элементы с обрезанной обводкой, фокусом вне экрана либо без видимого изменения при фокусе. Файл содержит конкретные элементы для проверки.

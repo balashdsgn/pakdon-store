@@ -296,7 +296,7 @@ module.exports = { reply, SYSTEM };
 
 | Закрытая панель | Открытый чат | Ответ с расчётом | Подбор из каталога |
 | --- | --- | --- | --- |
-| ![Вход в поддержку](audit/before/assistant/closed.webp) | ![Чат с первым вопросом](audit/before/assistant/open.webp) | ![Справочный расчёт](audit/before/assistant/dialog.webp) | ![Предложенный покупателю пакет](audit/before/assistant/selection.webp) |
+| ![Вход в поддержку](https://raw.githubusercontent.com/balashdsgn/pakdon-store/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/assistant/closed.webp) | ![Чат с первым вопросом](https://raw.githubusercontent.com/balashdsgn/pakdon-store/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/assistant/open.webp) | ![Справочный расчёт](https://raw.githubusercontent.com/balashdsgn/pakdon-store/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/assistant/dialog.webp) | ![Предложенный покупателю пакет](https://raw.githubusercontent.com/balashdsgn/pakdon-store/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/assistant/selection.webp) |
 
 На телефоне панель заказа и поддержки переключается на вкладку «Чат». Сообщения прокручиваются внутри панели. Собственной анимации перелёта кнопки в окно в прототипе нет. Снимки получены в Chromium с отключёнными анимациями, переписка создана в отдельной временной базе.
 

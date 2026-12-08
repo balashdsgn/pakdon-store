@@ -6,7 +6,7 @@
 
 | Ширина окна | Макет, x / y / ширина / высота | Сборка, x / y / ширина / высота | Смещение x / y | Разница ширины / высоты |
 |---:|---|---|---|---|
-| [390 px](figma/390-40703-category-illustration.webp) | 192,00 / 13,00 / 162,00 / 106,00 | 194,86 / 13,04 / 159,19 / 104,05 | 2,86 / 0,04 | -2,81 / -1,95 |
-| [1440 px](figma/390-44699-category-illustration.webp) | 762,92 / 18,42 / 229,50 / 150,17 | 763,20 / 18,60 / 228,75 / 149,21 | 0,28 / 0,18 | -0,75 / -0,96 |
+| [390 px](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/figma/390-40703-category-illustration.webp) | 192,00 / 13,00 / 162,00 / 106,00 | 194,86 / 13,04 / 159,19 / 104,05 | 2,86 / 0,04 | -2,81 / -1,95 |
+| [1440 px](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/figma/390-44699-category-illustration.webp) | 762,92 / 18,42 / 229,50 / 150,17 | 763,20 / 18,60 / 228,75 / 149,21 | 0,28 / 0,18 | -0,75 / -0,96 |
 
-[Положение на странице, размер декодированного растра и данные слоёв Figma](category-illustration.json).
+[Положение на странице, размер декодированного растра и данные слоёв Figma](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/category-illustration.json).

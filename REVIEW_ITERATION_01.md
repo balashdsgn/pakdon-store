@@ -1,6 +1,6 @@
 # Первое ревью магазина · 8 декабря 2026 года
 
-[История этапов](docs/progress.md) · [Исходные страницы](docs/audit/before/index.html) · [Адаптив](docs/audit/responsive/) · [Сравнение с Figma](docs/audit/mobile/report.md) · [Компоненты](docs/audit/consistency.md)
+[История этапов](docs/progress.md) · [Исходные страницы](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/index.html) · [Адаптив](docs/audit/responsive/) · [Сравнение с Figma](docs/audit/mobile/report.md) · [Компоненты](docs/audit/consistency.md)
 
 ## Мобильное ревью
 
@@ -10,8 +10,8 @@
 | М2 | Выполнено | В пустом поиске меняются примеры запросов. | [SearchBox.tsx](src/components/layout/SearchBox.tsx) |
 | М3 | Выполнено | При прокрутке верхняя строка шапки уступает место поиску. | [Header.tsx](src/components/layout/Header.tsx) |
 | М4 | Выполнено | У картинки и текста баннера отдельные колонки. | [Hero.tsx](src/components/banners/Hero.tsx) |
-| М5 | Выполнено | Две строки содержат 13 позиций, включая «Все». | [TileStrip.tsx](src/components/catalog/TileStrip.tsx) |
-| М6 | Выполнено | Обе строки плиток прокручиваются вместе до края экрана. | [TileStrip.tsx](src/components/catalog/TileStrip.tsx) |
+| М5 | Выполнено | Две строки содержат 13 позиций, включая «Все». | [TileStrip.tsx](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/src/components/catalog/TileStrip.tsx) |
+| М6 | Выполнено | Обе строки плиток прокручиваются вместе до края экрана. | [TileStrip.tsx](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/src/components/catalog/TileStrip.tsx) |
 | М7 | Выполнено | Вложенная галерея отделяет жест по фото от прокрутки ленты. Видно начало следующей карточки. | [ProductCard.tsx](src/components/catalog/ProductCard.tsx) |
 | М8 | Выполнено | Кнопка покупки сменяется счётчиком, удержание ускоряет повтор. | [Stepper.tsx](src/components/ui/Stepper.tsx) |
 | М9 | Выполнено | Типографика, поля, радиусы и цвета собраны в токены. | [tokens.css](src/styles/tokens.css) |
@@ -52,7 +52,7 @@
 | М44 | Выполнено | Переход вглубь и возврат получили разные направления. | [product-navigation.ts](src/lib/product-navigation.ts) |
 | М45 | Выполнено | Способы получения и оплаты меняют состояние с анимацией. | [CartLineItem.tsx](src/components/checkout/CartLineItem.tsx) |
 | М46 | Выполнено | Одинаковые элементы собраны на витрине компонентов. | [showcase.tsx](src/app/dev/ui/showcase.tsx) |
-| М47 | Выполнено | У плиток увеличена зона нажатия, надписи переносятся по словам. | [TileStrip.tsx](src/components/catalog/TileStrip.tsx) |
+| М47 | Выполнено | У плиток увеличена зона нажатия, надписи переносятся по словам. | [TileStrip.tsx](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/src/components/catalog/TileStrip.tsx) |
 | М48 | Выполнено | Размерные линии зависят от подтверждённых параметров конкретного артикула. | [product-media-iteration-01.md](docs/audit/product-media-iteration-01.md) |
 | М49 | Выполнено | Короткие названия сохраняют исполнение и размеры. Покупка выровнена по нижнему краю карточки. | [ProductCard.tsx](src/components/catalog/ProductCard.tsx) |
 | М50 | Выполнено | Удержание доступно в карточке, строке корзины и нижнем баре. | [Stepper.tsx](src/components/ui/Stepper.tsx) |
@@ -80,7 +80,7 @@
 | Д14 | Выполнено | Подвал и юридические ссылки выровнены по колонкам. | [Footer.tsx](src/components/layout/Footer.tsx) |
 | Д15 | Выполнено | Содержание показывает текущий раздел, оставшееся время и прогресс. | [ArticleToc.tsx](src/components/editorial/ArticleToc.tsx) |
 | Д16 | Выполнено | Фиксированные панели используют общую тень. | [tokens.css](src/styles/tokens.css) |
-| Д17 | Выполнено | Категории прокручиваются стрелками и жестом. | [TileStrip.tsx](src/components/catalog/TileStrip.tsx) |
+| Д17 | Выполнено | Категории прокручиваются стрелками и жестом. | [TileStrip.tsx](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/src/components/catalog/TileStrip.tsx) |
 | Д18 | Выполнено | Фильтры открываются модальным окном и показывают число результатов. | [CategoryResults.tsx](src/components/catalog/CategoryResults.tsx) |
 | Д19 | Выполнено | Поле количества поддерживает Enter, Esc и стрелки. | [Stepper.tsx](src/components/ui/Stepper.tsx) |
 | Д20 | Выполнено | Полноэкранная галерея поддерживает клавиатуру и возврат фокуса. | [ProductGallery.tsx](src/components/product/ProductGallery.tsx) |
@@ -122,7 +122,7 @@
 | № | Что обнаружили при ревью | Статус и реализация |
 |---|---|---|
 | 1 | Скачок масштаба 1199/1200 и мелкий текст на 1200–1280 | Исправлено. Изменение корневого шрифта при 1199 → 1200 px укладывается в допуск 10%. [scale.css](src/styles/scale.css) |
-| 2 | Потолок масштаба и поля на больших мониторах | Исправлено. Сетка заполняет экраны 2560, 3440 и 3840 px. [geometry.json](docs/audit/after/geometry.json) |
+| 2 | Потолок масштаба и поля на больших мониторах | Исправлено. Сетка заполняет экраны 2560, 3440 и 3840 px. [geometry.json](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/geometry.json) |
 | 3 | Мигание неактивной кнопки «Добавить в корзину» до гидратации | Исправлено. До гидратации кнопка покупки выглядит активной. После добавления её место занимает степпер. [AddToCart.tsx](src/components/catalog/AddToCart.tsx) |
 | 4 | Пустая область под фото товара | Исправлено. Галерея прилипает вместе с миниатюрами, когда помещается в доступную высоту. [product.css](src/styles/product.css) |
 | 5 | Стрелки каруселей скрыты до наведения | Исправлено. Стрелки видны без наведения, а край ленты обозначен через aria-disabled. [ProductRail.tsx](src/components/catalog/ProductRail.tsx) |
@@ -142,16 +142,16 @@
 
 | Что открыть | Материалы |
 |---|---|
-| Все маршруты и состояния | [Исходные скриншоты](docs/audit/before/index.html) · [Итоговые по ширинам](docs/audit/responsive/index.html) · [До и после на 390, 1024 и 1440 px](docs/audit/after/index.html) |
-| Сверка с Figma | [Мобильные фреймы](docs/audit/mobile/report.md) · [Десктопные фреймы](docs/audit/desktop/report.md) · [Координаты блоков](docs/audit/after/figma/block-geometry.json) |
+| Все маршруты и состояния | [Исходные скриншоты](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/index.html) · [Итоговые по ширинам](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/responsive/index.html) · [До и после на 390, 1024 и 1440 px](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/index.html) |
+| Сверка с Figma | [Мобильные фреймы](docs/audit/mobile/report.md) · [Десктопные фреймы](docs/audit/desktop/report.md) · [Координаты блоков](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/figma/block-geometry.json) |
 | Фото на обложке категории ВПП | [Две пары с Figma и измерения границ изображения](docs/audit/after/category-illustration.md) |
-| Витрина и контролы | [Телефон](docs/audit/responsive/390/ui.webp) · [ПК](docs/audit/responsive/1440/ui.webp) · [Таблица компонентов](docs/audit/consistency.md) |
-| Анимации на телефоне | [Меню](docs/audit/mobile/video/menu.mp4) · [Поиск](docs/audit/mobile/video/search.mp4) · [Покупка и удержание](docs/audit/mobile/video/add-repeat.mp4) · [Удаление и отмена](docs/audit/mobile/video/swipe-undo.mp4) · [Переход в товар и назад](docs/audit/mobile/video/product-transition.mp4) · [Оплата](docs/audit/mobile/video/payment.mp4) · [ИНН](docs/audit/mobile/video/inn.mp4) |
-| Анимации на ПК | [Наведение и нажатие](docs/audit/desktop/video/hover-press.mp4) · [Плашка меню](docs/audit/desktop/video/navigation.mp4) · [Фильтры](docs/audit/desktop/video/filters.mp4) · [Лайтбокс](docs/audit/desktop/video/lightbox.mp4) · [Содержание](docs/audit/desktop/video/article.mp4) |
+| Витрина и контролы | [Телефон](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/responsive/390/ui.webp) · [ПК](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/responsive/1440/ui.webp) · [Таблица компонентов](docs/audit/consistency.md) |
+| Анимации на телефоне | [Меню](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/menu.mp4) · [Поиск](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/search.mp4) · [Покупка и удержание](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/add-repeat.mp4) · [Удаление и отмена](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/swipe-undo.mp4) · [Переход в товар и назад](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/product-transition.mp4) · [Оплата](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/payment.mp4) · [ИНН](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/video/inn.mp4) |
+| Анимации на ПК | [Наведение и нажатие](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/desktop/video/hover-press.mp4) · [Плашка меню](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/desktop/video/navigation.mp4) · [Фильтры](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/desktop/video/filters.mp4) · [Лайтбокс](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/desktop/video/lightbox.mp4) · [Содержание](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/desktop/video/article.mp4) |
 
 ## Отличия от статичного макета
 
-- Мобильная шапка закреплена на страницах товара и заказа по М‑2.1. В товарном фрейме Figma фотография начинается сразу под верхним краем. В сборке перед ней видна шапка. На ПК верхняя полоса товара появляется при прокрутке, когда основная покупка уходит за шапку. [Сравнение товара](docs/audit/mobile/pairs/390-41185.webp)
+- Мобильная шапка закреплена на страницах товара и заказа по М‑2.1. В товарном фрейме Figma фотография начинается сразу под верхним краем. В сборке перед ней видна шапка. На ПК верхняя полоса товара появляется при прокрутке, когда основная покупка уходит за шапку. [Сравнение товара](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/mobile/pairs/390-41185.webp)
 - Ленты занимают всю ширину телефона. Край следующей товарной карточки виден по М‑5.2. Категории стали длиннее, поскольку теперь выводят все варианты. Цены, фасовки и число фотографий взяты из каталога завода. В платёжном блоке есть пояснения, поля и состояния из М‑9. [Сравнения категорий и заказа](docs/audit/after/changes.md)
 - На ширине 390 px правая колонка адаптивной обложки вместила рисунок ВПП шириной 159,19 px. В макете он занимает 162 px. На ширине 1440 px разница по размеру и положению предмета укладывается в 1 px. [Измерения иллюстрации](docs/audit/after/category-illustration.md)
 - Белый текст на голубом Figma `#00A0E3` даёт 2,94∶1. Для небольших надписей на интерактивных элементах выбран уже используемый в палитре `#087CAE`, контраст с белым составляет 4,66∶1. Баннеры и иллюстрации сохраняют фирменный голубой. Для графики категорий сохранены исходные фирменные силуэты. [Токены](src/styles/tokens.css)
@@ -162,19 +162,19 @@
 
 ## Результаты приёмки
 
-Все 12 этапов прошли ESLint, TypeScript, Vitest, production-сборку и Playwright. В последнем прогоне прошли 36 модульных тестов и 165 браузерных сценариев. Ещё 51 сочетание сценария с профилем пропущено по условиям устройства и браузера. Например, тест масштабирования iPhone выполняется в мобильном WebKit. [Проверки по этапам](docs/audit/after/checks.json) · [Четыре профиля и версии браузеров](docs/audit/after/environment.json)
+Все 12 этапов прошли ESLint, TypeScript, Vitest, production-сборку и Playwright. В последнем прогоне прошли 36 модульных тестов и 165 браузерных сценариев. Ещё 51 сочетание сценария с профилем пропущено по условиям устройства и браузера. Например, тест масштабирования iPhone выполняется в мобильном WebKit. [Проверки по этапам](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/checks.json) · [Четыре профиля и версии браузеров](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/environment.json)
 
-Сохранены 129 исходных и 602 итоговых скриншотов для 43 маршрутов и состояний. Дополнительно сняты 70 экранов загрузки и ошибки. Ширины от 320 до 3840 px включают все пять размеров заказчика. По 25 фреймам сохранены отдельные пары с макетом. На 66 из 163 привязок координаты и размеры совпали в пределах 2 px по всем проверяемым осям. До правок таких привязок было 67. Полные высоты страниц каталога, статьи и заказа зависят от состава товаров, текста и состояния оформления. [Постраничное сравнение](docs/audit/after/changes.md) · [Перечень файлов с контрольными суммами](docs/audit/after/verification.json)
+Сохранены 129 исходных и 602 итоговых скриншотов для 43 маршрутов и состояний. Дополнительно сняты 70 экранов загрузки и ошибки. Ширины от 320 до 3840 px включают все пять размеров заказчика. По 25 фреймам сохранены отдельные пары с макетом. На 66 из 163 привязок координаты и размеры совпали в пределах 2 px по всем проверяемым осям. До правок таких привязок было 67. Полные высоты страниц каталога, статьи и заказа зависят от состава товаров, текста и состояния оформления. [Постраничное сравнение](docs/audit/after/changes.md) · [Перечень файлов с контрольными суммами](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/verification.json)
 
-В 304 замерах на 16 ширинах не найдено горизонтального переполнения документа, обрезанных товарных названий или пересечений текста и иллюстрации. При переходе с 1199 на 1200 px корневой размер изменился на 5,1%. На 2560, 3440 и 3840 px сетка занимает ширину окна. В восьми замерах загрузки и переходов максимальный CLS составил 0, допуск — менее 0,02. [Геометрия](docs/audit/after/geometry.json) · [Переходы](docs/audit/after/cls.json)
+В 304 замерах на 16 ширинах не найдено горизонтального переполнения документа, обрезанных товарных названий или пересечений текста и иллюстрации. При переходе с 1199 на 1200 px корневой размер изменился на 5,1%. На 2560, 3440 и 3840 px сетка занимает ширину окна. В восьми замерах загрузки и переходов максимальный CLS составил 0, допуск — менее 0,02. [Геометрия](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/geometry.json) · [Переходы](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/cls.json)
 
-В 96 проверках axe обнаружено критических нарушений — 0, серьёзных — 0, умеренных — 0. Для клавиатуры выполнено 129 обходов и 5726 остановок фокуса. Отмеченных фокусов с отсутствием видимой рамки, её обрезанием или уходом за пределы окна — 0. [Страницы](docs/audit/after/axe.json) · [Состояния](docs/audit/after/axe-states.json) · [Клавиатура](docs/audit/after/keyboard.json)
+В 96 проверках axe обнаружено критических нарушений — 0, серьёзных — 0, умеренных — 0. Для клавиатуры выполнено 129 обходов и 5726 остановок фокуса. Отмеченных фокусов с отсутствием видимой рамки, её обрезанием или уходом за пределы окна — 0. [Страницы](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/axe.json) · [Состояния](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/axe-states.json) · [Клавиатура](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/keyboard.json)
 
 Проверка телефона проходила в профилях Pixel 7 и iPhone 13. Нативный жест передаётся через Chromium DevTools Protocol, WebKit проверяет действия указателя и касания через Playwright. Физические телефоны в этой приёмке не участвовали.
 
 ### Lighthouse
 
-В таблице медианы трёх последовательных запусков для каждой страницы и профиля. Корзина заполнена тремя строками. SEO оценивался с закрытой индексацией демо. [Мобильные замеры](docs/audit/after/lighthouse/median.json) · [Десктопные замеры](docs/audit/after/lighthouse-desktop/median.json)
+В таблице медианы трёх последовательных запусков для каждой страницы и профиля. Корзина заполнена тремя строками. SEO оценивался с закрытой индексацией демо. [Мобильные замеры](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/lighthouse/median.json) · [Десктопные замеры](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/lighthouse-desktop/median.json)
 
 | Экран | Страница | Performance | Accessibility | Best Practices | SEO | LCP, с | CLS |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -187,4 +187,4 @@
 | ПК | Товар | 100 | 96 | 100 | 69 | 0,36 | 0 |
 | ПК | Корзина | 100 | 100 | 96 | 69 | 0,79 | 0 |
 
-На постоянном демонстрационном адресе главная отдаёт `X-Robots-Tag: noindex, nofollow`. На всех 47 проверенных адресах локальной сборки действует `noindex`. В обоих вариантах `robots.txt` закрывает обход всего сайта. Оценка SEO учитывает этот запрет. Lighthouse также отметил размер некоторых областей нажатия на главной, категории и товаре. [Проверка индексации](docs/audit/after/indexing.json) · [Замечания Lighthouse](docs/audit/after/lighthouse/runs.json)
+На постоянном демонстрационном адресе главная отдаёт `X-Robots-Tag: noindex, nofollow`. На всех 47 проверенных адресах локальной сборки действует `noindex`. В обоих вариантах `robots.txt` закрывает обход всего сайта. Оценка SEO учитывает этот запрет. Lighthouse также отметил размер некоторых областей нажатия на главной, категории и товаре. [Проверка индексации](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/indexing.json) · [Замечания Lighthouse](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/lighthouse/runs.json)

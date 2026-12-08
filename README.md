@@ -81,4 +81,4 @@ LH_ROUND=3 node scripts/quality.mjs lighthouse
 node scripts/lighthouse-median.mjs
 ```
 
-Исходное поручение и решения по спорным местам собраны рядом с результатами. [ТЗ](TZ_Codex_Poliaerpak.md) · [Ревью](REVIEW.md) · [Скриншоты](docs/screenshots/index.html) · [Карта Figma](docs/figma-map.md) · [Ассортимент](docs/catalog-source.md) · [Этапы](docs/progress.md)
+Исходное поручение и решения по спорным местам собраны рядом с результатами. [ТЗ](TZ_Codex_Poliaerpak.md) · [Ревью](REVIEW.md) · [Скриншоты](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/index.html) · [Карта Figma](docs/figma-map.md) · [Ассортимент](docs/catalog-source.md) · [Этапы](docs/progress.md)

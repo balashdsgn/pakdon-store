@@ -2,35 +2,35 @@
 
 ТЗ от 08.12.2026. Состояние этапа подтверждают соответствующий коммит и результаты проверок.
 
-- [x] 01. Инициализация Next.js и проверок. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/01.png).
+- [x] 01. Инициализация Next.js и проверок. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/01.png).
 
-- [x] 02. Карта Figma, референсы и экспорт ассетов. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/02.png).
+- [x] 02. Карта Figma, референсы и экспорт ассетов. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/02.png).
 
-- [x] 03. Токены и масштабирование от 390 и 1440. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/03.png).
+- [x] 03. Токены и масштабирование от 390 и 1440. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/03.png).
 
-- [x] 04. Компоненты интерфейса и интерактивный UI-кит. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/04.png).
+- [x] 04. Компоненты интерфейса и интерактивный UI-кит. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/04.png).
 
-- [x] 05. Импорт ассортимента, цены, фасовки и адаптеры. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/05.png).
+- [x] 05. Импорт ассортимента, цены, фасовки и адаптеры. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/05.png).
 
-- [x] 06. Шапка, навигация, подвал и плавающие кнопки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/06.png).
+- [x] 06. Шапка, навигация, подвал и плавающие кнопки. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/06.png).
 
-- [x] 07. Главная страница, баннеры и карточки товаров. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/07.png).
+- [x] 07. Главная страница, баннеры и карточки товаров. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/07.png).
 
-- [x] 08. Категории, фильтры, пагинация и калькулятор. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/08.png).
+- [x] 08. Категории, фильтры, пагинация и калькулятор. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/08.png).
 
-- [x] 09. Страница товара, галерея, варианты и кнопка покупки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/09.png).
+- [x] 09. Страница товара, галерея, варианты и кнопка покупки. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/09.png).
 
-- [x] 10. Корзина, получение, оплата и подтверждение заказа. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/10.png).
+- [x] 10. Корзина, получение, оплата и подтверждение заказа. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/10.png).
 
-- [x] 11. Статьи, поиск, оптовый каталог и документы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/11.png).
+- [x] 11. Статьи, поиск, оптовый каталог и документы. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/11.png).
 
-- [x] 12. Планшет, экраны загрузки, пустые состояния и ошибки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/12.png).
+- [x] 12. Планшет, экраны загрузки, пустые состояния и ошибки. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/12.png).
 
-- [x] 13. Анимации переходов, карусели и фиксированные элементы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/13.png).
+- [x] 13. Анимации переходов, карусели и фиксированные элементы. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/13.png).
 
-- [x] 14. Проверка качества, сценариев покупки и совпадения с Figma. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/14.png).
+- [x] 14. Проверка качества, сценариев покупки и совпадения с Figma. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/14.png).
 
-- [x] 15. Сборка для показа, Docker и передача проекта. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/15.png).
+- [x] 15. Сборка для показа, Docker и передача проекта. Проверки: lint, typecheck, unit. [Снимок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/screenshots/stages/15.png).
 
 ## Публикация 8 декабря 2026 года
 
@@ -53,7 +53,7 @@
 - [x] 11. Переходы между страницами · [`ceeaf05`](https://github.com/balashdsgn/pakdon-store/commit/ceeaf050b215cb5a6721e3c76e8facec66e13d24)
 - [x] 12. Итоговые проверки и отчёт
 
-На последнем этапе прошли 36 модульных тестов и 165 браузерных сценариев. В отчёте приведены результаты каждого этапа, 25 сравнений с Figma и ограничения по заводским фотографиям. [Итоговый отчёт](../REVIEW_ITERATION_01.md) · [Проверки по этапам](audit/after/checks.json) · [Исходные скриншоты](audit/before/index.html) · [Снимки после правок](audit/responsive/index.html)
+На последнем этапе прошли 36 модульных тестов и 165 браузерных сценариев. В отчёте приведены результаты каждого этапа, 25 сравнений с Figma и ограничения по заводским фотографиям. [Итоговый отчёт](../REVIEW_ITERATION_01.md) · [Проверки по этапам](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/after/checks.json) · [Исходные скриншоты](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/before/index.html) · [Снимки после правок](https://github.com/balashdsgn/pakdon-store/blob/27b987bacac7e8e0c430a1a89d22c1388dfaacdb/docs/audit/responsive/index.html)
 
 ## Итерация 02 · 8 декабря 2026 года
 
