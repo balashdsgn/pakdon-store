@@ -9,6 +9,9 @@ services:
         DATA_SOURCE: ${DATA_SOURCE:-mock}
         API_BASE_URL: ${API_BASE_URL:-}
     environment:
+      DEMO_BASIC_AUTH: ${DEMO_BASIC_AUTH:-}
+      DEMO_LOCAL_PREVIEW: ${DEMO_LOCAL_PREVIEW:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
       DATA_SOURCE: ${DATA_SOURCE:-mock}
       API_BASE_URL: ${API_BASE_URL:-}
       MOCK_LATENCY: ${MOCK_LATENCY:-true}
@@ -17,7 +20,7 @@ services:
       - "127.0.0.1:${DEMO_PORT:-3000}:3000"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt',{headers:process.env.DEMO_BASIC_AUTH?{authorization:'Basic '+Buffer.from(process.env.DEMO_BASIC_AUTH).toString('base64')}:{}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 20s
       timeout: 5s
       start_period: 10s

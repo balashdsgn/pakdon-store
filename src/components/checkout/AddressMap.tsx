@@ -23,7 +23,7 @@ interface YMapApi {
   ready: Promise<void>;
   YMap: new (
     el: HTMLElement,
-    options: { location: { center: Coordinate; zoom: number } },
+    options: { mode: "raster"; location: { center: Coordinate; zoom: number } },
   ) => YMapInstance;
   YMapDefaultSchemeLayer: new (options: object) => unknown;
   YMapDefaultFeaturesLayer: new (options: object) => unknown;
@@ -129,6 +129,7 @@ export default function AddressMap({
       .then((api) => {
         if (!alive) return;
         local = new api.YMap(target, {
+          mode: "raster",
           location: { center: xy(center), zoom: 13 },
         });
         local.addChild(new api.YMapDefaultSchemeLayer({}));

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { z } from "zod";
+import { readJsonBody } from "@/lib/security/request-body";
 import { catalog } from "@/lib/api/catalog";
 import { bagPrice } from "@/lib/pricing/calculator";
 import { customProductName } from "./item-name";
@@ -216,10 +217,6 @@ const http: CheckoutRepository = {
   getReceipt: (id) => request("/orders/" + encodeURIComponent(id) + "/receipt"),
 };
 export const checkout = process.env.DATA_SOURCE === "http" ? http : mock;
-export interface RateLimiter {
-  allow(key: string, action: "order" | "lead"): Promise<boolean>;
-}
-// The production BFF supplies a shared rate limiter before order/lead writes.
 export async function safely(action: () => Promise<unknown>, status = 200) {
   try {
     return Response.json(await action(), {
@@ -244,13 +241,9 @@ export async function body<T>(
   action: (value: T) => Promise<unknown>,
   status?: number,
 ) {
-  let input: unknown;
-  try {
-    input = await req.json();
-  } catch {
-    return Response.json({ error: "Некорректный JSON" }, { status: 400 });
-  }
-  const parsed = schema.safeParse(input);
+  const value = await readJsonBody(req);
+  if ("error" in value) return value.error;
+  const parsed = schema.safeParse(value.data);
   if (!parsed.success)
     return Response.json(
       {

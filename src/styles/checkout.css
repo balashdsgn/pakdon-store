@@ -1018,3 +1018,20 @@
 .ck-loading {
   justify-content: flex-start;
 }
+
+.ck-demo-notice {
+  display: block;
+  margin-block-end: 1rem;
+  padding: 0.875rem 1rem;
+  border-inline-start: 0.25rem solid var(--color-primary);
+  border-radius: var(--radius-m);
+  background: var(--color-primary-soft);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+.ck-demo-notice a {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+}

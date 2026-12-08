@@ -40,11 +40,13 @@ export default function Success({
   return (
     <section className="ck-panel ck-receipt">
       <h1>Заказ {order.number} оформлен</h1>
-      <p>
-        {order.payment === "invoice"
-          ? "Счёт отправим на почту в течение рабочего дня."
-          : "Менеджер свяжется с вами в рабочее время и подтвердит получение заказа."}
-      </p>
+      {process.env.NEXT_PUBLIC_DEMO !== "true" && (
+        <p>
+          {order.payment === "invoice"
+            ? "Счёт отправим на почту в течение рабочего дня."
+            : "Менеджер свяжется с вами в рабочее время и подтвердит получение заказа."}
+        </p>
+      )}
       <h2>Состав заказа</h2>
       <ul className="ck-receipt-lines">
         {order.lines.map((l, i) => (

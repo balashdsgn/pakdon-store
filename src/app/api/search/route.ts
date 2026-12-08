@@ -1,5 +1,6 @@
+import { limited } from "@/lib/security/rate-limit";
 import { searchInput, suggestions } from "@/lib/api/search";
-export async function GET(req: Request) {
+export const GET = limited("search", async (req) => {
   const q = searchInput.safeParse(new URL(req.url).searchParams.get("q"));
   if (!q.success)
     return Response.json(
@@ -14,4 +15,4 @@ export async function GET(req: Request) {
       { status: 503 },
     );
   }
-}
+});

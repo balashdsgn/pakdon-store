@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./checkout-test";
 import products from "../../src/data/mock/products.json";
 import type { Product } from "../../src/lib/api/types";
 import {
@@ -186,7 +186,9 @@ test("доставка и счёт с автозаполнением", async ({ 
   await agree(page);
   await submit(page);
   await expect(page).toHaveURL(/\/order\/success\//);
-  await expect(page.getByText(/Счёт отправим на почту/)).toBeVisible();
+  await expect(
+    page.getByText(/Демо-версия: заказ не будет передан в работу/),
+  ).toBeVisible();
 });
 
 test("сбой отправки сохраняет форму и ключ заказа", async ({ page }) => {

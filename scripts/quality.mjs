@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import lighthouse from "lighthouse";
@@ -8,6 +9,10 @@ import { makeFixture, seed } from "./qa-fixture.mjs";
 import { checkStyles } from "./quality-css.mjs";
 await checkStyles();
 if (process.argv[2] === "css") process.exit(0);
+execFileSync("pnpm", ["audit", "--prod", "--audit-level=high"], {
+  stdio: "inherit",
+});
+if (process.argv[2] === "security") process.exit(0);
 const base = process.env.TEST_URL ?? "http://127.0.0.1:4369",
   dir = "docs/quality";
 await mkdir(dir, { recursive: true });

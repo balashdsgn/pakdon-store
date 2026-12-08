@@ -1,3 +1,4 @@
+import { DemoOrderNotice } from "@/components/checkout/DemoOrderNotice";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui";
@@ -34,6 +35,7 @@ export default async function SuccessPage({
             { label: "Подтверждение" },
           ]}
         />
+        <DemoOrderNotice />
         <Success
           receipt={receipt}
           id={id}

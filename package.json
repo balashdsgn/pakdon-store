@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/csp-hashes.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint src scripts tests --no-warn-ignored && node scripts/quality.mjs css",
     "typecheck": "tsc --noEmit",
@@ -36,7 +36,7 @@
     "@mdx-js/mdx": "^3.1.0",
     "next-mdx-remote": "^6.0.0",
     "gray-matter": "^4.0.3",
-    "sharp": "^0.34.0",
+    "sharp": "^0.35.5",
     "server-only": "0.0.1"
   },
   "devDependencies": {

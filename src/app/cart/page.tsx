@@ -1,3 +1,4 @@
+import { DemoOrderNotice } from "@/components/checkout/DemoOrderNotice";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { pageMeta } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/ui";
@@ -24,6 +25,7 @@ export default async function CartPage() {
       <>
         <CartMapPreload />
         <Breadcrumbs items={[{ label: "Корзина" }]} />
+        <DemoOrderNotice />
         <Checkout factories={factories} points={points} popular={popular} />
       </>
     </RouteTransition>

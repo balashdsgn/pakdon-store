@@ -8,6 +8,15 @@ export default defineConfig({
     baseURL: process.env.TEST_URL ?? "http://127.0.0.1:4368",
     headless: true,
     trace: "retain-on-failure",
+    ...(process.env.DEMO_BASIC_AUTH && {
+      httpCredentials: {
+        origin: new URL(process.env.TEST_URL ?? "http://127.0.0.1:4368").origin,
+        username: process.env.DEMO_BASIC_AUTH.split(":", 1)[0]!,
+        password: process.env.DEMO_BASIC_AUTH.slice(
+          process.env.DEMO_BASIC_AUTH.indexOf(":") + 1,
+        ),
+      },
+    }),
   },
   projects: [
     {
@@ -30,6 +39,7 @@ export default defineConfig({
   webServer: process.env.TEST_URL
     ? undefined
     : {
+        env: { TRUST_PROXY: "true" },
         command: "pnpm dev --hostname 127.0.0.1 --port 4368",
         url: "http://127.0.0.1:4368",
         reuseExistingServer: true,

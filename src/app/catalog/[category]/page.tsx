@@ -7,7 +7,8 @@ import { CategoryResults } from "@/components/catalog/CategoryResults";
 import { CategoryHero } from "@/components/catalog/CategoryHero";
 import { pageMeta } from "@/lib/seo/metadata";
 type Props = { params: Promise<{ category: string }> };
-export const revalidate = 3600;
+// The mock catalogue and its hashed prerendered HTML ship together in each build.
+export const revalidate = false;
 export async function generateStaticParams() {
   return (await catalog.getCategories()).map((c) => ({ category: c.slug }));
 }
