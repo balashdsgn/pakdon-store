@@ -1,17 +1,8 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "@/styles/globals.css";
+import "@/styles/storefront.css";
 import { Shell } from "@/components/layout/Shell";
-import "@/styles/layout.css";
-import "@/styles/shop.css";
-import "@/styles/category.css";
-import "@/styles/states.css";
-import "@/styles/motion.css";
-import "@/styles/interactions.css";
-import "@/styles/catalog-controls.css";
-import "@/styles/merchandising.css";
-import "@/styles/product-navigation.css";
 const onest = localFont({
   src: [
     { path: "./fonts/Medium.woff2", weight: "500" },

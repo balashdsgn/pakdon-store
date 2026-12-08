@@ -4,7 +4,6 @@ import { getBanners } from "@/lib/api/site";
 import { Hero, PromoBanner } from "@/components/banners/Hero";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
 import { ProductRail } from "@/components/catalog/ProductRail";
-import "@/styles/shop.css";
 // The mock catalogue and its hashed prerendered HTML ship together in each build.
 export const revalidate = false;
 export default async function Home() {

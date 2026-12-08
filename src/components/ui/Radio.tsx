@@ -1,7 +1,6 @@
 "use client";
 import { RadioGroup as Primitive } from "radix-ui";
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
-import "@/styles/form-controls.css";
 
 export function RadioGroup({
   label,

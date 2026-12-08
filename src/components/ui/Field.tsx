@@ -6,7 +6,6 @@ import {
   type ReactNode,
 } from "react";
 import { IMaskInput } from "react-imask";
-import "@/styles/form-controls.css";
 
 type Common = {
   label: string;

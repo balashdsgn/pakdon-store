@@ -2,7 +2,6 @@
 import { Accordion as Primitive } from "radix-ui";
 import { type ReactNode } from "react";
 import { Icon } from "./Icon";
-import "@/styles/form-controls.css";
 
 export function Accordion({
   title,

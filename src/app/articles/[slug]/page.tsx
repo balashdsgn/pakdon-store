@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import "@/styles/shop.css";
 import { ProductRail } from "@/components/catalog/ProductRail";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { ArticleToc } from "@/components/editorial/ArticleToc";
