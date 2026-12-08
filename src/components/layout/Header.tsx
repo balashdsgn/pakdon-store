@@ -85,7 +85,7 @@ export function Header({
     mq.addEventListener("change", resize);
     return () => {
       background.forEach((el, i) => {
-        el.inert = restore[i];
+        el.inert = restore[i] ?? false;
       });
       mq.removeEventListener("change", resize);
     };
