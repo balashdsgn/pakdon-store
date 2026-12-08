@@ -1,0 +1,1 @@
+import {Breadcrumbs} from '@/components/ui';import {BagCalculator} from '@/components/calculator/BagCalculator';export const metadata={title:'Калькулятор пакетов ВПП'};export default function CalculatorPage(){return <><Breadcrumbs items={[{label:'Калькулятор пакетов'}]}/><BagCalculator standalone/></>}
