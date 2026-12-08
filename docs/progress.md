@@ -7,3 +7,5 @@
 - [x] 02. Карта Figma, референсы и экспорт ассетов. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/02.png).
 
 - [x] 03. Токены и масштабирование от 390 и 1440. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/03.png).
+
+- [x] 04. Компоненты интерфейса и интерактивный UI-кит. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/04.png).
