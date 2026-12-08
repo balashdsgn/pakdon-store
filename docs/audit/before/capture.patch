@@ -1,0 +1,71 @@
+--- a/scripts/screenshots.mjs
++++ b/scripts/screenshots.mjs
+@@ -3,7 +3,8 @@
+ import sharp from "sharp";
+ import { makeFixture, seed, demoOrder } from "./qa-fixture.mjs";
+ const base = process.env.TEST_URL ?? "http://127.0.0.1:4368",
+-  dir = "docs/screenshots";
++  dir = process.env.SHOT_DIR ?? "docs/screenshots";
++if (!["127.0.0.1", "localhost", "[::1]"].includes(new URL(base).hostname)) throw Error("Только локальная QA-сборка");
+ const line = await makeFixture();
+ const cartLines = await Promise.all([0, 1, 2].map(makeFixture));
+ const categories = JSON.parse(
+@@ -81,14 +82,7 @@
+   ["Загрузка статьи", "/dev/ui/states?kind=article", "loading-article"],
+   ["Загрузка корзины", "/dev/ui/states?kind=cart", "loading-cart"],
+ ];
+-const sizes = [
+-  [375, 812],
+-  [390, 844],
+-  [768, 1024],
+-  [1024, 768],
+-  [1440, 900],
+-  [1920, 1080],
+-];
++const sizes = (process.env.SHOT_SIZES ?? "390x844,1024x768,1440x900").split(",").map(item => item.split("x").map(Number));
+ const all = [],
+   failed = [];
+ const filter = process.env.SHOT_FILTER
+@@ -222,7 +216,7 @@
+   const errors = [];
+   pg.on("pageerror", (e) => errors.push(String(e)));
+   try {
+-    for (const entry of [...pages, ...states]) {
++    for (const entry of [...pages, ...(process.env.SHOT_STATES === "yes" ? states : [])]) {
+       const [label, path, tag] = entry,
+         id = tag ?? key(path),
+         state = states.includes(entry);
+@@ -231,7 +225,7 @@
+       if (state && w === 1920) continue;
+       if ((id === "swipe" && w >= 768) || (id === "product-sticky" && w < 768))
+         continue;
+-      const sub = (w === 768 || w === 1024 ? "tablet/" : "") + w;
++      const sub = String(w);
+       const file = sub + "/" + id + ".webp";
+       try {
+         await pg.goto(base + "/robots.txt");
+@@ -257,11 +251,8 @@
+           await pg.locator(".ck-empty").waitFor();
+         if (path === "/cart" && id !== "empty-cart")
+           await pg.locator(".ck-line").first().waitFor();
+-        if (path === "/cart" && id !== "empty-cart")
+-          await pg
+-            .locator(".ck-map-image")
+-            .first()
+-            .waitFor({ state: "attached" });
++        
++        if (path === "/cart" && id !== "empty-cart") await pg.locator(".ck-map-image").first().waitFor({state:"attached"});
+         await pg.evaluate(() => document.fonts.ready);
+         await setup(pg, id);
+         if (!state) {
+@@ -280,6 +271,10 @@
+               .filter((i) => i.complete && i.currentSrc && !i.naturalWidth)
+               .map((i) => i.getAttribute("src")),
+             h1: document.querySelectorAll("h1").length,
++            viewport: [innerWidth, innerHeight],
++            document: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
++            cartRows: document.querySelectorAll(".ck-line").length,
++            title: document.title,
+           }),
+           w,
+         );

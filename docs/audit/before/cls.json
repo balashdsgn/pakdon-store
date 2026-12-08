@@ -1,0 +1,78 @@
+[
+  {
+    "width": 390,
+    "name": "Главная",
+    "path": "/",
+    "cls": 0,
+    "entries": []
+  },
+  {
+    "width": 390,
+    "name": "Главная → категория",
+    "path": "/catalog/paket-vpp",
+    "cls": 0,
+    "entries": []
+  },
+  {
+    "width": 390,
+    "name": "Категория → товар",
+    "path": "/product/paket-vpp",
+    "cls": 0,
+    "entries": [
+      {
+        "t": 1796713958565.4,
+        "v": 0.15038136848341233,
+        "input": true,
+        "nav": "1796713956242.7",
+        "sources": [
+          "site-grid"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "name": "Товар → назад",
+    "path": "/catalog/paket-vpp",
+    "cls": 0,
+    "entries": [
+      {
+        "t": 1796713959177,
+        "v": 0.15038136848341233,
+        "input": true,
+        "nav": "1796713956242.7",
+        "sources": [
+          "site-grid"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "name": "Главная",
+    "path": "/",
+    "cls": 0,
+    "entries": []
+  },
+  {
+    "width": 1440,
+    "name": "Главная → категория",
+    "path": "/catalog/paket-vpp",
+    "cls": 0,
+    "entries": []
+  },
+  {
+    "width": 1440,
+    "name": "Категория → товар",
+    "path": "/product/paket-vpp",
+    "cls": 0,
+    "entries": []
+  },
+  {
+    "width": 1440,
+    "name": "Товар → назад",
+    "path": "/catalog/paket-vpp",
+    "cls": 0,
+    "entries": []
+  }
+]
