@@ -544,9 +544,9 @@ html {
   position: fixed;
   z-index: var(--z-floating);
   right: var(--gutter);
-  bottom: calc(
-    var(--bottom-bar-h, 0rem) + 0.75rem + env(safe-area-inset-bottom)
-  );
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  transform: translateY(calc(-1 * var(--bottom-bar-h, 0rem)));
+  transition: transform var(--dur-base) var(--ease-out);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -568,6 +568,16 @@ html {
 .dock-chat:disabled {
   opacity: 1;
   cursor: default;
+}
+.dock-cart {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-dock {
+    transition: none;
+  }
 }
 @media (min-width: 75em) {
   .dock-cart {
