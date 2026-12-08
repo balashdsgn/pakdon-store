@@ -865,3 +865,5 @@
     font-size: var(--text-body);
   }
 }
+.ed-wholesale-card > p + :is(.wholesale-mobile-prices,.ed-wholesale-table) {margin-top:var(--space-4,1rem);}
+.ed-download legend + .row {margin-top:.75rem;}

@@ -3,6 +3,7 @@ import { RouteTransition } from "@/components/layout/RouteTransition";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, Icon } from "@/components/ui";
+import { Stat } from "@/components/ui/Stat";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { catalog } from "@/lib/api/catalog";
 import { editorialMetadata } from "@/lib/content/metadata";
@@ -12,7 +13,7 @@ export const metadata = editorialMetadata(
   "Оптовый каталог упаковки",
   "Упаковка от завода для бизнеса. Условия отсрочки, доставка, цены по объёму и каталог для скачивания.",
   "/wholesale",
-  "/images/editorial/wholesale.webp",
+  "/images/editorial/wholesale-02.webp",
 );
 
 const features = [
@@ -75,7 +76,7 @@ export default async function WholesalePage() {
             </a>
           </div>
           <Image
-            src="/images/editorial/wholesale.webp"
+            src="/images/editorial/wholesale-02.webp"
             alt=""
             width={660}
             height={608}
@@ -116,10 +117,7 @@ export default async function WholesalePage() {
                     ["От 5 уп.", entry.small],
                     ["От 10 уп.", entry.large],
                   ].map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
+                    <Stat key={label} label={label} value={value} />
                   ))}
                 </dl>
               </article>
