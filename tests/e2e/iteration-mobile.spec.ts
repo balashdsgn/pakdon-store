@@ -72,7 +72,7 @@ test("шапка сворачивает верхнюю строку при пр�
   await expect(menu).toBeVisible();
   await page.evaluate(() => window.scrollBy(0, 400));
   await expect(
-    menu.getByRole("button", { name: /Закрыть/ }).first(),
+    page.getByRole("button", { name: "Закрыть меню" }),
   ).toBeInViewport();
 });
 
@@ -88,10 +88,7 @@ test("меню выдерживает пять последовательных 
   const toggle = page.getByRole("button", { name: /Открыть меню/ }).first();
   for (let i = 0; i < 5; i++) {
     await toggle.tap();
-    const close = page
-      .getByRole("dialog")
-      .getByRole("button", { name: /Закрыть/ })
-      .first();
+    const close = page.getByRole("button", { name: "Закрыть меню" });
     await close.tap();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
@@ -312,7 +309,7 @@ test("поиск из меню открывает одну панель и пр�
   await go(page, "/");
   await page.getByRole("button", { name: "Открыть меню" }).tap();
   const menu = page.getByRole("dialog", { name: "Меню" });
-  await menu.getByRole("button", { name: "Поиск по магазину" }).tap();
+  await page.locator(".site-head input").tap();
   const search = page.getByRole("dialog", { name: "Поиск по магазину" });
   await expect(search).toBeVisible();
   await expect(menu).toHaveCount(0);

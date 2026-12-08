@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
-import { flushSync } from "react-dom";
 import Image from "next/image";
 import { Dialog } from "radix-ui";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Category, Contacts } from "@/lib/api/types";
 import { cartTotal, useCart } from "@/store/cart";
 import { Icon, IconButton, Overlay, useDialog } from "@/components/ui";
@@ -28,8 +27,7 @@ export function Header({
   contacts: Contacts;
 }) {
   const [menu, setMenu] = useState(false),
-    [phones, setPhones] = useState(false),
-    [anchor, setAnchor] = useState<CSSProperties>({});
+    [phones, setPhones] = useState(false);
   const head = useRef<HTMLElement>(null),
     burger = useRef<HTMLButtonElement>(null),
     phoneSource = useRef<HTMLElement | null>(null),
@@ -69,20 +67,42 @@ export function Header({
       <Icon name="user" />
     </button>
   );
-  function openMenu() {
-    const rect = burger.current?.getBoundingClientRect();
-    if (rect)
-      setAnchor({
-        "--trigger-top": rect.top + "px",
-        "--trigger-right": innerWidth - rect.right + "px",
-        "--trigger-w": rect.width + "px",
-        "--trigger-h": rect.height + "px",
-      } as CSSProperties);
-    setMenu(true);
-  }
+  useEffect(() => {
+    if (!menu) return;
+    const background = [
+      ...document.querySelectorAll<HTMLElement>(
+        ".site-grid,.footer,.floating-dock",
+      ),
+    ];
+    const restore = background.map((el) => el.inert);
+    background.forEach((el) => {
+      el.inert = true;
+    });
+    const mq = matchMedia("(min-width:1200px)");
+    const resize = () => {
+      if (mq.matches) setMenu(false);
+    };
+    mq.addEventListener("change", resize);
+    return () => {
+      background.forEach((el, i) => {
+        el.inert = restore[i];
+      });
+      mq.removeEventListener("change", resize);
+    };
+  }, [menu]);
   return (
     <>
-      <header ref={head} className="site-head">
+      <header
+        ref={head}
+        className="site-head"
+        data-menu-open={menu}
+        onFocusCapture={(e) => {
+          if (menu && e.target instanceof HTMLInputElement) {
+            redirectingFocus.current = true;
+            setMenu(false);
+          }
+        }}
+      >
         <div className="head-inner">
           <Link
             href="/"
@@ -100,14 +120,15 @@ export function Header({
           </Link>
           <div className="mobile-tools">
             {phone}
-            {account(false)}
+            {account(menu)}
             <button
               ref={burger}
               type="button"
               className="mobile-icon burger-button"
-              aria-label="Открыть меню"
+              aria-label={menu ? "Закрыть меню" : "Открыть меню"}
+              aria-controls="mobile-menu"
               aria-expanded={menu}
-              onClick={openMenu}
+              onClick={() => setMenu(!menu)}
             >
               <Bars open={menu} />
             </button>
@@ -132,12 +153,24 @@ export function Header({
           </Link>
         </div>
       </header>
-      <Dialog.Root open={menu} onOpenChange={setMenu}>
+      <div
+        className="menu-scrim"
+        data-open={menu}
+        aria-hidden="true"
+        onClick={() => setMenu(false)}
+      />
+      <Dialog.Root modal={false} open={menu} onOpenChange={setMenu}>
         <Dialog.Portal>
-          <Dialog.Overlay className="overlay menu-overlay" />
           <Dialog.Content
             className="dialog menu-dialog"
-            style={anchor}
+            id="mobile-menu"
+            onInteractOutside={(event) => {
+              if (head.current?.contains(event.target as Node))
+                event.preventDefault();
+            }}
+            onOpenAutoFocus={(event) => {
+              event.preventDefault();
+            }}
             aria-describedby={undefined}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
@@ -147,34 +180,7 @@ export function Header({
             }}
           >
             <Dialog.Title className="sr-only">Меню</Dialog.Title>
-            <div className="menu-top">
-              {phone}
-              {account(true)}
-            </div>
-            <button
-              className="mobile-icon burger-copy"
-              type="button"
-              aria-label="Закрыть меню"
-              onClick={() => setMenu(false)}
-            >
-              <Bars open={menu} />
-            </button>
-            <div className="menu-body">
-              <button
-                type="button"
-                className="searchbox menu-search-open"
-                aria-label="Поиск по магазину"
-                onClick={() => {
-                  redirectingFocus.current = true;
-                  flushSync(() => setMenu(false));
-                  head.current
-                    ?.querySelector<HTMLInputElement>("input")
-                    ?.focus({ preventScroll: true });
-                }}
-              >
-                <Icon name="search" size={20} />
-                <span>Поиск по магазину</span>
-              </button>
+            <div className="menu-body scroll-area">
               <Navigation
                 contacts={contacts}
                 categories={categories}
@@ -196,15 +202,8 @@ export function Header({
           {contacts.factories.map((f) => (
             <div key={f.id}>
               <strong>{f.city}</strong>
-              <a href={"tel:+" + f.phone.replace(/\D/g, "")}>{f.phone}</a>
-              <small>{contacts.company.schedule}</small>
-              <span>
-                <a
-                  className="btn secondary small"
-                  href={"tel:+" + f.phone.replace(/\D/g, "")}
-                >
-                  Позвонить
-                </a>
+              <div className="phone-number">
+                <a href={"tel:+" + f.phone.replace(/\D/g, "")}>{f.phone}</a>
                 <IconButton
                   icon="copy"
                   label={"Скопировать номер · " + f.city}
@@ -217,7 +216,18 @@ export function Header({
                     }
                   }}
                 />
-              </span>
+              </div>
+              <small>
+                Пн–Пт: 9:00–17:00
+                <br />
+                Сб–Вс: выходной
+              </small>
+              <a
+                className="btn primary small phone-call"
+                href={"tel:+" + f.phone.replace(/\D/g, "")}
+              >
+                Позвонить
+              </a>
             </div>
           ))}
         </div>

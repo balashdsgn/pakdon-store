@@ -124,3 +124,124 @@
 .site-grid {
   padding-bottom: var(--section);
 }
+@media (width < 75em) {
+  html,
+  html[data-head="compact"] {
+    --head-visible-h: calc(var(--head-h) - var(--head-offset, 0rem));
+  }
+  .site-head,
+  html[data-head="compact"] .site-head {
+    transform: translateY(calc(-1 * var(--head-offset, 0rem)));
+    transition: box-shadow var(--dur-overlay);
+  }
+  .mobile-tools {
+    opacity: calc(1 - var(--head-progress, 0));
+    transform: scale(calc(1 - 0.04 * var(--head-progress, 0)));
+  }
+  html[data-head-snap] .site-head,
+  html[data-head-snap] .mobile-tools {
+    transition:
+      transform 260ms var(--ease-out),
+      opacity 260ms var(--ease-out);
+  }
+}
+body:has(.site-head[data-menu-open="true"]) {
+  overflow: hidden;
+}
+.site-head[data-menu-open="true"] {
+  z-index: var(--z-modal);
+  border-radius: 0;
+}
+.menu-scrim {
+  position: fixed;
+  inset: var(--head-visible-h) 0 0;
+  background: var(--color-overlay);
+  z-index: var(--z-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 260ms,
+    visibility 260ms;
+}
+.menu-scrim[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+.menu-dialog#mobile-menu {
+  top: var(--head-visible-h);
+  min-height: 0;
+  max-height: calc(100dvh - var(--head-visible-h));
+  padding: 0.5rem var(--gutter) 0.875rem;
+  overflow: hidden;
+}
+#mobile-menu .nav-card {
+  padding: 0;
+  border-radius: 0;
+}
+#mobile-menu .nav-item {
+  min-height: 2.5rem;
+  padding-block: 0.3rem;
+}
+#mobile-menu .nav-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+#mobile-menu .nav-phones a {
+  font-size: var(--text-body);
+}
+#mobile-menu[data-state="open"] {
+  animation: menu-reveal 380ms var(--ease-out);
+}
+#mobile-menu[data-state="closed"] {
+  animation: menu-reveal 260ms var(--ease-in-out) reverse;
+}
+#mobile-menu[data-state="open"] .nav-item {
+  animation: nav-entry 260ms var(--ease-out) backwards;
+  animation-delay: calc(50ms + var(--i) * 30ms);
+}
+@keyframes menu-reveal {
+  from {
+    clip-path: inset(0 0 100% 0 round 0 0 1.5rem 1.5rem);
+  }
+  to {
+    clip-path: inset(0 round 0 0 1.5rem 1.5rem);
+  }
+}
+@keyframes nav-entry {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+@media (width >= 75em) and (height <= 50em) {
+  .side .nav-card {
+    padding-block: 1rem;
+  }
+  .side .nav-item {
+    min-height: 2.5rem;
+    padding-block: 0.35rem;
+  }
+  .side .nav-phones {
+    margin-top: 0.75rem;
+  }
+}
+.phone-factories .phone-number {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.phone-number .icon-btn {
+  width: 2rem;
+  height: 2rem;
+}
+.phone-factories .phone-call {
+  grid-column: 2;
+  align-self: end;
+  font-size: var(--text-body);
+}
+.phone-factories small {
+  align-self: end;
+}

@@ -1,67 +1,81 @@
 "use client";
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
+
+/** The search row stays visible while the top row follows the actual scroll distance. */
 export function useScrollDirection(
   ref: RefObject<HTMLElement | null>,
   locked: boolean,
 ) {
-  useEffect(() => {
-    const header = ref.current,
-      root = document.documentElement;
-    if (!header) return;
-    const tools = header.querySelector<HTMLElement>(".mobile-tools");
-    let last = window.scrollY,
-      raf = 0;
-    function measure() {
-      if (!header) return;
-      const height = header.offsetHeight;
-      const top =
-        tools && tools.offsetHeight
-          ? tools.offsetHeight +
-            tools.offsetTop +
-            parseFloat(getComputedStyle(tools.parentElement!).rowGap || "0")
-          : 0;
-      root.style.setProperty("--head-h", height + "px");
-      root.style.setProperty("--head-top-h", top + "px");
+  useLayoutEffect(() => {
+    const header = ref.current;
+    const tools = header?.querySelector<HTMLElement>(".mobile-tools");
+    if (!header || !tools) return;
+    const root = document.documentElement;
+    let previous = Math.max(0, window.scrollY),
+      offset = 0,
+      limit = 0;
+    let frame = 0,
+      timer: ReturnType<typeof setTimeout>;
+    function render(value: number, snap = false) {
+      offset = Math.max(0, Math.min(value, limit));
+      root.dataset.head = limit && offset === limit ? "compact" : "full";
+      root.toggleAttribute("data-head-snap", snap);
+      root.style.setProperty("--head-offset", offset + "px");
+      root.style.setProperty(
+        "--head-progress",
+        String(limit ? offset / limit : 0),
+      );
     }
-    function sync() {
-      raf = 0;
-      const y = window.scrollY,
-        max = root.scrollHeight - window.innerHeight;
-      if (y < 0 || y > max + 1) return;
-      header!.classList.toggle("scrolled", y > 4);
-      const full =
+    function pinned() {
+      return (
         locked ||
-        y < header!.offsetHeight ||
-        !tools?.offsetHeight ||
-        document.querySelector('[role="dialog"][data-state="open"]') ||
         root.dataset.search === "open" ||
-        document.activeElement?.matches(
+        !!document.querySelector('[role="dialog"][data-state="open"]') ||
+        !!document.activeElement?.matches(
           "input,textarea,[contenteditable=true]",
-        );
-      if (full) {
-        root.dataset.head = "full";
-        last = y;
-      } else if (Math.abs(y - last) > 8) {
-        root.dataset.head = y > last ? "compact" : "full";
-        last = y;
-      }
+        )
+      );
     }
-    const queue = () => {
-      if (!raf) raf = requestAnimationFrame(sync);
-    };
-    const ob = new ResizeObserver(() => {
-      measure();
-      queue();
-    });
-    ob.observe(header);
-    if (tools) ob.observe(tools);
+    function update() {
+      frame = 0;
+      const y = Math.max(
+        0,
+        Math.min(window.scrollY, root.scrollHeight - window.innerHeight),
+      );
+      header?.classList.toggle("scrolled", y > 4);
+      render(pinned() || !y ? 0 : offset + y - previous);
+      previous = y;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (offset > 0 && offset < limit)
+          render(!pinned() && offset >= limit / 2 ? limit : 0, true);
+      }, 120);
+    }
+    function queue() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function measure() {
+      if (!header || !tools) return;
+      limit = tools.offsetHeight
+        ? tools.offsetTop +
+          tools.offsetHeight +
+          parseFloat(getComputedStyle(tools.parentElement!).rowGap || "0")
+        : 0;
+      root.style.setProperty("--head-h", header.offsetHeight + "px");
+      root.style.setProperty("--head-top-h", limit + "px");
+      render(offset);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    observer.observe(tools);
     measure();
-    sync();
+    render(0, locked);
     window.addEventListener("scroll", queue, { passive: true });
     document.addEventListener("focusin", queue);
     return () => {
-      ob.disconnect();
-      cancelAnimationFrame(raf);
+      observer.disconnect();
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", queue);
       document.removeEventListener("focusin", queue);
     };

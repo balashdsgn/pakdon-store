@@ -107,6 +107,7 @@ export function Navigation({
             visible.length + 1,
           )}
           {link("/articles", "Полезные статьи", "articles", visible.length + 2)}
+          {link("/about", "О компании", "info", visible.length + 3)}
         </div>
         <div className="nav-phones">
           {contacts.factories.map((f) => (
