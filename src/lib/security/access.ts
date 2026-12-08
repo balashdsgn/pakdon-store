@@ -5,7 +5,8 @@ export function requestAccess(request: Request) {
   const demo = process.env.NEXT_PUBLIC_DEMO === "true";
   const production = process.env.NODE_ENV === "production";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const credentials = demo ? process.env.DEMO_BASIC_AUTH : undefined;
+  const requirePassword = demo && process.env.DEMO_PUBLIC_ACCESS !== "true";
+  const credentials = requirePassword ? process.env.DEMO_BASIC_AUTH : undefined;
   const url = new URL(request.url);
   const asset =
     credentials &&
@@ -14,7 +15,7 @@ export function requestAccess(request: Request) {
   const access = asset
     ? "allow"
     : demoAccess(request.headers.get("authorization"), {
-        demo,
+        demo: requirePassword,
         production,
         credentials,
         site,

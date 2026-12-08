@@ -9,6 +9,7 @@ services:
         DATA_SOURCE: ${DATA_SOURCE:-mock}
         API_BASE_URL: ${API_BASE_URL:-}
     environment:
+      DEMO_PUBLIC_ACCESS: ${DEMO_PUBLIC_ACCESS:-false}
       DEMO_BASIC_AUTH: ${DEMO_BASIC_AUTH:-}
       DEMO_LOCAL_PREVIEW: ${DEMO_LOCAL_PREVIEW:-false}
       TRUST_PROXY: ${TRUST_PROXY:-false}
