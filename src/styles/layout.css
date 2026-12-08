@@ -728,25 +728,6 @@ html {
   box-sizing: content-box;
   padding: 0.25rem;
 }
-.suggest button[role="option"] {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-}
-.suggest button[role="option"] img {
-  width: 3rem;
-  height: 3rem;
-  object-fit: cover;
-  grid-column: 1;
-}
-.suggest button[role="option"] span {
-  grid-column: 2;
-}
-.suggest button[role="option"] small {
-  grid-column: 3;
-  text-align: right;
-  white-space: nowrap;
-}
 .rail-nav {
   opacity: 1;
   visibility: visible;
