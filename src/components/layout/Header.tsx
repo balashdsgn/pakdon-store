@@ -35,6 +35,14 @@ export function Header({
   const { open, active, toast } = useDialog(),
     total = cartTotal(useCart((s) => s.lines));
   useScrollDirection(head, menu || phones || !!active);
+  function toggleMenu() {
+    if (!menu) {
+      const root = document.documentElement;
+      const offset = parseFloat(root.style.getPropertyValue("--head-offset"));
+      root.style.setProperty("--menu-delay", offset > 1 ? "200ms" : "0ms");
+    }
+    setMenu(!menu);
+  }
   const phone = (
     <button
       className="phone-trigger"
@@ -128,7 +136,7 @@ export function Header({
               aria-label={menu ? "Закрыть меню" : "Открыть меню"}
               aria-controls="mobile-menu"
               aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
+              onClick={toggleMenu}
             >
               <Bars open={menu} />
             </button>
