@@ -8,7 +8,13 @@ interface PriceProps {
   decimals?: number;
 }
 
-export function Price({ value, old, unit, className = "", decimals = 2 }: PriceProps) {
+export function Price({
+  value,
+  old,
+  unit,
+  className = "",
+  decimals = 2,
+}: PriceProps) {
   return (
     <span className={"shop-price " + className}>
       <strong>{money(value, decimals)}</strong>

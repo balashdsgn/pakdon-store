@@ -1,0 +1,150 @@
+.shop-price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.16em 0.28em;
+  font-variant-numeric: tabular-nums;
+}
+.shop-price > strong,
+.shop-price > del,
+.shop-price > small {
+  white-space: nowrap;
+}
+.shop-price > strong {
+  font-weight: inherit;
+}
+.shop-price > del {
+  color: var(--color-muted);
+  font-size: var(--text-body);
+}
+.shop-price > small {
+  font-size: var(--text-label);
+  font-weight: var(--font-medium);
+}
+.slide-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-ink);
+  pointer-events: auto;
+}
+.slide-dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  flex: none;
+  width: 0.25rem;
+  height: 1.25rem;
+}
+.slide-dots i {
+  display: block;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: var(--shape-circle);
+  background: currentColor;
+  opacity: 0.3;
+  transition: opacity 200ms ease;
+}
+.slide-dots button[aria-pressed="true"] i,
+.slide-dots i[data-active="true"] {
+  opacity: 1;
+}
+.catalog-sort,
+.sort-options button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  color: var(--color-ink);
+}
+.catalog-sort {
+  flex: none;
+  height: var(--control-h);
+  padding: 0 1rem;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  transition:
+    color 240ms,
+    background-color 240ms;
+}
+.catalog-sort[data-active="true"] {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+.sort-symbol {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.sort-symbol svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 280ms var(--ease-out);
+}
+.sort-symbol path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 280ms var(--ease-out);
+}
+.catalog-sort[data-active="true"] .sort-up {
+  transform: translateX(40%) scaleY(0.8);
+}
+.catalog-sort[data-active="true"] .sort-down {
+  transform: translateX(-40%) scaleY(1.05);
+}
+.catalog-sort[data-descending="true"] svg {
+  transform: scaleY(-1);
+}
+.catalog-sort[data-active="true"] .sort-symbol::after {
+  content: "";
+  position: absolute;
+  right: -0.25rem;
+  top: -0.25rem;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: var(--shape-circle);
+  background: currentColor;
+}
+.catalog-sort-pop {
+  z-index: 60;
+  min-width: 13.5rem;
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-l);
+  padding: 0.375rem;
+  box-shadow: var(--shadow-pop);
+}
+.sort-options {
+  display: grid;
+}
+.sort-options button {
+  justify-content: space-between;
+  text-align: left;
+  min-height: var(--control-h);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-s);
+  background: transparent;
+}
+.sort-options button:hover {
+  background: var(--color-page);
+}
+.sort-options button[aria-pressed="true"] {
+  color: var(--color-primary-text);
+}
+@media (width < 48em) {
+  .catalog-sort {
+    width: var(--control-h);
+    padding: 0;
+    justify-content: center;
+  }
+  .sort-caption {
+    display: none;
+  }
+}

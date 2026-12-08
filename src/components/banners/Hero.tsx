@@ -1,7 +1,9 @@
 "use client";
 import { bindShortWords } from "@/lib/format/typography";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Autoplay from "embla-carousel-autoplay";
+import { Dots } from "@/components/ui/Dots";
 import useEmblaCarousel from "embla-carousel-react";
 import { Button, Icon, useDialog } from "@/components/ui";
 import type { Banner } from "@/lib/api/site";
@@ -51,12 +53,25 @@ export function PromoBanner({
   );
 }
 export function Hero({ banners }: { banners: Banner[] }) {
-  const [ref, api] = useEmblaCarousel({
-    loop: true,
-    align: "center",
-    duration: 30,
-  });
-  const [paused, setPaused] = useState(false);
+  const autoplay = useMemo(
+    () =>
+      Autoplay({
+        delay: 6000,
+        playOnInit: false,
+        stopOnInteraction: false,
+        stopOnFocusIn: false,
+      }),
+    [],
+  );
+  const resume = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [ref, api] = useEmblaCarousel(
+    {
+      loop: true,
+      align: "center",
+      duration: 30,
+    },
+    [autoplay],
+  );
   const [selected, setSelected] = useState(0);
   useEffect(() => {
     if (!api) return;
@@ -68,28 +83,57 @@ export function Hero({ banners }: { banners: Banner[] }) {
     };
   }, [api]);
   useEffect(() => {
-    if (
-      !api ||
-      paused ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = setInterval(() => {
-      if (!document.hidden) api.scrollNext();
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [api, paused]);
+    if (!api) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (reduced.matches || document.hidden) autoplay.stop();
+      else if (!resume.current) autoplay.play();
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    reduced.addEventListener("change", sync);
+    return () => {
+      if (resume.current) clearTimeout(resume.current);
+      resume.current = null;
+      document.removeEventListener("visibilitychange", sync);
+      reduced.removeEventListener("change", sync);
+    };
+  }, [api, autoplay]);
+  function pause() {
+    if (!api) return;
+    autoplay.stop();
+    if (resume.current) clearTimeout(resume.current);
+    resume.current = setTimeout(() => {
+      resume.current = null;
+      if (
+        !document.hidden &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        autoplay.play();
+    }, 10000);
+  }
+  useEffect(() => {
+    if (!api) return;
+    // Embla's plugin resumes at pointerUp when stopOnInteraction is false.
+    // Stop it after that handler so the user's ten-second pause wins.
+    const released = () =>
+      queueMicrotask(() => {
+        if (resume.current) autoplay.stop();
+      });
+    api.on("pointerUp", released);
+    return () => {
+      api.off("pointerUp", released);
+    };
+  }, [api, autoplay]);
   return (
     <section
       className="hero-carousel"
       aria-label="Предложения завода"
       aria-roledescription="карусель"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
-      }}
+      onPointerDownCapture={pause}
+      onPointerUpCapture={pause}
+      onKeyDownCapture={pause}
+      onClickCapture={pause}
     >
       <div ref={ref} className="hero-window" data-edge-ok="">
         <div className="hero-track">
@@ -105,11 +149,13 @@ export function Hero({ banners }: { banners: Banner[] }) {
           ))}
         </div>
       </div>
-      <div className="hero-dots" aria-hidden="true">
-        {banners.map((b, i) => (
-          <i key={b.id} className={selected === i ? "on" : ""} />
-        ))}
-      </div>
+      <Dots
+        count={banners.length}
+        active={selected}
+        label="Баннер"
+        className="hero-dots"
+        onSelect={(index) => api?.scrollTo(index)}
+      />
       <button
         className="hero-prev"
         aria-label="Предыдущий баннер"

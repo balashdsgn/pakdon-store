@@ -18,8 +18,8 @@ import Image from "next/image";
 import type { ProductListItem } from "@/lib/api/types";
 import { toCartLine } from "@/lib/pricing/cart-line";
 import { formatPack, formatPriceUnit } from "@/lib/format/pack";
-import { money } from "@/lib/money";
-import { Icon } from "@/components/ui";
+import { Price } from "@/components/ui/Price";
+import { Dots } from "@/components/ui/Dots";
 import { MeasuredImage } from "./MeasuredImage";
 import { AddToCart } from "./AddToCart";
 export const badges = { hit: "Хит", new: "Новинка", sale: "Скидка" };
@@ -137,26 +137,18 @@ export function ProductCard({
             ))}
           </div>
           {item.badges[0] && (
-            <span className="badge">
-              {item.badges[0] === "hit" && <Icon name="fire" size={16} />}{" "}
-              {badges[item.badges[0]]}
-            </span>
+            <span className="badge">{badges[item.badges[0]]}</span>
           )}
         </div>
       </ViewTransition>
       <div className="card-body">
-        <div className="photo-dots" role="group" aria-label="Фотографии товара">
-          {item.images.map((image, i) => (
-            <button
-              type="button"
-              className={photo === i ? "on" : ""}
-              key={image.src}
-              aria-pressed={photo === i}
-              aria-label={"Фото " + (i + 1)}
-              onClick={() => api?.scrollTo(i)}
-            />
-          ))}
-        </div>
+        <Dots
+          count={item.images.length}
+          active={photo}
+          label="Фото"
+          className="photo-dots"
+          onSelect={(index) => api?.scrollTo(index)}
+        />
         <h3>
           <Link
             transitionTypes={["nav-forward"]}
@@ -166,11 +158,12 @@ export function ProductCard({
             {item.shortName || item.name}
           </Link>
         </h3>
-        <div className="card-price">
-          <b>{money(item.pricePerUnit)}</b>
-          <small>/ {formatPriceUnit(item.unit)}</small>
-          {item.oldPricePerUnit && <del>{money(item.oldPricePerUnit)}</del>}
-        </div>
+        <Price
+          value={item.pricePerUnit}
+          old={item.oldPricePerUnit}
+          unit={formatPriceUnit(item.unit)}
+          className="card-price"
+        />
         {pack && <p className="card-pack">{pack}</p>}
         <AddToCart
           line={toCartLine(item)}
