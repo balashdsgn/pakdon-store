@@ -127,28 +127,39 @@ test("модальные фильтры считают варианты и ан�
     value: new Promise<{ id: string; opacity: number }[]>((resolve) => {
       button.addEventListener(
         "click",
-        () =>
-          setTimeout(() => {
-            resolve(
-              [
-                ...document.querySelectorAll<HTMLElement>(
-                  ".product-grid [data-card]",
-                ),
-              ].map((el) => {
-                let opacity = 1;
-                for (
-                  let p: Element | null = el;
-                  p && !p.classList.contains("product-grid");
-                  p = p.parentElement
-                )
-                  opacity *= Number(getComputedStyle(p).opacity);
-                return { id: el.dataset.card!, opacity };
-              }),
-            );
-          }, 60),
+        () => {
+          const grid = document.querySelector(".catalog-grid")!;
+          const original = grid.querySelectorAll<HTMLElement>("[data-card]");
+          const intermediate = new Map<string, number>();
+          const deadline = performance.now() + 2200;
+          function frame() {
+            let detached = false;
+            for (const card of original) {
+              if (!card.isConnected) {
+                detached = true;
+                continue;
+              }
+              let opacity = 1;
+              for (
+                let node: Element | null = card;
+                node && node !== grid;
+                node = node.parentElement
+              ) {
+                opacity *= Number(getComputedStyle(node).opacity);
+              }
+              if (opacity > 0 && opacity < 1)
+                intermediate.set(card.dataset.card!, opacity);
+            }
+            if (detached || performance.now() >= deadline) {
+              resolve(
+                Array.from(intermediate, ([id, opacity]) => ({ id, opacity })),
+              );
+            } else requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        },
         { once: true },
       );
-      setTimeout(() => resolve([]), 2800);
     }),
   }));
   await apply.click();

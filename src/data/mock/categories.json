@@ -22,7 +22,7 @@
           "value": "10 мм"
         }
       ],
-      "image": "/images/banners/normalized/category-vpp.webp"
+      "image": "/images/category-covers/paket-vpp.webp"
     },
     "sort": 1,
     "filters": [
@@ -227,7 +227,7 @@
           "value": "40–60 мм"
         }
       ],
-      "image": "/images/categories/kurerskie-pakety.webp"
+      "image": "/images/category-covers/kurerskie-pakety.webp"
     },
     "sort": 2,
     "filters": [
@@ -422,7 +422,7 @@
           "value": "10 или 25 мм"
         }
       ],
-      "image": "/images/categories/vpp-plenka.webp"
+      "image": "/images/category-covers/vpp-plenka.webp"
     },
     "sort": 3,
     "filters": [
@@ -585,7 +585,7 @@
           "value": "30 м²"
         }
       ],
-      "image": "/images/categories/teploizolyaciya.webp"
+      "image": "/images/category-covers/teploizolyaciya.webp"
     },
     "sort": 4,
     "filters": [
@@ -640,7 +640,7 @@
           "value": "38–45 мкм"
         }
       ],
-      "image": "/images/categories/skotch.webp"
+      "image": "/images/category-covers/skotch.webp"
     },
     "sort": 5,
     "filters": [
@@ -737,7 +737,7 @@
           "value": "1,8–15 кг"
         }
       ],
-      "image": "/images/categories/stretch.webp"
+      "image": "/images/category-covers/stretch.webp"
     },
     "sort": 6,
     "filters": [
@@ -785,7 +785,7 @@
     "hero": {
       "title": "Зип-пакеты",
       "specs": [],
-      "image": "/images/categories/zip-pakety.webp"
+      "image": "/images/category-covers/zip-pakety.webp"
     },
     "sort": 7,
     "filters": []
@@ -800,7 +800,7 @@
     "hero": {
       "title": "Тепличная плёнка",
       "specs": [],
-      "image": "/images/categories/teplichnaya-plenka.webp"
+      "image": "/images/category-covers/teplichnaya-plenka.webp"
     },
     "sort": 8,
     "filters": []
@@ -815,7 +815,7 @@
     "hero": {
       "title": "Пакеты ПВД",
       "specs": [],
-      "image": "/images/categories/pakety-pvd.webp"
+      "image": "/images/category-covers/pakety-pvd.webp"
     },
     "sort": 9,
     "filters": []
@@ -830,7 +830,7 @@
     "hero": {
       "title": "ПВД плёнка",
       "specs": [],
-      "image": "/images/categories/pvd-plenka.webp"
+      "image": "/images/category-covers/pvd-plenka.webp"
     },
     "sort": 10,
     "filters": []
@@ -845,7 +845,7 @@
     "hero": {
       "title": "Самоклеящиеся карманы",
       "specs": [],
-      "image": "/images/categories/samokleyashchiesya-karmany.webp"
+      "image": "/images/category-covers/samokleyashchiesya-karmany.webp"
     },
     "sort": 11,
     "filters": []
@@ -860,7 +860,7 @@
     "hero": {
       "title": "Вспененный полиэтилен",
       "specs": [],
-      "image": "/images/categories/vspenennyj-polietilen.webp"
+      "image": "/images/category-covers/vspenennyj-polietilen.webp"
     },
     "sort": 12,
     "filters": []

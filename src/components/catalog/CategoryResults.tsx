@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Popover } from "radix-ui";
+import { SortControl } from "@/components/ui/SortControl";
 import { Button, Checkbox, Field, Icon, Overlay } from "@/components/ui";
 import {
   categorySelection,
@@ -13,10 +13,10 @@ import { plural } from "@/lib/money";
 import { ProductCard } from "./ProductCard";
 import { ProductRail } from "./ProductRail";
 const sorts = [
-  ["popular", "Популярные"],
-  ["price_asc", "Сначала дешевле"],
-  ["price_desc", "Сначала дороже"],
-  ["size", "По размеру"],
+  { value: "popular", label: "Популярные" },
+  { value: "price_asc", label: "Сначала дешевле", direction: "asc" },
+  { value: "price_desc", label: "Сначала дороже", direction: "desc" },
+  { value: "size", label: "По размеру" },
 ] as const;
 export function CategoryResults({
   category,
@@ -30,7 +30,6 @@ export function CategoryResults({
   const [query, setQuery] = useState(""),
     [draft, setDraft] = useState(""),
     [open, setOpen] = useState(false),
-    [sorting, setSorting] = useState(false),
     [pending, start] = useTransition();
   const top = useRef<HTMLDivElement>(null),
     reduced = useReducedMotion();
@@ -49,7 +48,6 @@ export function CategoryResults({
     next.delete("limit");
     const s = next.toString();
     setOpen(false);
-    setSorting(false);
     if (s === query) return;
     const href = location.pathname + (s ? "?" + s : "");
     history.pushState(null, "", href);
@@ -75,35 +73,17 @@ export function CategoryResults({
   return (
     <div ref={top} className="category-results">
       <div className="filters-row bleed-scroll" data-edge-ok="">
-        <Popover.Root open={sorting} onOpenChange={setSorting}>
-          <Popover.Trigger aria-label="Сортировка" className="filter-tool">
-            <Icon name="sort" />
-          </Popover.Trigger>
-          <Popover.Portal>
-            <Popover.Content
-              className="filter-pop"
-              sideOffset={6}
-              align="start"
-              aria-label="Сортировка"
-            >
-              {sorts.map(([v, label]) => (
-                <button
-                  key={v}
-                  type="button"
-                  className="option"
-                  aria-pressed={(params.get("sort") ?? "popular") === v}
-                  onClick={() => {
-                    const p = new URLSearchParams(query);
-                    p.set("sort", v);
-                    apply(p);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </Popover.Content>
-          </Popover.Portal>
-        </Popover.Root>
+        <SortControl
+          value={params.get("sort") || "popular"}
+          options={sorts}
+          defaultValue="popular"
+          onChange={(value) => {
+            const next = new URLSearchParams(query);
+            if (value === "popular") next.delete("sort");
+            else next.set("sort", value);
+            apply(next);
+          }}
+        />
         <button
           type="button"
           className="filter-tool"
@@ -204,8 +184,10 @@ export function CategoryResults({
           <div className="filter-actions">
             <Button type="submit">
               Показать{" "}
-              <span key={count} className="bump">
-                {count}
+              <span aria-live="polite" className="filter-count">
+                <span key={count} className="filter-count-value">
+                  {count}
+                </span>
               </span>{" "}
               {plural(count, ["товар", "товара", "товаров"])}
             </Button>
@@ -220,9 +202,7 @@ export function CategoryResults({
           {applied.map(([key, v]) => {
             const axis = category.filters.find((x) => x.code === key);
             const text = axis
-              ? axis.label +
-                " · " +
-                (axis.values.find((o) => o.value === v)?.label ?? v)
+              ? (axis.values.find((o) => o.value === v)?.label ?? v)
               : key === "stock"
                 ? "В наличии"
                 : (key === "minPrice" ? "От " : "До ") + v + " ₽";
@@ -241,12 +221,6 @@ export function CategoryResults({
               </button>
             );
           })}
-          <button
-            className="plain-link"
-            onClick={() => apply(new URLSearchParams())}
-          >
-            Сбросить всё
-          </button>
         </div>
       )}
       <h2 className="sr-only">Товары категории</h2>
