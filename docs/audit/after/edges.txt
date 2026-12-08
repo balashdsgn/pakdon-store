@@ -1,5 +1,0 @@
-390px /product/paket-vpp
-    слева 311 / справа -11px «Сертификат 3» <span>
-390px /articles/kak-vybrat-razmer-puzyrchatogo-paketa
-    слева 167 / справа -43px «Как выбрать размер пузырчатого пакета» <span>
-итого проблем: 2

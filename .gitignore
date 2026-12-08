@@ -7,3 +7,11 @@ node_modules/
 playwright-report/
 test-results/
 .pnpm-store/
+
+# Полные визуальные проверки прилагаются к релизу.
+docs/audit/**/*
+!docs/audit/**/
+!docs/audit/**/*.md
+!docs/audit/key-pairs/**
+docs/screenshots/
+docs/figma-screens/
