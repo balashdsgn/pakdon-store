@@ -249,6 +249,10 @@
 }
 
 /* The floating demo chat is visible, but swipes reach the cart row underneath. */
+html[data-page="cart"] .floating-dock {
+  /* The checkout bar appears immediately after restoring the cart. */
+  transition: none;
+}
 html[data-page="cart"] .floating-dock,
 html[data-page="cart"] .dock-chat:disabled {
   pointer-events: none;
