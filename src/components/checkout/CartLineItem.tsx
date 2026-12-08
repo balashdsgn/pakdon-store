@@ -3,8 +3,8 @@ import Image from "next/image";
 import { useEffect, useRef, type PointerEvent } from "react";
 import { usePresence } from "motion/react";
 import { Icon, Stepper, useDialog } from "@/components/ui";
+import { Price } from "@/components/ui/Price";
 import { formatLineQuantity } from "@/lib/format/pack";
-import { money } from "@/lib/money";
 import { linePrices } from "@/lib/checkout/pricing";
 import { swipeAxis, swipeOffset, swipeOutcome } from "@/lib/checkout/swipe";
 import { useCart, type CartLine } from "@/store/cart";
@@ -181,6 +181,7 @@ export default function CartLineItem({
     onOpen(outcome === "open" ? line.id : null);
   }
   const step = line.custom ? 100 : 1;
+  const prices = linePrices(line);
   return (
     <li
       className="ck-line"
@@ -232,7 +233,7 @@ export default function CartLineItem({
                     else void useCart.getState().setQuantity(line.id, quantity);
                   }}
                 />
-                <strong>{money(linePrices(line).total)}</strong>
+                <Price value={prices.total} old={prices.listCents / 100} />
               </div>
             </div>
           </div>
