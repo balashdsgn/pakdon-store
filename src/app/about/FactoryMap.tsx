@@ -14,7 +14,7 @@ export function FactoryMap({ factories }: { factories: Factory[] }) {
   if (!visible)
     return (
       <Button tone="secondary" onClick={() => show(true)}>
-        Показать заводы на карте
+        Показать заводы на карте
       </Button>
     );
   return (

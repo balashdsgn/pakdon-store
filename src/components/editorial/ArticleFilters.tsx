@@ -17,7 +17,7 @@ import { ArticleCard } from "./ArticleCard";
 const sorts = [
   { value: "newest", label: "Сначала новые" },
   { value: "oldest", label: "Сначала ранние" },
-  { value: "shortest", label: "По времени чтения" },
+  { value: "shortest", label: "По времени чтения" },
 ] as const;
 type Sort = (typeof sorts)[number]["value"];
 export interface FilterCategory {
@@ -126,7 +126,7 @@ export function ArticleFilters({
           ref={categoryTrigger}
           type="button"
           className="ed-filter-icon"
-          aria-label="Фильтр по категории товара"
+          aria-label="Фильтр по категории товара"
           aria-haspopup="dialog"
           aria-expanded={panel}
           data-active={Boolean(category)}
@@ -215,7 +215,7 @@ export function ArticleFilters({
             </div>
           ) : (
             <section className="ed-empty">
-              <h2>Статей с такими фильтрами пока нет</h2>
+              <h2>Статей с такими фильтрами пока нет</h2>
               <button
                 className="ed-primary"
                 type="button"

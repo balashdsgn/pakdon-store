@@ -68,7 +68,7 @@ export function MethodContent({
         await play(
           inner,
           [{ opacity: getComputedStyle(inner).opacity }, { opacity: 0 }],
-          120,
+          90,
           easeOut,
         );
         if (!cancelled) setShown(method);
@@ -82,7 +82,8 @@ export function MethodContent({
       await play(
         outer,
         [{ height: from + "px" }, { height: to + "px" }],
-        280,
+        // Faster overall switch (~440 ms instead of ~600 ms).
+        Math.min(220, 120 + Math.abs(to - from) / 4),
         easeSize,
       );
       if (cancelled) return;
@@ -95,7 +96,7 @@ export function MethodContent({
           { opacity: 0, transform: "translateY(0.25rem)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
-        200,
+        150,
         easeOut,
       );
       if (cancelled) return;

@@ -26,7 +26,7 @@ export async function Shell({
       <CartHydration />
       <InteractionModality />
       <a href="#main" className="skip">
-        Перейти к содержанию
+        Перейти к содержанию
       </a>
       <Header categories={categories} contacts={contacts} />
       <div className="site-grid">

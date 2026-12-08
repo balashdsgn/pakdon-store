@@ -40,7 +40,7 @@ test("кнопка всех результатов остаётся на мес�
     "true",
   );
   await expect(input).toHaveAttribute("aria-expanded", "false");
-  const button = page.getByRole("button", { name: /^Все результаты/ });
+  const button = page.getByRole("button", { name: /^Все\sрезультаты/ });
   const loadingY = await top(button);
   release();
   await expect(list.getByRole("option")).toHaveCount(options.length);

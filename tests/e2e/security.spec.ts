@@ -93,9 +93,8 @@ test("демо показывает предупреждение и отдаёт
   expect(
     csp.split("; ").find((d) => d.startsWith("connect-src")),
   ).not.toContain("*.");
-  await expect(
-    page.getByText("Демо-версия: заказ не будет передан в работу."),
-  ).toBeVisible();
+  // The demo notice lives on the order confirmation, not over the form.
+  await expect(page.getByText(/Демо-версия:\sзаказ/)).toHaveCount(0);
   expect(reply?.headers()["x-robots-tag"]).toBe("noindex, nofollow");
   for (const url of [
     "/robots.txt",

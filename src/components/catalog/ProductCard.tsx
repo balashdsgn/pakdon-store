@@ -12,6 +12,7 @@ import { Price } from "@/components/ui/Price";
 import { Dots } from "@/components/ui/Dots";
 import { MeasuredImage } from "./MeasuredImage";
 import { AddToCart } from "./AddToCart";
+import { typo } from "@/lib/format/typo";
 export const badges = { hit: "Хит", new: "Новинка", sale: "Скидка" };
 const sizes = "(max-width:767px) 46vw,(max-width:1199px) 32vw,18vw";
 export function ProductCard({
@@ -139,7 +140,7 @@ export function ProductCard({
             href={item.href}
             title={item.name}
           >
-            {item.shortName || item.name}
+            {typo(item.shortName || item.name)}
           </Link>
         </h3>
         <Price

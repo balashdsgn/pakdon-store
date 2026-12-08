@@ -1,6 +1,16 @@
-.dialog[data-state="closed"],
+/* Every popup leaves the way it came in: dialogs shrink back and fade,
+   popovers fold toward their trigger, the backdrop fades with them. */
+.dialog[data-state="closed"] {
+  animation: modal-out var(--dur-base) var(--ease-in-out) forwards;
+}
 .overlay[data-state="closed"] {
-  animation: fade-out var(--dur-fast) ease-in forwards;
+  animation: fade-out var(--dur-base) var(--ease-in-out) forwards;
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
 }
 .menu-dialog[data-state="closed"] {
   animation: menu-out var(--dur-pop) ease-in forwards;
@@ -27,12 +37,6 @@
   font-size: var(--text-body-l);
   padding: 0.25rem 0.75rem;
 }
-.home-stack > .promo-discount {
-  width: 100%;
-}
-.category-tile:focus-visible {
-  outline-offset: -2px;
-}
 .extra-specs[data-state="open"] {
   animation: fade-in var(--dur-base);
 }
@@ -42,7 +46,6 @@
 .page-transition {
   min-width: 0;
 }
-.hero-track,
 .rail-track {
   backface-visibility: hidden;
 }
@@ -96,7 +99,6 @@
 }
 
 @media (prefers-contrast: more) {
-  .promo-copy p,
   .category-hero dt {
     color: var(--color-surface);
     opacity: 1;
@@ -173,10 +175,6 @@
   ::view-transition-new(.nav-back) {
     animation: route-left var(--dur-page) var(--ease-out) 0.08s backwards;
   }
-  html[data-page="product"] main,
-  html[data-page="cart"] main {
-    padding-bottom: 4rem;
-  }
 }
 @keyframes route-right {
   from {
@@ -196,5 +194,66 @@
   ::view-transition-group(*) {
     animation-duration: var(--dur-reduced) !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* Page changes without a flash: the outgoing and incoming pages blend
+   additively (plus-lighter) and overlap in time, so the grey page
+   background never shows through between them. The new page starts at
+   once (no delay) and travels only a short distance. */
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back),
+::view-transition-old(.route-fade),
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back),
+::view-transition-new(.route-fade) {
+  mix-blend-mode: plus-lighter;
+}
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back),
+::view-transition-old(.route-fade) {
+  animation: fade-out 220ms var(--ease-out) both;
+}
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back),
+::view-transition-new(.route-fade) {
+  animation: fade-in 220ms var(--ease-out) both;
+}
+@media (width < 48em) {
+  ::view-transition-old(.nav-forward) {
+    animation: route-out-left 220ms var(--ease-out) both;
+  }
+  ::view-transition-new(.nav-forward) {
+    animation: route-in-right 260ms var(--ease-out) both;
+  }
+  ::view-transition-old(.nav-back) {
+    animation: route-out-right 220ms var(--ease-out) both;
+  }
+  ::view-transition-new(.nav-back) {
+    animation: route-in-left 260ms var(--ease-out) both;
+  }
+}
+@keyframes route-out-left {
+  to {
+    transform: translateX(-0.75rem);
+    opacity: 0;
+  }
+}
+@keyframes route-out-right {
+  to {
+    transform: translateX(0.75rem);
+    opacity: 0;
+  }
+}
+@keyframes route-in-right {
+  from {
+    transform: translateX(0.75rem);
+    opacity: 0;
+  }
+}
+@keyframes route-in-left {
+  from {
+    transform: translateX(-0.75rem);
+    opacity: 0;
   }
 }

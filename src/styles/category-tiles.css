@@ -1,0 +1,179 @@
+/* Category shortcuts (home, «О компании», 404) and the catalog grid.
+   Tiles are white; the picture is large and runs off the bottom-right
+   corner; greenhouse film and insulation get a soft glow behind it. */
+.cat-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  min-width: 0;
+  height: 5.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.cat-tile-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  font-size: var(--text-body);
+  line-height: 1.2;
+  font-weight: var(--font-medium);
+  text-wrap: balance;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+.cat-tile-art {
+  position: absolute;
+  z-index: -1;
+  right: -0.5rem;
+  bottom: -0.625rem;
+  width: auto;
+  height: 4.5rem;
+  max-width: 70%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+.cat-tile[data-glow]::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: -1.5rem;
+  bottom: -2rem;
+  width: 7rem;
+  height: 6rem;
+  border-radius: var(--shape-circle);
+  background: rgb(71 165 4);
+  opacity: 0.28;
+  filter: blur(1.5rem);
+}
+.cat-tile[href$="teploizolyaciya"]::before {
+  background: rgb(237 111 38);
+}
+.cat-tile:active {
+  transform: scale(0.98);
+  transition-duration: var(--dur-press);
+}
+@media (hover: hover) {
+  /* Only a shadow on hover: the picture does not move. */
+  .cat-tile:hover {
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+/* Phone and tablet: two rows scroll together and end at the same point. */
+.cat-tiles {
+  display: grid;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+.cat-tiles::-webkit-scrollbar {
+  display: none;
+}
+.cat-tiles-row {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+}
+/* Safari ignores trailing padding of a scroller: keep one gutter at the end. */
+.cat-tiles-row::after {
+  content: "";
+  flex: 0 0 calc(var(--gutter) - 0.5rem);
+}
+.cat-tiles .cat-tile {
+  flex: 0 0 var(--tile-w);
+}
+
+/* Desktop: two rows on twelve columns, no scrolling, no arrows. */
+@media (width >= 75em) {
+  .cat-tiles {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 7.25rem;
+    gap: 0.75rem;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .cat-tiles-row {
+    display: contents;
+  }
+  .cat-tiles-row::after {
+    content: none;
+  }
+  .cat-tiles .cat-tile {
+    display: none;
+  }
+  .cat-tiles .cat-tile[data-desktop] {
+    display: block;
+    height: auto;
+    grid-column: span var(--tile-span);
+    order: var(--tile-order);
+    padding: 1rem 1.125rem;
+  }
+  .cat-tiles .cat-tile-label {
+    font-size: var(--text-body-l);
+    max-width: 62%;
+  }
+  .cat-tiles .cat-tile-art {
+    height: 6.75rem;
+    right: -0.75rem;
+    bottom: -0.875rem;
+  }
+}
+
+/* Catalog index: a full grid with big pictures. */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+.cat-grid .cat-tile {
+  height: 9.5rem;
+  padding: 0.875rem 1rem;
+}
+.cat-grid .cat-tile-label {
+  font-size: var(--text-body-l);
+  max-width: 100%;
+}
+.cat-grid .cat-tile-art {
+  height: 7.25rem;
+  max-width: 78%;
+  right: -0.75rem;
+  bottom: -0.875rem;
+}
+@media (width >= 48em) {
+  .cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+@media (width >= 75em) {
+  .cat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cat-grid .cat-tile {
+    height: 11rem;
+    padding: 1.125rem 1.25rem;
+  }
+  .cat-grid .cat-tile-art {
+    height: 9.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-tile {
+    transition: none;
+  }
+}

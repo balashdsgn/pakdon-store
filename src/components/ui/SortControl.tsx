@@ -35,20 +35,10 @@ export function SortControl<T extends string>({
       data-descending={option?.direction === "desc"}
       onClick={small ? () => setOpen(true) : undefined}
     >
+      {/* The mockup's own icon; the button fills when a sort is chosen. */}
       <span className="sort-symbol" aria-hidden="true">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path className="sort-up" d="M7 18V4m-3 3 3-3 3 3" />
-          <path className="sort-down" d="M17 7v13m-3-3 3 3 3-3" />
-        </svg>
+        <Icon name="sort" />
       </span>
-      <span className="sort-caption">{option?.label}</span>
     </button>
   );
   const list = (

@@ -8,15 +8,28 @@ test("главная показывает все категории, равны�
 }) => {
   await page.clock.install();
   await go(page, "/");
-  const tiles = page.locator(".category-strip .category-tile");
+  const tiles = page.locator(".cat-tiles .cat-tile");
   await expect(tiles).toHaveCount(13);
   if (!isMobile) {
-    const rows = await tiles.evaluateAll(
+    // Desktop: ten tiles in two rows, no scrolling.
+    const visible = page.locator(".cat-tiles .cat-tile:visible");
+    await expect(visible).toHaveCount(10);
+    const rows = await visible.evaluateAll(
       (nodes) =>
         new Set(nodes.map((el) => Math.round(el.getBoundingClientRect().top)))
           .size,
     );
-    expect(rows).toBe(3);
+    expect(rows).toBe(2);
+  } else {
+    // Phone: both rows end at the same point.
+    const ends = await page
+      .locator(".cat-tiles-row")
+      .evaluateAll((rows) =>
+        rows.map((row) =>
+          Math.round(row.lastElementChild!.getBoundingClientRect().right),
+        ),
+      );
+    expect(Math.abs(ends[0]! - ends[1]!)).toBeLessThanOrEqual(2);
   }
   const hero = page.locator(".hero-carousel");
   if (isMobile)
@@ -35,15 +48,25 @@ test("главная показывает все категории, равны�
   await page.clock.fastForward(200);
   await page.clock.fastForward(6200);
   await expect(active).not.toHaveAttribute("aria-label", chosen!);
-  const sizes = await hero
-    .locator(".slide-dots i")
-    .evaluateAll((nodes) =>
-      nodes.map((n) => [
-        n.getBoundingClientRect().width,
-        n.getBoundingClientRect().height,
-      ]),
-    );
-  expect(sizes.every(([w, h]) => w === h && w === sizes[0]![0])).toBe(true);
+  // Inactive dots are equal circles; the active one is a wider bar
+  // (measured once the width transition has settled).
+  const measure = () =>
+    hero
+      .locator(".slide-dots i")
+      .evaluateAll((nodes) =>
+        nodes.map(
+          (n) =>
+            [
+              n.getBoundingClientRect().width,
+              n.getBoundingClientRect().height,
+            ] as const,
+        ),
+      );
+  await expect
+    .poll(async () => (await measure()).filter(([w, h]) => w > h).length)
+    .toBe(1);
+  const inactive = (await measure()).filter(([w, h]) => w === h);
+  expect(inactive.every(([w]) => w === inactive[0]![0])).toBe(true);
 });
 
 test("кнопка карточки сохраняет края счётчика на ПК и расширяется на телефоне", async ({

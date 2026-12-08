@@ -16,6 +16,7 @@ import {
 } from "@/lib/product-navigation";
 import { Icon } from "@/components/ui";
 import { ProductPhoto } from "./ProductPhoto";
+import { typo } from "@/lib/format/typo";
 const FullscreenGallery = dynamic(
   () =>
     import("./FullscreenGallery").then((module) => module.FullscreenGallery),
@@ -195,7 +196,7 @@ export function ProductGallery({
                 {n === 0 && (
                   <div className="gallery-product-heading">
                     <span role="heading" aria-level={1}>
-                      {item.shortName || item.name}
+                      {typo(item.shortName || item.name)}
                     </span>
                     <p>{formatPack(item)}</p>
                   </div>
@@ -218,7 +219,7 @@ export function ProductGallery({
           <button
             type="button"
             className="icon-btn"
-            aria-label="Назад в каталог"
+            aria-label="Назад в каталог"
             onClick={() => {
               if (closeScreen) closeScreen();
               else navigateBack(router, `/catalog/${item.categoryId}`);

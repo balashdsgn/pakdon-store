@@ -215,7 +215,7 @@ export function FullscreenGallery({
           <button
             type="button"
             key={image.src}
-            aria-label={`Перейти к фото ${n + 1}`}
+            aria-label={`Перейти к фото ${n + 1}`}
             aria-pressed={index === n}
             onClick={() => api?.scrollTo(n)}
           >

@@ -11,7 +11,7 @@ test("покупки из двух вкладок сохраняются вме�
   const add = (p: typeof page) =>
     p
       .locator(".detail-actions button,.product-bottom button")
-      .filter({ hasText: /в корзину/i, visible: true })
+      .filter({ hasText: /в\sкорзину/i, visible: true })
       .first()
       .click();
   await Promise.all([add(page), add(second)]);

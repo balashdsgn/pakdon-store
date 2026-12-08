@@ -24,7 +24,7 @@ export function ProductContent({
         active={active}
         syncLocation={syncLocation}
       />
-      <ProductRail title="С этим товаром покупают" products={data.related} />
+      <ProductRail title="С этим товаром покупают" products={data.related} />
     </div>
   );
 }

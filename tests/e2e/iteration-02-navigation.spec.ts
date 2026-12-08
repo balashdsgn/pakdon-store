@@ -17,13 +17,11 @@ async function scrollResults(page: Page, list: Locator, chromium: boolean) {
   const x = (box.left + box.right) / 2;
   const start = box.top + box.height * 0.72;
   if (!chromium) {
-    test
-      .info()
-      .annotations.push({
-        type: "input",
-        description:
-          "WebKit mobile: programmatic scroll. A native iOS swipe requires a device.",
-      });
+    test.info().annotations.push({
+      type: "input",
+      description:
+        "WebKit mobile: programmatic scroll. A native iOS swipe requires a device.",
+    });
     await list.evaluate((area) =>
       area.scrollBy({ top: 430, behavior: "instant" }),
     );
@@ -101,30 +99,28 @@ test.describe("мобильная навигация итерации 02", () =>
     });
   }
 
-  test("первые 30 пикселей прокрутки сдвигают шапку на 30, затем она доводится", async ({
+  test("прокрутка вниз прячет верхнюю строку шапки одним движением, вверх — возвращает", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await go(page, "/");
-    await page.evaluate(() => document.fonts.ready);
-    const header = page.locator("header.site-head");
-    const start = (await bounds(header)).top;
-    const sampled = await header.evaluate(async (el) => {
-      window.scrollTo({ top: 30, behavior: "instant" });
-      await new Promise<void>((done) =>
-        requestAnimationFrame(() => requestAnimationFrame(() => done())),
-      );
-      return { top: el.getBoundingClientRect().top, scrollY: window.scrollY };
-    });
-    expect(sampled.scrollY).toBeCloseTo(30, 0);
-    expect(Math.abs(start - sampled.top - 30)).toBeLessThanOrEqual(2);
-    await expect
-      .poll(async () => (await bounds(header)).top, { timeout: 1800 })
-      .toBeLessThan(sampled.top - 2);
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await expect
-      .poll(async () => (await bounds(header)).top)
-      .toBeCloseTo(start, 0);
+    const root = page.locator("html");
+    const step = (top: number) =>
+      page.evaluate(async (y) => {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+      }, top);
+    // Within the height of the top row the header stays whole.
+    await step(30);
+    await expect(root).toHaveAttribute("data-head", "full");
+    for (const y of [120, 200, 280]) await step(y);
+    await expect(root).toHaveAttribute("data-head", "compact");
+    await step(240);
+    await expect(root).toHaveAttribute("data-head", "full");
+    await step(0);
+    await expect(root).toHaveAttribute("data-head", "full");
   });
 
   test("двадцать живых подсказок прокручиваются внутри поиска", async ({
@@ -234,7 +230,7 @@ test("поле адреса доставки открывает доступны
 }) => {
   await fillCart(page, 1);
   await selectMethod(page, "Способ получения", "Доставка");
-  const address = page.getByRole("combobox", { name: /Адрес доставки/ });
+  const address = page.getByRole("combobox", { name: /Адрес\sдоставки/ });
   await expect(address).toBeVisible();
   await expect(page.locator("datalist, input[list]")).toHaveCount(0);
   await address.fill("Ростов");

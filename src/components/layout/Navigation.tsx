@@ -1,7 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { Icon, useDialog } from "@/components/ui";
 import type { Category, Contacts } from "@/lib/api/types";
 export function Navigation({
@@ -25,12 +31,25 @@ export function Navigation({
     const current = nav.current?.querySelector<HTMLElement>(".nav-item.active");
     const previous = previousLink.current;
     previousLink.current = current ?? null;
-    if (!current || !previous?.isConnected || current === previous || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const dy = previous.getBoundingClientRect().top - current.getBoundingClientRect().top;
-    const animation = current.querySelector(".nav-pill")?.animate(
-      [{transform:"translateY(" + dy + "px)"},{transform:"translateY(0)"}],
-      {duration:280,easing:"cubic-bezier(.22,1,.36,1)"}
-    );
+    if (
+      !current ||
+      !previous?.isConnected ||
+      current === previous ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const dy =
+      previous.getBoundingClientRect().top -
+      current.getBoundingClientRect().top;
+    const animation = current
+      .querySelector(".nav-pill")
+      ?.animate(
+        [
+          { transform: "translateY(" + dy + "px)" },
+          { transform: "translateY(0)" },
+        ],
+        { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" },
+      );
     return () => animation?.cancel();
   }, [target, productCategory]);
   useEffect(() => {
@@ -72,40 +91,35 @@ export function Navigation({
   }
   const visible = categories.filter((c) => c.productCount > 0);
   return (
-      <nav ref={nav} className="nav-card" aria-label="Каталог и разделы">
-        <Link href="/catalog" className="nav-title" onClick={onChoose}>
-          Каталог продукции
-        </Link>
-        <div>
-          {visible.map((c, i) =>
-            link("/catalog/" + c.slug, c.name, c.slug, i, c.productCount),
-          )}
-        </div>
-        <hr />
-        <div>
-          {link(
-            "/calculator",
-            "Калькулятор пакетов",
-            "calculator",
-            visible.length,
-          )}
-          {link(
-            "/wholesale",
-            "Оптовый каталог",
-            "wholesale",
-            visible.length + 1,
-          )}
-          {link("/articles", "Полезные статьи", "articles", visible.length + 2)}
-          {link("/about", "О компании", "info", visible.length + 3)}
-        </div>
-        <div className="nav-phones">
-          {contacts.factories.map((f) => (
-            <div key={f.id}>
-              <small>Завод {f.city}</small>
-              <a href={"tel:+" + f.phone.replace(/\D/g, "")}>{f.phone}</a>
-            </div>
-          ))}
-        </div>
-      </nav>
+    <nav ref={nav} className="nav-card" aria-label="Каталог и разделы">
+      <Link href="/catalog" className="nav-title" onClick={onChoose}>
+        Каталог продукции
+      </Link>
+      <div>
+        {visible.map((c, i) =>
+          link("/catalog/" + c.slug, c.name, c.slug, i, c.productCount),
+        )}
+      </div>
+      <hr />
+      <div>
+        {link(
+          "/calculator",
+          "Калькулятор пакетов",
+          "calculator",
+          visible.length,
+        )}
+        {link("/wholesale", "Оптовый каталог", "wholesale", visible.length + 1)}
+        {link("/articles", "Полезные статьи", "articles", visible.length + 2)}
+        {link("/about", "О компании", "info", visible.length + 3)}
+      </div>
+      <div className="nav-phones">
+        {contacts.factories.map((f) => (
+          <div key={f.id}>
+            <small>Завод {f.city}</small>
+            <a href={"tel:+" + f.phone.replace(/\D/g, "")}>{f.phone}</a>
+          </div>
+        ))}
+      </div>
+    </nav>
   );
 }

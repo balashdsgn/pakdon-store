@@ -8,6 +8,7 @@ import {
   readPendingPayment,
 } from "@/lib/checkout/draft";
 import type { OrderReceipt } from "@/lib/checkout/order-memory";
+import { typo } from "@/lib/format/typo";
 
 export default function Success({
   receipt,
@@ -30,10 +31,10 @@ export default function Success({
   if (!order)
     return (
       <section className="ck-panel ck-receipt">
-        <h1>Заказ не найден</h1>
-        <p>Проверьте ссылку или вернитесь к покупкам.</p>
+        <h1>Заказ не найден</h1>
+        <p>Проверьте ссылку или вернитесь к покупкам.</p>
         <Link className="ck-button" href="/catalog">
-          Перейти в каталог
+          Перейти в каталог
         </Link>
       </section>
     );
@@ -52,7 +53,7 @@ export default function Success({
         {order.lines.map((l, i) => (
           <li key={i}>
             <span>
-              {l.name}
+              {typo(l.name)}
               <small>{l.units.toLocaleString("ru-RU")} ед.</small>
             </span>
             <strong>{money(l.amount)}</strong>
@@ -70,7 +71,7 @@ export default function Success({
         <a href={"mailto:" + email}>{email}</a>
       </p>
       <Link className="ck-button" href="/catalog">
-        Вернуться в каталог
+        Вернуться в каталог
       </Link>
     </section>
   );

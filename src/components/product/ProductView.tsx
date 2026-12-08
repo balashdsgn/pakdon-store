@@ -1,6 +1,6 @@
 "use client";
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Price } from "@/components/ui/Price";
 import { VariantValue } from "./VariantValue";
 import { Popover } from "radix-ui";
@@ -23,6 +23,7 @@ import { useCart } from "@/store/cart";
 import { Icon, Button, BottomBar, useDialog, Stepper } from "@/components/ui";
 import { ProductGallery } from "./ProductGallery";
 import { ProductSpecs } from "./ProductSpecs";
+import { typo } from "@/lib/format/typo";
 
 function TierTags({
   tiers,
@@ -100,8 +101,7 @@ export function ProductView({
     },
     [p],
   );
-  const router = useRouter(),
-    { toast, open, setProductCategory } = useDialog();
+  const { toast, open, setProductCategory } = useDialog();
   const qty = useCart((s) => s.lines.find((x) => x.id === v.id)?.packs ?? 0);
   const item = productItem(p, v),
     line = toCartLine(item),
@@ -132,10 +132,8 @@ export function ProductView({
       current = cart.lines[idx];
     if (!current) {
       if (n < 1) return;
+      // The buy bar turns into a counter; no toast over the controls.
       await cart.add(line, n);
-      toast("Товар добавлен", {
-        action: { label: "В корзину", onClick: () => router.push("/cart") },
-      });
       return;
     }
     await cart.setQuantity(v.id, n);
@@ -160,7 +158,7 @@ export function ProductView({
   const controls = () =>
     !v.available ? (
       <Button tone="secondary" onClick={requestOrder}>
-        Под заказ
+        Под заказ
       </Button>
     ) : qty > 0 ? (
       <Stepper
@@ -173,7 +171,7 @@ export function ProductView({
         onLimit={onLimit}
       />
     ) : (
-      <Button onClick={() => change(1)}>Добавить в корзину</Button>
+      <Button onClick={() => change(1)}>Добавить в корзину</Button>
     );
   return (
     <div className="product-page">
@@ -186,7 +184,7 @@ export function ProductView({
         <ProductGallery item={item} share={share} />
         <div className="product-info">
           <VariantValue version={v.id} className="product-heading">
-            <h1>{v.name}</h1>
+            <h1>{typo(v.name)}</h1>
             {packLabel && <p>{packLabel}</p>}
           </VariantValue>
           <div className="product-pricing">
@@ -255,6 +253,7 @@ export function ProductView({
           </div>
           <div className="bar-count" inert={!qty} aria-hidden={!qty}>
             <Stepper
+              key={qty > 0 ? "filled" : "empty"}
               variant="bar"
               light
               max={999}

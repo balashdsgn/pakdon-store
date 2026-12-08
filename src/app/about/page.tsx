@@ -54,7 +54,7 @@ export default async function AboutPage() {
             })),
           }}
         />
-        <Breadcrumbs items={[{ label: "О компании" }]} />
+        <Breadcrumbs items={[{ label: "О компании" }]} />
         <header className="ed-wholesale-hero about-hero">
           <div>
             <h1>Завод «ПолиАэрПак-Дон»</h1>
@@ -75,8 +75,8 @@ export default async function AboutPage() {
         </header>
         <dl className="about-stats">
           <Stat label="Начали производство" value="1998 год" />
-          <Stat label="Ростов-на-Дону и Краснодар" value="2 завода" />
-          <Stat label="Более 3 000 отзывов на Ozon" value="5,0 из 5" />
+          <Stat label="Ростов-на-Дону и Краснодар" value="2 завода" />
+          <Stat label="Более 3 000 отзывов на Ozon" value="5,0 из 5" />
           <Stat label="Доставка транспортом завода" value="До 3 дней" />
         </dl>
         <section className="stack">
@@ -154,7 +154,7 @@ export default async function AboutPage() {
             className="btn secondary"
             title="Реквизиты компании"
           >
-            Посмотреть и скопировать реквизиты
+            Посмотреть и скопировать реквизиты
           </LeadButton>
         </section>
       </div>

@@ -15,6 +15,8 @@ test("корзина и выключенный чат стоят в одном �
     .first()
     .getByRole("button", { name: "В корзину", exact: true })
     .tap();
+  // No toast: the cart button itself shows «+1» for a moment.
+  await expect(dock.locator(".dock-gain")).toHaveText("+1");
   const cart = dock.getByRole("link", { name: /корзин/i });
   await expect(cart).toBeVisible();
   await expect
@@ -32,26 +34,14 @@ test("корзина и выключенный чат стоят в одном �
       );
     })
     .toBe(true);
-  const toast = page
-    .getByText("Товар добавлен в корзину", { exact: true })
-    .first();
-  await expect(toast).toBeVisible();
-  await expect
-    .poll(async () => {
-      const [t, d] = await Promise.all([
-        toast.boundingBox(),
-        dock.boundingBox(),
-      ]);
-      return !!t && !!d && t.y + t.height <= d.y;
-    })
-    .toBe(true);
+  await expect(
+    page.getByText("Товар добавлен в корзину", { exact: true }),
+  ).toHaveCount(0);
   await cards
     .nth(1)
     .getByRole("button", { name: "В корзину", exact: true })
     .tap();
-  await expect(
-    page.getByText("Товар добавлен в корзину", { exact: true }),
-  ).toHaveCount(1);
+  await expect(dock.locator(".dock-gain")).toHaveText("+1");
 });
 
 test("шапка сворачивает верхнюю строку при прокрутке и остаётся раскрытой при открытом меню", async ({
@@ -67,7 +57,7 @@ test("шапка сворачивает верхнюю строку при пр�
   await expect(headerSearch).toBeInViewport();
   await page.evaluate(() => scrollBy(0, -50));
   await expect(phone).toBeInViewport();
-  await page.getByRole("button", { name: /Открыть меню/ }).click();
+  await page.getByRole("button", { name: /Открыть\sменю/ }).click();
   const menu = page.getByRole("dialog");
   await expect(menu).toBeVisible();
   await page.evaluate(() => window.scrollBy(0, 400));
@@ -85,7 +75,7 @@ test("меню выдерживает пять последовательных 
     if (m.type() === "error") errors.push(m.text());
   });
   await go(page, "/");
-  const toggle = page.getByRole("button", { name: /Открыть меню/ }).first();
+  const toggle = page.getByRole("button", { name: /Открыть\sменю/ }).first();
   for (let i = 0; i < 5; i++) {
     await toggle.tap();
     const close = page.getByRole("button", { name: "Закрыть меню" });
@@ -115,7 +105,7 @@ test("телефоны открываются снизу, шеврон разв�
     });
   const before = await rotation();
   await trigger.tap();
-  const dialog = page.getByRole("dialog", { name: /Позвонить на завод/ });
+  const dialog = page.getByRole("dialog", { name: /Позвонить\sна\sзавод/ });
   await expect(dialog.getByRole("link", { name: /Позвонить/ })).toHaveCount(2);
   await expect
     .poll(() => rotation().then((v) => Math.abs(v - before) % 360))
@@ -140,8 +130,8 @@ test("поиск удерживает кнопку всех результато
   await expect(cancel).toBeVisible();
   await page.locator("input:focus").fill("пакет");
   const action = page
-    .getByRole("button", { name: /Показать все результаты/ })
-    .or(page.getByRole("link", { name: /Показать все результаты/ }))
+    .getByRole("button", { name: /Показать\sвсе\sрезультаты/ })
+    .or(page.getByRole("link", { name: /Показать\sвсе\sрезультаты/ }))
     .first();
   await expect(action).toBeVisible();
   await page.setViewportSize({
@@ -233,8 +223,8 @@ test("степпер различает обычное нажатие и уде�
 }) => {
   await fillCart(page, 1);
   const row = page.locator(".ck-line").first(),
-    plus = row.getByRole("button", { name: /Увеличить количество/ }),
-    minus = row.getByRole("button", { name: /Уменьшить количество/ });
+    plus = row.getByRole("button", { name: /Увеличить\sколичество/ }),
+    minus = row.getByRole("button", { name: /Уменьшить\sколичество/ });
   const count = () =>
     page.evaluate(() =>
       Number(
@@ -280,19 +270,19 @@ test("оформление показывает разные пояснения,
     .getByRole("textbox", { name: "ИНН", exact: true })
     .fill("6122017154");
   await expect(
-    page.getByRole("textbox", { name: /Название организации/ }),
+    page.getByRole("textbox", { name: /Название\sорганизации/ }),
   ).toHaveValue(/ПолиАэрПак/i);
   await expect(
     page.getByRole("textbox", { name: "КПП", exact: true }),
   ).toHaveValue("612201001");
   await selectMethod(page, "Способы оплаты", "По карте");
   await expect(
-    page.getByText(/защищённая страница оплаты банка/i),
+    page.getByText(/защищённая\sстраница\sоплаты\sбанка/i),
   ).toBeVisible();
   await selectMethod(page, "Способы оплаты", "СБП");
   await expect(page.getByText(/QR.код/i)).toBeVisible();
   const submit = page
-    .getByRole("button", { name: /Оформить заказ/ })
+    .getByRole("button", { name: /Оформить\sзаказ/ })
     .filter({ visible: true })
     .last();
   await submit.click();

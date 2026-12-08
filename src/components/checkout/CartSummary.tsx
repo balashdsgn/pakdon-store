@@ -94,7 +94,7 @@ export default function CartSummary({
           </div>
           {totals.discount > 0 && (
             <div>
-              <dt>Скидка по промокоду</dt>
+              <dt>Скидка по промокоду</dt>
               <dd>−{money(totals.discount)}</dd>
             </div>
           )}

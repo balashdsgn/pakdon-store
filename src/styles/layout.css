@@ -479,12 +479,6 @@ html {
   box-shadow: var(--shadow-float);
 }
 @media (width < 75em) {
-  html[data-head="compact"] {
-    --head-visible-h: calc(var(--head-h) - var(--head-top-h, 0rem));
-  }
-  html[data-head="compact"] .site-head {
-    transform: translateY(calc(-1 * var(--head-top-h, 0rem)));
-  }
   .mobile-tools .mobile-icon {
     width: var(--tap-min);
     height: var(--tap-min);
@@ -586,6 +580,45 @@ html {
   right: calc(100% + 0.5rem);
   white-space: nowrap;
 }
+.dock-sum {
+  display: inline-block;
+  animation: bump var(--dur-page) var(--ease-spring);
+}
+/* "+1" rises above the floating cart instead of an "added" toast. */
+.dock-gain {
+  position: absolute;
+  top: -0.25rem;
+  right: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--text-label);
+  font-weight: var(--font-semibold);
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  animation: dock-gain 700ms var(--ease-out) forwards;
+}
+@keyframes dock-gain {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-1rem) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-1.75rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-sum,
+  .dock-gain {
+    animation: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .floating-dock {
     transition: none;
@@ -649,7 +682,7 @@ html {
   background: currentColor;
   border-radius: var(--radius-xs);
   transition:
-    transform var(--dur-overlay) var(--ease-spring),
+    transform var(--dur-overlay) var(--ease-out),
     opacity var(--dur-press);
 }
 .burger-bars[data-open="true"] i:first-child {
@@ -732,9 +765,7 @@ html {
   opacity: 1;
   visibility: visible;
 }
-.rail-nav button,
-.hero-prev,
-.hero-next {
+.rail-nav button {
   width: var(--icon-button);
   height: var(--icon-button);
   min-width: var(--icon-button);
@@ -746,20 +777,11 @@ html {
   opacity: 0.4;
   cursor: default;
 }
-.hero-prev,
-.hero-next {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-float);
-  opacity: 1;
-}
 @media (hover: hover) and (pointer: fine) {
-  .rail-window,
-  .hero-window {
+  .rail-window {
     cursor: grab;
   }
-  .rail-window:active,
-  .hero-window:active {
+  .rail-window:active {
     cursor: grabbing;
   }
 }
@@ -956,4 +978,11 @@ html[data-search="open"] :is(.floating-dock, .toast-region) {
   width: 100%;
   text-align: left;
   color: var(--color-muted);
+}
+
+/* The sidebar scrolls on short screens, which clipped the card's shadow
+   into a square box. Room around the card keeps the shadow rounded. */
+.side {
+  padding: 0 1.5rem 1.5rem 0;
+  margin: 0 -1.5rem -1.5rem 0;
 }

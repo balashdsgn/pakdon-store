@@ -72,7 +72,9 @@ export function Stepper({
       }
       if (next === number.current) return false;
       number.current = next;
-      setShown(next);
+      // Reaching zero removes the line: the control morphs back into the
+      // button, so it keeps showing 1 instead of flashing "0".
+      setShown(Math.max(1, next));
       setDirection(dir);
       if (debounce.current) clearTimeout(debounce.current);
       debounce.current = setTimeout(flush, 100);

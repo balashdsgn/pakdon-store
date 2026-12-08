@@ -394,7 +394,7 @@ export default function Checkout({
         {payment.method === "sbp" && (
           <Image
             src="/images/checkout/sbp-demo.svg"
-            alt="Демонстрационный QR-код без платёжной ссылки"
+            alt="Демонстрационный QR-код без платёжной ссылки"
             width={222}
             height={222}
           />
@@ -409,7 +409,7 @@ export default function Checkout({
           </button>
         )}
         <button className="ck-button soft" type="button" onClick={complete}>
-          Перейти к заказу
+          Перейти к заказу
         </button>
       </section>
     );
@@ -421,13 +421,13 @@ export default function Checkout({
       <>
         <section className="ck-panel ck-empty">
           {image && <Image src={image.src} alt="" width={154} height={154} />}
-          <h1>В корзине пока пусто</h1>
+          <h1>В корзине пока пусто</h1>
           <p>
-            Добавьте товары из каталога или рассчитайте пакет под свой размер.
+            Добавьте товары из каталога или рассчитайте пакет под свой размер.
           </p>
           <div>
             <Link className="ck-button" href="/catalog">
-              Перейти в каталог
+              Перейти в каталог
             </Link>
             <Link className="ck-button soft" href="/calculator">
               Калькулятор пакетов
@@ -440,7 +440,7 @@ export default function Checkout({
   }
   return (
     <FormProvider {...form}>
-      <h1 className="ck-sr">Корзина и оформление заказа</h1>
+      <h1 className="ck-sr">Корзина и оформление заказа</h1>
       <form
         id="ck-order"
         noValidate

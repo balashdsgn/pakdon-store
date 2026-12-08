@@ -23,7 +23,7 @@ test("мобильные поля сохраняют масштаб, телеф�
   test.skip(!isMobile);
   await page.goto("/calculator");
   await checkInputSizes(page);
-  await page.getByRole("button", { name: /^Цвет / }).click();
+  await page.getByRole("button", { name: /^Цвет\s/ }).click();
   const colors = page.getByRole("dialog", { name: "Цвет" });
   await colors.getByRole("button", { name: "Белый", exact: true }).click();
   await expect(page.getByRole("button", { name: "Цвет Белый" })).toBeVisible();

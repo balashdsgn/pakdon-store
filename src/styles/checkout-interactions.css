@@ -25,9 +25,11 @@
   min-width: 0;
   background: var(--color-surface-muted);
   color: var(--color-ink);
+  /* Same size as the text in fields. */
+  font-size: var(--field-text);
   transition:
-    background-color var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
     transform var(--dur-press) var(--ease-out);
 }
 .ck-choices .ck-method.selected {
@@ -49,17 +51,10 @@
   align-items: flex-start;
   gap: 0.4rem;
 }
+/* The icon is centred on the first line of the note. */
 .ck-payment-info .icon {
   flex: none;
-  margin-top: 0.08rem;
-}
-.ck-demo-inn {
-  width: fit-content;
-  color: var(--color-primary-text);
-  font-size: var(--text-caption);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  text-align: left;
+  margin-top: calc((1lh - 1rem) / 2);
 }
 .ck-company-found {
   display: grid;
@@ -90,7 +85,6 @@
   font-weight: var(--font-semibold);
 }
 .ck-total strong {
-  font-variant-numeric: tabular-nums;
   min-inline-size: 6ch;
   text-align: end;
 }
@@ -120,7 +114,7 @@
   transform: translate3d(0, 0, 0);
   padding-block: 0.65rem;
   touch-action: pan-y;
-  transition: transform var(--dur-slow) var(--ease-spring);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 .ck-line[data-dragging] .ck-line-front {
   transition: none;
@@ -175,7 +169,6 @@
   }
   .ck-choices .ck-method {
     padding-inline: 0.5rem;
-    font-size: var(--text-label);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -259,4 +252,15 @@ html[data-page="cart"] .dock-chat:disabled {
 }
 html[data-page="cart"] .floating-dock :is(a, button:not(:disabled)) {
   pointer-events: auto;
+}
+
+/* Phone: a cart row is a swipe surface. Without selection a drag never
+   starts a native text drag (which cancels the swipe) and a long press
+   does not pop the selection menu over the row. */
+@media (width < 48em) {
+  .ck-line-front {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
 }

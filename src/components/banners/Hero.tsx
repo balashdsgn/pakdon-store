@@ -34,7 +34,7 @@ export function PromoBanner({
       />
       <div className="promo-copy">
         <h2>{bindShortWords(banner.title)}</h2>
-        <p>{bindShortWords(banner.description)}</p>
+        {banner.description && <p>{bindShortWords(banner.description)}</p>}
       </div>
       <Button
         size="m"
@@ -43,7 +43,9 @@ export function PromoBanner({
             banner.target,
             banner.id === "finance"
               ? "Отсрочка 0% до 30 дней"
-              : "Условия доставки",
+              : banner.id === "delivery"
+                ? "Условия доставки"
+                : banner.title,
           )
         }
       >

@@ -2,38 +2,51 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Category } from "@/lib/api/types";
-const first = [
-  "all",
+
+/**
+ * Category shortcuts in the spirit of Avito's home grid: short labels,
+ * tiles of different widths and a large product picture that runs off the
+ * bottom-right corner.
+ *
+ * Phone/tablet: two rows scroll together. Widths are chosen so both rows
+ * end at the same point (row 1 has one tile less, so it is one gap wider).
+ * Desktop: two rows on a 12-column grid without scrolling; three
+ * secondary categories are hidden there (they stay in the sidebar).
+ */
+type Tile = { slug: string; label: string; w: number; span?: number };
+
+const rowOne: Tile[] = [
+  { slug: "all", label: "Все", w: 4.5 },
+  { slug: "vpp-plenka", label: "Пузырчатая плёнка", w: 9, span: 3 },
+  { slug: "kurerskie-pakety", label: "Курьерские пакеты", w: 8, span: 2 },
+  { slug: "teploizolyaciya", label: "Теплоизоляция", w: 8.5, span: 2 },
+  { slug: "zip-pakety", label: "Зип-пакеты", w: 7.5, span: 2 },
+  { slug: "vspenennyj-polietilen", label: "Пенополиэтилен", w: 9, span: 3 },
+];
+const rowTwo: Tile[] = [
+  { slug: "paket-vpp", label: "Пакеты ВПП", w: 7, span: 3 },
+  { slug: "teplichnaya-plenka", label: "Тепличная плёнка", w: 8, span: 3 },
+  { slug: "skotch", label: "Скотч", w: 5.5, span: 2 },
+  { slug: "stretch", label: "Стрейч-плёнка", w: 7.5, span: 2 },
+  { slug: "pakety-pvd", label: "Пакеты ПВД", w: 6.5, span: 2 },
+  { slug: "pvd-plenka", label: "ПВД плёнка", w: 6 },
+  { slug: "samokleyashchiesya-karmany", label: "Карманы", w: 5.5 },
+];
+/** Desktop order: row 1 then row 2, each summing to 12 columns. */
+const desktopOrder = [
   "vpp-plenka",
-  "kurerskie-pakety",
-  "zip-pakety",
-  "teplichnaya-plenka",
-  "teploizolyaciya",
-];
-const second = [
   "paket-vpp",
-  "pakety-pvd",
-  "pvd-plenka",
-  "samokleyashchiesya-karmany",
+  "kurerskie-pakety",
+  "teploizolyaciya",
   "skotch",
-  "vspenennyj-polietilen",
   "stretch",
+  "teplichnaya-plenka",
+  "zip-pakety",
+  "pakety-pvd",
+  "vspenennyj-polietilen",
 ];
-const desktopGrid = [
-  ["all", 2],
-  ["vpp-plenka", 3],
-  ["paket-vpp", 3],
-  ["kurerskie-pakety", 2],
-  ["zip-pakety", 2],
-  ["teplichnaya-plenka", 3],
-  ["teploizolyaciya", 3],
-  ["pakety-pvd", 2],
-  ["pvd-plenka", 2],
-  ["skotch", 2],
-  ["samokleyashchiesya-karmany", 4],
-  ["vspenennyj-polietilen", 4],
-  ["stretch", 4],
-] as const;
+const glow = new Set(["teplichnaya-plenka", "teploizolyaciya"]);
+
 export function CategoryTiles({
   categories,
   expanded = false,
@@ -41,51 +54,52 @@ export function CategoryTiles({
   categories: Category[];
   expanded?: boolean;
 }) {
-  const tile = (slug: string) => {
-    const c = categories.find((c) => c.slug === slug);
-    const label =
-      slug === "all"
-        ? "Все"
-        : slug === "skotch"
-          ? "Клейкая лента"
-          : slug === "teploizolyaciya"
-            ? "Теплоизоляция"
-            : c?.name;
-    if (!label) return null;
+  const known = new Set(categories.map((c) => c.slug));
+  const tile = (t: Tile) => {
+    if (t.slug !== "all" && !known.has(t.slug)) return null;
+    const order = desktopOrder.indexOf(t.slug);
     return (
       <Link
         transitionTypes={["nav-forward"]}
-        key={slug}
+        key={t.slug}
+        href={t.slug === "all" ? "/catalog" : "/catalog/" + t.slug}
+        className="cat-tile"
+        data-glow={glow.has(t.slug) || undefined}
+        data-desktop={order >= 0 || undefined}
         style={
           {
-            "--tile-order": desktopGrid.findIndex(([id]) => id === slug),
-            "--tile-span": desktopGrid.find(([id]) => id === slug)?.[1] ?? 2,
+            "--tile-w": t.w + "rem",
+            "--tile-span": t.span ?? 2,
+            "--tile-order": order,
           } as CSSProperties
         }
-        className={"category-tile tile-" + slug}
-        href={slug === "all" ? "/catalog" : "/catalog/" + slug}
       >
-        <span>{label}</span>
+        <span className="cat-tile-label">{t.label}</span>
         <Image
-          src={"/images/categories/" + slug + ".webp"}
-          width={120}
-          height={120}
+          className="cat-tile-art"
+          src={"/images/categories/" + t.slug + ".webp"}
+          width={240}
+          height={240}
           alt=""
-          sizes="(max-width: 767px) 25vw, 8vw"
+          sizes={
+            expanded
+              ? "(max-width: 767px) 40vw, 14vw"
+              : "(max-width: 1199px) 22vw, 10vw"
+          }
         />
       </Link>
     );
   };
-  return expanded ? (
-    <div className="all-tiles">{[...first.slice(1), ...second].map(tile)}</div>
-  ) : (
-    <nav
-      className="tile-window category-strip bleed-scroll"
-      aria-label="Категории товаров"
-      data-edge-ok=""
-    >
-      <div className="tile-row">{first.map(tile)}</div>
-      <div className="tile-row">{second.map(tile)}</div>
+  if (expanded)
+    return (
+      <div className="cat-grid">
+        {[...rowOne, ...rowTwo].filter((t) => t.slug !== "all").map(tile)}
+      </div>
+    );
+  return (
+    <nav className="cat-tiles" aria-label="Категории товаров" data-edge-ok="">
+      <div className="cat-tiles-row">{rowOne.map(tile)}</div>
+      <div className="cat-tiles-row">{rowTwo.map(tile)}</div>
     </nav>
   );
 }

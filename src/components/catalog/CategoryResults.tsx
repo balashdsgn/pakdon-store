@@ -17,7 +17,7 @@ const sorts = [
   { value: "popular", label: "Популярные" },
   { value: "price_asc", label: "Сначала дешевле", direction: "asc" },
   { value: "price_desc", label: "Сначала дороже", direction: "desc" },
-  { value: "size", label: "По размеру" },
+  { value: "size", label: "По размеру" },
 ] as const;
 const loadGridMotion = () =>
   import("./grid-motion").then((module) => module.gridMotion);
@@ -90,7 +90,10 @@ export function CategoryResults({
         <button
           type="button"
           className="filter-tool"
-          aria-label="Фильтры"
+          aria-label={
+            applied.length ? `Фильтры: выбрано ${applied.length}` : "Фильтры"
+          }
+          data-active={applied.length > 0}
           onClick={() => {
             setDraft(query);
             setOpen(true);
@@ -180,7 +183,7 @@ export function CategoryResults({
             </div>
           </fieldset>
           <Checkbox
-            label="Только в наличии"
+            label="Только в наличии"
             checked={proposed.get("stock") === "1"}
             onCheckedChange={(v) => change("stock", v ? "1" : "")}
           />
@@ -267,7 +270,7 @@ export function CategoryResults({
       </LazyMotion>
       {!items.length && (
         <div className="surface empty-state">
-          <h2>Нет товаров с такими фильтрами</h2>
+          <h2>Нет товаров с такими фильтрами</h2>
           <Button tone="secondary" onClick={() => apply(new URLSearchParams())}>
             Сбросить фильтры
           </Button>

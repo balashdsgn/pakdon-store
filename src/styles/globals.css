@@ -126,7 +126,7 @@ summary {
 }
 .plain-link {
   text-decoration: underline;
-  text-underline-offset: .15em;
+  text-underline-offset: 0.15em;
 }
 .skip {
   position: fixed;

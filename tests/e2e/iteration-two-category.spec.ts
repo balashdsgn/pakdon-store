@@ -43,7 +43,8 @@ test("сортировка показывает выбор, а применён�
   await expect(panel).toBeVisible();
   await panel.getByRole("button", { name: "Сначала дешевле" }).click();
   await expect(sort).toHaveAttribute("data-active", "true");
-  if (!isMobile) await expect(sort.locator(".sort-caption")).toBeVisible();
+  // Sorting is an icon button; the choice lives in the popup.
+  await expect(sort.locator(".sort-caption")).toHaveCount(0);
   await sort.click();
   await panel.getByRole("button", { name: "Сначала дороже" }).click();
   await expect(sort).toHaveAttribute("data-descending", "true");

@@ -108,9 +108,9 @@
 }
 .dialog {
   width: min(40rem, calc(100% - 2rem));
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
   animation: modal-in var(--dur-base) var(--ease-out);
 }
 .dialog > header,
@@ -271,10 +271,14 @@
 .field:has([aria-invalid="true"]) {
   border-color: var(--color-danger);
 }
+/* Same gap below the breadcrumbs as above them (the grid's top padding). */
 .crumbs {
   font-size: var(--text-body-l);
   color: var(--color-muted);
   margin-bottom: 1.5rem;
+}
+.crumbs + * {
+  margin-top: 0;
 }
 .crumbs ol,
 .crumbs li {
@@ -398,7 +402,6 @@
   }
   .crumbs {
     font-size: var(--text-label);
-    margin-bottom: 1rem;
   }
   .toast-region {
     width: max-content;
@@ -412,20 +415,10 @@
     font-size: var(--text-label);
   }
 }
-/* All purchase, navigation and form controls use the same interaction states. */
-:where(
-  .btn,
-  .icon-btn,
-  .chip,
-  .segment,
-  .category-tile,
-  .ck-method,
-  .mobile-icon,
-  .pressable
-) {
+:where(.btn, .icon-btn, .chip, .segment, .ck-method, .mobile-icon, .pressable) {
   touch-action: manipulation;
   transition:
-    transform var(--dur-base) var(--ease-spring),
+    transform var(--dur-base) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
@@ -435,7 +428,6 @@
     .icon-btn,
     .chip,
     .segment,
-    .category-tile,
     .ck-method,
     .mobile-icon,
     .pressable
@@ -521,8 +513,14 @@
   transform-origin: var(--radix-popper-transform-origin, top);
 }
 .select-popup[data-state="closed"],
-.phone-menu[data-state="closed"] {
-  animation: fade-out var(--dur-press) var(--ease-in);
+.phone-menu[data-state="closed"],
+.catalog-sort-pop[data-state="closed"] {
+  animation: pop-in var(--dur-fast) var(--ease-in-out) reverse forwards;
+  transform-origin: var(--radix-popper-transform-origin, top);
+}
+.catalog-sort-pop[data-state="open"] {
+  animation: pop-in var(--dur-pop) var(--ease-out);
+  transform-origin: var(--radix-popper-transform-origin, top);
 }
 @keyframes pop-in {
   from {
@@ -539,13 +537,7 @@ html[data-input="keyboard"]
   outline-offset: 2px;
 }
 html[data-input="keyboard"]
-  :is(
-    .nav-item,
-    .card-picture,
-    .product-card a,
-    .category-tile,
-    .option
-  ):focus-visible {
+  :is(.nav-item, .card-picture, .product-card a, .option):focus-visible {
   outline-offset: -2px;
 }
 html[data-input="keyboard"] .field input:focus-visible {
@@ -644,6 +636,20 @@ html[data-input="keyboard"] .field input:focus-visible {
     min-width: 2ch;
     max-width: 6ch;
   }
+  /* The number reads as plain text on any stepper (blue or grey); a soft
+     plate appears only while it is hovered or being typed into. */
+  .stepper .editable-count input {
+    width: auto;
+    padding: 0 0.125rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    border-radius: var(--radius-xs);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .stepper .editable-count input:is(:hover, :focus) {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
   .editable-count + .coarse-count {
     display: none;
   }
@@ -706,4 +712,24 @@ html[data-input="keyboard"]
     .form-check-box[data-state="checked"]
   ):focus-visible {
   outline-color: var(--color-surface);
+}
+
+/* Close buttons react like other buttons: slightly smaller and a shade
+   darker on hover (not a light-grey plate). */
+@media (hover: hover) and (pointer: fine) {
+  .close-btn:hover:not(:disabled),
+  .icon-btn.close-btn:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    color: var(--color-surface);
+    transform: scale(0.96);
+  }
+}
+.close-btn {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.close-btn:active:not(:disabled) {
+  transform: scale(0.92);
+  transition-duration: var(--dur-press);
 }

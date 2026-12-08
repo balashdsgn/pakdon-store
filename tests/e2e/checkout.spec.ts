@@ -58,16 +58,16 @@ async function pick(page: Page, group: string, option: string) {
     .click();
 }
 const agree = (page: Page) =>
-  page.getByRole("checkbox", { name: /Я даю/ }).check();
+  page.getByRole("checkbox", { name: /Я\sдаю/ }).check();
 const submit = (page: Page) =>
-  page.getByRole("button", { name: /Оформить заказ/ }).click();
+  page.getByRole("button", { name: /Оформить\sзаказ/ }).click();
 
 test("количество, удаление и отмена", async ({ page }) => {
   await cart(page);
-  await page.getByRole("button", { name: /Увеличить количество/ }).click();
+  await page.getByRole("button", { name: /Увеличить\sколичество/ }).click();
   await expect(page.locator(".ck-line .stepper")).toContainText("2 уп.");
-  await page.getByRole("button", { name: /Уменьшить количество/ }).click();
-  await page.getByRole("button", { name: /Уменьшить количество/ }).click();
+  await page.getByRole("button", { name: /Уменьшить\sколичество/ }).click();
+  await page.getByRole("button", { name: /Уменьшить\sколичество/ }).click();
   await expect(
     page.getByRole("heading", { name: "В корзине пока пусто" }),
   ).toBeVisible();
@@ -88,7 +88,7 @@ test("промокод, согласие и самовывоз с наличны
   await expect(page.getByText("Промокод не найден или истёк")).toBeVisible();
   await code.fill("PAK10");
   await page.getByRole("button", { name: "Применить промокод" }).click();
-  await expect(page.getByText(/Скидка 10% применена/)).toBeVisible();
+  await expect(page.getByText(/Скидка\s10%\sприменена/)).toBeVisible();
   await contacts(page);
   await submit(page);
   await expect(
@@ -116,17 +116,17 @@ test("ПВЗ и СБП", async ({ page }) => {
     page.getByRole("radio", { name: "По карте", exact: true }),
   ).toBeChecked();
   await expect(page.getByRole("radio", { name: "Наличными" })).toHaveCount(0);
-  await page.getByRole("button", { name: /Служба доставки/ }).click();
+  await page.getByRole("button", { name: /Служба\sдоставки/ }).click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: "СДЭК", exact: true })
     .click();
   await page
-    .getByRole("button", { name: /Адрес пункта выдачи заказов/ })
+    .getByRole("button", { name: /Адрес\sпункта\sвыдачи\sзаказов/ })
     .click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("searchbox").fill("нет такого адреса");
-  await expect(dialog.getByText(/Пункты выдачи не найдены/)).toBeVisible();
+  await expect(dialog.getByText(/Пункты\sвыдачи\sне\sнайдены/)).toBeVisible();
   await dialog.getByRole("searchbox").fill("");
   await dialog.locator(".ck-location").first().click();
   await expect(dialog).toHaveCount(0);
@@ -181,7 +181,7 @@ test("доставка и счёт с автозаполнением", async ({ 
   await submit(page);
   await expect(page).toHaveURL(/\/order\/success\//);
   await expect(
-    page.getByText(/Демо-версия: заказ не будет передан в работу/),
+    page.getByText(/Демо-версия:\sзаказ\sне\sбудет\sпередан\sв\sработу/),
   ).toBeVisible();
 });
 
@@ -207,7 +207,7 @@ test("сбой отправки сохраняет форму и ключ зак
   await expect(
     page
       .getByRole("alert")
-      .filter({ hasText: /Не удалось оформить заказ/ })
+      .filter({ hasText: /Не\sудалось\sоформить\sзаказ/ })
       .first(),
   ).toBeVisible();
   const retry = page.waitForRequest(
@@ -278,7 +278,7 @@ test("выбор второго завода, возврат к карте и К
   });
   await cart(page);
   await page
-    .getByRole("button", { name: /Адрес завода/ })
+    .getByRole("button", { name: /Адрес\sзавода/ })
     .first()
     .click();
   await page
@@ -287,7 +287,7 @@ test("выбор второго завода, возврат к карте и К
     .filter({ hasText: "Краснодар" })
     .click();
   await expect(
-    page.getByRole("button", { name: /Адрес завода/ }).first(),
+    page.getByRole("button", { name: /Адрес\sзавода/ }).first(),
   ).toContainText("Краснодар");
   await pick(page, "Способы оплаты", "Счёт");
   await page
@@ -348,8 +348,8 @@ test("стоимость доставки меняется вместе с го�
   page,
 }) => {
   await cart(page);
-  await page.getByRole("button", { name: /Увеличить количество/ }).click();
-  await page.getByRole("button", { name: /Увеличить количество/ }).click();
+  await page.getByRole("button", { name: /Увеличить\sколичество/ }).click();
+  await page.getByRole("button", { name: /Увеличить\sколичество/ }).click();
   await pick(page, "Способ получения", "Доставка");
   const address = page.getByRole("combobox", { name: "Адрес доставки" });
   await address.fill("Краснодар, ул. Красная, 100");
@@ -358,7 +358,9 @@ test("стоимость доставки меняется вместе с го�
   ).toBeVisible();
   await address.fill("Москва, ул. Краснодарская, 1");
   await expect(
-    page.getByText(/Стоимость доставки по вашему адресу уточнит менеджер/),
+    page.getByText(
+      /Стоимость\sдоставки\sпо\sвашему\sадресу\sуточнит\sменеджер/,
+    ),
   ).toBeVisible();
   await pick(page, "Способы оплаты", "Наличными");
   await contacts(page);
@@ -434,7 +436,7 @@ test("смешанный заказ сохраняет промокоды и х�
   await page.getByRole("button", { name: "Промокод", exact: true }).click();
   await page.getByRole("textbox", { name: "Введите промокод" }).fill("PAK10");
   await page.getByRole("button", { name: "Применить промокод" }).click();
-  await expect(page.getByText(/Скидка 10% применена/)).toBeVisible();
+  await expect(page.getByText(/Скидка\s10%\sприменена/)).toBeVisible();
   await pick(page, "Способы оплаты", "Наличными");
   await contacts(page);
   await agree(page);
@@ -460,11 +462,11 @@ test("смешанный заказ сохраняет промокоды и х�
   });
   await expect(page).toHaveURL(/\/order\/success\//);
   await expect(
-    page.getByText(/Пакет ВПП 30×40.*белый, без клапана, 35/),
+    page.getByText(/Пакет\sВПП\s30×40.*белый,\sбез\sклапана,\s35/),
   ).toBeVisible();
   await expect(
     page.getByText(
-      /Пакет ВПП 30×40.*металлизированный, с клапаном и клеевым слоем, 75/,
+      /Пакет\sВПП\s30×40.*металлизированный,\sс\sклапаном\sи\sклеевым\sслоем,\s75/,
     ),
   ).toBeVisible();
   const id = page.url().split("/").at(-1)!;
@@ -549,16 +551,17 @@ test("ошибки ведут к полю, проверка ИНН сохран�
   await page
     .getByRole("textbox", { name: "Почта", exact: true })
     .fill("demo@example.org");
-  await expect(page.getByText("Чек придёт на эту почту")).toBeVisible();
   await expect(
-    page.getByText(/После оформления откроется защищённая/),
+    page.getByText(/После\sоформления\sоткроется\sзащищённая/),
   ).toBeVisible();
   await page.getByRole("checkbox", { name: "Оплата при получении" }).check();
   await expect(
     page.getByText("Оплатите картой при получении заказа."),
   ).toBeVisible();
   await pick(page, "Способы оплаты", "СБП");
-  await expect(page.getByText(/После оформления покажем QR-код/)).toBeVisible();
+  await expect(
+    page.getByText(/После\sоформления\sпокажем\sQR-код/),
+  ).toBeVisible();
   await pick(page, "Способы оплаты", "Счёт");
   const inn = page.getByRole("textbox", { name: "ИНН", exact: true });
   await inn.fill("6122017155");
@@ -567,7 +570,6 @@ test("ошибки ведут к полю, проверка ИНН сохран�
   ).toBeVisible();
   await inn.fill("6122017154");
   await expect(page.getByText("Найдено", { exact: true })).toBeVisible();
-  await expect(page.getByText("Счёт придёт на эту почту")).toBeVisible();
   const legal = page.getByRole("textbox", { name: "Юридический адрес" });
   await expect(legal).toHaveValue(/Ленинаван/);
   await legal.fill("Ростов-на-Дону, ул. Садовая, 7");
@@ -577,7 +579,7 @@ test("ошибки ведут к полю, проверка ИНН сохран�
   await inn.fill("7704217370");
   await expect(
     page.getByRole("textbox", { name: "Название организации или ИП" }),
-  ).toHaveValue(/^ООО «/);
+  ).toHaveValue(/^ООО\s«/);
   await expect(legal).not.toHaveValue("Ростов-на-Дону, ул. Садовая, 7");
 });
 

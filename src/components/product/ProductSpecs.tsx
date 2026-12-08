@@ -5,6 +5,7 @@ import { productSpecs } from "@/lib/catalog/variant";
 import { Icon } from "@/components/ui";
 import { Stat } from "@/components/ui/Stat";
 import { VariantValue } from "./VariantValue";
+import { typo } from "@/lib/format/typo";
 
 function Rows({ rows }: { rows: Characteristic[] }) {
   return (
@@ -45,8 +46,8 @@ export function ProductSpecs({
   return (
     <>
       <section className="detail-specs">
-        <h2>Описание и характеристики</h2>
-        <p>{product.description}</p>
+        <h2>Описание и характеристики</h2>
+        <p>{typo(product.description)}</p>
         <VariantValue version={variant.id}>
           <Rows rows={specs.slice(0, 4)} />
         </VariantValue>

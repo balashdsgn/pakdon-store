@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Button, Overlay, useDialog } from "@/components/ui";
 import type { Contacts } from "@/lib/api/types";
 const LeadForm = dynamic(() =>
@@ -8,8 +9,18 @@ const LeadForm = dynamic(() =>
 );
 export function Dialogs({ contacts }: { contacts: Contacts }) {
   const { active, close, toast } = useDialog();
-  if (!active) return null;
-  const { kind, detail } = active,
+  // Keep the last dialog mounted while it plays its closing animation;
+  // unmounting at once made these popups vanish abruptly.
+  const [shown, setShown] = useState(active);
+  if (active && active !== shown) setShown(active);
+  useEffect(() => {
+    if (active) return;
+    const t = setTimeout(() => setShown(null), 400);
+    return () => clearTimeout(t);
+  }, [active]);
+  const current = active ?? shown;
+  if (!current) return null;
+  const { kind, detail } = current,
     c = contacts.company;
   const title =
     kind === "account"
@@ -35,18 +46,18 @@ export function Dialogs({ contacts }: { contacts: Contacts }) {
     c.legalAddress,
   ];
   return (
-    <Overlay key={kind + title} open title={title} onClose={close}>
+    <Overlay key={kind + title} open={!!active} title={title} onClose={close}>
       {kind === "account" ? (
         <div className="stack">
           <p>
-            Пока оформите заказ без регистрации. Скидку 10% на первый заказ
-            дадим по промокоду.
+            Пока оформите заказ без регистрации. Скидку 10% на первый заказ
+            дадим по промокоду.
           </p>
           <Button tone="secondary" onClick={() => copy("PAK10")}>
             PAK10 · Скопировать
           </Button>
           <Link href="/catalog" className="btn primary" onClick={close}>
-            Перейти в каталог
+            Перейти в каталог
           </Link>
         </div>
       ) : kind === "chat" ? (

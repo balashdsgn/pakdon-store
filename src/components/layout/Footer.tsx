@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Contacts } from "@/lib/api/types";
 import { LeadButton } from "@/components/ui";
+import { typo } from "@/lib/format/typo";
 export function Footer({
   contacts,
   anchored = true,
@@ -60,13 +61,13 @@ export function Footer({
             </div>
             <div>
               <small>Адрес</small>
-              <p>{f.address}</p>
+              <p>{typo(f.address)}</p>
             </div>
           </section>
         ))}
         <section>
-          <Link className="plain-link" href="/about">
-            О компании
+          <Link className="footer-link" href="/about">
+            О компании
           </Link>
           <div>
             <small>Сотрудничество</small>
@@ -75,7 +76,7 @@ export function Footer({
           <div>
             <small>Режим работы</small>
             <p>
-              Пн–Пт с 9:00 до 17:00
+              Пн–Пт с 9:00 до 17:00
               <br />
               Сб–Вс выходной
             </p>

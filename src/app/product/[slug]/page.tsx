@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
         "/product/" + p.slug,
         p.images[0]?.src,
       )
-    : { title: "Товар не найден" };
+    : { title: "Товар не найден" };
 }
 export default async function ProductPage(props: Props) {
   const data = await getProductScreen(props);

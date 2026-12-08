@@ -12,7 +12,7 @@ import "@/styles/checkout.css";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Подтверждение заказа",
-  description: "Номер и состав оформленного заказа.",
+  description: "Номер и состав оформленного заказа.",
   robots: { index: false, follow: false },
 };
 export default async function SuccessPage({

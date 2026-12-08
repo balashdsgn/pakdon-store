@@ -159,7 +159,7 @@
   flex-wrap: wrap;
   font-size: var(--text-h1);
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-price);
 }
 .detail-price strong {
   font-weight: var(--font-medium);
@@ -454,12 +454,20 @@
   .thumbs button {
     width: 4rem;
   }
+  /* Back and share stay above every slide. Safari composites the moving
+     Embla track above later siblings unless they get their own layer. */
+  .main-photo {
+    isolation: isolate;
+  }
   .photo-tools {
     position: absolute;
+    z-index: 3;
     inset: 0.5rem 0.5rem auto;
     display: flex;
     justify-content: space-between;
     pointer-events: none;
+    transform: translateZ(0);
+    will-change: transform;
   }
   .photo-tools .icon-btn {
     pointer-events: auto;
@@ -850,11 +858,11 @@
     touch-action: pan-x pan-y pinch-zoom;
     overflow-x: auto;
   }
+  /* The strip's own .bleed-scroll padding aligns it with the grid. */
   .certificate-track {
     display: flex;
     width: max-content;
     max-width: none;
-    padding-inline: var(--gutter);
   }
   .certificate-track > * {
     scroll-snap-align: start;
@@ -885,6 +893,8 @@
     height: 1.625rem;
   }
   .product-buy-bar .stepper > .step-count {
+    justify-self: center;
+    text-align: center;
     font-size: var(--text-h2);
     font-weight: var(--font-medium);
     transform: translateY(-0.55rem);
@@ -903,4 +913,11 @@
   .specs-fog dl > div:nth-child(n + 3) {
     transition: none;
   }
+}
+
+/* «Поделиться» is a square next to the buy button and never shrinks. */
+.detail-actions .icon-btn {
+  flex: none;
+  width: 3.75rem;
+  aspect-ratio: 1;
 }

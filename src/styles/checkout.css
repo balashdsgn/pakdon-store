@@ -485,18 +485,6 @@
   touch-action: pan-y;
   transition: transform var(--dur-pop) ease-out;
 }
-.ck-line-image {
-  width: 5.75rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-l);
-  overflow: hidden;
-  position: relative;
-  flex: none;
-}
-.ck-line-image img {
-  object-fit: cover;
-}
 .ck-line-body {
   flex: 1;
   min-width: 0;
@@ -517,7 +505,7 @@
 .ck-line-lower strong {
   font-size: var(--text-h3);
   font-weight: var(--font-medium);
-  letter-spacing: -0.045em;
+  letter-spacing: var(--tracking-price);
   line-height: 1.15;
   white-space: nowrap;
 }
@@ -581,7 +569,7 @@
   font-weight: var(--font-semibold);
   font-size: var(--text-h2);
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-price);
 }
 .ck-breakdown {
   display: grid;
@@ -837,10 +825,6 @@
   .ck-line-front {
     gap: 0.6rem;
   }
-  .ck-line-image {
-    width: 4.9rem;
-    border-radius: var(--radius-l);
-  }
   .ck-line-body p {
     font-size: var(--text-body-l);
   }
@@ -966,7 +950,7 @@
   font-size: var(--text-h2);
   font-weight: var(--font-medium);
   line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-price);
   text-align: center;
 }
 
@@ -984,9 +968,6 @@
 /* Offscreen radios stay inside the horizontal method picker on narrow screens. */
 .ck-method {
   position: relative;
-}
-
-@media (max-width: 47.9375em) {
 }
 
 .ck-loading,
@@ -1013,4 +994,68 @@
   color: inherit;
   white-space: nowrap;
   text-decoration: underline;
+}
+
+/* Fields and selection rows are 60px high at every width; their text
+   is the field size. */
+.form-field,
+.form-select {
+  --form-height: 3.75rem;
+}
+.ck-field,
+.ck-select-row {
+  min-height: 3.75rem;
+}
+.ck-field span,
+.ck-select-row,
+.ck-field input {
+  font-size: var(--field-text);
+}
+.ck-field input {
+  height: 3.625rem;
+}
+
+/* Pickup point and factory lists: larger text, 60px+ rows, the shared
+   radio; «Выбрать на карте» is a primary (blue) button. */
+.ck-location {
+  min-height: 3.75rem;
+  padding: 1rem;
+  align-items: center;
+  font-size: var(--field-text);
+  line-height: 1.3;
+}
+.ck-location strong {
+  font-weight: var(--font-medium);
+}
+.ck-location > span > span {
+  color: var(--color-secondary);
+}
+.ck-location small {
+  font-size: var(--text-body);
+}
+.ck-location-list {
+  gap: 0.625rem;
+}
+
+/* The checkout's own buttons behave exactly like .btn. */
+.ck-button,
+.ck-fixed-submit {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.ck-button:active:not(:disabled),
+.ck-fixed-submit:active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: var(--dur-press);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ck-button:hover:not(:disabled),
+  .ck-fixed-submit:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    transform: scale(0.98);
+  }
+  .ck-button.soft:hover:not(:disabled) {
+    background: var(--color-line-light);
+  }
 }

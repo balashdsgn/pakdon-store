@@ -247,7 +247,7 @@ export function SearchBox({
             name="q"
             ref={overlay ? modal : local}
             role="combobox"
-            aria-label="Поиск по магазину"
+            aria-label="Поиск по магазину"
             aria-autocomplete="list"
             aria-controls={hasOptions ? id + "-list" : undefined}
             aria-expanded={hasOptions}
@@ -305,7 +305,7 @@ export function SearchBox({
         ) : status === "error" ? (
           <p>Поиск временно недоступен. Попробуйте ещё раз.</p>
         ) : items.length === 0 ? (
-          <p>Ничего не найдено</p>
+          <p>Ничего не найдено</p>
         ) : (
           items.map((s, i) => (
             <div key={s.href}>
@@ -434,7 +434,7 @@ export function SearchBox({
               else close();
             }}
           >
-            <Dialog.Title className="sr-only">Поиск по магазину</Dialog.Title>
+            <Dialog.Title className="sr-only">Поиск по магазину</Dialog.Title>
             <div className="search-screen-head">
               <form
                 role="search"

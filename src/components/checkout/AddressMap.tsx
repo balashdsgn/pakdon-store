@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MapPreview } from "./MapPreview";
 import { useEffect, useRef, useState } from "react";
 import { CheckoutIcon } from "./MethodCards";
+import { typo } from "@/lib/format/typo";
 
 export interface MapLocation {
   id: string;
@@ -266,7 +267,7 @@ export default function AddressMap({
               ×
             </button>
             <strong>{current.label}</strong>
-            <p>{current.address}</p>
+            <p>{typo(current.address)}</p>
             <button
               className="ck-button"
               type="button"

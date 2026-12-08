@@ -33,9 +33,9 @@ test("выбор, условия скидки, характеристики и �
     .click();
   await expect(page.locator("h1")).toContainText("35×");
   await expect(page).toHaveURL(/[?&]v=pad-vpp-35/);
-  await page.getByRole("button", { name: /Выгода от 5/ }).click();
+  await page.getByRole("button", { name: /Выгода\sот\s5/ }).click();
   await expect(page.locator(".product-tier-tip")).toHaveText(
-    /−3% при заказе от 5 упаковок/,
+    /−3%\sпри\sзаказе\sот\s5\sупаковок/,
   );
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Показать полностью" }).click();
@@ -140,7 +140,7 @@ test("покупка с клавиатуры на ПК или через ниж�
   await field.fill("12345");
   await field.press("Enter");
   await expect(field).toHaveValue("9999");
-  await expect(page.getByText(/Максимум 9 999/)).toBeVisible();
+  await expect(page.getByText(/Максимум\s9\s999/)).toBeVisible();
   await field.fill("0");
   await field.press("Enter");
   await expect(

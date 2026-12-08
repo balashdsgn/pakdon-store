@@ -114,7 +114,7 @@ test("модальные фильтры считают варианты и ан�
   });
   const prior = await apply.innerText();
   await dialog
-    .getByRole("button", { name: /Белый крафт/i })
+    .getByRole("button", { name: /Белый\sкрафт/i })
     .first()
     .click();
   await expect(apply).not.toHaveText(prior);
@@ -217,7 +217,7 @@ test("количество в товаре применяется по Enter и 
   await go(page, "/product/paket-vpp");
   const buy = page
     .locator(".detail-actions")
-    .getByRole("button", { name: /Добавить в корзину/ });
+    .getByRole("button", { name: /Добавить\sв\sкорзину/ });
   if (await buy.isVisible()) await buy.click();
   const input = page
     .locator(
@@ -247,7 +247,7 @@ test("лайтбокс поддерживает обе стрелки, Escape и
 }) => {
   await go(page, "/product/paket-vpp");
   const opener = page.getByRole("button", {
-    name: /Открыть фотографии товара/,
+    name: /Открыть\sфотографии\sтовара/,
   });
   await opener.focus();
   await opener.press("Enter");
@@ -320,5 +320,5 @@ test("у промокода и полного описания есть пром
   await fillCart(page, 1);
   await measure(page.getByRole("button", { name: "Промокод", exact: true }));
   await go(page, "/product/paket-vpp");
-  await measure(page.getByRole("button", { name: /Показать полностью/ }));
+  await measure(page.getByRole("button", { name: /Показать\sполностью/ }));
 });
