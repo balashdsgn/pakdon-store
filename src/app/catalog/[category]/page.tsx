@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { notFound } from "next/navigation";
 import { catalog } from "@/lib/api/catalog";
 import { Breadcrumbs, LeadButton } from "@/components/ui";
@@ -30,35 +31,37 @@ export default async function CategoryPage({ params }: Props) {
   ]);
   if (!c) notFound();
   return (
-    <div className="category-page">
-      <Breadcrumbs
-        items={[{ label: "Каталог", href: "/catalog" }, { label: c.name }]}
-      />
-      <CategoryHero category={c} />
-      {c.productCount ? (
-        <CategoryResults
-          key={category}
-          category={c}
-          initial={page}
-          popular={popular}
+    <RouteTransition>
+      <div className="category-page">
+        <Breadcrumbs
+          items={[{ label: "Каталог", href: "/catalog" }, { label: c.name }]}
         />
-      ) : (
-        <div className="surface empty-state">
-          <h2>Скоро в каталоге</h2>
-          <p>
-            Оставьте контакт, чтобы узнать о поступлении или обсудить размер
-            упаковки.
-          </p>
-          <LeadButton title={"Узнать о поступлении · " + c.name}>
-            Узнать о поступлении
-          </LeadButton>
-        </div>
-      )}
-      {category === "paket-vpp" && (
-        <div className="section">
-          <BagCalculator />
-        </div>
-      )}
-    </div>
+        <CategoryHero category={c} />
+        {c.productCount ? (
+          <CategoryResults
+            key={category}
+            category={c}
+            initial={page}
+            popular={popular}
+          />
+        ) : (
+          <div className="surface empty-state">
+            <h2>Скоро в каталоге</h2>
+            <p>
+              Оставьте контакт, чтобы узнать о поступлении или обсудить размер
+              упаковки.
+            </p>
+            <LeadButton title={"Узнать о поступлении · " + c.name}>
+              Узнать о поступлении
+            </LeadButton>
+          </div>
+        )}
+        {category === "paket-vpp" && (
+          <div className="section">
+            <BagCalculator />
+          </div>
+        )}
+      </div>
+    </RouteTransition>
   );
 }

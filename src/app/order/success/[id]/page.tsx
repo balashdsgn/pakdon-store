@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui";
 import { notFound } from "next/navigation";
@@ -25,19 +26,21 @@ export default async function SuccessPage({
     catalog.getContacts(),
   ]);
   return (
-    <>
-      <Breadcrumbs
-        items={[
-          { label: "Корзина", href: "/cart" },
-          { label: "Подтверждение" },
-        ]}
-      />
-      <Success
-        receipt={receipt}
-        id={id}
-        phone={contacts.factories[0]?.phone ?? ""}
-        email={contacts.company.email}
-      />
-    </>
+    <RouteTransition>
+      <>
+        <Breadcrumbs
+          items={[
+            { label: "Корзина", href: "/cart" },
+            { label: "Подтверждение" },
+          ]}
+        />
+        <Success
+          receipt={receipt}
+          id={id}
+          phone={contacts.factories[0]?.phone ?? ""}
+          email={contacts.company.email}
+        />
+      </>
+    </RouteTransition>
   );
 }

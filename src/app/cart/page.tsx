@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { pageMeta } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/ui";
 import { CartMapPreload } from "@/components/checkout/CartMapPreload";
@@ -19,10 +20,12 @@ export default async function CartPage() {
     catalog.getPopular(),
   ]);
   return (
-    <>
-      <CartMapPreload />
-      <Breadcrumbs items={[{ label: "Корзина" }]} />
-      <Checkout factories={factories} points={points} popular={popular} />
-    </>
+    <RouteTransition>
+      <>
+        <CartMapPreload />
+        <Breadcrumbs items={[{ label: "Корзина" }]} />
+        <Checkout factories={factories} points={points} popular={popular} />
+      </>
+    </RouteTransition>
   );
 }

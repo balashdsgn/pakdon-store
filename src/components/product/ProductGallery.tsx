@@ -1,11 +1,12 @@
 "use client";
+import { ViewTransition } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import type { ProductListItem } from "@/lib/api/types";
-import { hasProductOrigin } from "@/lib/product-navigation";
+import { navigateBackWithMorph } from "@/lib/product-navigation";
 import { Icon } from "@/components/ui";
 import { badges } from "@/components/catalog/ProductCard";
 import { ProductPhoto } from "./ProductPhoto";
@@ -173,25 +174,35 @@ export function ProductGallery({
                     if (!e.defaultPrevented) open();
                   }}
                 >
-                  <span
-                    className="product-photo-surface"
-                    data-product-photo={
-                      n === index && !full ? item.variantId : undefined
+                  <ViewTransition
+                    name={
+                      n === index && !full
+                        ? "product-" + item.variantId
+                        : undefined
                     }
-                    style={{
-                      viewTransitionName:
-                        n === index && morph && !full
-                          ? "lightbox-photo"
-                          : undefined,
-                    }}
+                    share="morph"
+                    default="none"
                   >
-                    <ProductPhoto
-                      item={item}
-                      index={n}
-                      sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
-                      priority={n === 0}
-                    />
-                  </span>
+                    <span
+                      className="product-photo-surface"
+                      data-product-photo={
+                        n === index && !full ? item.variantId : undefined
+                      }
+                      style={{
+                        viewTransitionName:
+                          n === index && morph && !full
+                            ? "lightbox-photo"
+                            : undefined,
+                      }}
+                    >
+                      <ProductPhoto
+                        item={item}
+                        index={n}
+                        sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
+                        priority={n === 0}
+                      />
+                    </span>
+                  </ViewTransition>
                 </button>
               </div>
             ))}
@@ -203,8 +214,7 @@ export function ProductGallery({
             className="icon-btn"
             aria-label="Назад в каталог"
             onClick={() => {
-              if (hasProductOrigin() && history.length > 1) router.back();
-              else router.push(`/catalog/${item.categoryId}`);
+              navigateBackWithMorph(router, `/catalog/${item.categoryId}`);
             }}
           >
             <Icon name="left" />

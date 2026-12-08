@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { catalog } from "@/lib/api/catalog";
 import { Breadcrumbs } from "@/components/ui";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
@@ -14,13 +15,15 @@ export default async function CatalogPage() {
     catalog.getPopular(),
   ]);
   return (
-    <>
-      <Breadcrumbs items={[{ label: "Каталог" }]} />
-      <div className="home-stack">
-        <h1>Каталог продукции</h1>
-        <CategoryTiles categories={categories} expanded />
-        <ProductRail title="Самые популярные" products={products} />
-      </div>
-    </>
+    <RouteTransition>
+      <>
+        <Breadcrumbs items={[{ label: "Каталог" }]} />
+        <div className="home-stack">
+          <h1>Каталог продукции</h1>
+          <CategoryTiles categories={categories} expanded />
+          <ProductRail title="Самые популярные" products={products} />
+        </div>
+      </>
+    </RouteTransition>
   );
 }

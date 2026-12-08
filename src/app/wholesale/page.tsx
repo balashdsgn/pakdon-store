@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, Icon } from "@/components/ui";
@@ -57,106 +58,112 @@ export default async function WholesalePage() {
       return { ...category, small: rate(5), large: rate(10) };
     });
   return (
-    <div className="ed-page">
-      <Breadcrumbs items={[{ label: "Оптовый каталог" }]} />
-      <header className="ed-wholesale-hero">
-        <div>
-          <h1>Оптовые поставки от завода</h1>
-          <p>
-            Отсрочка 0% до 30 дней для юрлиц. Доставка до 3 дней. Производство
-            по вашим размерам от 5 дней.
-          </p>
-          <a className="ed-primary" href="#catalog-request">
-            Скачать каталог
-          </a>
-        </div>
-        <Image
-          src="/images/editorial/wholesale.webp"
-          alt=""
-          width={660}
-          height={608}
-          preload
-          sizes="(max-width:767px) 32vw, 25vw"
-        />
-      </header>
-      <div className="ed-wholesale-features">
-        {features.map((feature) => (
-          <section key={feature.title} className="ed-wholesale-card ed-feature">
-            <span>
-              <Icon name={feature.icon} size={20} />
-            </span>
-            <h2>{feature.title}</h2>
-            <p>{feature.text}</p>
-          </section>
-        ))}
-      </div>
-      <section className="ed-wholesale-card">
-        <h2>Скидка за объём</h2>
-        <p>
-          Пример расчёта для партии одного варианта. Количество штук в упаковке
-          указано в карточке. Индивидуальные условия согласует менеджер.
-        </p>
-        <div className="wholesale-mobile-prices">
-          {rows.map((entry) => (
-            <article key={entry.id}>
-              <h3>
-                <Link href={"/catalog/" + entry.slug}>{entry.name}</Link>
-              </h3>
-              <dl>
-                {[
-                  ["1–4 уп.", "Цена каталога"],
-                  ["От 5 уп.", entry.small],
-                  ["От 10 уп.", entry.large],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
+    <RouteTransition>
+      <div className="ed-page">
+        <Breadcrumbs items={[{ label: "Оптовый каталог" }]} />
+        <header className="ed-wholesale-hero">
+          <div>
+            <h1>Оптовые поставки от завода</h1>
+            <p>
+              Отсрочка 0% до 30 дней для юрлиц. Доставка до 3 дней. Производство
+              по вашим размерам от 5 дней.
+            </p>
+            <a className="ed-primary" href="#catalog-request">
+              Скачать каталог
+            </a>
+          </div>
+          <Image
+            src="/images/editorial/wholesale.webp"
+            alt=""
+            width={660}
+            height={608}
+            preload
+            sizes="(max-width:767px) 32vw, 25vw"
+          />
+        </header>
+        <div className="ed-wholesale-features">
+          {features.map((feature) => (
+            <section
+              key={feature.title}
+              className="ed-wholesale-card ed-feature"
+            >
+              <span>
+                <Icon name={feature.icon} size={20} />
+              </span>
+              <h2>{feature.title}</h2>
+              <p>{feature.text}</p>
+            </section>
           ))}
         </div>
-        <div className="ed-wholesale-table">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Категория</th>
-                <th scope="col">1–4 уп.</th>
-                <th scope="col">От 5 уп.</th>
-                <th scope="col">От 10 уп.</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((entry) => (
-                <tr key={entry.id}>
-                  <th scope="row">
-                    <Link href={"/catalog/" + entry.slug}>{entry.name}</Link>
-                  </th>
-                  <td>Цена каталога</td>
-                  <td>{entry.small}</td>
-                  <td>{entry.large}</td>
+        <section className="ed-wholesale-card">
+          <h2>Скидка за объём</h2>
+          <p>
+            Пример расчёта для партии одного варианта. Количество штук в
+            упаковке указано в карточке. Индивидуальные условия согласует
+            менеджер.
+          </p>
+          <div className="wholesale-mobile-prices">
+            {rows.map((entry) => (
+              <article key={entry.id}>
+                <h3>
+                  <Link href={"/catalog/" + entry.slug}>{entry.name}</Link>
+                </h3>
+                <dl>
+                  {[
+                    ["1–4 уп.", "Цена каталога"],
+                    ["От 5 уп.", entry.small],
+                    ["От 10 уп.", entry.large],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
+          <div className="ed-wholesale-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Категория</th>
+                  <th scope="col">1–4 уп.</th>
+                  <th scope="col">От 5 уп.</th>
+                  <th scope="col">От 10 уп.</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section className="ed-wholesale-card ed-download" id="catalog-request">
-        <h2>Скачать каталог крупного опта</h2>
-        <p>
-          Оставьте телефон и выберите, как с вами связаться. После отправки
-          заявки откроется PDF с ассортиментом и условиями поставки.
-        </p>
-        <LeadForm title="Скачать каталог крупного опта" kind="wholesale" />
-      </section>
-      <section className="ed-wholesale-card">
-        <h2>Работаем по 44-ФЗ и 223-ФЗ</h2>
-        <p>
-          Для подбора продукции укажите требования к упаковке, объём партии и
-          город поставки.
-        </p>
-      </section>
-    </div>
+              </thead>
+              <tbody>
+                {rows.map((entry) => (
+                  <tr key={entry.id}>
+                    <th scope="row">
+                      <Link href={"/catalog/" + entry.slug}>{entry.name}</Link>
+                    </th>
+                    <td>Цена каталога</td>
+                    <td>{entry.small}</td>
+                    <td>{entry.large}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section className="ed-wholesale-card ed-download" id="catalog-request">
+          <h2>Скачать каталог крупного опта</h2>
+          <p>
+            Оставьте телефон и выберите, как с вами связаться. После отправки
+            заявки откроется PDF с ассортиментом и условиями поставки.
+          </p>
+          <LeadForm title="Скачать каталог крупного опта" kind="wholesale" />
+        </section>
+        <section className="ed-wholesale-card">
+          <h2>Работаем по 44-ФЗ и 223-ФЗ</h2>
+          <p>
+            Для подбора продукции укажите требования к упаковке, объём партии и
+            город поставки.
+          </p>
+        </section>
+      </div>
+    </RouteTransition>
   );
 }

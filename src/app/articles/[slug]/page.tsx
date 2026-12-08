@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -103,112 +104,114 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="ed-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-        }}
-      />
-      <Breadcrumbs
-        items={[
-          { label: "Главная", href: "/" },
-          { label: "Статьи", href: "/articles" },
-          { label: article.title },
-        ]}
-      />
-      <article className="ed-story-grid">
-        <header className="ed-story-hero">
-          <Image
-            src={article.cover}
-            alt=""
-            fill
-            preload
-            sizes="(max-width:1199px) 94vw, 46vw"
-          />
-          <h1>{article.title}</h1>
-        </header>
-        <ArticleToc items={items} minutes={article.readingTime} />
-        <div className="ed-story-content">
-          {article.sections.map((section, index) => (
-            <Fragment key={section.id}>
-              <section className="ed-prose" id={section.id}>
-                <h2>{section.title}</h2>
-                {section.format === "local-mdx" ? (
-                  <MDXRemote source={section.source} />
-                ) : (
-                  section.source
-                    .split(/\n\s*\n/)
-                    .map((part, i) => <p key={i}>{part}</p>)
-                )}
-              </section>
-              {index === 1 && (
-                <>
-                  {withExamples && (
-                    <div className="ed-examples" id="primery-iz-kataloga">
-                      <ProductRail
-                        title="Примеры из каталога"
-                        products={products.items}
-                      />
-                    </div>
+    <RouteTransition>
+      <div className="ed-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Breadcrumbs
+          items={[
+            { label: "Главная", href: "/" },
+            { label: "Статьи", href: "/articles" },
+            { label: article.title },
+          ]}
+        />
+        <article className="ed-story-grid">
+          <header className="ed-story-hero">
+            <Image
+              src={article.cover}
+              alt=""
+              fill
+              preload
+              sizes="(max-width:1199px) 94vw, 46vw"
+            />
+            <h1>{article.title}</h1>
+          </header>
+          <ArticleToc items={items} minutes={article.readingTime} />
+          <div className="ed-story-content">
+            {article.sections.map((section, index) => (
+              <Fragment key={section.id}>
+                <section className="ed-prose" id={section.id}>
+                  <h2>{section.title}</h2>
+                  {section.format === "local-mdx" ? (
+                    <MDXRemote source={section.source} />
+                  ) : (
+                    section.source
+                      .split(/\n\s*\n/)
+                      .map((part, i) => <p key={i}>{part}</p>)
                   )}
-                  <div className="ed-gallery">
-                    <div>
-                      <Image
-                        src={article.cover}
-                        alt={article.title}
-                        width={600}
-                        height={410}
-                        sizes="(max-width:1199px) 45vw, 22vw"
-                      />
+                </section>
+                {index === 1 && (
+                  <>
+                    {withExamples && (
+                      <div className="ed-examples" id="primery-iz-kataloga">
+                        <ProductRail
+                          title="Примеры из каталога"
+                          products={products.items}
+                        />
+                      </div>
+                    )}
+                    <div className="ed-gallery">
+                      <div>
+                        <Image
+                          src={article.cover}
+                          alt={article.title}
+                          width={600}
+                          height={410}
+                          sizes="(max-width:1199px) 45vw, 22vw"
+                        />
+                      </div>
+                      <div>
+                        <Image
+                          src={
+                            article.galleryImage ??
+                            products.items[0]?.images[0]?.src ??
+                            article.cover
+                          }
+                          alt={
+                            article.galleryAlt ??
+                            products.items[0]?.name ??
+                            article.title
+                          }
+                          width={600}
+                          height={410}
+                          sizes="(max-width:1199px) 45vw, 22vw"
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <Image
-                        src={
-                          article.galleryImage ??
-                          products.items[0]?.images[0]?.src ??
-                          article.cover
-                        }
-                        alt={
-                          article.galleryAlt ??
-                          products.items[0]?.name ??
-                          article.title
-                        }
-                        width={600}
-                        height={410}
-                        sizes="(max-width:1199px) 45vw, 22vw"
-                      />
-                    </div>
-                  </div>
-                </>
-              )}
-            </Fragment>
-          ))}
-          <div className="ed-actions">
-            <Link
-              className="ed-primary"
-              href={"/catalog/" + article.catalogCategory}
-            >
-              {article.catalogCategory === "paket-vpp"
-                ? "Каталог пакетов ВПП"
-                : (category?.name ?? "Перейти в каталог")}
-            </Link>
-            <Link className="ed-secondary" href="/calculator">
-              Калькулятор пакетов ВПП
-            </Link>
-          </div>
-        </div>
-      </article>
-      {related.length > 0 && (
-        <section className="ed-related">
-          <h2>Читайте также</h2>
-          <div className="ed-grid">
-            {related.map((item) => (
-              <ArticleCard key={item.slug} article={item} />
+                  </>
+                )}
+              </Fragment>
             ))}
+            <div className="ed-actions">
+              <Link
+                className="ed-primary"
+                href={"/catalog/" + article.catalogCategory}
+              >
+                {article.catalogCategory === "paket-vpp"
+                  ? "Каталог пакетов ВПП"
+                  : (category?.name ?? "Перейти в каталог")}
+              </Link>
+              <Link className="ed-secondary" href="/calculator">
+                Калькулятор пакетов ВПП
+              </Link>
+            </div>
           </div>
-        </section>
-      )}
-    </div>
+        </article>
+        {related.length > 0 && (
+          <section className="ed-related">
+            <h2>Читайте также</h2>
+            <div className="ed-grid">
+              {related.map((item) => (
+                <ArticleCard key={item.slug} article={item} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </RouteTransition>
   );
 }

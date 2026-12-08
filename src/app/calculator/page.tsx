@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { Breadcrumbs } from "@/components/ui";
 import { BagCalculator } from "@/components/calculator/BagCalculator";
 import { pageMeta } from "@/lib/seo/metadata";
@@ -8,9 +9,11 @@ export const metadata = pageMeta(
 );
 export default function CalculatorPage() {
   return (
-    <>
-      <Breadcrumbs items={[{ label: "Калькулятор пакетов" }]} />
-      <BagCalculator standalone />
-    </>
+    <RouteTransition>
+      <>
+        <Breadcrumbs items={[{ label: "Калькулятор пакетов" }]} />
+        <BagCalculator standalone />
+      </>
+    </RouteTransition>
   );
 }

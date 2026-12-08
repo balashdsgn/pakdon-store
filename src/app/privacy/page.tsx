@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { LegalDocument } from "@/components/editorial/LegalDocument";
 import { legalDocuments } from "@/lib/content/legal";
 import { editorialMetadata } from "@/lib/content/metadata";
@@ -10,5 +11,9 @@ export const metadata = editorialMetadata(
 );
 
 export default function Page() {
-  return <LegalDocument slug="privacy" />;
+  return (
+    <RouteTransition>
+      <LegalDocument slug="privacy" />
+    </RouteTransition>
+  );
 }

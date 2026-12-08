@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { Breadcrumbs } from "@/components/ui";
 import { ArticleFilters } from "@/components/editorial/ArticleFilters";
 import { catalog } from "@/lib/api/catalog";
@@ -18,17 +19,19 @@ export default async function ArticlesPage() {
   ]);
   const used = new Set(articles.map((item) => item.catalogCategory));
   return (
-    <div className="ed-page">
-      <Breadcrumbs
-        items={[{ label: "Главная", href: "/" }, { label: "Статьи" }]}
-      />
-      <h1 className="ed-sr">Полезные статьи</h1>
-      <ArticleFilters
-        articles={articles}
-        categories={categories
-          .filter((item) => used.has(item.slug))
-          .map(({ slug, name }) => ({ slug, name }))}
-      />
-    </div>
+    <RouteTransition>
+      <div className="ed-page">
+        <Breadcrumbs
+          items={[{ label: "Главная", href: "/" }, { label: "Статьи" }]}
+        />
+        <h1 className="ed-sr">Полезные статьи</h1>
+        <ArticleFilters
+          articles={articles}
+          categories={categories
+            .filter((item) => used.has(item.slug))
+            .map(({ slug, name }) => ({ slug, name }))}
+        />
+      </div>
+    </RouteTransition>
   );
 }

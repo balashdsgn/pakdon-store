@@ -63,7 +63,11 @@ export function ProductRail({
         <div className="rail-track">
           {products.map((i, index) => (
             <div className="rail-slide" key={i.variantId}>
-              <ProductCard item={i} priority={priority && index < 2} />
+              <ProductCard
+                item={i}
+                scope={title}
+                priority={priority && index < 2}
+              />
             </div>
           ))}
         </div>

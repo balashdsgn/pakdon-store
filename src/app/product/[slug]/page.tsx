@@ -1,3 +1,4 @@
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import { cache } from "react";
 import { selectVariant } from "@/lib/catalog/variant";
 import { notFound } from "next/navigation";
@@ -40,46 +41,53 @@ export default async function ProductPage({ params, searchParams }: Props) {
     ),
   );
   return (
-    <div className="home-stack">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: p.name,
-          sku: p.article,
-          description: p.description,
-          image: p.images.map((i) => new URL(i.src, siteUrl).href),
-          offers: p.variants.map((v) => ({
-            "@type": "Offer",
-            price: v.pricePerUnit,
-            priceCurrency: "RUB",
-            availability:
-              "https://schema.org/" + (v.available ? "InStock" : "OutOfStock"),
-            url: new URL(
-              "/product/" + p.slug + "?v=" + encodeURIComponent(v.id),
-              siteUrl,
-            ).href,
-          })),
-        }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            ["Главная", "/"],
-            [c?.name, "/catalog/" + p.categoryId],
-            [p.name, "/product/" + p.slug],
-          ].map(([name, url], i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name,
-            item: new URL(url!, siteUrl).href,
-          })),
-        }}
-      />
-      <ProductView key={initial.id} product={p} initialVariantId={initial.id} />
-      <ProductRail title="С этим товаром покупают" products={related.items} />
-    </div>
+    <RouteTransition>
+      <div className="home-stack">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.name,
+            sku: p.article,
+            description: p.description,
+            image: p.images.map((i) => new URL(i.src, siteUrl).href),
+            offers: p.variants.map((v) => ({
+              "@type": "Offer",
+              price: v.pricePerUnit,
+              priceCurrency: "RUB",
+              availability:
+                "https://schema.org/" +
+                (v.available ? "InStock" : "OutOfStock"),
+              url: new URL(
+                "/product/" + p.slug + "?v=" + encodeURIComponent(v.id),
+                siteUrl,
+              ).href,
+            })),
+          }}
+        />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              ["Главная", "/"],
+              [c?.name, "/catalog/" + p.categoryId],
+              [p.name, "/product/" + p.slug],
+            ].map(([name, url], i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name,
+              item: new URL(url!, siteUrl).href,
+            })),
+          }}
+        />
+        <ProductView
+          key={initial.id}
+          product={p}
+          initialVariantId={initial.id}
+        />
+        <ProductRail title="С этим товаром покупают" products={related.items} />
+      </div>
+    </RouteTransition>
   );
 }

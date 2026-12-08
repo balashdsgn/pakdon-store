@@ -39,6 +39,7 @@ export function CategoryTiles({
     if (!label) return null;
     return (
       <Link
+        transitionTypes={["nav-forward"]}
         key={slug}
         className={"category-tile tile-" + slug}
         href={slug === "all" ? "/catalog" : "/catalog/" + slug}

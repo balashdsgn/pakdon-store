@@ -6,7 +6,11 @@ import type { ArticleListItem } from "@/lib/content/types";
 export function ArticleCard({ article }: { article: ArticleListItem }) {
   return (
     <article className="ed-card">
-      <Link href={"/articles/" + article.slug} className="ed-card-link">
+      <Link
+        transitionTypes={["nav-forward"]}
+        href={"/articles/" + article.slug}
+        className="ed-card-link"
+      >
         <div className="ed-card-photo">
           <Image
             src={article.cover}

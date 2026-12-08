@@ -36,7 +36,8 @@ export function FullscreenGallery({
   });
   const dialog = useRef<HTMLDialogElement>(null),
     strip = useRef<HTMLDivElement>(null),
-    lastWheel = useRef(0);
+    lastWheel = useRef(0),
+    backdropTouch = useRef<{ x: number; y: number } | null>(null);
   const setZoom = useCallback((active: boolean) => {
     zoom.current = active;
     setZoomed(active);
@@ -108,7 +109,37 @@ export function FullscreenGallery({
       className="lightbox"
       aria-label="Фотографии товара"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (
+          !e.defaultPrevented &&
+          e.target instanceof Element &&
+          !e.target.closest("button, .lightbox-thumbs, .lightbox-top span")
+        )
+          onClose();
+      }}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        backdropTouch.current =
+          e.touches.length === 1 &&
+          t &&
+          e.target instanceof Element &&
+          !e.target.closest("button, .lightbox-thumbs")
+            ? { x: t.clientX, y: t.clientY }
+            : null;
+      }}
+      onTouchCancel={() => {
+        backdropTouch.current = null;
+      }}
+      onTouchEnd={(e) => {
+        const start = backdropTouch.current,
+          t = e.changedTouches[0];
+        backdropTouch.current = null;
+        if (
+          start &&
+          t &&
+          t.clientY - start.y > 90 &&
+          t.clientY - start.y > 1.6 * Math.abs(t.clientX - start.x)
+        )
+          onClose();
       }}
       onCancel={(e) => {
         e.preventDefault();
@@ -143,9 +174,6 @@ export function FullscreenGallery({
               key={image.src}
               className="lightbox-slide"
               aria-hidden={n !== index}
-              onClick={(e) => {
-                if (e.currentTarget === e.target) onClose();
-              }}
             >
               <ZoomPhoto
                 key={n === index ? "active" : "off"}

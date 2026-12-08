@@ -110,7 +110,6 @@
   }
 }
 
-
 .rail-slide .card-price del {
   white-space: nowrap;
 }
@@ -119,4 +118,90 @@
 }
 .rail-slide .card-price small {
   white-space: nowrap;
+}
+
+.route-surface {
+  min-width: 0;
+}
+.site-head {
+  view-transition-name: site-header;
+}
+.floating-dock {
+  view-transition-name: floating-dock;
+}
+.bottom-bar {
+  view-transition-name: bottom-bar;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header),
+::view-transition-group(floating-dock),
+::view-transition-group(bottom-bar) {
+  animation: none;
+}
+::view-transition-old(site-header),
+::view-transition-old(floating-dock),
+::view-transition-old(bottom-bar) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(floating-dock),
+::view-transition-new(bottom-bar) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-image-pair(.morph) {
+  isolation: isolate;
+}
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back),
+::view-transition-old(.route-fade) {
+  animation: fade-out var(--dur-fast) var(--ease-out) both;
+}
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back),
+::view-transition-new(.route-fade) {
+  animation: fade-in var(--dur-base) var(--ease-out) both;
+}
+@media (width < 48em) {
+  ::view-transition-old(.nav-forward) {
+    animation: route-left var(--dur-fast) var(--ease-out) reverse both;
+  }
+  ::view-transition-new(.nav-forward) {
+    animation: route-right var(--dur-page) var(--ease-out) 0.08s backwards;
+  }
+  ::view-transition-old(.nav-back) {
+    animation: route-right var(--dur-fast) var(--ease-out) reverse both;
+  }
+  ::view-transition-new(.nav-back) {
+    animation: route-left var(--dur-page) var(--ease-out) 0.08s backwards;
+  }
+  html[data-page="product"] main,
+  html[data-page="cart"] main {
+    padding-bottom: 4rem;
+  }
+}
+@keyframes route-right {
+  from {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+}
+@keyframes route-left {
+  from {
+    transform: translateX(-1.5rem);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: var(--dur-reduced) !important;
+    animation-delay: 0s !important;
+  }
 }

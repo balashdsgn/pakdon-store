@@ -79,6 +79,7 @@ export function Header({
         <div className="head-inner">
           <Link
             href="/"
+            transitionTypes={["nav-back"]}
             className="brand-link"
             aria-label="ПолиАэрПак-Дон, главная"
           >
