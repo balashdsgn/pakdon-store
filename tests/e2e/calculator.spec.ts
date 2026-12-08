@@ -99,3 +99,45 @@ test("помощь с подбором получает текущий расч�
     ).toBeVisible();
   }
 });
+
+test("цвет и клапан выбирают одну из шести иллюстраций одинакового размера", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/calculator");
+  const calculator = page.locator(".calculator");
+  const displayed = calculator.locator("image.bag-photo[data-visible=true]");
+  const original = await displayed.boundingBox();
+  async function pick(label: string, option: string) {
+    await calculator
+      .getByRole(isMobile ? "button" : "combobox", {
+        name: new RegExp("^" + label),
+      })
+      .click();
+    await page
+      .getByRole(isMobile ? "button" : "option", { name: option, exact: true })
+      .click();
+  }
+  for (const [color, prefix] of [
+    ["Прозрачный", ""],
+    ["Белый", "white-"],
+    ["Металлизированный", "silver-"],
+  ] as const) {
+    await pick("Цвет", color);
+    for (const [option, shape] of [
+      ["Без клапана", "without"],
+      ["Клапан + клеевой слой", "with"],
+    ] as const) {
+      await pick("Клеевой клапан", option);
+      const file = prefix + shape + (prefix ? "" : "-flap") + ".webp";
+      await expect(displayed).toHaveAttribute(
+        "href",
+        "/images/calculator/" + file,
+      );
+      expect(await displayed.boundingBox()).toEqual(original);
+      expect(
+        (await page.request.get("/images/calculator/" + file)).status(),
+      ).toBe(200);
+    }
+  }
+});
