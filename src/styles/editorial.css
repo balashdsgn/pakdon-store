@@ -874,4 +874,4 @@
   body:has(.reading-strip) .site-head {border-bottom-left-radius:0;border-bottom-right-radius:0;}
   .reading-strip {border-radius:0 0 var(--radius-l) var(--radius-l);}
 }
-.sheet .ed-toc .reading-list button {min-height:var(--control-h);font-size:var(--text-body-l);}
+.sheet .ed-toc .reading-list a {min-height:var(--control-h);font-size:var(--text-body-l);}

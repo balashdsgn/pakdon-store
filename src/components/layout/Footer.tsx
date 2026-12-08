@@ -59,6 +59,9 @@ export function Footer({ contacts }: { contacts: Contacts }) {
           </section>
         ))}
         <section>
+          <Link className="plain-link" href="/about">
+            О компании
+          </Link>
           <div>
             <small>Сотрудничество</small>
             <a href={"mailto:" + c.email}>{c.email}</a>
@@ -76,14 +79,16 @@ export function Footer({ contacts }: { contacts: Contacts }) {
       <div className="footer-legal" id="company">
         <Link href="/privacy">Политика конфиденциальности</Link>
         <Link href="/personal-data">Обработка персональных данных</Link>
-        <LeadButton
-          kind="company"
-          title="Реквизиты компании"
-          className="text-button"
-        >
-          ИНН {c.inn}
-        </LeadButton>
-        <span>ОГРН {c.ogrn}</span>
+        <div className="footer-ids">
+          <LeadButton
+            kind="company"
+            title="Реквизиты компании"
+            className="text-button"
+          >
+            ИНН {c.inn}
+          </LeadButton>
+          <span>ОГРН {c.ogrn}</span>
+        </div>
       </div>
     </footer>
   );
