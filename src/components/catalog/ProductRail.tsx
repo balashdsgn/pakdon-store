@@ -38,14 +38,14 @@ export function ProductRail({
             disabled={ends[0]}
             onClick={() => api?.scrollPrev()}
           >
-            <Icon name="left" size={18} />
+            <Icon name="left" size={20} />
           </button>
           <button
             aria-label={"Далее · " + title}
             disabled={ends[1]}
             onClick={() => api?.scrollNext()}
           >
-            <Icon name="right" size={18} />
+            <Icon name="right" size={20} />
           </button>
         </div>
       </div>

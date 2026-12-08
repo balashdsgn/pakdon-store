@@ -31,7 +31,7 @@ export function Header({
     <Popover.Root>
       <Popover.Trigger className="phone-trigger">
         {contacts.factories[0]?.phone}
-        <Icon name="down" size={14} />
+        <Icon name="down" size={16} />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content className="phone-menu" sideOffset={8}>

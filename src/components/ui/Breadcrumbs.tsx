@@ -13,7 +13,7 @@ export function Breadcrumbs({
           ...items.filter((i) => i.href !== "/"),
         ].map((it, i) => (
           <li key={it.label}>
-            {i > 0 && <Icon name="chevron" size={14} />}{" "}
+            {i > 0 && <Icon name="chevron" size={16} />}{" "}
             {it.href ? (
               <Link href={it.href}>{it.label}</Link>
             ) : (

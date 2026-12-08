@@ -11,10 +11,10 @@ html {
 }
 body {
   margin: 0;
-  background: var(--page);
+  background: var(--color-page);
   font-family: var(--onest), Arial, sans-serif;
-  color: var(--ink);
-  font-weight: 500;
+  color: var(--color-ink);
+  font-weight: var(--font-medium);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -29,18 +29,18 @@ ol {
 h1,
 h2,
 h3 {
-  font-weight: 500;
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
 h1 {
-  font-size: 2.25rem;
+  font-size: var(--text-h1);
 }
 h2 {
-  font-size: 1.75rem;
+  font-size: var(--text-h2);
 }
 h3 {
-  font-size: 1.25rem;
+  font-size: var(--text-price-l);
 }
 a {
   color: inherit;
@@ -76,8 +76,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0.1875rem;
 }
 button {
   color: inherit;
@@ -86,7 +86,7 @@ summary {
   cursor: pointer;
 }
 ::selection {
-  background: #b3e8fa;
+  background: var(--color-selection);
 }
 .sr-only {
   position: absolute;
@@ -98,8 +98,8 @@ summary {
   white-space: nowrap;
 }
 .surface {
-  background: white;
-  border-radius: 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-l);
   padding: 1.5rem;
 }
 .stack {
@@ -113,7 +113,7 @@ summary {
   flex-wrap: wrap;
 }
 .muted {
-  color: var(--muted);
+  color: var(--color-muted);
 }
 .section {
   margin-block: var(--section);
@@ -126,7 +126,7 @@ summary {
 }
 .plain-link {
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-underline-offset: .15em;
 }
 .skip {
   position: fixed;
@@ -134,21 +134,21 @@ summary {
   top: 1rem;
   transform: translateY(-200%);
   z-index: 90;
-  background: white;
+  background: var(--color-surface);
   padding: 0.75rem;
 }
 .skip:focus {
   transform: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   html {
     scroll-padding-top: 1rem;
   }
   h1 {
-    font-size: 1.625rem;
+    font-size: var(--text-h3);
   }
   h2 {
-    font-size: 1.375rem;
+    font-size: var(--text-price-l);
   }
   .surface {
     padding: 1rem;
@@ -158,8 +158,8 @@ summary {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: var(--dur-reduced) !important;
+    transition-duration: var(--dur-reduced) !important;
     scroll-behavior: auto !important;
   }
 }

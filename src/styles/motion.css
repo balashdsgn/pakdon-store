@@ -1,12 +1,12 @@
 .dialog[data-state="closed"],
 .overlay[data-state="closed"] {
-  animation: fade-out 0.15s ease-in forwards;
+  animation: fade-out var(--dur-fast) ease-in forwards;
 }
 .menu-dialog[data-state="closed"] {
-  animation: menu-out 0.18s ease-in forwards;
+  animation: menu-out var(--dur-pop) ease-in forwards;
 }
 .card-body > .buy-action {
-  animation: fade-in 0.15s;
+  animation: fade-in var(--dur-fast);
 }
 .product-rail h2 {
   line-height: 2.1875rem;
@@ -24,20 +24,20 @@
   overflow-wrap: anywhere;
 }
 .card-picture .badge {
-  font-size: 1rem;
+  font-size: var(--text-body-l);
   padding: 0.25rem 0.75rem;
 }
 .home-stack > .promo-discount {
   width: 100%;
 }
 .category-tile:focus-visible {
-  outline-offset: -3px;
+  outline-offset: -2px;
 }
 .extra-specs[data-state="open"] {
-  animation: fade-in 0.22s;
+  animation: fade-in var(--dur-base);
 }
 .product-sticky {
-  animation: menu-in 0.22s var(--ease-out);
+  animation: menu-in var(--dur-base) var(--ease-out);
 }
 .page-transition {
   min-width: 0;
@@ -57,12 +57,12 @@
     transform: translateY(-15%);
   }
 }
-@media (min-width: 768px) and (max-width: 1199px) {
+@media (min-width: 48em) and (max-width: 74.9375em) {
   .rail-slide {
     flex-basis: calc((100% - 2.125rem) / 3);
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .rail-slide {
     flex-basis: calc((100% - 0.625rem) / 2);
   }
@@ -70,11 +70,11 @@
     min-height: 9.5rem;
   }
   .product-rail h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
     line-height: 1.8125rem;
   }
   .card-picture .badge {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
     padding: 0.125rem 0.5rem;
   }
   .card-body .btn {
@@ -82,9 +82,9 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .product-rail h2 {
-    font-size: 2.25rem;
+    font-size: var(--text-h1);
     line-height: 2.1875rem;
   }
   .rail-heading {
@@ -96,23 +96,17 @@
 }
 
 @media (prefers-contrast: more) {
-  :root {
-    --primary: #0075a7;
-    --muted: #4b5c75;
-    --color-muted: #4b5c75;
-    --color-primary: #0075a7;
-  }
   .promo-copy p,
   .category-hero dt {
-    color: white;
+    color: var(--color-surface);
     opacity: 1;
   }
   .badge {
-    background: #0075a7;
+    background: var(--color-primary-text);
   }
   .card-pack,
   .nav-title {
-    color: #4b5c75;
+    color: var(--color-secondary);
   }
 }
 

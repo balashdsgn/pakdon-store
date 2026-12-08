@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { catalog } from "@/lib/api/catalog";
 import { UiProvider } from "@/components/ui";
+import { InteractionModality } from "@/components/ui/InteractionModality";
 import { CartHydration } from "@/store/cart";
 import { PageTransition } from "./PageTransition";
 import { Header } from "./Header";
@@ -16,6 +17,7 @@ export async function Shell({ children }: { children: ReactNode }) {
   return (
     <UiProvider>
       <CartHydration />
+      <InteractionModality />
       <a href="#main" className="skip">
         Перейти к содержанию
       </a>

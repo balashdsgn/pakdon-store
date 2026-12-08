@@ -1,76 +1,143 @@
 "use client";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Select } from "radix-ui";
 import { Overlay, useSmallScreen } from "./Overlay";
+import { FieldMessage } from "./Field";
 import { Icon } from "./Icon";
+
 type Choice = { value: string; label: string };
 export function SelectField({
   label,
   value,
   options,
   onChange,
+  error,
+  disabled,
+  id,
 }: {
   label: string;
   value: string;
-  options: Choice[];
+  options: readonly Choice[];
   onChange: (v: string) => void;
+  disabled?: boolean;
+  error?: string;
+  id?: string;
 }) {
-  const [open, setOpen] = useState(false),
-    mobile = useSmallScreen();
+  const [open, setOpen] = useState(false);
+  const localId = useId();
+  const labelId = (id ?? localId) + "-label",
+    valueId = (id ?? localId) + "-value";
+  const mobile = useSmallScreen();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const selected = options.find((opt) => opt.value === value);
   const body = (
     <>
-      <small>{label}</small>
-      <strong>{options.find((o) => o.value === value)?.label ?? value}</strong>
-      <Icon name="down" size={14} />
+      <span id={labelId} className="form-field-label">
+        {label}
+      </span>
+      <span id={valueId} className="form-select-value">
+        {selected?.label}
+      </span>
+      <Icon name="down" size={20} />
     </>
   );
-  if (mobile)
-    return (
-      <>
-        <button
-          type="button"
-          className="field select-field"
-          onClick={() => setOpen(true)}
-        >
-          {body}
-        </button>
-        <Overlay open={open} onClose={() => setOpen(false)} title={label}>
-          {options.map((o) => (
-            <button
-              type="button"
-              className={"option " + (value === o.value ? "selected" : "")}
-              key={o.value}
-              onClick={() => {
-                onChange(o.value);
-                setOpen(false);
-              }}
-            >
-              {o.label}
-            </button>
-          ))}
-        </Overlay>
-      </>
+  const common = {
+    id,
+    disabled,
+    ref: trigger,
+    "aria-labelledby": labelId + " " + valueId,
+    "aria-invalid": !!error,
+    "aria-describedby": error ? labelId + "-error" : undefined,
+    className: "form-select",
+    "data-filled": !!selected,
+    "data-error": !!error,
+  };
+  const display = (o: Choice) => (
+    <>
+      <span>{o.label}</span>
+      {o.value === value && <Icon name="check" size={20} />}
+    </>
+  );
+  // Radix reserves the empty string for clearing the selection. Index-based keys keep all public values, including an explicit «Любой вариант», selectable.
+  const keyOf = (item: Choice) => String(options.indexOf(item) + 1);
+  function close() {
+    setOpen(false);
+    requestAnimationFrame(() =>
+      trigger.current?.focus({ preventScroll: true }),
     );
+  }
   return (
-    <Select.Root value={value} onValueChange={onChange}>
-      <Select.Trigger aria-label={label} className="field select-field">
-        {body}
-      </Select.Trigger>
-      <Select.Portal>
-        <Select.Content
-          className="select-popup"
-          position="popper"
-          sideOffset={4}
+    <div className="form-control">
+      {mobile ? (
+        <>
+          <button
+            {...common}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+          >
+            {body}
+          </button>
+          <Overlay open={open} onClose={close} title={label}>
+            <div
+              className="form-select-options"
+              role="group"
+              aria-label={label}
+            >
+              {options.map((o) => (
+                <button
+                  key={o.value}
+                  className="form-option"
+                  type="button"
+                  aria-pressed={o.value === value}
+                  onClick={() => {
+                    onChange(o.value);
+                    close();
+                  }}
+                >
+                  {display(o)}
+                </button>
+              ))}
+            </div>
+          </Overlay>
+        </>
+      ) : (
+        <Select.Root
+          value={selected ? keyOf(selected) : ""}
+          onValueChange={(key) => {
+            const o = options[Number(key) - 1];
+            if (o) onChange(o.value);
+          }}
+          disabled={disabled}
         >
-          <Select.Viewport>
-            {options.map((o) => (
-              <Select.Item key={o.value} value={o.value} className="option">
-                <Select.ItemText>{o.label}</Select.ItemText>
-              </Select.Item>
-            ))}
-          </Select.Viewport>
-        </Select.Content>
-      </Select.Portal>
-    </Select.Root>
+          <Select.Trigger {...common}>{body}</Select.Trigger>
+          <Select.Portal>
+            <Select.Content
+              className="form-select-popup"
+              position="popper"
+              sideOffset={4}
+              collisionPadding={8}
+            >
+              <Select.Viewport>
+                {options.map((o) => (
+                  <Select.Item
+                    key={o.value}
+                    value={keyOf(o)}
+                    className="form-option"
+                  >
+                    <Select.ItemText>{o.label}</Select.ItemText>
+                    <Select.ItemIndicator>
+                      <Icon name="check" size={20} />
+                    </Select.ItemIndicator>
+                  </Select.Item>
+                ))}
+              </Select.Viewport>
+            </Select.Content>
+          </Select.Portal>
+        </Select.Root>
+      )}
+      <FieldMessage id={labelId + "-error"} error={error} />
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { z } from "zod";
-import { Button, Icon, SelectField, useDialog } from "@/components/ui";
+import { Button, Field, Icon, SelectField, useDialog } from "@/components/ui";
 import {
   bagPrice,
   defaultConfig,
@@ -52,26 +52,23 @@ export function BagCalculator({
   const field = (k: "width" | "length" | "quantity", label: string) => {
     const invalid = !schema.shape[k].safeParse(cfg[k]).success;
     return (
-      <div>
-        <label className="field">
-          <small>{label}</small>
-          <input
-            aria-invalid={invalid}
-            aria-describedby={invalid ? "calc-" + k : undefined}
-            type="number"
-            min={k === "quantity" ? 100 : 5}
-            max={k === "quantity" ? 9999900 : 150}
-            step={k === "quantity" ? 100 : 1}
-            value={Number.isNaN(cfg[k]) ? "" : cfg[k]}
-            onChange={(e) => change({ [k]: e.target.valueAsNumber })}
-          />
-        </label>
-        {invalid && (
-          <p className="err" id={"calc-" + k}>
-            {k === "quantity" ? "От 100 шт., шаг 100" : "От 5 до 150 см"}
-          </p>
-        )}
-      </div>
+      <Field
+        label={label}
+        error={
+          invalid
+            ? k === "quantity"
+              ? "От 100 шт., шаг 100"
+              : "От 5 до 150 см"
+            : undefined
+        }
+        type="number"
+        inputMode={k === "quantity" ? "numeric" : "decimal"}
+        min={k === "quantity" ? 100 : 5}
+        max={k === "quantity" ? 9999900 : 150}
+        step={k === "quantity" ? 100 : 1}
+        value={Number.isNaN(cfg[k]) ? "" : cfg[k]}
+        onChange={(e) => change({ [k]: e.target.valueAsNumber })}
+      />
     );
   };
   async function add() {
@@ -87,26 +84,24 @@ export function BagCalculator({
       code,
     ].join("-");
     const name = customProductName(c);
-    await useCart
-      .getState()
-      .add(
-        {
-          id: key,
-          productId: "custom",
-          variantId: key,
-          article: "PAD-CUSTOM",
-          name,
-          image: "/images/calculator/bag.webp",
-          externalId1C: null,
-          variantExternalId1C: null,
-          packQty: 1,
-          packs: c.quantity,
-          unit: "шт",
-          pricePerUnit: amount,
-          custom: c,
-        },
-        c.quantity,
-      );
+    await useCart.getState().add(
+      {
+        id: key,
+        productId: "custom",
+        variantId: key,
+        article: "PAD-CUSTOM",
+        name,
+        image: "/images/calculator/bag.webp",
+        externalId1C: null,
+        variantExternalId1C: null,
+        packQty: 1,
+        packs: c.quantity,
+        unit: "шт",
+        pricePerUnit: amount,
+        custom: c,
+      },
+      c.quantity,
+    );
     toast("Товар добавлен в корзину");
   }
   const Title = standalone ? "h1" : "h2";
@@ -143,16 +138,13 @@ export function BagCalculator({
             onChange={(v) => change({ color: v as CalculatorConfig["color"] })}
           />
         </div>
-        <label className="field">
-          <small>Промокод</small>
-          <input
-            value={cfg.promoCode ?? ""}
-            aria-invalid={!validPromo}
-            placeholder="Введите промокод"
-            onChange={(e) => change({ promoCode: e.target.value })}
-          />
-        </label>
-        {!validPromo && <p className="err">Промокод не найден или истёк</p>}
+        <Field
+          label="Промокод"
+          value={cfg.promoCode ?? ""}
+          autoCapitalize="characters"
+          error={!validPromo ? "Промокод не найден или истёк" : undefined}
+          onChange={(e) => change({ promoCode: e.target.value })}
+        />
         <div className="calc-result" aria-live="polite">
           <strong>
             {valid && validPromo ? money(amount) : "—"} <small>/ шт.</small>

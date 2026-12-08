@@ -3,9 +3,9 @@
   text-align: left;
 }
 .error-number {
-  font-size: 5.25rem;
+  font-size: var(--text-display);
   line-height: 1;
-  color: var(--primary);
+  color: var(--color-primary);
   letter-spacing: -0.06em;
 }
 .loading-view {
@@ -24,7 +24,7 @@
 .sheet [data-radix-scroll-area-viewport] {
   max-height: 70dvh;
 }
-@media (min-width: 768px) and (max-width: 1199px) {
+@media (min-width: 48em) and (max-width: 74.9375em) {
   .all-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -38,7 +38,7 @@
     max-width: 67%;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .footer-legal .text-button {
     text-align: left;
   }

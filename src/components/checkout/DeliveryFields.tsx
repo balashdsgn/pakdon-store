@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { MapPreview } from "./MapPreview";
 import { useMemo, useState } from "react";
-import { useFormContext, useWatch } from "react-hook-form";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
 import type { Factory, PickupPoint } from "@/lib/api/types";
 import {
   allowedPayments,
@@ -11,7 +11,14 @@ import {
   type CheckoutValues,
   type DeliveryMethod,
 } from "@/lib/schemas/checkout";
-import { Overlay, useDialog } from "@/components/ui";
+import {
+  Checkbox,
+  Field,
+  Overlay,
+  Radio,
+  RadioGroup,
+  useDialog,
+} from "@/components/ui";
 import type { MapLocation } from "./AddressMap";
 import CustomerFields, { TextField } from "./CustomerFields";
 import MethodCards, {
@@ -50,7 +57,6 @@ export default function DeliveryFields({
       control,
       setValue,
       getValues,
-      register,
       formState: { errors },
     } = useFormContext<CheckoutValues>(),
     { toast } = useDialog();
@@ -241,30 +247,37 @@ export default function DeliveryFields({
           </p>
         )}
         <CustomerFields />
-        <label className="ck-check" data-invalid={!!errors.consent}>
-          <input
-            type="checkbox"
-            {...register("consent")}
-            aria-invalid={!!errors.consent}
-            aria-describedby={errors.consent ? "ck-consent-error" : undefined}
-          />
-          <span>
-            Я даю{" "}
-            <a href="/personal-data" target="_blank" rel="noopener noreferrer">
-              согласие на обработку персональных данных
-            </a>{" "}
-            в соответствии с{" "}
-            <a href="/privacy" target="_blank" rel="noopener noreferrer">
-              политикой обработки персональных данных
-            </a>
-            .
-          </span>
-        </label>
-        {errors.consent && (
-          <small id="ck-consent-error" className="ck-error" role="alert">
-            {errors.consent.message}
-          </small>
-        )}
+        <Controller
+          name="consent"
+          control={control}
+          render={({ field }) => (
+            <Checkbox
+              name={field.name}
+              ref={field.ref}
+              onBlur={field.onBlur}
+              checked={field.value}
+              onCheckedChange={field.onChange}
+              error={errors.consent?.message}
+              label={
+                <>
+                  Я даю{" "}
+                  <a
+                    href="/personal-data"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    согласие на обработку персональных данных
+                  </a>{" "}
+                  в соответствии с{" "}
+                  <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                    политикой обработки персональных данных
+                  </a>
+                  .
+                </>
+              }
+            />
+          )}
+        />
       </div>
       <Overlay
         title="Служба доставки"
@@ -300,16 +313,12 @@ export default function DeliveryFields({
       >
         <div className={"ck-modal-body" + (pickup ? " ck-pickup-sheet" : "")}>
           {pickup && (
-            <label className="ck-field">
-              <input
-                type="search"
-                value={search}
-                placeholder=" "
-                aria-label="Поиск по адресу"
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              <span>Поиск по адресу</span>
-            </label>
+            <Field
+              label="Поиск по адресу"
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           )}
           {shown.length === 0 ? (
             <p>
@@ -324,17 +333,22 @@ export default function DeliveryFields({
               factory={factory}
             />
           ) : (
-            <fieldset className="ck-location-list">
-              <legend className="ck-sr">{title}</legend>
+            <RadioGroup
+              className="ck-location-list"
+              label={title}
+              name="ck-location"
+              value={selected}
+              onValueChange={pick}
+            >
               {shown.map((p) => (
-                <label key={p.id} className="ck-location">
-                  <input
-                    type="radio"
-                    name="ck-location"
-                    checked={selected === p.id}
-                    onClick={() => pick(p.id)}
-                    onChange={() => pick(p.id)}
-                  />
+                <Radio
+                  key={p.id}
+                  className="ck-location"
+                  value={p.id}
+                  onClick={() => {
+                    if (p.id === selected) pick(p.id);
+                  }}
+                >
                   <span>
                     <strong>{p.label}</strong>
                     <span>{p.address}</span>
@@ -346,9 +360,9 @@ export default function DeliveryFields({
                       </small>
                     )}
                   </span>
-                </label>
+                </Radio>
               ))}
-            </fieldset>
+            </RadioGroup>
           )}
           {shown.length > 0 && (
             <button

@@ -3,7 +3,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Popover } from "radix-ui";
 import type { Category, Paginated, ProductListItem } from "@/lib/api/types";
-import { Button, Icon, Overlay } from "@/components/ui";
+import {
+  Button,
+  Checkbox,
+  Field,
+  Icon,
+  Overlay,
+  SelectField,
+} from "@/components/ui";
 import { useSmallScreen } from "@/components/ui/Overlay";
 import { plural } from "@/lib/money";
 import { ProductCard } from "./ProductCard";
@@ -186,46 +193,36 @@ export function CategoryResults({
             }}
           >
             {c.filters.map((f) => (
-              <label key={f.code} className="field">
-                <small>{f.label}</small>
-                <select
-                  value={draftParams.get(f.code) ?? ""}
-                  onChange={(e) => edit(f.code, e.target.value)}
-                >
-                  <option value="">Любой вариант</option>
-                  {f.values.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <SelectField
+                key={f.code}
+                label={f.label}
+                value={draftParams.get(f.code) ?? ""}
+                onChange={(selected) => edit(f.code, selected)}
+                options={[{ value: "", label: "Любой вариант" }, ...f.values]}
+              />
             ))}
             <div className="two-fields">
               {[
                 ["minPrice", "Цена от, ₽"],
                 ["maxPrice", "Цена до, ₽"],
               ].map(([key, label]) => (
-                <label className="field" key={key}>
-                  <small>{label}</small>
-                  <input
-                    type="number"
-                    min="0"
-                    step=".01"
-                    value={draftParams.get(key!) ?? ""}
-                    onChange={(e) => edit(key!, e.target.value)}
-                  />
-                </label>
+                <Field
+                  key={key}
+                  label={label!}
+                  type="number"
+                  min="0"
+                  step=".01"
+                  inputMode="decimal"
+                  value={draftParams.get(key!) ?? ""}
+                  onChange={(e) => edit(key!, e.target.value)}
+                />
               ))}
             </div>
-            <label className="check-line">
-              <input
-                type="checkbox"
-                checked={draftParams.get("stock") === "1"}
-                onChange={(e) => edit("stock", e.target.checked ? "1" : "")}
-              />
-              Только в наличии
-            </label>
+            <Checkbox
+              label="Только в наличии"
+              checked={draftParams.get("stock") === "1"}
+              onCheckedChange={(checked) => edit("stock", checked ? "1" : "")}
+            />
             <Button type="submit">
               Показать {count} {plural(count, ["товар", "товара", "товаров"])}
             </Button>

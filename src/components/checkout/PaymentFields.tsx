@@ -1,16 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useFormContext, useWatch } from "react-hook-form";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
 import {
   allowedPayments,
   validInn,
   type CheckoutValues,
 } from "@/lib/schemas/checkout";
+import { Checkbox } from "@/components/ui";
 import MethodCards, { paymentLabels } from "./MethodCards";
 import { TextField } from "./CustomerFields";
 
 export default function PaymentFields() {
-  const { control, register, setValue, getValues, clearErrors } =
+  const { control, setValue, getValues, clearErrors } =
     useFormContext<CheckoutValues>();
   const method = useWatch({ control, name: "paymentMethod" }),
     delivery = useWatch({ control, name: "deliveryMethod" }),
@@ -101,10 +102,20 @@ export default function PaymentFields() {
           </>
         )}
         {method === "card" && delivery !== "pickup_point" && (
-          <label className="ck-check">
-            <input type="checkbox" {...register("payOnPickup")} />
-            Оплата при получении
-          </label>
+          <Controller
+            name="payOnPickup"
+            control={control}
+            render={({ field }) => (
+              <Checkbox
+                label="Оплата при получении"
+                name={field.name}
+                ref={field.ref}
+                onBlur={field.onBlur}
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
+            )}
+          />
         )}
         {method === "cash" && <p className="ck-note">Оплата при получении</p>}
       </div>

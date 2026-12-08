@@ -30,7 +30,7 @@ export function FloatingActions() {
         aria-label="Открыть чат"
         onClick={() => open("chat")}
       >
-        <Icon name="chat" size={28} />
+        <Icon name="chat" size={24} />
       </button>
     </>
   );

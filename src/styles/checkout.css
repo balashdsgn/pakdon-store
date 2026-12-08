@@ -3,20 +3,20 @@
 .ck-crumbs,
 .ck-receipt,
 .ck-modal-body {
-  --ck-blue: var(--color-primary, #00a0e3);
-  --ck-ink: var(--color-ink, #23376c);
-  --ck-muted: var(--color-surface-muted, #ecf0f2);
-  --ck-soft: var(--color-secondary, #687995);
-  --ck-line: var(--color-border, #dce5eb);
-  --ck-danger: var(--color-danger, #bd283c);
-  color: var(--ck-ink);
+
+
+
+
+
+
+  color: var(--color-ink);
 }
 .ck-crumbs {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin: 0 0 0.75rem;
-  font-size: 1rem;
+  font-size: var(--text-body-l);
   line-height: 1.2;
 }
 .ck-crumbs a,
@@ -25,11 +25,11 @@
 .ck-check a,
 .ck-receipt p a {
   text-decoration: underline;
-  text-underline-offset: 0.14em;
+  text-underline-offset: .15em;
 }
 .ck-crumbs a {
   text-decoration: none;
-  color: var(--ck-soft);
+  color: var(--color-secondary);
 }
 .ck-grid {
   display: grid;
@@ -49,8 +49,8 @@
   gap: 1.5rem;
 }
 .ck-panel {
-  background: white;
-  border-radius: 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-l);
   padding: 1.5rem 1rem;
   gap: 1.5rem;
 }
@@ -58,16 +58,16 @@
 .ck-accordion,
 .ck-receipt h2 {
   color: inherit;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: var(--text-h3);
+  font-weight: var(--font-medium);
   line-height: 1.2;
   letter-spacing: -0.04em;
   margin: 0;
 }
 .ck-panel h1 {
   color: inherit;
-  font-size: 2rem;
-  font-weight: 600;
+  font-size: var(--text-h2);
+  font-weight: var(--font-semibold);
   line-height: 1.12;
   letter-spacing: -0.045em;
   margin: 0;
@@ -114,27 +114,27 @@
   justify-content: space-between;
   align-items: flex-start;
   height: 6.25rem;
-  border-radius: 1rem;
-  background: var(--ck-muted);
+  border-radius: var(--radius-l);
+  background: var(--color-surface-muted);
   padding: 0.75rem;
   line-height: 1.2;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: var(--text-body-l);
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
   cursor: pointer;
   transition:
-    opacity 0.15s,
-    transform 0.15s;
+    opacity var(--dur-fast),
+    transform var(--dur-fast);
 }
 .ck-method.selected,
 .ck-chip.selected {
-  background: var(--ck-blue);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 .ck-method:has(:focus-visible),
 .ck-location:has(input:focus-visible),
 .ck-check:has(input:focus-visible) {
-  outline: 2px solid var(--ck-blue);
+  outline: 2px solid var(--color-primary);
   outline-offset: 0.15rem;
 }
 .ck-icon {
@@ -158,10 +158,10 @@
 }
 .ck-field,
 .ck-select-row {
-  color: var(--ck-ink);
-  background: var(--ck-muted);
+  color: var(--color-ink);
+  background: var(--color-surface-muted);
   border: 1px solid transparent;
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
   min-height: 3.75rem;
   display: flex;
   align-items: center;
@@ -169,7 +169,7 @@
   position: relative;
   text-align: left;
   letter-spacing: -0.035em;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   line-height: 1.2;
 }
 .ck-field span {
@@ -177,11 +177,11 @@
   left: 0.75rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 1rem;
+  font-size: var(--text-body-l);
   pointer-events: none;
   transition:
-    transform 0.15s,
-    opacity 0.15s;
+    transform var(--dur-fast),
+    opacity var(--dur-fast);
 }
 .ck-field input {
   padding: 1.25rem 0.75rem 0.45rem;
@@ -200,20 +200,20 @@
 .ck-field input:not(:placeholder-shown) + span {
   top: 0.34rem;
   transform: none;
-  font-size: 0.69rem;
-  color: var(--ck-soft);
+  font-size: var(--text-caption);
+  color: var(--color-secondary);
 }
 .ck-field:focus-within {
-  outline: 2px solid var(--ck-blue);
+  outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 .ck-field input::placeholder {
-  color: var(--ck-soft);
+  color: var(--color-secondary);
   opacity: 1;
 }
 .ck-field[data-invalid="true"],
 .ck-select-row[aria-invalid="true"] {
-  border-color: var(--ck-danger);
+  border-color: var(--color-danger);
 }
 .ck-select-row {
   padding: 0.5rem 0.75rem;
@@ -224,10 +224,10 @@
 .ck-line-body small,
 .ck-receipt-lines small {
   display: block;
-  color: var(--ck-soft);
-  font-size: 0.875rem;
+  color: var(--color-secondary);
+  font-size: var(--text-body);
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: var(--font-medium);
   letter-spacing: -0.025em;
   margin-top: 0.17rem;
 }
@@ -239,16 +239,16 @@
 .ck-note,
 .ck-mobile-legal,
 .ck-error {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
 .ck-note,
 .ck-mobile-legal {
-  color: var(--ck-soft);
+  color: var(--color-secondary);
 }
 .ck-error {
-  color: var(--ck-danger);
+  color: var(--color-danger);
   display: block;
   margin: 0.3rem 0 0;
 }
@@ -260,7 +260,7 @@
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   line-height: 1.25;
   letter-spacing: -0.025em;
   cursor: pointer;
@@ -270,28 +270,28 @@
   appearance: none;
   width: 1.75rem;
   height: 1.75rem;
-  background: var(--ck-muted);
-  border: 1px solid #b7c5d5;
-  border-radius: 0.5rem;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
   margin: 0;
   cursor: pointer;
   display: grid;
   place-items: center;
 }
 .ck-check input:checked {
-  background: var(--ck-blue);
-  border-color: var(--ck-blue);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 .ck-check input:checked:after {
   content: "";
   width: 0.65rem;
   height: 0.36rem;
-  border-bottom: 0.12rem solid white;
-  border-left: 0.12rem solid white;
+  border-bottom: 0.12rem solid var(--color-surface);
+  border-left: 0.12rem solid var(--color-surface);
   transform: rotate(-45deg) translate(0.04rem, -0.05rem);
 }
 .ck-check[data-invalid="true"] input {
-  border-color: var(--ck-danger);
+  border-color: var(--color-danger);
 }
 .ck-check span {
   align-self: center;
@@ -299,10 +299,10 @@
 .ck-map {
   height: 23.75rem;
   width: 100%;
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
   position: relative;
   overflow: hidden;
-  background: var(--ck-muted);
+  background: var(--color-surface-muted);
   isolation: isolate;
 }
 .ck-map-image {
@@ -333,10 +333,10 @@
 }
 .ck-map-control {
   position: absolute;
-  background: white;
+  background: var(--color-surface);
   width: 3.75rem;
   height: 3.75rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
 }
 .ck-map-control.filter {
   inset: 1rem auto auto 1rem;
@@ -355,30 +355,30 @@
   align-items: center;
   gap: 0.22rem;
   border: 0;
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
   padding: 0.23rem 0.55rem;
   white-space: nowrap;
-  background: white;
-  color: var(--ck-ink);
-  font-weight: 650;
-  font-size: 0.78rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-label);
   line-height: 1.1;
-  box-shadow: 0 0.12rem 0.25rem #23376c26;
+  box-shadow: var(--shadow-float);
   transform: translate(-50%, -50%);
 }
 .ck-live-pin {
   transform: translate(-50%, -100%);
 }
 .ck-pin span {
-  color: var(--ck-blue);
+  color: var(--color-primary);
 }
 .ck-pin.selected,
 .ck-live-pin {
-  color: white;
-  background: var(--ck-blue);
+  color: var(--color-surface);
+  background: var(--color-primary);
 }
 .ck-pin.selected span {
-  color: white;
+  color: var(--color-surface);
 }
 .ck-pin.pin-0 {
   left: 46%;
@@ -407,11 +407,11 @@
   max-width: calc(100% - 5.3rem);
   display: grid;
   gap: 0.35rem;
-  background: #fff;
-  border-radius: 0.85rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-s);
   padding: 0.75rem 1.65rem 0.75rem 0.75rem;
-  font-size: 0.84rem;
-  box-shadow: 0 0.15rem 1rem #23376c18;
+  font-size: var(--text-body);
+  box-shadow: var(--shadow-float);
 }
 .ck-map-card .ck-button {
   min-height: 2.35rem;
@@ -420,10 +420,10 @@
 .ck-remove-code {
   width: 1.75rem;
   height: 1.75rem;
-  font-size: 1.3rem;
+  font-size: var(--text-price-l);
   color: inherit;
   background: transparent;
-  border-radius: 0.4rem;
+  border-radius: var(--radius-xs);
 }
 .ck-map-close {
   position: absolute;
@@ -432,29 +432,29 @@
 }
 .ck-button,
 .ck-fixed-submit {
-  background: var(--ck-blue, #00a0e3);
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   min-height: 3.75rem;
-  border-radius: 1rem;
-  font-size: 1rem;
+  border-radius: var(--radius-l);
+  font-size: var(--text-body-l);
   line-height: 1.2;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   letter-spacing: -0.025em;
   border: 0;
   text-decoration: none;
   padding: 0.65rem 1rem;
   cursor: pointer;
   transition:
-    transform 0.15s,
-    opacity 0.15s;
+    transform var(--dur-fast),
+    opacity var(--dur-fast);
 }
 .ck-button.soft {
-  background: var(--ck-muted);
-  color: var(--ck-ink);
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
 }
 .ck-button:active,
 .ck-chip:active,
@@ -480,7 +480,7 @@
   gap: 1.5rem;
 }
 .ck-line {
-  border-bottom: 1px solid var(--ck-line);
+  border-bottom: 1px solid var(--color-border);
   padding: 0 0 1.5rem;
   position: relative;
   overflow: hidden;
@@ -490,15 +490,15 @@
   align-items: center;
   gap: 1rem;
   position: relative;
-  background: white;
+  background: var(--color-surface);
   touch-action: pan-y;
-  transition: transform 0.17s ease-out;
+  transition: transform var(--dur-pop) ease-out;
 }
 .ck-line-image {
   width: 5.75rem;
   aspect-ratio: 1;
-  border: 1px solid var(--ck-line);
-  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
   overflow: hidden;
   position: relative;
   flex: none;
@@ -513,7 +513,7 @@
   letter-spacing: -0.035em;
 }
 .ck-line-body p {
-  font-size: 1rem;
+  font-size: var(--text-body-l);
   overflow-wrap: anywhere;
 }
 .ck-line-lower {
@@ -524,8 +524,8 @@
   margin-top: 0.75rem;
 }
 .ck-line-lower strong {
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: var(--text-h3);
+  font-weight: var(--font-medium);
   letter-spacing: -0.045em;
   line-height: 1.15;
   white-space: nowrap;
@@ -537,9 +537,9 @@
   gap: 0.25rem;
   min-height: 2.5rem;
   padding: 0 0.25rem;
-  background: var(--ck-muted);
-  border-radius: 1rem;
-  font-size: 1rem;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-l);
+  font-size: var(--text-body-l);
   white-space: nowrap;
 }
 .ck-step button {
@@ -548,8 +548,8 @@
   display: grid;
   place-items: center;
   background: transparent;
-  color: var(--ck-ink);
-  font-size: 1.3rem;
+  color: var(--color-ink);
+  font-size: var(--text-price-l);
   border: 0;
 }
 .ck-swipe-delete {
@@ -558,20 +558,20 @@
   top: 0;
   bottom: 1.5rem;
   width: 4.5rem;
-  color: white;
-  background: var(--ck-danger);
-  border-radius: 0.7rem;
+  color: var(--color-surface);
+  background: var(--color-danger);
+  border-radius: var(--radius-s);
   visibility: hidden;
 }
 .ck-desktop-delete {
   position: absolute;
   top: 0;
   right: 0;
-  background: var(--ck-muted);
-  color: var(--ck-ink);
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
   width: 2rem;
   height: 2rem;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-s);
   opacity: 0;
 }
 .ck-line:hover .ck-desktop-delete,
@@ -587,15 +587,15 @@
   gap: 0.6rem;
 }
 .ck-total {
-  font-weight: 700;
-  font-size: 2rem;
+  font-weight: var(--font-semibold);
+  font-size: var(--text-h2);
   line-height: 1.15;
   letter-spacing: -0.04em;
 }
 .ck-breakdown {
   display: grid;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
 }
 .ck-order-action,
 .ck-receipt {
@@ -619,7 +619,7 @@
   text-align: left;
 }
 .ck-accordion .ck-icon {
-  transition: transform 0.2s;
+  transition: transform var(--dur-overlay);
 }
 .ck-accordion[data-state="open"] .ck-icon {
   transform: rotate(180deg);
@@ -634,7 +634,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #26714f;
+  color: var(--color-success);
 }
 .ck-modal-body {
   gap: 1rem;
@@ -646,8 +646,8 @@
   overflow: auto;
 }
 .ck-location {
-  border-radius: 1rem;
-  background: var(--ck-muted);
+  border-radius: var(--radius-l);
+  background: var(--color-surface-muted);
   padding: 0.85rem;
   display: flex;
   align-items: flex-start;
@@ -657,7 +657,7 @@
 .ck-location input {
   width: 1.3rem;
   height: 1.3rem;
-  accent-color: var(--ck-blue);
+  accent-color: var(--color-primary);
   margin: 0;
   flex: none;
 }
@@ -668,17 +668,17 @@
 }
 .ck-location small {
   align-self: flex-start;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-s);
   padding: 0.25rem 0.55rem;
-  font-size: 0.75rem;
-  color: #16466b;
+  font-size: var(--text-label);
+  color: var(--color-ink);
 }
 .ck-location small.free {
-  background: #d9f3ff;
+  background: var(--color-primary-soft);
 }
 .ck-location small.at-cost {
-  background: #fff0c8;
-  color: #654f1c;
+  background: var(--color-warning-soft);
+  color: var(--color-warning-ink);
 }
 .ck-carrier-grid {
   display: flex;
@@ -686,10 +686,10 @@
   gap: 0.5rem;
 }
 .ck-chip {
-  background: var(--ck-muted);
-  color: var(--ck-ink);
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
   border: 0;
-  border-radius: 0.65rem;
+  border-radius: var(--radius-s);
   padding: 0.625rem 0.875rem;
 }
 .ck-empty {
@@ -700,7 +700,7 @@
   margin-bottom: 1.5rem;
 }
 .ck-empty img {
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
 }
 .ck-empty > div {
   display: flex;
@@ -722,10 +722,10 @@
 }
 .ck-receipt-lines li {
   padding: 0.8rem 0;
-  border-bottom: 1px solid var(--ck-line);
+  border-bottom: 1px solid var(--color-border);
 }
 .ck-enter {
-  animation: ck-enter 0.22s ease-out;
+  animation: ck-enter var(--dur-base) ease-out;
 }
 @keyframes ck-enter {
   from {
@@ -738,20 +738,20 @@
   }
 }
 .ck-skeleton {
-  background: linear-gradient(90deg, #ecf0f2, #fafcfd, #ecf0f2);
+  background: linear-gradient(90deg, var(--color-page), var(--color-light), var(--color-page));
   background-size: 200% 100%;
-  animation: ck-loading 1.2s ease-in-out infinite;
+  animation: ck-loading var(--dur-shimmer) ease-in-out infinite;
 }
 .ck-skeleton-line {
   height: 4rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-s);
 }
 @keyframes ck-loading {
   to {
     background-position: -200% 0;
   }
 }
-@media (min-width: 1024px) and (max-width: 1199.98px) {
+@media (min-width: 64em) and (max-width: 74.9988em) {
   .ck-summary {
     top: 1rem;
   }
@@ -759,7 +759,7 @@
     gap: 1rem;
   }
 }
-@media (max-width: 1023.98px) {
+@media (max-width: 63.9988em) {
   .ck-grid {
     display: flex;
     flex-direction: column;
@@ -788,21 +788,21 @@
     min-height: 3.25rem;
   }
   .ck-fixed-submit span {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
     line-height: 1.2;
   }
   .ck-fixed-submit strong {
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: var(--text-h3);
+    font-weight: var(--font-medium);
   }
 }
-@media (max-width: 767.98px) {
+@media (max-width: 47.9988em) {
   .ck-panel {
     padding: 1rem 0.5rem;
     gap: 1rem;
   }
   .ck-crumbs {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
     gap: 0.65rem;
     margin-bottom: 1.5rem;
   }
@@ -824,8 +824,8 @@
     height: 5rem;
     min-width: 5.3rem;
     padding: 0.55rem;
-    border-radius: 1rem;
-    font-size: 0.875rem;
+    border-radius: var(--radius-l);
+    font-size: var(--text-body);
   }
   .ck-method .ck-icon {
     width: 1.5rem;
@@ -843,22 +843,22 @@
   }
   .ck-line-image {
     width: 4.9rem;
-    border-radius: 1rem;
+    border-radius: var(--radius-l);
   }
   .ck-line-body p {
-    font-size: 0.94rem;
+    font-size: var(--text-body-l);
   }
   .ck-line-body small {
-    font-size: 0.78rem;
+    font-size: var(--text-label);
   }
   .ck-line-lower {
     margin-top: 0.55rem;
   }
   .ck-line-lower strong {
-    font-size: 1.12rem;
+    font-size: var(--text-price-m);
   }
   .ck-step {
-    font-size: 0.84rem;
+    font-size: var(--text-body);
     min-height: 2.25rem;
     gap: 0.15rem;
   }
@@ -885,16 +885,16 @@
   .ck-field span,
   .ck-select-row,
   .ck-field input {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .ck-select-row small {
-    font-size: 0.72rem;
+    font-size: var(--text-label);
   }
   .ck-check {
-    font-size: 0.81rem;
+    font-size: var(--text-label);
   }
   .ck-total {
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
   }
   .ck-map {
     height: auto;
@@ -941,17 +941,17 @@
   top: 50%;
   width: 1.3rem;
   height: 1.3rem;
-  border: 2px solid white;
-  border-radius: 70% 70% 70% 0;
-  background: var(--ck-blue);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--shape-map-pin);
+  background: var(--color-primary);
   transform: translateY(-56%) rotate(-45deg);
-  box-shadow: 0 0.06rem 0.15rem #23376c45;
+  box-shadow: var(--shadow-float);
 }
 .ck-pin-shape i {
   position: absolute;
   inset: 30%;
-  border-radius: 50%;
-  background: white;
+  border-radius: var(--shape-circle);
+  background: var(--color-surface);
 }
 .ck-pin .ck-brand-pin {
   width: 5.5rem;
@@ -965,7 +965,7 @@
 }
 .ck-pin.badge-factory,
 .ck-pin.badge-ozon {
-  background: var(--ck-blue);
+  background: var(--color-primary);
   min-height: 1.65rem;
 }
 .ck-pin.badge-factory {
@@ -973,33 +973,33 @@
 }
 .ck-pin.badge-cdek,
 .ck-pin.badge-dellin {
-  background: white;
+  background: var(--color-surface);
 }
 .ck-pin.badge-cdek .ck-pin-shape {
-  background: #00a353;
+  background: var(--color-brand-cdek);
 }
 .ck-pin.badge-dellin .ck-pin-shape {
-  background: #fcaf17;
+  background: var(--color-star);
 }
 .ck-bottom-bar {
   padding: 0 0 env(safe-area-inset-bottom);
-  background: var(--color-primary, #00a0e3);
-  border-radius: 1rem 1rem 0 0;
+  background: var(--color-primary);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
 }
 .ck-bottom-bar .ck-fixed-submit {
   background: transparent;
   min-height: 4rem;
   padding: 0.5rem 1rem;
 }
-@media (min-width: 1024px) {
-  body:has(.ck-grid) .chat-action {
+@media (min-width: 64em) {
+  html[data-page="cart"] .chat-action {
     transform: translateY(calc(-1 * var(--ck-chat-lift, 0rem)));
   }
 }
 .ck-panel > .ck-choices + .ck-fields {
   margin-top: -0.75rem;
 }
-@media (max-width: 767.98px) {
+@media (max-width: 47.9988em) {
   .ck-method {
     flex: 0 0 7.5rem;
   }
@@ -1012,13 +1012,12 @@
   position: relative;
 }
 
-.page-transition > .crumbs:has(+ .ck-grid),
-.page-transition > .crumbs:has(~ .ck-grid) {
+[data-page="cart"] .page-transition > .crumbs {
   margin-bottom: 0.75rem;
 }
-@media (max-width: 767px) {
-  .page-transition > .crumbs:has(~ .ck-grid) {
-    font-size: 0.875rem;
+@media (max-width: 47.9375em) {
+  [data-page="cart"] .page-transition > .crumbs {
+    font-size: var(--text-body);
     line-height: 1.0625rem;
     margin-bottom: 1.5rem;
   }
@@ -1033,12 +1032,12 @@
   justify-content: flex-start;
 }
 
-@media (max-width: 767px) {
-  body:has(.ck-grid) .site-head {
+@media (max-width: 47.9375em) {
+  html[data-page="cart"] .site-head {
     position: sticky;
     top: -2.3125rem;
   }
-  body:has(.ck-grid) .site-head.scrolled .mobile-tools {
+  html[data-page="cart"] .site-head.scrolled .mobile-tools {
     visibility: hidden;
   }
 }

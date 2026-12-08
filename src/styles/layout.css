@@ -1,15 +1,13 @@
 .site-head {
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--color-surface);
   z-index: 20;
-  border-radius: 0 0 1rem 1rem;
-  box-shadow: 0 0.4rem 1.6rem #23376c0b;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+  box-shadow: var(--shadow-pop);
 }
 .site-head.scrolled {
-  box-shadow:
-    0 1px 0 #d9e3eb,
-    0 0.3rem 1.2rem #23376c0b;
+  box-shadow: var(--shadow-float);
 }
 .head-inner,
 .site-grid,
@@ -42,8 +40,8 @@
 }
 .searchbox {
   height: 3.75rem;
-  background: var(--page);
-  border-radius: 1rem;
+  background: var(--color-page);
+  border-radius: var(--radius-l);
   display: flex;
   align-items: center;
   padding: 0 1.25rem;
@@ -53,7 +51,7 @@
   z-index: 1;
 }
 .searchbox > button {
-  color: var(--muted);
+  color: var(--color-muted);
   display: grid;
   place-items: center;
   min-height: 2.5rem;
@@ -63,21 +61,21 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--color-ink);
 }
 .searchbox:focus-within {
-  box-shadow: inset 0 0 0 1px var(--primary);
+  outline: 1px solid var(--color-primary);
 }
 .searchbox input::placeholder {
   color: var(--color-muted);
 }
 .suggest,
 .phone-menu {
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
   padding: 0.65rem;
-  box-shadow: 0 0.5rem 1.5rem #23376c21;
+  box-shadow: var(--shadow-pop);
 }
 .suggest {
   position: absolute;
@@ -93,30 +91,30 @@
   width: 100%;
   gap: 0.6rem;
   text-align: left;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-s);
   padding: 0.4rem;
 }
 .suggest button[aria-selected="true"],
 .suggest button:hover {
-  background: var(--page);
+  background: var(--color-page);
 }
 .suggest small {
   display: block;
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-size: var(--text-label);
   padding: 0.2rem 0.4rem;
 }
 .suggest img {
-  border-radius: 0.5rem;
+  border-radius: var(--radius-s);
   width: 2.5rem;
 }
 .suggest mark {
   background: transparent;
-  color: #0079ac;
-  font-weight: 700;
+  color: var(--color-primary-text);
+  font-weight: var(--font-semibold);
 }
 .suggest .all-results {
-  color: #05749e;
+  color: var(--color-primary-text);
   justify-content: space-between;
   margin-top: 0.4rem;
 }
@@ -137,14 +135,14 @@
 }
 .nav-card {
   padding: 1.5rem 1rem 1.5rem 1.5rem;
-  border-radius: 0 1rem 1rem 0;
-  background: white;
-  box-shadow: 0 0.4rem 1.5rem #23376c0c;
+  border-radius: 0 var(--radius-l) var(--radius-l) 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
 }
 .nav-title {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--muted);
+  font-size: var(--text-body);
+  font-weight: var(--font-semibold);
+  color: var(--color-muted);
   display: block;
   margin-bottom: 0.75rem;
 }
@@ -154,21 +152,21 @@
   gap: 0.5rem;
   padding: 0.65rem 0.75rem;
   min-height: 2.75rem;
-  font-size: 0.875rem;
-  border-radius: 0.75rem;
+  font-size: var(--text-body);
+  border-radius: var(--radius-s);
 }
 .nav-item small {
   margin-left: auto;
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: inherit;
 }
 .nav-item:hover {
-  background: var(--page);
+  background: var(--color-page);
 }
 .nav-item.active,
 .nav-item.active small {
-  background: var(--primary);
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 .nav-card hr {
   border: 0;
@@ -183,18 +181,18 @@
 .nav-phones small,
 .footer-grid small {
   display: block;
-  font-size: 0.75rem;
-  color: var(--muted);
+  font-size: var(--text-label);
+  color: var(--color-muted);
   margin-bottom: 0.25rem;
 }
 .nav-phones a {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--text-price-l);
+  font-weight: var(--font-semibold);
   letter-spacing: -0.04em;
 }
 .footer {
-  background: white;
-  border-radius: 1rem 1rem 0 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
   padding: 1.5rem;
 }
 .footer-grid {
@@ -223,19 +221,19 @@
   height: 2.5625rem;
 }
 .rating small {
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   margin: 0.25rem 0 0;
 }
 .stars {
-  color: #efa900;
+  color: var(--color-star);
   letter-spacing: 0.04em;
 }
 .footer-tel {
-  font-size: 1.5rem;
+  font-size: var(--text-h3);
   letter-spacing: -0.04em;
 }
 .footer-grid p {
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   max-width: 18rem;
 }
 .footer-legal {
@@ -243,8 +241,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-size: var(--text-label);
   border-top: 1px solid var(--color-border);
   padding-top: 1rem;
   margin-top: 2rem;
@@ -258,15 +256,15 @@
   height: 3.75rem;
   display: grid;
   place-items: center;
-  background: var(--primary);
-  color: white;
-  border-radius: 1rem;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius-l);
 }
 .floating-cart {
   display: none;
 }
 .bump {
-  animation: bump 0.3s ease;
+  animation: bump var(--dur-page) ease;
 }
 .phone-menu {
   z-index: 65;
@@ -278,8 +276,8 @@
   gap: 0.2rem;
 }
 .phone-menu small {
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-size: var(--text-label);
 }
 .phone-trigger,
 .mobile-icon {
@@ -289,7 +287,7 @@
   gap: 0.4rem;
 }
 .phone-trigger {
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   letter-spacing: -0.04em;
 }
 .menu-top {
@@ -323,7 +321,7 @@
 }
 .menu-dialog .close-btn {
   background: transparent;
-  color: var(--ink);
+  color: var(--color-ink);
   width: 2.25rem;
   height: 2.25rem;
 }
@@ -336,7 +334,7 @@
     transform: scale(1.08);
   }
 }
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .site-head {
     position: relative;
   }
@@ -403,12 +401,12 @@
     bottom: calc(var(--bottom-bar-h) + 1.5rem + env(safe-area-inset-bottom));
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .head-inner .searchbox {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .mobile-tools .phone-trigger {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .footer {
     padding: 1rem;
@@ -430,7 +428,7 @@
     max-width: 22.375rem;
   }
   .footer-legal {
-    font-size: 0.7rem;
+    font-size: var(--text-caption);
     align-items: flex-start;
     display: grid;
     grid-template-columns: 1fr 1fr;

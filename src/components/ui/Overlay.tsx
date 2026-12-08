@@ -8,7 +8,7 @@ import {
 } from "react";
 import { Dialog } from "radix-ui";
 import { Drawer } from "vaul";
-import { Icon } from "./Icon";
+import { IconButton } from "./Button";
 export function useSmallScreen() {
   const [small, set] = useState(false);
   useEffect(() => {
@@ -49,16 +49,7 @@ export function Overlay({
       trigger.current.focus({ preventScroll: true });
     }
   };
-  const close = (
-    <button
-      type="button"
-      aria-label="Закрыть"
-      className="icon-btn close-btn"
-      onClick={onClose}
-    >
-      <Icon name="close" />
-    </button>
-  );
+  const close = <IconButton icon="close" label="Закрыть" tone="primary" className="close-btn" onClick={onClose} />;
   if (mobile && placement !== "menu")
     return (
       <Drawer.Root

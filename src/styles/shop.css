@@ -21,9 +21,9 @@
 .promo-banner {
   height: 13.3125rem;
   padding: 1.5rem 2.5rem;
-  border-radius: 1rem;
-  background: linear-gradient(118deg, #23376c, #00a0e3);
-  color: white;
+  border-radius: var(--radius-l);
+  background: linear-gradient(118deg, var(--color-ink), var(--color-primary));
+  color: var(--color-surface);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -37,7 +37,7 @@
   padding-inline: 5.5rem;
 }
 .promo-banner h2 {
-  font-size: 3rem;
+  font-size: var(--text-display);
   line-height: 1.2;
 }
 .promo-copy {
@@ -45,9 +45,9 @@
   z-index: 1;
 }
 .promo-copy p {
-  color: #d7e5ef;
+  color: var(--color-line-light);
   margin-top: 0.25rem;
-  font-size: 1rem;
+  font-size: var(--text-body-l);
 }
 .promo-art {
   position: absolute;
@@ -73,7 +73,7 @@
   display: grid;
   place-items: center;
   align-content: center;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-s);
 }
 .hero-prev,
 .hero-next {
@@ -82,8 +82,8 @@
   transform: translateY(-50%);
   width: 2.5rem;
   height: 2.5rem;
-  color: white;
-  background: #ffffff59;
+  color: var(--color-surface);
+  background: color-mix(in srgb,var(--color-surface) 35%,transparent);
 }
 .hero-prev {
   left: 1.5rem;
@@ -111,17 +111,17 @@
 .category-tile {
   width: 11.25rem;
   height: 5rem;
-  background: white;
-  border-radius: 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-l);
   position: relative;
   overflow: hidden;
   flex: none;
   padding: 0.5rem;
   isolation: isolate;
-  transition: background 0.15s;
+  transition: background var(--dur-fast);
 }
 .category-tile:hover {
-  background: #f8fdff;
+  background: var(--color-light);
 }
 .category-tile > span {
   display: block;
@@ -178,14 +178,14 @@
   display: flex;
   gap: 0.25rem;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--dur-fast);
 }
 .product-rail:hover .rail-nav,
 .product-rail:focus-within .rail-nav {
   opacity: 1;
 }
 .rail-nav button {
-  background: white;
+  background: var(--color-surface);
   width: 2rem;
   height: 2rem;
 }
@@ -201,33 +201,33 @@
   display: grid;
 }
 .product-card {
-  background: white;
+  background: var(--color-surface);
   min-width: 0;
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
   position: relative;
   display: flex;
   flex-direction: column;
   transition:
-    transform 0.18s var(--ease-out),
-    background 0.18s;
+    transform var(--dur-pop) var(--ease-out),
+    background var(--dur-pop);
 }
 .product-card h3 {
-  font-size: 1rem;
+  font-size: var(--text-body-l);
   line-height: 1.2;
 }
 .product-card h3 a:after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 1rem;
+  border-radius: var(--radius-l);
 }
 .card-picture {
   width: 100%;
   aspect-ratio: 1;
   position: relative;
-  background: var(--page);
-  border: 1px solid var(--page);
-  border-radius: 1rem;
+  background: var(--color-page);
+  border: 1px solid var(--color-page);
+  border-radius: var(--radius-l);
   overflow: hidden;
   z-index: 1;
 }
@@ -255,11 +255,11 @@
 .photo-dots i {
   width: 0.35rem;
   height: 0.35rem;
-  border-radius: 50%;
-  background: #c5c7c9;
+  border-radius: var(--shape-circle);
+  background: var(--color-border);
 }
 .photo-dots i.on {
-  background: var(--ink);
+  background: var(--color-ink);
 }
 .card-body {
   display: flex;
@@ -277,19 +277,19 @@
   flex-wrap: wrap;
 }
 .card-price b {
-  font-weight: 500;
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
-  font-size: 1.75rem;
+  font-size: var(--text-h2);
   line-height: 1.15;
 }
 .card-price small,
 .card-price del,
 .card-pack {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .card-price del,
 .card-pack {
-  color: var(--muted);
+  color: var(--color-muted);
 }
 .card-pack {
   margin-top: -0.15rem;
@@ -311,8 +311,8 @@
   height: 3rem;
   min-height: 3rem;
   min-width: 8rem;
-  border-radius: 1rem;
-  animation: fade-in 0.15s;
+  border-radius: var(--radius-l);
+  animation: fade-in var(--dur-fast);
 }
 .buy-action.long .btn,
 .buy-action.long .stepper {
@@ -329,10 +329,10 @@
 @media (hover: hover) {
   .product-card:hover {
     transform: translateY(-0.125rem);
-    background: #fcfeff;
+    background: var(--color-surface);
   }
 }
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .hero-banner {
     padding-inline: 3.75rem;
   }
@@ -358,7 +358,7 @@
     right: 3.5rem;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .hero-carousel {
     margin-inline: calc(-1 * var(--gutter));
   }
@@ -381,21 +381,21 @@
     padding: 1rem 1rem;
   }
   .promo-banner h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
   }
   .promo-copy {
     max-width: 66%;
   }
   .promo-copy p {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
     letter-spacing: -0.035em;
   }
   .promo-banner .btn {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
     min-height: 2.25rem;
     width: auto;
     padding: 0.45rem 1rem;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-s);
   }
   .promo-art {
     height: 103%;
@@ -413,8 +413,8 @@
     width: 7.5rem;
     height: 4rem;
     padding: 0.5rem;
-    font-size: 0.75rem;
-    border-radius: 0.75rem;
+    font-size: var(--text-label);
+    border-radius: var(--radius-s);
   }
   .tile-window .tile-all,
   .tile-window .tile-skotch {
@@ -441,7 +441,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .product-card h3 {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .card-body {
     padding: 0.5rem 0.5rem 0.75rem;
@@ -454,17 +454,17 @@
     gap: 0.25rem;
   }
   .card-price b {
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
   }
   .card-price small,
   .card-price del,
   .card-pack {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
   .card-picture .badge {
     top: 0.5rem;
     left: 0.5rem;
-    font-size: 0.7rem;
+    font-size: var(--text-caption);
   }
   .photo-dots i {
     width: 0.28rem;
@@ -479,11 +479,11 @@
     min-width: 6.9rem;
     min-height: 2.25rem;
     height: 2.25rem;
-    border-radius: 0.75rem;
-    font-size: 0.875rem;
+    border-radius: var(--radius-s);
+    font-size: var(--text-body);
   }
   .all-tiles .category-tile {
-    font-size: 0.9rem;
+    font-size: var(--text-body);
   }
   .all-tiles .category-tile img {
     right: -1.5rem;

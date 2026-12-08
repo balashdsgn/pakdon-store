@@ -338,7 +338,7 @@ export function ProductView({ product: p }: { product: Product }) {
                 <Accordion.Header>
                   <Accordion.Trigger className="btn secondary small">
                     {expanded ? "Свернуть" : "Показать полностью"}{" "}
-                    <Icon name="down" size={14} />
+                    <Icon name="down" size={16} />
                   </Accordion.Trigger>
                 </Accordion.Header>
               </Accordion.Item>

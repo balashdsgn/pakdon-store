@@ -2,10 +2,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useForm, useWatch, Controller } from "react-hook-form";
-import { IMaskInput } from "react-imask";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui";
+import {
+  Button,
+  Checkbox,
+  Field,
+  PhoneField,
+  TextareaField,
+} from "@/components/ui";
 import { leadSchema } from "@/lib/schemas/lead";
 const schema = leadSchema.extend({
   comment: z.string().trim().max(1000, "Введите до 1000 символов"),
@@ -82,45 +87,27 @@ export function LeadForm({
       })}
       noValidate
     >
-      <label className="field">
-        <small>Имя</small>
-        <input
-          autoComplete="name"
-          {...register("name")}
-          aria-invalid={!!errors.name}
-          aria-describedby={errors.name ? "lead-name-error" : undefined}
-        />
-      </label>
-      {errors.name && (
-        <p id="lead-name-error" className="err">
-          {errors.name.message}
-        </p>
-      )}
-      <label className="field">
-        <small>Телефон</small>
-        <Controller
-          name="phone"
-          control={control}
-          render={({ field }) => (
-            <IMaskInput
-              mask="+{7} (000) 000-00-00"
-              type="tel"
-              autoComplete="tel"
-              value={field.value}
-              inputRef={field.ref}
-              onBlur={field.onBlur}
-              onAccept={(v) => field.onChange(v)}
-              aria-invalid={!!errors.phone}
-              aria-describedby={errors.phone ? "lead-phone-error" : undefined}
-            />
-          )}
-        />
-      </label>
-      {errors.phone && (
-        <p id="lead-phone-error" className="err">
-          {errors.phone.message}
-        </p>
-      )}
+      <Field
+        label="Имя"
+        autoComplete="name"
+        {...register("name")}
+        error={errors.name?.message}
+      />
+      <Controller
+        name="phone"
+        control={control}
+        render={({ field }) => (
+          <PhoneField
+            label="Телефон"
+            name={field.name}
+            ref={field.ref}
+            onBlur={field.onBlur}
+            value={field.value}
+            onValueChange={field.onChange}
+            error={errors.phone?.message}
+          />
+        )}
+      />
       <fieldset className="stack">
         <legend>Как удобнее связаться</legend>
         <div className="row">
@@ -137,33 +124,39 @@ export function LeadForm({
           ))}
         </div>
       </fieldset>
-      <label className="field">
-        <small>Комментарий, если нужен</small>
-        <textarea maxLength={1000} rows={2} {...register("comment")} />
-      </label>
+      <TextareaField
+        label="Комментарий, если нужен"
+        rows={2}
+        maxLength={1000}
+        {...register("comment")}
+        error={errors.comment?.message}
+      />
       <label className="hp-field" aria-hidden="true">
         Сайт
         <input tabIndex={-1} autoComplete="off" {...register("website")} />
       </label>
-      <label className="check-line">
-        <input
-          type="checkbox"
-          {...register("consent")}
-          aria-invalid={!!errors.consent}
-          aria-describedby={errors.consent ? "lead-consent-error" : undefined}
-        />
-        <span>
-          Я даю{" "}
-          <Link href="/personal-data">
-            согласие на обработку персональных данных
-          </Link>
-        </span>
-      </label>
-      {errors.consent && (
-        <p id="lead-consent-error" className="err">
-          {errors.consent.message}
-        </p>
-      )}
+      <Controller
+        name="consent"
+        control={control}
+        render={({ field }) => (
+          <Checkbox
+            name={field.name}
+            ref={field.ref}
+            onBlur={field.onBlur}
+            checked={field.value}
+            onCheckedChange={field.onChange}
+            error={errors.consent?.message}
+            label={
+              <>
+                Я даю{" "}
+                <Link href="/personal-data">
+                  согласие на обработку персональных данных
+                </Link>
+              </>
+            }
+          />
+        )}
+      />
       {error && (
         <p role="alert" className="err">
           {error}

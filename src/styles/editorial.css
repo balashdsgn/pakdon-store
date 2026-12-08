@@ -35,11 +35,11 @@
   border: 0;
   color: var(--color-ink);
   background: var(--color-surface);
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-m);
   min-height: 3.125rem;
   padding: 0.5rem 1rem;
   font: inherit;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
   cursor: pointer;
 }
@@ -78,7 +78,7 @@
 }
 .ed-card {
   background: var(--color-surface);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-l);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .ed-card-link {
@@ -112,12 +112,12 @@
 }
 .ed-card-badges span {
   padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 1rem;
+  border-radius: var(--radius-l);
+  font-size: var(--text-body-l);
   background: var(--color-surface);
 }
 .ed-card-badges span:first-child {
-  color: white;
+  color: var(--color-surface);
   background: var(--color-primary);
 }
 .ed-card-copy {
@@ -132,14 +132,14 @@
 .ed-toc h2,
 .ed-story-hero h1 {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: var(--text-h3);
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
   line-height: 1.2;
 }
 .ed-card-copy p {
   margin: 0.5rem 0 1.25rem;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--color-muted);
@@ -155,15 +155,15 @@
   align-items: center;
   justify-content: center;
   background: var(--color-primary);
-  color: white;
+  color: var(--color-surface);
   text-align: center;
   min-height: 3.125rem;
   padding: 0.75rem 1.25rem;
   border: 0;
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-m);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 1rem;
+  font-weight: var(--font-medium);
+  font-size: var(--text-body-l);
   letter-spacing: -0.04em;
   cursor: pointer;
   transition:
@@ -172,7 +172,7 @@
 }
 .ed-card-action {
   min-height: 2.25rem;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   padding: 0.5rem 1rem;
   margin-top: auto;
 }
@@ -212,7 +212,7 @@
 .ed-wholesale-card,
 .ed-legal-shell {
   padding: 1.5rem 1rem;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-l);
   background: var(--color-surface);
 }
 .ed-story-grid {
@@ -230,7 +230,7 @@
   align-items: flex-end;
   min-height: 12.5625rem;
   padding: 1.5rem 1rem;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-l);
   background: var(--color-surface-muted);
   overflow: hidden;
 }
@@ -242,13 +242,13 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    var(--color-primary-dark) 100%
+    var(--color-ink) 100%
   );
 }
 .ed-story-hero h1 {
   position: relative;
   z-index: 1;
-  color: white;
+  color: var(--color-surface);
 }
 .ed-story-content {
   grid-column: 1;
@@ -266,13 +266,13 @@
 }
 .ed-prose p {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   line-height: 1.5;
   letter-spacing: -0.015em;
   color: var(--color-secondary);
 }
 .ed-prose strong {
-  font-weight: 650;
+  font-weight: var(--font-semibold);
   color: var(--color-ink);
 }
 .ed-toc-desktop {
@@ -307,7 +307,7 @@
   position: relative;
   display: block;
   padding: 0.35rem 0 0.35rem 1rem;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   line-height: 1.2;
   text-decoration: none;
   color: var(--color-muted);
@@ -320,7 +320,7 @@
   inset-block-start: 0.64rem;
   inline-size: 0.4375rem;
   block-size: 0.4375rem;
-  border-radius: 50%;
+  border-radius: var(--shape-circle);
   background: var(--color-border);
   transition:
     transform var(--dur-base),
@@ -336,14 +336,14 @@
 .ed-examples {
   min-width: 0;
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-l);
   background: var(--color-primary);
   padding: 1.5rem 1rem;
 }
 .ed-examples h2 {
-  color: white;
-  font-size: 1.5rem;
-  font-weight: 500;
+  color: var(--color-surface);
+  font-size: var(--text-h3);
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
 }
 .ed-examples .rail-heading {
@@ -360,7 +360,7 @@
 }
 .ed-gallery > div {
   background: var(--color-surface);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-l);
   aspect-ratio: 320/220;
   overflow: hidden;
 }
@@ -379,8 +379,8 @@
 }
 .ed-related > h2 {
   margin: 0;
-  font-size: 2.25rem;
-  font-weight: 500;
+  font-size: var(--text-h1);
+  font-weight: var(--font-medium);
   letter-spacing: -0.04em;
   line-height: 1.2;
 }
@@ -399,8 +399,8 @@
     var(--color-surface) 75%
   );
   background-size: 200% 100%;
-  animation: ed-shimmer 1.2s ease-in-out infinite;
-  border-radius: var(--radius-card);
+  animation: ed-shimmer var(--dur-shimmer) ease-in-out infinite;
+  border-radius: var(--radius-l);
 }
 .ed-loading-chip {
   width: 16rem;
@@ -425,20 +425,20 @@
   gap: 1rem;
   min-height: 15rem;
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-l);
   background: linear-gradient(
     115deg,
-    var(--color-primary-dark),
-    #24569a 76%,
+    var(--color-ink),
+    var(--color-ink) 76%,
     var(--color-primary)
   );
-  color: white;
+  color: var(--color-surface);
   padding: 1.75rem 2rem;
 }
 .ed-wholesale-hero h1 {
   margin: 0;
-  font-weight: 600;
-  font-size: clamp(2.25rem, 3em, 3.125rem);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-display);
   line-height: 0.99;
   letter-spacing: -0.06em;
 }
@@ -469,13 +469,13 @@
   width: 2.5rem;
   height: 2.5rem;
   background: var(--color-surface-muted);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-s);
 }
 .ed-wholesale-card h2,
 .ed-legal-shell h1 {
-  font-size: 1.5rem;
+  font-size: var(--text-h3);
   margin: 0;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   line-height: 1.2;
   letter-spacing: -0.04em;
 }
@@ -484,7 +484,7 @@
   color: var(--color-secondary);
   margin: 0.5rem 0 0;
   max-width: 50rem;
-  font-size: 0.95rem;
+  font-size: var(--text-body-l);
   line-height: 1.5;
 }
 .ed-wholesale-table {
@@ -500,14 +500,14 @@
   text-align: left;
   padding: 0.75rem 0.4rem;
   border-bottom: 1px solid var(--color-border);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .ed-wholesale-table th {
-  font-weight: 600;
+  font-weight: var(--font-semibold);
 }
 .ed-wholesale-table thead th {
   color: var(--color-secondary);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 .ed-wholesale-table tbody a {
   text-decoration: none;
@@ -531,7 +531,7 @@
   padding: 2rem;
 }
 .ed-legal-shell h1 {
-  font-size: 2.25rem;
+  font-size: var(--text-h1);
 }
 .ed-legal-shell header small {
   display: block;
@@ -540,23 +540,23 @@
 }
 .ed-legal-shell h2 {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: var(--text-h3);
   line-height: 1.2;
   letter-spacing: -0.04em;
-  font-weight: 500;
+  font-weight: var(--font-medium);
 }
 .ed-legal-shell nav {
   display: grid;
   gap: 0.5rem;
   padding: 1rem;
   background: var(--color-surface-muted);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-s);
 }
 .ed-legal-shell a {
   color: var(--color-ink);
   text-underline-offset: 0.15em;
 }
-@media (max-width: 1199.98px) {
+@media (max-width: 74.9988em) {
   .ed-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
@@ -570,17 +570,17 @@
   }
   .ed-toc-mobile {
     display: block;
-    font-size: 1rem;
+    font-size: var(--text-body-l);
   }
   .ed-toc-mobile summary {
     cursor: pointer;
-    font-weight: 600;
+    font-weight: var(--font-semibold);
   }
   .ed-story-hero {
     min-height: 15rem;
   }
 }
-@media (max-width: 767.98px) {
+@media (max-width: 47.9988em) {
   .ed-page {
     gap: 0.625rem;
   }
@@ -590,8 +590,8 @@
   .ed-filterbar button {
     padding: 0.5rem 0.75rem;
     min-height: 2.75rem;
-    font-size: 0.875rem;
-    border-radius: 0.75rem;
+    font-size: var(--text-body);
+    border-radius: var(--radius-s);
   }
   .ed-filterbar .ed-filter-icon {
     width: 2.75rem;
@@ -604,14 +604,14 @@
     inset: 0.5rem auto auto 0.5rem;
   }
   .ed-card-badges span {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .ed-card-copy {
     padding: 0.875rem 0.5rem 1rem;
   }
   .ed-card-copy p {
     margin: 0.4rem 0 0.875rem;
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .ed-card-action {
     min-height: 2.75rem;
@@ -634,7 +634,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .ed-related > h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
   }
   .ed-wholesale-hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.54fr);
@@ -643,11 +643,11 @@
     min-height: 12rem;
   }
   .ed-wholesale-hero h1 {
-    font-size: 1.75rem;
+    font-size: var(--text-h2);
   }
   .ed-wholesale-hero p {
     margin: 0.65rem 0;
-    font-size: 0.8rem;
+    font-size: var(--text-label);
   }
   .ed-wholesale-hero img {
     height: 10rem;
@@ -664,7 +664,7 @@
     grid-row: span 2;
   }
   .ed-feature h2 {
-    font-size: 1.2rem;
+    font-size: var(--text-price-l);
   }
   .ed-feature p {
     margin: 0;
@@ -673,13 +673,13 @@
     padding: 1.25rem 0.875rem;
   }
   .ed-legal-shell h1 {
-    font-size: 1.75rem;
+    font-size: var(--text-h2);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .ed-page *,
   .ed-page *::before {
-    transition-duration: 0s !important;
+    transition-duration: var(--dur-press) !important;
     scroll-behavior: auto !important;
   }
   .ed-loading-card,
@@ -692,9 +692,9 @@
 .ed-page > .crumbs {
   margin-bottom: 0;
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .ed-page > .crumbs {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
     line-height: 1.0625rem;
     margin-bottom: 0.875rem;
   }
@@ -718,7 +718,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .ed-filterbar button {
     min-height: 3.125rem;
   }

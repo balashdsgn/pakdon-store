@@ -5,6 +5,9 @@ import { mkdir, mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { makeFixture, seed } from "./qa-fixture.mjs";
+import { checkStyles } from "./quality-css.mjs";
+await checkStyles();
+if (process.argv[2] === "css") process.exit(0);
 const base = process.env.TEST_URL ?? "http://127.0.0.1:4369",
   dir = "docs/quality";
 await mkdir(dir, { recursive: true });
