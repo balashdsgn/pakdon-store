@@ -316,3 +316,7 @@
     margin-bottom: 1rem;
   }
 }
+@media (width >= 48em) {
+  /* Crossfade the two layers without moving the quantity buttons during hydration. */
+  .card-body .buy-morph .buy-number {transform:none;transition:opacity var(--dur-base) var(--ease-out);}
+}
