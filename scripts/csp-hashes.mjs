@@ -24,8 +24,28 @@ for (const file of await readdir(app, {
   }
   manifest[route === "index" ? "/" : "/" + route] = [...hashes];
 }
-if (!manifest["/"]?.length) throw Error("Нет хешей для главной страницы");
-const data = JSON.stringify(manifest);
+for (const required of ["/", "/_not-found"]) {
+  if (!manifest[required]?.length)
+    throw Error("Нет хешей HTML для " + required);
+}
+const [appPaths, routes] = await Promise.all(
+  ["app-path-routes-manifest.json", "routes-manifest.json"].map(async (name) =>
+    JSON.parse(await readFile(path.resolve(".next", name), "utf8")),
+  ),
+);
+// A catch-all in a parallel slot (@sheet) also appears in the router manifest.
+// Only a primary page can provide the document for a direct navigation.
+const documentPages = new Set(
+  Object.entries(appPaths)
+    .filter(([entry]) => entry.endsWith("/page") && !entry.includes("/@"))
+    .map(([, page]) => page),
+);
+const runtimePatterns = [...routes.staticRoutes, ...routes.dynamicRoutes]
+  .filter(
+    ({ page }) => documentPages.has(page) && !Object.hasOwn(manifest, page),
+  )
+  .map(({ regex }) => regex);
+const data = JSON.stringify({ pages: manifest, runtimePatterns });
 await Promise.all(
   [".next/server", ".next/standalone/.next/server"].map((dir) =>
     writeFile(path.join(dir, "csp-hashes.json"), data),

@@ -12,21 +12,42 @@ const mapConnections = [
 ].join(" ");
 const hintHash =
   "'sha256-" + createHash("sha256").update(cartMapHint).digest("base64") + "'";
-let manifest: Promise<Record<string, string[]>> | undefined;
+async function loadManifest() {
+  const file = await readFile(
+    path.join(process.cwd(), ".next/server/csp-hashes.json"),
+    "utf8",
+  );
+  const {
+    pages,
+    runtimePatterns,
+  }: {
+    pages: Record<string, string[]>;
+    runtimePatterns: string[];
+  } = JSON.parse(file);
+  return {
+    pages,
+    runtimeRoutes: runtimePatterns.map((pattern) => new RegExp(pattern)),
+  };
+}
+let manifest: ReturnType<typeof loadManifest> | undefined;
 
 export async function pagePolicy(pathname: string, development: boolean) {
   let staticHashes: string[] | undefined;
   let errorHashes: string[] = [];
   if (!development) {
-    manifest ??= readFile(
-      path.join(process.cwd(), ".next/server/csp-hashes.json"),
-      "utf8",
-    ).then(JSON.parse);
-    const routes = await manifest;
-    staticHashes = routes[pathname.replace(/\/$/, "") || "/"];
+    manifest ??= loadManifest();
+    const { pages, runtimeRoutes } = await manifest;
+    const route = pathname.replace(/\/$/, "") || "/";
+    staticHashes = pages[route];
+    if (
+      !staticHashes &&
+      !runtimeRoutes.some((pattern) => pattern.test(route))
+    ) {
+      staticHashes = pages["/_not-found"];
+    }
     errorHashes = [
-      ...(routes["/_not-found"] ?? []),
-      ...(routes["/_global-error"] ?? []),
+      ...(pages["/_not-found"] ?? []),
+      ...(pages["/_global-error"] ?? []),
     ];
   }
   const nonce = staticHashes ? undefined : randomBytes(18).toString("base64");
