@@ -9,13 +9,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve.mjs",
     "lint": "eslint src scripts tests --no-warn-ignored",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:visual": "node scripts/screenshots.mjs",
-    "spellcheck": "cspell --config cspell.json 'src/**/*.{tsx,mdx}'",
+    "spellcheck": "node scripts/spellcheck.mjs",
     "import:pakdon": "tsx scripts/import-pakdon.ts"
   },
   "dependencies": {

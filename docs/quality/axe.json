@@ -1,0 +1,402 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 30,
+        "examples": [
+          [
+            ".promo-finance.hero-banner.promo-banner > .primary.btn"
+          ],
+          [
+            "article[data-card=\"pad-vpp-15x20-v\"] > .card-picture > .badge"
+          ],
+          [
+            "article[data-card=\"pad-vpp-15x20-v\"] > .card-body > .card-pack"
+          ],
+          [
+            "span[aria-live=\"polite\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "category",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 54,
+        "examples": [
+          [
+            "li:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "li:nth-child(2) > a[href$=\"catalog\"]"
+          ],
+          [
+            "article[data-card=\"pad-vpp-15x20-v\"] > .card-picture > .badge"
+          ],
+          [
+            "article[data-card=\"pad-vpp-15x20-v\"] > .card-body > .card-pack"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "product",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 30,
+        "examples": [
+          [
+            ".badge:nth-child(1)"
+          ],
+          [
+            "fieldset:nth-child(1) > legend"
+          ],
+          [
+            "fieldset:nth-child(1) > .segments > .segment[type=\"button\"]:nth-child(2)"
+          ],
+          [
+            "fieldset:nth-child(2) > legend"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cart",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 20,
+        "examples": [
+          [
+            "li:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            ".ck-panel:nth-child(1) > fieldset > .selected.ck-method > span:nth-child(3)"
+          ],
+          [
+            "span:nth-child(1) > small"
+          ],
+          [
+            ".ck-panel:nth-child(2) > fieldset > .selected.ck-method > span:nth-child(3)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "articles",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 32,
+        "examples": [
+          [
+            "li:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            "article:nth-child(1) > .ed-card-link > .ed-card-photo > .ed-card-badges > span:nth-child(1)"
+          ],
+          [
+            "article:nth-child(1) > .ed-card-link > .ed-card-copy > p"
+          ],
+          [
+            "article:nth-child(1) > .ed-card-link > .ed-card-copy > .ed-card-action"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wholesale",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 20,
+        "examples": [
+          [
+            "li:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            ".ed-primary"
+          ],
+          [
+            ".field:nth-child(1) > small"
+          ],
+          [
+            ".field:nth-child(2) > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "calculator",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 22,
+        "examples": [
+          [
+            "li:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            ".two-fields:nth-child(2) > div:nth-child(1) > label > small"
+          ],
+          [
+            "div:nth-child(2) > label > small"
+          ],
+          [
+            ".select-field.field[type=\"button\"]:nth-child(3) > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "search",
+    "width": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 21,
+        "examples": [
+          [
+            "li:nth-child(1) > a[href=\"/\"]"
+          ],
+          [
+            ".primary.btn[href$=\"catalog\"]"
+          ],
+          [
+            "article[data-card=\"pad-vpp-15x20-v\"] > .card-picture > .badge"
+          ],
+          [
+            "article[data-card=\"pad-vpp-15x20-v\"] > .card-body > .card-pack"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "home",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 51,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            ".nav-item[href$=\"paket-vpp\"] > small"
+          ],
+          [
+            ".nav-item[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "category",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 61,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            ".active > span"
+          ],
+          [
+            "a[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "product",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 42,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            ".active > span"
+          ],
+          [
+            "a[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cart",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 25,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            "a[href$=\"paket-vpp\"] > small"
+          ],
+          [
+            "a[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "articles",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 40,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            "a[href$=\"paket-vpp\"] > small"
+          ],
+          [
+            "a[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wholesale",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 28,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            ".nav-item[href$=\"paket-vpp\"] > small"
+          ],
+          [
+            ".nav-item[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "calculator",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 30,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            "a[href$=\"paket-vpp\"] > small"
+          ],
+          [
+            "a[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "search",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "count": 34,
+        "examples": [
+          [
+            ".bump"
+          ],
+          [
+            ".nav-title"
+          ],
+          [
+            "a[href$=\"paket-vpp\"] > small"
+          ],
+          [
+            "a[href$=\"kurerskie-pakety\"] > small"
+          ]
+        ]
+      }
+    ]
+  }
+]

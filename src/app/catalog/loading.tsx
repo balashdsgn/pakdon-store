@@ -1,1 +1,4 @@
-import {LoadingView} from '@/components/ui/LoadingView';export default function Loading(){return <LoadingView/>}
+import { LoadingView } from "@/components/ui/LoadingView";
+export default function Loading() {
+  return <LoadingView />;
+}

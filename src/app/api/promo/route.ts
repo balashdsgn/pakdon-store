@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { body, checkout } from '@/lib/checkout/server';
+import { z } from "zod";
+import { body, checkout } from "@/lib/checkout/server";
 
 const promoSchema = z.object({
   code: z.string().trim().min(1).max(30),

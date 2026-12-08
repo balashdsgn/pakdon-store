@@ -1,10 +1,10 @@
-'use client';
-import Image from 'next/image';
-import { useRef, useState } from 'react';
-import { Icon, useDialog } from '@/components/ui';
-import { money } from '@/lib/money';
-import { linePrices } from '@/lib/checkout/pricing';
-import { useCart, type CartLine } from '@/store/cart';
+"use client";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { Icon, useDialog } from "@/components/ui";
+import { money } from "@/lib/money";
+import { linePrices } from "@/lib/checkout/pricing";
+import { useCart, type CartLine } from "@/store/cart";
 
 export default function CartLineItem({ line }: { line: CartLine }) {
   const [offset, setOffset] = useState(0),
@@ -14,7 +14,7 @@ export default function CartLineItem({ line }: { line: CartLine }) {
     { toast } = useDialog();
   function remove() {
     edit(line.id, 0);
-    toast('Товар удалён', () =>
+    toast("Товар удалён", () =>
       add({ ...line, packs: line.packs }, line.packs),
     );
   }
@@ -26,7 +26,7 @@ export default function CartLineItem({ line }: { line: CartLine }) {
         type="button"
         className="ck-swipe-delete"
         onClick={remove}
-        aria-label={'Удалить ' + line.name}
+        aria-label={"Удалить " + line.name}
       >
         <Icon name="trash" />
       </button>
@@ -76,14 +76,14 @@ export default function CartLineItem({ line }: { line: CartLine }) {
         <div className="ck-line-body">
           <p>{line.name}</p>
           <small>
-            {(quantity * line.packQty).toLocaleString('ru-RU')} {line.unit}
-            {['шт', 'рул'].includes(line.unit) ? '.' : ''}
+            {(quantity * line.packQty).toLocaleString("ru-RU")} {line.unit}
+            {["шт", "рул"].includes(line.unit) ? "." : ""}
           </small>
           <div className="ck-line-lower">
             <div className="ck-step">
               <button
                 type="button"
-                aria-label={'Уменьшить количество ' + line.name}
+                aria-label={"Уменьшить количество " + line.name}
                 onClick={() =>
                   quantity <= step ? remove() : edit(line.id, quantity - step)
                 }
@@ -91,11 +91,11 @@ export default function CartLineItem({ line }: { line: CartLine }) {
                 −
               </button>
               <span>
-                {quantity.toLocaleString('ru-RU')} {line.custom ? 'шт.' : 'уп.'}
+                {quantity.toLocaleString("ru-RU")} {line.custom ? "шт." : "уп."}
               </span>
               <button
                 type="button"
-                aria-label={'Увеличить количество ' + line.name}
+                aria-label={"Увеличить количество " + line.name}
                 onClick={() => edit(line.id, quantity + step)}
               >
                 +
@@ -107,7 +107,7 @@ export default function CartLineItem({ line }: { line: CartLine }) {
         <button
           type="button"
           className="ck-desktop-delete"
-          aria-label={'Удалить позицию ' + line.name}
+          aria-label={"Удалить позицию " + line.name}
           onClick={remove}
         >
           <Icon name="trash" />

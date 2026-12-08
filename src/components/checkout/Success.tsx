@@ -1,9 +1,13 @@
-'use client';
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { money } from '@/lib/money';
-import { sessionRead } from '@/lib/checkout/draft';
-import type { OrderReceipt } from '@/lib/checkout/order-memory';
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { money } from "@/lib/money";
+import {
+  sessionRead,
+  sessionRemove,
+  readPendingPayment,
+} from "@/lib/checkout/draft";
+import type { OrderReceipt } from "@/lib/checkout/order-memory";
 
 export default function Success({
   receipt,
@@ -18,7 +22,8 @@ export default function Success({
 }) {
   const [local, setLocal] = useState<OrderReceipt | null>(null);
   useEffect(() => {
-    const stored = sessionRead<OrderReceipt>('receipt-' + id);
+    if (readPendingPayment()?.id === id) sessionRemove("pending-payment");
+    const stored = sessionRead<OrderReceipt>("receipt-" + id);
     if (stored?.id === id) setLocal(stored);
   }, [id]);
   const order = receipt ?? local;
@@ -36,9 +41,9 @@ export default function Success({
     <section className="ck-panel ck-receipt">
       <h1>Заказ {order.number} оформлен</h1>
       <p>
-        {order.payment === 'invoice'
-          ? 'Счёт отправим на почту в течение рабочего дня.'
-          : 'Менеджер свяжется с вами в рабочее время и подтвердит получение заказа.'}
+        {order.payment === "invoice"
+          ? "Счёт отправим на почту в течение рабочего дня."
+          : "Менеджер свяжется с вами в рабочее время и подтвердит получение заказа."}
       </p>
       <h2>Состав заказа</h2>
       <ul className="ck-receipt-lines">
@@ -46,7 +51,7 @@ export default function Success({
           <li key={i}>
             <span>
               {l.name}
-              <small>{l.units.toLocaleString('ru-RU')} ед.</small>
+              <small>{l.units.toLocaleString("ru-RU")} ед.</small>
             </span>
             <strong>{money(l.amount)}</strong>
           </li>
@@ -57,10 +62,10 @@ export default function Success({
         <strong>{money(order.total)}</strong>
       </div>
       <p>
-        По вопросам заказа{' '}
-        <a href={'tel:' + phone.replace(/[^\d+]/g, '')}>{phone}</a>{' '}
-        <span aria-hidden="true">·</span>{' '}
-        <a href={'mailto:' + email}>{email}</a>
+        По вопросам заказа{" "}
+        <a href={"tel:" + phone.replace(/[^\d+]/g, "")}>{phone}</a>{" "}
+        <span aria-hidden="true">·</span>{" "}
+        <a href={"mailto:" + email}>{email}</a>
       </p>
       <Link className="ck-button" href="/catalog">
         Вернуться в каталог

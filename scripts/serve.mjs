@@ -1,0 +1,10 @@
+import { cp, mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+const folder = resolve(".next/standalone");
+await mkdir(resolve(folder, ".next/static"), { recursive: true });
+await cp("public", resolve(folder, "public"), { recursive: true });
+await cp(".next/static", resolve(folder, ".next/static"), { recursive: true });
+process.env.HOSTNAME = process.env.DEMO_HOST || "127.0.0.1";
+process.env.PORT ||= "3000";
+await import(pathToFileURL(resolve(folder, "server.js")).href);

@@ -1,8 +1,8 @@
-'use client';
-import { useState } from 'react';
-import { Accordion } from 'radix-ui';
-import type { PromoResult } from '@/lib/checkout/pricing';
-import { CheckoutIcon } from './MethodCards';
+"use client";
+import { useState } from "react";
+import { Accordion } from "radix-ui";
+import type { PromoResult } from "@/lib/checkout/pricing";
+import { CheckoutIcon } from "./MethodCards";
 
 export default function PromoCode({
   value,
@@ -13,28 +13,28 @@ export default function PromoCode({
   onChange: (v: PromoResult | null) => void;
   subtotal: number;
 }) {
-  const [input, setInput] = useState(value?.code ?? ''),
-    [message, setMessage] = useState(''),
+  const [input, setInput] = useState(value?.code ?? ""),
+    [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
   async function apply() {
     if (!input.trim()) {
-      setMessage('Введите промокод');
+      setMessage("Введите промокод");
       return;
     }
     setBusy(true);
-    setMessage('');
+    setMessage("");
     try {
-      const res = await fetch('/api/promo', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+      const res = await fetch("/api/promo", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ code: input, cart: { subtotal } }),
       });
       if (!res.ok) throw new Error();
       const offer = (await res.json()) as PromoResult;
       onChange(offer.valid ? offer : null);
-      setMessage(offer.valid ? '' : offer.message);
+      setMessage(offer.valid ? "" : offer.message);
     } catch {
-      setMessage('Не удалось проверить промокод. Попробуйте ещё раз.');
+      setMessage("Не удалось проверить промокод. Попробуйте ещё раз.");
     } finally {
       setBusy(false);
     }
@@ -43,7 +43,7 @@ export default function PromoCode({
     <Accordion.Root
       type="single"
       collapsible
-      defaultValue={value ? 'promo' : undefined}
+      defaultValue={value ? "promo" : undefined}
       className="ck-panel ck-promo"
     >
       <Accordion.Item value="promo">
@@ -66,8 +66,8 @@ export default function PromoCode({
                   aria-label="Убрать промокод"
                   onClick={() => {
                     onChange(null);
-                    setInput('');
-                    setMessage('');
+                    setInput("");
+                    setMessage("");
                   }}
                 >
                   ×
@@ -83,10 +83,10 @@ export default function PromoCode({
                     maxLength={30}
                     onChange={(e) => {
                       setInput(e.target.value.toUpperCase());
-                      setMessage('');
+                      setMessage("");
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
+                      if (e.key === "Enter") {
                         e.preventDefault();
                         void apply();
                       }
@@ -105,7 +105,7 @@ export default function PromoCode({
                   className="ck-button soft"
                   onClick={apply}
                 >
-                  {busy ? 'Проверяем промокод…' : 'Применить промокод'}
+                  {busy ? "Проверяем промокод…" : "Применить промокод"}
                 </button>
               </>
             )}

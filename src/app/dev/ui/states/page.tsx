@@ -1,1 +1,17 @@
-import {notFound} from 'next/navigation';import {LoadingView} from '@/components/ui/LoadingView';import {DemoError} from './sample';export default async function StatePage({searchParams}:{searchParams:Promise<{kind?:string}>}){if(process.env.NEXT_PUBLIC_DEMO!=='true')notFound();const k=(await searchParams).kind;if(k==='error')return <DemoError/>;return <LoadingView kind={k==='article'||k==='cart'||k==='product'?k:'catalog'}/ >}
+import { notFound } from "next/navigation";
+import { LoadingView } from "@/components/ui/LoadingView";
+import { DemoError } from "./sample";
+export default async function StatePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ kind?: string }>;
+}) {
+  if (process.env.NEXT_PUBLIC_DEMO !== "true") notFound();
+  const k = (await searchParams).kind;
+  if (k === "error") return <DemoError />;
+  return (
+    <LoadingView
+      kind={k === "article" || k === "cart" || k === "product" ? k : "catalog"}
+    />
+  );
+}

@@ -1,0 +1,490 @@
+{
+  "layout": [
+    {
+      "route": "/",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/cart",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/articles",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/calculator",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 320,
+      "documentWidth": 320,
+      "clientWidth": 320,
+      "rootFont": "13.1282px"
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/cart",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/articles",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/calculator",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 375,
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "rootFont": "15.3846px"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/cart",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/articles",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/calculator",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 390,
+      "documentWidth": 390,
+      "clientWidth": 390,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/cart",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/articles",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/calculator",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 768,
+      "documentWidth": 768,
+      "clientWidth": 768,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/cart",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/articles",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/calculator",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 1024,
+      "documentWidth": 1024,
+      "clientWidth": 1024,
+      "rootFont": "18px"
+    },
+    {
+      "route": "/",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/cart",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/articles",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/calculator",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 1200,
+      "documentWidth": 1200,
+      "clientWidth": 1200,
+      "rootFont": "13.3333px"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/articles",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/calculator",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 1440,
+      "documentWidth": 1440,
+      "clientWidth": 1440,
+      "rootFont": "16px"
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    },
+    {
+      "route": "/cart",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    },
+    {
+      "route": "/articles",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    },
+    {
+      "route": "/calculator",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    },
+    {
+      "route": "/wholesale",
+      "width": 1920,
+      "documentWidth": 1920,
+      "clientWidth": 1920,
+      "rootFont": "21.333px"
+    }
+  ],
+  "measurements": [
+    {
+      "route": "/",
+      "width": 375,
+      "bytes": {
+        "js": 297787,
+        "css": 14137
+      },
+      "eventSamples": [
+        48,
+        48,
+        48,
+        16,
+        16
+      ],
+      "maxEventMs": 48
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 375,
+      "bytes": {
+        "js": 297787,
+        "css": 14137
+      },
+      "eventSamples": [],
+      "maxEventMs": null
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 375,
+      "bytes": {
+        "js": 300425,
+        "css": 15641
+      },
+      "eventSamples": [],
+      "maxEventMs": null
+    },
+    {
+      "route": "/cart",
+      "width": 375,
+      "bytes": {
+        "js": 295407,
+        "css": 14137
+      },
+      "eventSamples": [],
+      "maxEventMs": null
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "bytes": {
+        "js": 297787,
+        "css": 14137
+      },
+      "eventSamples": [
+        40,
+        40,
+        40,
+        16,
+        16
+      ],
+      "maxEventMs": 40
+    },
+    {
+      "route": "/catalog/paket-vpp",
+      "width": 1440,
+      "bytes": {
+        "js": 297787,
+        "css": 14137
+      },
+      "eventSamples": [],
+      "maxEventMs": null
+    },
+    {
+      "route": "/product/paket-vpp",
+      "width": 1440,
+      "bytes": {
+        "js": 301681,
+        "css": 15641
+      },
+      "eventSamples": [],
+      "maxEventMs": null
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "bytes": {
+        "js": 295407,
+        "css": 14137
+      },
+      "eventSamples": [],
+      "maxEventMs": null
+    }
+  ]
+}

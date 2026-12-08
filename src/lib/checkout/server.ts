@@ -1,23 +1,24 @@
-import 'server-only';
+import "server-only";
 
-import { z } from 'zod';
-import { catalog } from '@/lib/api/catalog';
-import { bagPrice } from '@/lib/pricing/calculator';
-import type { Factory, PickupPoint } from '@/lib/api/types';
-import pointData from '@/data/mock/pickup-points.json';
-import type { LeadDto } from '../schemas/lead';
+import { z } from "zod";
+import { catalog } from "@/lib/api/catalog";
+import { bagPrice } from "@/lib/pricing/calculator";
+import { customProductName } from "./item-name";
+import type { Factory, PickupPoint } from "@/lib/api/types";
+import pointData from "@/data/mock/pickup-points.json";
+import type { LeadDto } from "../schemas/lead";
 import type {
   CreateOrderDto,
   CreateOrderResult,
   Carrier,
-} from '../schemas/checkout';
-import { DemoOrders, OrderConflict, type OrderReceipt } from './order-memory';
+} from "../schemas/checkout";
+import { DemoOrders, OrderConflict, type OrderReceipt } from "./order-memory";
 import {
   cartTotals,
   linePrices,
   promoResult,
   type PromoResult,
-} from './pricing';
+} from "./pricing";
 
 type Company = {
   inn: string;
@@ -38,14 +39,17 @@ interface CheckoutRepository {
 const shelf = globalThis as typeof globalThis & {
   __padDemoOrders?: DemoOrders;
 };
-const orders = (shelf.__padDemoOrders ??= new DemoOrders());
+const orders =
+  shelf.__padDemoOrders && typeof shelf.__padDemoOrders.previous === "function"
+    ? shelf.__padDemoOrders
+    : (shelf.__padDemoOrders = new DemoOrders());
 const fixtures = [
-  { inn: '6122017154', name: 'ООО «ПолиАэрПак-Дон»', kpp: '612201001' },
-  { inn: '7707083893', name: 'ПАО Сбербанк', kpp: '773601001' },
-  { inn: '500100732259', name: 'ИП Иванов И. И.' },
+  { inn: "6122017154", name: "ООО «ПолиАэрПак-Дон»", kpp: "612201001" },
+  { inn: "7707083893", name: "ПАО Сбербанк", kpp: "773601001" },
+  { inn: "500100732259", name: "ИП Иванов И. И." },
 ];
 const delay = async () => {
-  if (process.env.MOCK_LATENCY === 'true')
+  if (process.env.MOCK_LATENCY === "true")
     await new Promise((resolve) =>
       setTimeout(resolve, 300 + Math.random() * 300),
     );
@@ -77,6 +81,8 @@ const mock: CheckoutRepository = {
   },
   async createOrder(dto) {
     await delay();
+    const existing = orders.previous(dto);
+    if (existing) return existing;
     const [products, contacts] = await Promise.all([
       catalog.getAllProducts(),
       catalog.getContacts(),
@@ -84,11 +90,11 @@ const mock: CheckoutRepository = {
     const destination = dto.delivery;
     let freePoint = false;
     if (
-      destination.method === 'factory_pickup' &&
+      destination.method === "factory_pickup" &&
       !contacts.factories.some((f) => f.id === destination.factoryId)
     )
-      throw new OrderConflict('Выберите один из доступных заводов');
-    if (destination.method === 'pickup_point') {
+      throw new OrderConflict("Выберите один из доступных заводов");
+    if (destination.method === "pickup_point") {
       const point = (pointData as unknown as PickupPoint[]).find(
         (p) =>
           p.id === destination.pointId &&
@@ -97,7 +103,7 @@ const mock: CheckoutRepository = {
       );
       if (!point)
         throw new OrderConflict(
-          'Пункт выдачи изменился. Выберите его ещё раз.',
+          "Пункт выдачи изменился. Выберите его ещё раз.",
         );
       freePoint = point.freeDelivery;
     }
@@ -108,9 +114,10 @@ const mock: CheckoutRepository = {
           item.custom.quantity !== item.packs ||
           Math.abs(bagPrice(item.custom) - item.pricePerUnit) > 0.001
         )
-          throw new OrderConflict('Проверьте количество заказных пакетов');
+          throw new OrderConflict("Проверьте количество заказных пакетов");
         return {
-          name: `Пакет ВПП ${item.custom.width}×${item.custom.length} см`,
+          name: customProductName(item.custom),
+          custom: item.custom,
           unitPrice: item.pricePerUnit,
           packQty: 1,
           packs: item.packs,
@@ -126,7 +133,7 @@ const mock: CheckoutRepository = {
         item.unitsQty !== variant.packQty * item.packs
       ) {
         throw new OrderConflict(
-          'Параметры позиции изменились. Откройте её в каталоге и обновите корзину.',
+          "Параметры позиции изменились. Откройте её в каталоге и обновите корзину.",
         );
       }
       const price = linePrices({
@@ -136,7 +143,7 @@ const mock: CheckoutRepository = {
         priceTiers: product.priceTiers,
       });
       if (Math.abs(price.unitPrice - item.pricePerUnit) > 0.001)
-        throw new OrderConflict('Цена изменилась. Обновите позицию в корзине.');
+        throw new OrderConflict("Цена изменилась. Обновите позицию в корзине.");
       return {
         name: variant.name,
         unitPrice: price.unitPrice,
@@ -150,7 +157,13 @@ const mock: CheckoutRepository = {
       checked.map((v) => ({ ...v, pricePerUnit: v.unitPrice })),
       destination.method,
       offer,
-      freePoint,
+      {
+        freePoint,
+        address:
+          destination.method === "courier"
+            ? destination.address.address
+            : undefined,
+      },
     );
     if (
       (Object.keys(calculated) as (keyof typeof calculated)[]).some(
@@ -158,7 +171,7 @@ const mock: CheckoutRepository = {
       )
     )
       throw new OrderConflict(
-        'Итог заказа изменился. Проверьте сумму в корзине.',
+        "Итог заказа изменился. Проверьте сумму в корзине.",
       );
     return orders.commit(
       dto,
@@ -176,51 +189,51 @@ const mock: CheckoutRepository = {
 export class GatewayError extends Error {}
 async function request<T>(path: string, body?: unknown): Promise<T> {
   const base = process.env.API_BASE_URL;
-  if (!base) throw new GatewayError('Не настроен адрес сервера');
-  const res = await fetch(base.replace(/\/$/, '') + path, {
-    method: body === undefined ? 'GET' : 'POST',
+  if (!base) throw new GatewayError("Не настроен адрес сервера");
+  const res = await fetch(base.replace(/\/$/, "") + path, {
+    method: body === undefined ? "GET" : "POST",
     headers:
-      body !== undefined ? { 'content-type': 'application/json' } : undefined,
+      body !== undefined ? { "content-type": "application/json" } : undefined,
     body: body === undefined ? undefined : JSON.stringify(body),
-    cache: 'no-store',
+    cache: "no-store",
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
     if (res.status === 409)
-      throw new OrderConflict('Параметры заказа изменились');
-    throw new GatewayError('Сервис временно недоступен');
+      throw new OrderConflict("Параметры заказа изменились");
+    throw new GatewayError("Сервис временно недоступен");
   }
   return (await res.json()) as T;
 }
 const http: CheckoutRepository = {
-  getFactories: () => request('/factories'),
+  getFactories: () => request("/factories"),
   getPickupPoints: (q) =>
     request(
-      '/pickup-points?' +
+      "/pickup-points?" +
         new URLSearchParams(
           Object.entries(q).filter(
-            (entry): entry is [string, string] => typeof entry[1] === 'string',
+            (entry): entry is [string, string] => typeof entry[1] === "string",
           ),
         ),
     ),
   validatePromo: (code, subtotal) =>
-    request('/promo', { code, cart: { subtotal } }),
+    request("/promo", { code, cart: { subtotal } }),
   findCompanyByInn: (inn) =>
-    request('/company-by-inn?inn=' + encodeURIComponent(inn)),
-  createLead: (dto) => request('/leads', dto),
-  createOrder: (dto) => request('/orders', dto),
-  getReceipt: (id) => request('/orders/' + encodeURIComponent(id) + '/receipt'),
+    request("/company-by-inn?inn=" + encodeURIComponent(inn)),
+  createLead: (dto) => request("/leads", dto),
+  createOrder: (dto) => request("/orders", dto),
+  getReceipt: (id) => request("/orders/" + encodeURIComponent(id) + "/receipt"),
 };
-export const checkout = process.env.DATA_SOURCE === 'http' ? http : mock;
+export const checkout = process.env.DATA_SOURCE === "http" ? http : mock;
 export interface RateLimiter {
-  allow(key: string, action: 'order' | 'lead'): Promise<boolean>;
+  allow(key: string, action: "order" | "lead"): Promise<boolean>;
 }
 // The production BFF supplies a shared rate limiter before order/lead writes.
 export async function safely(action: () => Promise<unknown>, status = 200) {
   try {
     return Response.json(await action(), {
       status,
-      headers: { 'Cache-Control': 'private, no-store' },
+      headers: { "Cache-Control": "private, no-store" },
     });
   } catch (error) {
     const conflict = error instanceof OrderConflict;
@@ -228,7 +241,7 @@ export async function safely(action: () => Promise<unknown>, status = 200) {
       {
         error: conflict
           ? error.message
-          : 'Сервис временно недоступен. Попробуйте ещё раз.',
+          : "Сервис временно недоступен. Попробуйте ещё раз.",
       },
       { status: conflict ? 409 : 503 },
     );
@@ -244,15 +257,15 @@ export async function body<T>(
   try {
     input = await req.json();
   } catch {
-    return Response.json({ error: 'Некорректный JSON' }, { status: 400 });
+    return Response.json({ error: "Некорректный JSON" }, { status: 400 });
   }
   const parsed = schema.safeParse(input);
   if (!parsed.success)
     return Response.json(
       {
-        error: 'Проверьте поля формы',
+        error: "Проверьте поля формы",
         issues: parsed.error.issues.map((i) => ({
-          field: i.path.join('.'),
+          field: i.path.join("."),
           message: i.message,
         })),
       },

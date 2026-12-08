@@ -1,0 +1,597 @@
+{
+  "frames": [
+    {
+      "id": "390:39621",
+      "name": "Главная",
+      "w": 390,
+      "h": 2467,
+      "shot": "home"
+    },
+    {
+      "id": "390:40115",
+      "name": "Меню бургер",
+      "w": 390,
+      "h": 2463,
+      "shot": "menu"
+    },
+    {
+      "id": "390:40703",
+      "name": "Категория",
+      "w": 390,
+      "h": 3016,
+      "shot": "catalog-paket-vpp"
+    },
+    {
+      "id": "390:41185",
+      "name": "Попап товара",
+      "w": 390,
+      "h": 1410,
+      "shot": "product-paket-vpp"
+    },
+    {
+      "id": "390:41358",
+      "name": "Попап заказа ПВЗ + счет",
+      "w": 390,
+      "h": 1890,
+      "shot": "pickup-invoice"
+    },
+    {
+      "id": "390:41559",
+      "name": "Попап заказа Промокод",
+      "w": 390,
+      "h": 2016,
+      "shot": "promo"
+    },
+    {
+      "id": "390:41766",
+      "name": "Попап заказа Самовывоз + по карте",
+      "w": 390,
+      "h": 1928,
+      "shot": "factory-card"
+    },
+    {
+      "id": "390:41950",
+      "name": "Попап заказа Доставка + СБП",
+      "w": 390,
+      "h": 1806,
+      "shot": "courier-sbp"
+    },
+    {
+      "id": "390:42123",
+      "name": "Попап заказа Доставка + наличными",
+      "w": 390,
+      "h": 1830,
+      "shot": "courier-cash"
+    },
+    {
+      "id": "390:42297",
+      "name": "Попап заказа Свайп",
+      "w": 390,
+      "h": 1950,
+      "shot": "swipe"
+    },
+    {
+      "id": "390:42511",
+      "name": "Попап заказа Свайп",
+      "w": 390,
+      "h": 1950,
+      "shot": "swipe"
+    },
+    {
+      "id": "390:42725",
+      "name": "Попап заказа Шапка после скролла вниз",
+      "w": 390,
+      "h": 1913,
+      "shot": "cart-scroll"
+    },
+    {
+      "id": "390:42932",
+      "name": "Попап заказа Попап выбора вариантов",
+      "w": 390,
+      "h": 848,
+      "shot": "factory"
+    },
+    {
+      "id": "390:43128",
+      "name": "Попап заказа Выбор варианта",
+      "w": 390,
+      "h": 848,
+      "shot": "carrier"
+    },
+    {
+      "id": "390:43403",
+      "name": "Попап заказа Фильтр карт",
+      "w": 390,
+      "h": 1950,
+      "shot": "map-filter"
+    },
+    {
+      "id": "390:43625",
+      "name": "Попап заказа Выбор варианта",
+      "w": 390,
+      "h": 848,
+      "shot": "points"
+    },
+    {
+      "id": "390:43910",
+      "name": "Главная",
+      "w": 1440,
+      "h": 2506,
+      "shot": "home"
+    },
+    {
+      "id": "390:44699",
+      "name": "Категория",
+      "w": 1440,
+      "h": 2304,
+      "shot": "catalog-paket-vpp"
+    },
+    {
+      "id": "390:45381",
+      "name": "Попап товара",
+      "w": 1440,
+      "h": 1706,
+      "shot": "product-paket-vpp"
+    },
+    {
+      "id": "390:45763",
+      "name": "Попап заказа ПВЗ + счет",
+      "w": 1440,
+      "h": 1827,
+      "shot": "checkout"
+    },
+    {
+      "id": "390:46137",
+      "name": "Статья",
+      "w": 1440,
+      "h": 2533,
+      "shot": "articles-kak-vybrat-razmer-puzyrchatogo-paketa"
+    },
+    {
+      "id": "390:46561",
+      "name": "Статьи",
+      "w": 1440,
+      "h": 1360,
+      "shot": "articles"
+    },
+    {
+      "id": "390:46876",
+      "name": "Попап заказа ПВЗ + счет",
+      "w": 1440,
+      "h": 1827,
+      "shot": "factory"
+    },
+    {
+      "id": "390:47271",
+      "name": "Статьи",
+      "w": 390,
+      "h": 2682,
+      "shot": "articles"
+    },
+    {
+      "id": "390:47444",
+      "name": "Статья",
+      "w": 390,
+      "h": 3773,
+      "shot": "articles-kak-vybrat-razmer-puzyrchatogo-paketa"
+    }
+  ],
+  "anchors": [
+    {
+      "selector": ".head-inner",
+      "id": "390:41150",
+      "axes": "xywh",
+      "path": "/catalog/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 119
+      }
+    },
+    {
+      "selector": ".hero-banner",
+      "id": "390:39701",
+      "axes": "xywh",
+      "path": "/",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 143,
+        "w": 358,
+        "h": 180
+      }
+    },
+    {
+      "selector": ".tile-window",
+      "id": "390:39714",
+      "axes": "xywh",
+      "path": "/",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 347,
+        "w": 358,
+        "h": 138
+      }
+    },
+    {
+      "selector": ".rail-heading",
+      "id": "390:39793",
+      "axes": "xy",
+      "path": "/",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 509,
+        "w": 358,
+        "h": 371
+      }
+    },
+    {
+      "selector": ".product-card",
+      "id": "390:39796",
+      "axes": "xywh",
+      "path": "/",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 554,
+        "w": 174,
+        "h": 326
+      }
+    },
+    {
+      "selector": ".home-stack>.promo-discount",
+      "id": "390:39929",
+      "axes": "xywh",
+      "path": "/",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 904,
+        "w": 358,
+        "h": 151
+      }
+    },
+    {
+      "selector": ".category-hero",
+      "id": "390:40715",
+      "axes": "xywh",
+      "path": "/catalog/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 180
+      }
+    },
+    {
+      "selector": ".filters-row",
+      "id": "390:40728",
+      "axes": "xywh",
+      "path": "/catalog/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 374,
+        "w": 358,
+        "h": 50
+      }
+    },
+    {
+      "selector": ".product-grid .product-card",
+      "id": "390:40748",
+      "axes": "xyw",
+      "path": "/catalog/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 434,
+        "w": 174,
+        "h": 326
+      }
+    },
+    {
+      "selector": ".main-photo",
+      "id": "390:41189",
+      "axes": "xywh",
+      "path": "/product/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 16,
+        "w": 358,
+        "h": 358
+      }
+    },
+    {
+      "selector": ".thumbs",
+      "id": "390:41225",
+      "axes": "xywh",
+      "path": "/product/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 384,
+        "w": 358,
+        "h": 64
+      }
+    },
+    {
+      "selector": ".detail-price",
+      "id": "390:41232",
+      "axes": "xyw",
+      "path": "/product/paket-vpp",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 472,
+        "w": 358,
+        "h": 38
+      }
+    },
+    {
+      "selector": ".ed-filterbar",
+      "id": "390:47349",
+      "axes": "xywh",
+      "path": "/articles",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 50
+      }
+    },
+    {
+      "selector": ".ed-card",
+      "id": "390:47368",
+      "axes": "xyw",
+      "path": "/articles",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 244,
+        "w": 358,
+        "h": 394
+      }
+    },
+    {
+      "selector": ".ed-story-hero",
+      "id": "390:47524",
+      "axes": "xywh",
+      "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 201
+      }
+    },
+    {
+      "selector": ".ck-summary",
+      "id": "390:41366",
+      "axes": "xyw",
+      "path": "/cart",
+      "width": 390,
+      "expected": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 495.0000915527344
+      }
+    },
+    {
+      "selector": ".head-inner",
+      "id": "390:44567",
+      "axes": "y",
+      "path": "/",
+      "width": 1440,
+      "expected": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 86
+      }
+    },
+    {
+      "selector": ".nav-card",
+      "id": "390:45271",
+      "axes": "xywh",
+      "path": "/catalog/paket-vpp",
+      "width": 1440,
+      "expected": {
+        "x": 0,
+        "y": 110,
+        "w": 354,
+        "h": 618
+      }
+    },
+    {
+      "selector": ".hero-banner",
+      "id": "390:43912",
+      "axes": "xywh",
+      "path": "/",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 110,
+        "w": 1038,
+        "h": 221
+      }
+    },
+    {
+      "selector": ".tile-window",
+      "id": "390:43925",
+      "axes": "xywh",
+      "path": "/",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 371,
+        "w": 1038,
+        "h": 172
+      }
+    },
+    {
+      "selector": ".rail-heading",
+      "id": "390:44005",
+      "axes": "xyh",
+      "path": "/",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 583,
+        "w": 1050,
+        "h": 35
+      }
+    },
+    {
+      "selector": ".product-card",
+      "id": "390:44007",
+      "axes": "xywh",
+      "path": "/",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 642,
+        "w": 250,
+        "h": 442
+      }
+    },
+    {
+      "selector": ".home-stack>.promo-discount",
+      "id": "390:44242",
+      "axes": "xyh",
+      "path": "/",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 1124,
+        "w": 1050,
+        "h": 213
+      }
+    },
+    {
+      "selector": ".category-hero",
+      "id": "390:44782",
+      "axes": "xywh",
+      "path": "/catalog/paket-vpp",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 141,
+        "w": 1038,
+        "h": 183
+      }
+    },
+    {
+      "selector": ".filters-row",
+      "id": "390:44795",
+      "axes": "xywh",
+      "path": "/catalog/paket-vpp",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 336,
+        "w": 1038,
+        "h": 64
+      }
+    },
+    {
+      "selector": ".product-grid .product-card",
+      "id": "390:44815",
+      "axes": "xyw",
+      "path": "/catalog/paket-vpp",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 412,
+        "w": 250,
+        "h": 442
+      }
+    },
+    {
+      "selector": ".main-photo",
+      "id": "390:45392",
+      "axes": "xwh",
+      "path": "/product/paket-vpp",
+      "width": 1440,
+      "expected": {
+        "x": 486,
+        "y": 249,
+        "w": 415,
+        "h": 415
+      }
+    },
+    {
+      "selector": ".ed-filterbar",
+      "id": "390:46640",
+      "axes": "xywh",
+      "path": "/articles",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 141,
+        "w": 1038,
+        "h": 50
+      }
+    },
+    {
+      "selector": ".ed-card",
+      "id": "390:46660",
+      "axes": "xyw",
+      "path": "/articles",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 203,
+        "w": 330,
+        "h": 391
+      }
+    },
+    {
+      "selector": ".ed-story-hero",
+      "id": "390:46221",
+      "axes": "xywh",
+      "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 141,
+        "w": 650,
+        "h": 201
+      }
+    },
+    {
+      "selector": ".ck-main",
+      "id": "390:45771",
+      "axes": "xyw",
+      "path": "/cart",
+      "width": 1440,
+      "expected": {
+        "x": 378,
+        "y": 141,
+        "w": 566,
+        "h": 1319
+      }
+    },
+    {
+      "selector": ".ck-summary",
+      "id": "390:45877",
+      "axes": "xyw",
+      "path": "/cart",
+      "width": 1440,
+      "expected": {
+        "x": 968,
+        "y": 141,
+        "w": 448,
+        "h": 643.0000610351562
+      }
+    }
+  ]
+}

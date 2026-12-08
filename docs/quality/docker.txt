@@ -1,0 +1,14 @@
+8 декабря 2026 года. Проверка Debian-образа в отдельной Linux-машине без подключения пользовательских каталогов.
+Docker Engine 29.1.3, linux/arm64. Docker Compose 2.40.3.
+docker compose config --quiet — код 0.
+docker compose up --build --wait -d — код 0, контейнер storefront healthy.
+Manifest list sha256:260d7ef0a1d66e3299e25bf4d27239439cb2464675e8f66a8d9579a5f2f1b2f3
+uid=1000(node) gid=1000(node) groups=1000(node)
+200 /
+200 /catalog/paket-vpp
+200 /product/paket-vpp
+200 /articles
+200 /articles/kak-vybrat-razmer-puzyrchatogo-paketa
+200 /cart
+200 /api/factories
+200 /robots.txt

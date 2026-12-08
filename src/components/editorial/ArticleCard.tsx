@@ -1,3 +1,4 @@
+import { bindShortWords } from "@/lib/format/typography";
 import Image from "next/image";
 import Link from "next/link";
 import type { ArticleListItem } from "@/lib/content/types";
@@ -19,8 +20,8 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
           </div>
         </div>
         <div className="ed-card-copy">
-          <h2>{article.title}</h2>
-          <p>{article.excerpt}</p>
+          <h2>{bindShortWords(article.title)}</h2>
+          <p>{bindShortWords(article.excerpt)}</p>
           <span className="ed-card-action">Читать статью</span>
         </div>
       </Link>

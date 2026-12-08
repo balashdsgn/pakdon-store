@@ -27,3 +27,5 @@
 - [x] 12. Планшет, экраны загрузки, пустые состояния и ошибки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/12.png).
 
 - [x] 13. Анимации переходов, карусели и фиксированные элементы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/13.png).
+
+- [x] 14. Проверка качества, сценариев покупки и совпадения с Figma. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/14.png).

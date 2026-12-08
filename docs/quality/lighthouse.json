@@ -1,0 +1,238 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1429.232875,
+    "cls": 0.00109956562886748,
+    "tbt": 6.5,
+    "findings": [
+      "interactive",
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      2230,
+      1429,
+      1429
+    ]
+  },
+  {
+    "name": "category",
+    "width": 375,
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 92,
+      "seo": 69
+    },
+    "lcp": 1281.1536,
+    "cls": 0.00109956562886748,
+    "tbt": 7,
+    "findings": [
+      "image-size-responsive",
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      2437,
+      1129,
+      1281
+    ]
+  },
+  {
+    "name": "product",
+    "width": 375,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1354.7683749999999,
+    "cls": 0.008751292193452886,
+    "tbt": 7.5,
+    "findings": [
+      "largest-contentful-paint",
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      2668,
+      1355,
+      1355
+    ]
+  },
+  {
+    "name": "cart",
+    "width": 375,
+    "scores": {
+      "performance": 95,
+      "accessibility": 96,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 2933.062725,
+    "cls": 0.001471871031408997,
+    "tbt": 7,
+    "findings": [
+      "largest-contentful-paint",
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      2935,
+      2933,
+      2932
+    ]
+  },
+  {
+    "name": "home",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 364.39875,
+    "cls": 0,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      555,
+      364,
+      364
+    ]
+  },
+  {
+    "name": "category",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 366.17525,
+    "cls": 0,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      559,
+      288,
+      366
+    ]
+  },
+  {
+    "name": "product",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 344.03824999999995,
+    "cls": 0.003553610869984567,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      345,
+      344,
+      344
+    ]
+  },
+  {
+    "name": "cart",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 650.5291000000001,
+    "cls": 0,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      652,
+      651,
+      648
+    ]
+  }
+]

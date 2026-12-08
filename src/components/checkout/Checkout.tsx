@@ -1,20 +1,20 @@
-'use client';
-import { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import {
   FormProvider,
   useForm,
   useWatch,
   type FieldErrors,
-} from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { BottomBar, useDialog } from '@/components/ui';
-import { ProductRail } from '@/components/catalog/ProductRail';
-import { useCart, type CartLine } from '@/store/cart';
-import type { Factory, PickupPoint, ProductListItem } from '@/lib/api/types';
-import { money } from '@/lib/money';
+} from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { BottomBar, useDialog } from "@/components/ui";
+import { ProductRail } from "@/components/catalog/ProductRail";
+import { useCart, useCartReady, type CartLine } from "@/store/cart";
+import type { Factory, PickupPoint, ProductListItem } from "@/lib/api/types";
+import { money } from "@/lib/money";
 import {
   orderSchema,
   checkoutFormSchema,
@@ -23,20 +23,27 @@ import {
   type CheckoutValues,
   type CreateOrderDto,
   type CreateOrderResult,
-} from '@/lib/schemas/checkout';
+} from "@/lib/schemas/checkout";
 import {
   cartTotals,
   linePrices,
   promoResult,
   type PromoResult,
-} from '@/lib/checkout/pricing';
-import { sessionRead, sessionWrite, sessionRemove } from '@/lib/checkout/draft';
-import type { OrderReceipt } from '@/lib/checkout/order-memory';
-import DeliveryFields from './DeliveryFields';
-import { useChatClearance } from './useChatClearance';
-import CartSummary from './CartSummary';
-import PaymentFields from './PaymentFields';
-import PromoCode from './PromoCode';
+} from "@/lib/checkout/pricing";
+import {
+  sessionRead,
+  sessionWrite,
+  sessionRemove,
+  readPendingPayment,
+  type PendingPayment,
+} from "@/lib/checkout/draft";
+import { customProductName } from "@/lib/checkout/item-name";
+import type { OrderReceipt } from "@/lib/checkout/order-memory";
+import DeliveryFields from "./DeliveryFields";
+import { useChatClearance } from "./useChatClearance";
+import CartSummary from "./CartSummary";
+import PaymentFields from "./PaymentFields";
+import PromoCode from "./PromoCode";
 
 interface Attempt {
   id: string;
@@ -51,55 +58,55 @@ function uuid() {
   return [...bytes]
     .map(
       (b, i) =>
-        ([4, 6, 8, 10].includes(i) ? '-' : '') +
-        b.toString(16).padStart(2, '0'),
+        ([4, 6, 8, 10].includes(i) ? "-" : "") +
+        b.toString(16).padStart(2, "0"),
     )
-    .join('');
+    .join("");
 }
 function newAttempt(): Attempt {
-  return { id: uuid(), when: '' };
+  return { id: uuid(), when: "" };
 }
-function orderPayment(v: CheckoutValues): CreateOrderDto['payment'] {
-  if (v.paymentMethod === 'invoice')
+function orderPayment(v: CheckoutValues): CreateOrderDto["payment"] {
+  if (v.paymentMethod === "invoice")
     return {
-      method: 'invoice',
+      method: "invoice",
       company: {
         inn: v.inn,
         kpp: v.inn.length === 10 && v.kpp ? v.kpp : undefined,
         name: v.companyName,
       },
     };
-  if (v.paymentMethod === 'card')
+  if (v.paymentMethod === "card")
     return {
-      method: 'card',
-      payOnPickup: v.deliveryMethod !== 'pickup_point' && v.payOnPickup,
+      method: "card",
+      payOnPickup: v.deliveryMethod !== "pickup_point" && v.payOnPickup,
     };
   return { method: v.paymentMethod };
 }
 function orderDelivery(
   v: CheckoutValues,
   point?: PickupPoint,
-): CreateOrderDto['delivery'] {
-  if (v.deliveryMethod === 'courier')
+): CreateOrderDto["delivery"] {
+  if (v.deliveryMethod === "courier")
     return {
-      method: 'courier',
+      method: "courier",
       address: {
         address: v.address,
         apartment: v.apartment || undefined,
         driverComment: v.driverComment || undefined,
       },
     };
-  if (v.deliveryMethod === 'factory_pickup')
-    return { method: 'factory_pickup', factoryId: v.factoryId };
-  if (!point) throw new Error('Выберите пункт выдачи');
+  if (v.deliveryMethod === "factory_pickup")
+    return { method: "factory_pickup", factoryId: v.factoryId };
+  if (!point) throw new Error("Выберите пункт выдачи");
   return {
-    method: 'pickup_point',
+    method: "pickup_point",
     carrier: point.carrier,
     pointId: point.id,
     address: point.address,
   };
 }
-function orderItems(lines: CartLine[]): CreateOrderDto['items'] {
+function orderItems(lines: CartLine[]): CreateOrderDto["items"] {
   return lines.map((line) => ({
     productId: line.productId,
     variantId: line.variantId,
@@ -131,7 +138,11 @@ function clearPurchased(purchased: CartLine[]) {
 }
 function LoadingCart() {
   return (
-    <div className="ck-panel" aria-busy="true" aria-label="Загружаем корзину">
+    <div
+      className="ck-panel ck-loading"
+      aria-busy="true"
+      aria-label="Загружаем корзину"
+    >
       <h1>Корзина</h1>
       {[1, 2, 3].map((i) => (
         <div key={i} className="ck-skeleton ck-skeleton-line" />
@@ -151,34 +162,44 @@ export default function Checkout({
   const router = useRouter(),
     { toast } = useDialog(),
     lines = useCart((s) => s.lines);
+  const cartReady = useCartReady();
   const [placed, setPlaced] = useState(false);
   const [hydrated, setHydrated] = useState(false),
     [offer, setOffer] = useState<PromoResult | null>(null),
     [busy, setBusy] = useState(false),
-    [serverError, setServerError] = useState('');
-  const [payment, setPayment] = useState<{
-    method: 'card' | 'sbp';
-    id: string;
-  } | null>(null);
+    [serverError, setServerError] = useState("");
+  const [payment, setPayment] = useState<PendingPayment | null>(null);
   const lock = useRef(false),
     attempt = useRef<Attempt | null>(null),
     done = useRef(false);
   const form = useForm<CheckoutValues>({
     resolver: zodResolver(checkoutFormSchema),
     defaultValues: defaults,
-    mode: 'onBlur',
+    mode: "onBlur",
     shouldFocusError: false,
   });
   const all = useWatch({ control: form.control });
   const method = all.deliveryMethod ?? defaults.deliveryMethod,
     point = points.find((p) => p.id === all.pointId);
-  const totals = cartTotals(lines, method, offer, point?.freeDelivery);
+  const totals = cartTotals(lines, method, offer, {
+    freePoint: point?.freeDelivery,
+    address: all.address,
+  });
   useChatClearance(hydrated && lines.length > 0 && !placed);
   const reset = form.reset;
   useEffect(() => {
+    if (!cartReady) return;
     try {
-      const data = sessionRead<Partial<CheckoutValues>>('checkout-draft');
-      if (data && typeof data === 'object') {
+      const pending = readPendingPayment();
+      if (pending && !useCart.getState().lines.length) {
+        done.current = true;
+        setPlaced(true);
+        setPayment(pending);
+        return;
+      }
+      if (pending) sessionRemove("pending-payment");
+      const data = sessionRead<Partial<CheckoutValues>>("checkout-draft");
+      if (data && typeof data === "object") {
         const safe = { ...defaults };
         for (const key of Object.keys(defaults) as (keyof CheckoutValues)[]) {
           if (typeof data[key] === typeof defaults[key])
@@ -186,52 +207,57 @@ export default function Checkout({
         }
         reset(safe);
       }
-      const code = sessionRead<string>('checkout-promo');
-      if (typeof code === 'string') {
+      const code = sessionRead<string>("checkout-promo");
+      if (typeof code === "string") {
         const value = promoResult(code);
         if (value.valid) setOffer(value);
       }
+      const savedAttempt = sessionRead<Attempt>("checkout-attempt");
       attempt.current =
-        sessionRead<Attempt>('checkout-attempt') ?? newAttempt();
+        savedAttempt &&
+        typeof savedAttempt.id === "string" &&
+        /^[a-f0-9-]{36}$/i.test(savedAttempt.id)
+          ? savedAttempt
+          : newAttempt();
     } finally {
       setHydrated(true);
     }
-  }, [reset]);
+  }, [reset, cartReady]);
   useEffect(() => {
-    if (hydrated && !done.current) sessionWrite('checkout-draft', all);
+    if (hydrated && !done.current) sessionWrite("checkout-draft", all);
   }, [all, hydrated]);
   useEffect(() => {
-    if (payment?.method !== 'card') return;
+    if (payment?.method !== "card") return;
     const t = setTimeout(
-      () => router.replace('/order/success/' + encodeURIComponent(payment.id)),
+      () => router.replace("/order/success/" + encodeURIComponent(payment.id)),
       1200,
     );
     return () => clearTimeout(t);
   }, [payment, router]);
   function updatePromo(v: PromoResult | null) {
     setOffer(v);
-    if (v) sessionWrite('checkout-promo', v.code);
-    else sessionRemove('checkout-promo');
+    if (v) sessionWrite("checkout-promo", v.code);
+    else sessionRemove("checkout-promo");
   }
   function invalid(fields: FieldErrors<CheckoutValues>) {
     const key = Object.keys(fields)[0] as keyof CheckoutValues | undefined;
     requestAnimationFrame(() => {
       const first = document
-        .getElementById('ck-order')
+        .getElementById("ck-order")
         ?.querySelector<HTMLElement>(
           '[aria-invalid="true"],button[data-invalid="true"]',
         );
       const target =
         first ??
         (key
-          ? (document.getElementById('ck-' + key) ??
+          ? (document.getElementById("ck-" + key) ??
             document.querySelector<HTMLElement>('[name="' + key + '"]'))
           : null);
       target?.scrollIntoView({
-        block: 'center',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
+        block: "center",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       });
       target?.focus({ preventScroll: true });
     });
@@ -240,14 +266,14 @@ export default function Checkout({
     if (lock.current || done.current || !lines.length) return;
     lock.current = true;
     setBusy(true);
-    setServerError('');
+    setServerError("");
     try {
       const partial = {
         items: orderItems(lines),
         delivery: orderDelivery(v, point),
         customer: {
           fullName: v.fullName,
-          phone: '+7' + v.phone.replace(/\D/g, '').slice(-10),
+          phone: "+7" + v.phone.replace(/\D/g, "").slice(-10),
           email: v.email,
         },
         payment: orderPayment(v),
@@ -263,7 +289,7 @@ export default function Checkout({
       if (!attempt.current.signature)
         attempt.current.when = new Date().toISOString();
       attempt.current.signature = signature;
-      sessionWrite('checkout-attempt', attempt.current);
+      sessionWrite("checkout-attempt", attempt.current);
       const full = orderSchema.parse({
         ...partial,
         idempotencyKey: attempt.current.id,
@@ -273,9 +299,9 @@ export default function Checkout({
           acceptedAt: attempt.current.when,
         },
       });
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify(full),
       });
       const result = (await res.json()) as CreateOrderResult & {
@@ -283,7 +309,7 @@ export default function Checkout({
       };
       if (!res.ok || !result.orderId)
         throw new Error(
-          result.error || 'Не удалось оформить заказ. Попробуйте ещё раз.',
+          result.error || "Не удалось оформить заказ. Попробуйте ещё раз.",
         );
       const receipt: OrderReceipt = {
         id: result.orderId,
@@ -291,32 +317,37 @@ export default function Checkout({
         payment: v.paymentMethod,
         total: totals.total,
         lines: lines.map((l) => ({
-          name: l.name,
+          name: l.custom ? customProductName(l.custom) : l.name,
           units: l.packQty * l.packs,
           amount: linePrices(l).total,
         })),
       };
-      sessionWrite('receipt-' + result.orderId, receipt);
+      sessionWrite("receipt-" + result.orderId, receipt);
       done.current = true;
       setPlaced(true);
-      sessionRemove('checkout-attempt');
-      sessionRemove('checkout-draft');
-      sessionRemove('checkout-promo');
+      sessionRemove("checkout-attempt");
+      sessionRemove("checkout-draft");
+      sessionRemove("checkout-promo");
       if (
-        result.status === 'awaiting_payment' &&
-        (v.paymentMethod === 'sbp' || v.paymentMethod === 'card')
-      )
-        setPayment({ method: v.paymentMethod, id: result.orderId });
-      else
-        router.replace('/order/success/' + encodeURIComponent(result.orderId));
+        result.status === "awaiting_payment" &&
+        (v.paymentMethod === "sbp" || v.paymentMethod === "card")
+      ) {
+        const nextPayment: PendingPayment = {
+          method: v.paymentMethod,
+          id: result.orderId,
+        };
+        sessionWrite("pending-payment", nextPayment);
+        setPayment(nextPayment);
+      } else
+        router.replace("/order/success/" + encodeURIComponent(result.orderId));
       clearPurchased(lines);
     } catch (error) {
       const message =
         error instanceof Error &&
-        error.name !== 'ZodError' &&
-        error.message !== 'Failed to fetch'
+        error.name !== "ZodError" &&
+        error.message !== "Failed to fetch"
           ? error.message
-          : 'Не удалось оформить заказ. Проверьте соединение и попробуйте ещё раз.';
+          : "Не удалось оформить заказ. Проверьте соединение и попробуйте ещё раз.";
       setServerError(message);
       toast(message);
     } finally {
@@ -327,18 +358,18 @@ export default function Checkout({
   if (!hydrated) return <LoadingCart />;
   if (payment) {
     const complete = () =>
-      router.replace('/order/success/' + encodeURIComponent(payment.id));
+      router.replace("/order/success/" + encodeURIComponent(payment.id));
     return (
       <section className="ck-panel ck-receipt">
         <h1>
-          {payment.method === 'card' ? 'Переход к оплате…' : 'Оплата через СБП'}
+          {payment.method === "card" ? "Переход к оплате…" : "Оплата через СБП"}
         </h1>
         <p>
-          {payment.method === 'sbp'
-            ? 'Демонстрационный QR-код для просмотра сценария оплаты.'
-            : 'Заказ создан. Открываем подтверждение заказа.'}
+          {payment.method === "sbp"
+            ? "Демонстрационный QR-код для просмотра сценария оплаты."
+            : "Заказ создан. Открываем подтверждение заказа."}
         </p>
-        {payment.method === 'sbp' && (
+        {payment.method === "sbp" && (
           <Image
             src="/images/checkout/sbp-demo.svg"
             alt="Демонстрационный QR-код без платёжной ссылки"
@@ -346,7 +377,7 @@ export default function Checkout({
             height={222}
           />
         )}
-        {payment.method === 'sbp' && (
+        {payment.method === "sbp" && (
           <button
             type="button"
             className="ck-bank ck-button"
@@ -370,7 +401,7 @@ export default function Checkout({
           {image && <Image src={image.src} alt="" width={154} height={154} />}
           <h1>В корзине пока пусто</h1>
           <p>
-            Добавьте товары из каталога или рассчитайте пакет под свой размер.
+            Добавьте товары из каталога или рассчитайте пакет под свой размер.
           </p>
           <div>
             <Link className="ck-button" href="/catalog">
@@ -398,7 +429,7 @@ export default function Checkout({
           <DeliveryFields
             factories={factories}
             points={points}
-            total={totals.total}
+            shippingCost={totals.delivery}
           />
           <PaymentFields />
           <PromoCode
@@ -413,7 +444,7 @@ export default function Checkout({
               </p>
             )}
             <small>
-              Нажимая «Оформить заказ», вы принимаете условия{' '}
+              Нажимая «Оформить заказ», вы принимаете условия{" "}
               <a href="/offer" target="_blank" rel="noopener noreferrer">
                 публичной оферты
               </a>
@@ -437,7 +468,7 @@ export default function Checkout({
               className="ck-fixed-submit"
               disabled={busy}
             >
-              <span>{busy ? 'Оформляем заказ…' : 'Оформить заказ'}</span>
+              <span>{busy ? "Оформляем заказ…" : "Оформить заказ"}</span>
               <strong>{money(totals.total, 0)}</strong>
             </button>
           </BottomBar>

@@ -211,8 +211,8 @@
   color: var(--ck-soft);
   opacity: 1;
 }
-.ck-field[data-invalid='true'],
-.ck-select-row[aria-invalid='true'] {
+.ck-field[data-invalid="true"],
+.ck-select-row[aria-invalid="true"] {
   border-color: var(--ck-danger);
 }
 .ck-select-row {
@@ -283,14 +283,14 @@
   border-color: var(--ck-blue);
 }
 .ck-check input:checked:after {
-  content: '';
+  content: "";
   width: 0.65rem;
   height: 0.36rem;
   border-bottom: 0.12rem solid white;
   border-left: 0.12rem solid white;
   transform: rotate(-45deg) translate(0.04rem, -0.05rem);
 }
-.ck-check[data-invalid='true'] input {
+.ck-check[data-invalid="true"] input {
   border-color: var(--ck-danger);
 }
 .ck-check span {
@@ -621,7 +621,7 @@
 .ck-accordion .ck-icon {
   transition: transform 0.2s;
 }
-.ck-accordion[data-state='open'] .ck-icon {
+.ck-accordion[data-state="open"] .ck-icon {
   transform: rotate(180deg);
 }
 .ck-accordion-content {
@@ -1005,5 +1005,40 @@
   }
   .ck-panel > .ck-choices + .ck-fields {
     margin-top: -0.375rem;
+  }
+}
+/* Offscreen radios stay inside the horizontal method picker on narrow screens. */
+.ck-method {
+  position: relative;
+}
+
+.page-transition > .crumbs:has(+ .ck-grid),
+.page-transition > .crumbs:has(~ .ck-grid) {
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 767px) {
+  .page-transition > .crumbs:has(~ .ck-grid) {
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.ck-loading,
+.loading-cart {
+  min-height: max(36rem, calc(100svh - 6.5rem));
+  align-content: start;
+}
+.ck-loading {
+  justify-content: flex-start;
+}
+
+@media (max-width: 767px) {
+  body:has(.ck-grid) .site-head {
+    position: sticky;
+    top: -2.3125rem;
+  }
+  body:has(.ck-grid) .site-head.scrolled .mobile-tools {
+    visibility: hidden;
   }
 }

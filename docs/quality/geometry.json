@@ -1,0 +1,818 @@
+[
+  {
+    "selector": ".head-inner",
+    "id": "390:41150",
+    "axes": "xywh",
+    "path": "/catalog/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 119
+    },
+    "actual": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 118.921875
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": -0.08
+    },
+    "within2": true
+  },
+  {
+    "selector": ".category-hero",
+    "id": "390:40715",
+    "axes": "xywh",
+    "path": "/catalog/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 180
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 183.890625,
+      "w": 358.03125,
+      "h": 179.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.11,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".filters-row",
+    "id": "390:40728",
+    "axes": "xywh",
+    "path": "/catalog/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 374,
+      "w": 358,
+      "h": 50
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 373.859375,
+      "w": 358.03125,
+      "h": 49.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.14,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".product-grid .product-card",
+    "id": "390:40748",
+    "axes": "xyw",
+    "path": "/catalog/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 434,
+      "w": 174,
+      "h": 326
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 433.828125,
+      "w": 174.015625,
+      "h": 344.21875
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.17,
+      "w": 0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".hero-banner",
+    "id": "390:39701",
+    "axes": "xywh",
+    "path": "/",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 143,
+      "w": 358,
+      "h": 180
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 142.90625,
+      "w": 358,
+      "h": 179.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.09,
+      "w": 0,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".tile-window",
+    "id": "390:39714",
+    "axes": "xywh",
+    "path": "/",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 347,
+      "w": 358,
+      "h": 138
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 346.875,
+      "w": 358.03125,
+      "h": 137.953125
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.13,
+      "w": 0.03,
+      "h": -0.05
+    },
+    "within2": true
+  },
+  {
+    "selector": ".rail-heading",
+    "id": "390:39793",
+    "axes": "xy",
+    "path": "/",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 509,
+      "w": 358,
+      "h": 371
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 508.8125,
+      "w": 358.03125,
+      "h": 29
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.19
+    },
+    "within2": true
+  },
+  {
+    "selector": ".product-card",
+    "id": "390:39796",
+    "axes": "xywh",
+    "path": "/",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 554,
+      "w": 174,
+      "h": 326
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 553.796875,
+      "w": 174.015625,
+      "h": 327.40625
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.2,
+      "w": 0.02,
+      "h": 1.41
+    },
+    "within2": true
+  },
+  {
+    "selector": ".home-stack>.promo-discount",
+    "id": "390:39929",
+    "axes": "xywh",
+    "path": "/",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 904,
+      "w": 358,
+      "h": 151
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 905.1875,
+      "w": 358.03125,
+      "h": 150.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": 1.19,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".main-photo",
+    "id": "390:41189",
+    "axes": "xywh",
+    "path": "/product/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 16,
+      "w": 358,
+      "h": 358
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 15.984375,
+      "w": 358.03125,
+      "h": 358.03125
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.02,
+      "w": 0.03,
+      "h": 0.03
+    },
+    "within2": true
+  },
+  {
+    "selector": ".thumbs",
+    "id": "390:41225",
+    "axes": "xywh",
+    "path": "/product/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 384,
+      "w": 358,
+      "h": 64
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 384,
+      "w": 358.03125,
+      "h": 63.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": 0,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".detail-price",
+    "id": "390:41232",
+    "axes": "xyw",
+    "path": "/product/paket-vpp",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 472,
+      "w": 358,
+      "h": 38
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 471.96875,
+      "w": 358.03125,
+      "h": 38.390625
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.03,
+      "w": 0.03
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ed-filterbar",
+    "id": "390:47349",
+    "axes": "xywh",
+    "path": "/articles",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 50
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 183.875,
+      "w": 358.03125,
+      "h": 49.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.13,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ed-card",
+    "id": "390:47368",
+    "axes": "xyw",
+    "path": "/articles",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 244,
+      "w": 358,
+      "h": 394
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 243.84375,
+      "w": 358.03125,
+      "h": 404.109375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.16,
+      "w": 0.03
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ed-story-hero",
+    "id": "390:47524",
+    "axes": "xywh",
+    "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 201
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 183.875,
+      "w": 358.03125,
+      "h": 200.984375
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.13,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ck-summary",
+    "id": "390:41366",
+    "axes": "xyw",
+    "path": "/cart",
+    "width": 390,
+    "expected": {
+      "x": 16,
+      "y": 184,
+      "w": 358,
+      "h": 495.0000915527344
+    },
+    "actual": {
+      "x": 15.984375,
+      "y": 183.890625,
+      "w": 358.03125,
+      "h": 241.828125
+    },
+    "delta": {
+      "x": -0.02,
+      "y": -0.11,
+      "w": 0.03
+    },
+    "within2": true
+  },
+  {
+    "selector": ".head-inner",
+    "id": "390:44567",
+    "axes": "y",
+    "path": "/",
+    "width": 1440,
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 86
+    },
+    "actual": {
+      "x": 0,
+      "y": 0,
+      "w": 1439.984375,
+      "h": 85.984375
+    },
+    "delta": {
+      "y": 0
+    },
+    "within2": true
+  },
+  {
+    "selector": ".hero-banner",
+    "id": "390:43912",
+    "axes": "xywh",
+    "path": "/",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 110,
+      "w": 1038,
+      "h": 221
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 109.96875,
+      "w": 1038.03125,
+      "h": 220.984375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": -0.03,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".tile-window",
+    "id": "390:43925",
+    "axes": "xywh",
+    "path": "/",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 371,
+      "w": 1038,
+      "h": 172
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 370.9375,
+      "w": 1038.03125,
+      "h": 171.953125
+    },
+    "delta": {
+      "x": -0.03,
+      "y": -0.06,
+      "w": 0.03,
+      "h": -0.05
+    },
+    "within2": true
+  },
+  {
+    "selector": ".rail-heading",
+    "id": "390:44005",
+    "axes": "xyh",
+    "path": "/",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 583,
+      "w": 1050,
+      "h": 35
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 582.875,
+      "w": 1038.03125,
+      "h": 35
+    },
+    "delta": {
+      "x": -0.03,
+      "y": -0.13,
+      "h": 0
+    },
+    "within2": true
+  },
+  {
+    "selector": ".product-card",
+    "id": "390:44007",
+    "axes": "xywh",
+    "path": "/",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 642,
+      "w": 250,
+      "h": 442
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 641.859375,
+      "w": 250,
+      "h": 442.359375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": -0.14,
+      "w": 0,
+      "h": 0.36
+    },
+    "within2": true
+  },
+  {
+    "selector": ".home-stack>.promo-discount",
+    "id": "390:44242",
+    "axes": "xyh",
+    "path": "/",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 1124,
+      "w": 1050,
+      "h": 213
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 1124.203125,
+      "w": 1038.03125,
+      "h": 212.984375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.2,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".nav-card",
+    "id": "390:45271",
+    "axes": "xywh",
+    "path": "/catalog/paket-vpp",
+    "width": 1440,
+    "expected": {
+      "x": 0,
+      "y": 110,
+      "w": 354,
+      "h": 618
+    },
+    "actual": {
+      "x": 0,
+      "y": 109.984375,
+      "w": 353.984375,
+      "h": 618.296875
+    },
+    "delta": {
+      "x": 0,
+      "y": -0.02,
+      "w": -0.02,
+      "h": 0.3
+    },
+    "within2": true
+  },
+  {
+    "selector": ".category-hero",
+    "id": "390:44782",
+    "axes": "xywh",
+    "path": "/catalog/paket-vpp",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 141,
+      "w": 1038,
+      "h": 183
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 141.140625,
+      "w": 1038.03125,
+      "h": 182.984375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.14,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".filters-row",
+    "id": "390:44795",
+    "axes": "xywh",
+    "path": "/catalog/paket-vpp",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 336,
+      "w": 1038,
+      "h": 64
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 336.109375,
+      "w": 1038.03125,
+      "h": 63.984375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.11,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".product-grid .product-card",
+    "id": "390:44815",
+    "axes": "xyw",
+    "path": "/catalog/paket-vpp",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 412,
+      "w": 250,
+      "h": 442
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 412.078125,
+      "w": 250.515625,
+      "h": 462.0625
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.08,
+      "w": 0.52
+    },
+    "within2": true
+  },
+  {
+    "selector": ".main-photo",
+    "id": "390:45392",
+    "axes": "xwh",
+    "path": "/product/paket-vpp",
+    "width": 1440,
+    "expected": {
+      "x": 486,
+      "y": 249,
+      "w": 415,
+      "h": 415
+    },
+    "actual": {
+      "x": 485.921875,
+      "y": 133.953125,
+      "w": 414.515625,
+      "h": 414.515625
+    },
+    "delta": {
+      "x": -0.08,
+      "w": -0.48,
+      "h": -0.48
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ed-filterbar",
+    "id": "390:46640",
+    "axes": "xywh",
+    "path": "/articles",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 141,
+      "w": 1038,
+      "h": 50
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 141.140625,
+      "w": 1038.03125,
+      "h": 49.984375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.14,
+      "w": 0.03,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ed-card",
+    "id": "390:46660",
+    "axes": "xyw",
+    "path": "/articles",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 203,
+      "w": 330,
+      "h": 391
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 203.109375,
+      "w": 330.015625,
+      "h": 419.5
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.11,
+      "w": 0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ed-story-hero",
+    "id": "390:46221",
+    "axes": "xywh",
+    "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 141,
+      "w": 650,
+      "h": 201
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 141.140625,
+      "w": 650.015625,
+      "h": 200.984375
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.14,
+      "w": 0.02,
+      "h": -0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ck-main",
+    "id": "390:45771",
+    "axes": "xyw",
+    "path": "/cart",
+    "width": 1440,
+    "expected": {
+      "x": 378,
+      "y": 141,
+      "w": 566,
+      "h": 1319
+    },
+    "actual": {
+      "x": 377.96875,
+      "y": 141.140625,
+      "w": 566.015625,
+      "h": 1338.546875
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.14,
+      "w": 0.02
+    },
+    "within2": true
+  },
+  {
+    "selector": ".ck-summary",
+    "id": "390:45877",
+    "axes": "xyw",
+    "path": "/cart",
+    "width": 1440,
+    "expected": {
+      "x": 968,
+      "y": 141,
+      "w": 448,
+      "h": 643.0000610351562
+    },
+    "actual": {
+      "x": 967.96875,
+      "y": 141.140625,
+      "w": 448.03125,
+      "h": 409.546875
+    },
+    "delta": {
+      "x": -0.03,
+      "y": 0.14,
+      "w": 0.03
+    },
+    "within2": true
+  }
+]

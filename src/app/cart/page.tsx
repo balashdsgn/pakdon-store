@@ -1,16 +1,16 @@
-import type { Metadata } from 'next';
-import { Breadcrumbs } from '@/components/ui';
-import Checkout from '@/components/checkout/Checkout';
-import { catalog } from '@/lib/api/catalog';
-import { checkout } from '@/lib/checkout/server';
-import '@/styles/checkout.css';
+import { pageMeta } from "@/lib/seo/metadata";
+import { Breadcrumbs } from "@/components/ui";
+import { CartMapPreload } from "@/components/checkout/CartMapPreload";
+import Checkout from "@/components/checkout/Checkout";
+import { catalog } from "@/lib/api/catalog";
+import { checkout } from "@/lib/checkout/server";
+import "@/styles/checkout.css";
 
-export const metadata: Metadata = {
-  title: 'Корзина',
-  description:
-    'Проверьте состав заказа и выберите способ получения и оплаты упаковки.',
-  alternates: { canonical: '/cart' },
-};
+export const metadata = pageMeta(
+  "Корзина",
+  "Проверьте состав заказа и выберите способ получения и оплаты упаковки.",
+  "/cart",
+);
 export default async function CartPage() {
   const [factories, points, popular] = await Promise.all([
     checkout.getFactories(),
@@ -19,7 +19,8 @@ export default async function CartPage() {
   ]);
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Корзина' }]} />
+      <CartMapPreload />
+      <Breadcrumbs items={[{ label: "Корзина" }]} />
       <Checkout factories={factories} points={points} popular={popular} />
     </>
   );

@@ -1,5 +1,5 @@
-import { body, checkout } from '@/lib/checkout/server';
-import { leadSchema } from '@/lib/schemas/lead';
+import { body, checkout } from "@/lib/checkout/server";
+import { leadSchema } from "@/lib/schemas/lead";
 
 export async function POST(request: Request) {
   return body(

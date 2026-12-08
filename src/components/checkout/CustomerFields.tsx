@@ -1,22 +1,22 @@
-'use client';
-import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { IMaskInput } from 'react-imask';
-import { useId, type HTMLInputTypeAttribute } from 'react';
-import type { CheckoutValues } from '@/lib/schemas/checkout';
+"use client";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
+import { IMaskInput } from "react-imask";
+import { useId, type HTMLInputTypeAttribute } from "react";
+import type { CheckoutValues } from "@/lib/schemas/checkout";
 
 type TextFieldName =
-  | 'fullName'
-  | 'email'
-  | 'inn'
-  | 'kpp'
-  | 'companyName'
-  | 'address'
-  | 'apartment'
-  | 'driverComment';
+  | "fullName"
+  | "email"
+  | "inn"
+  | "kpp"
+  | "companyName"
+  | "address"
+  | "apartment"
+  | "driverComment";
 export function TextField({
   name,
   title,
-  type = 'text',
+  type = "text",
   autoComplete,
   required = false,
   list,
@@ -31,7 +31,7 @@ export function TextField({
   autoComplete?: string;
   required?: boolean;
   list?: string;
-  mode?: 'numeric' | 'text' | 'email';
+  mode?: "numeric" | "text" | "email";
   maxLength?: number;
   hint?: string;
   placeholder?: string;
@@ -54,15 +54,15 @@ export function TextField({
           list={list}
           maxLength={maxLength}
           autoComplete={autoComplete}
-          placeholder={placeholder || ' '}
+          placeholder={placeholder || " "}
           aria-label={title}
           aria-invalid={!!error}
-          aria-describedby={error || hint ? id + '-desc' : undefined}
+          aria-describedby={error || hint ? id + "-desc" : undefined}
         />
         <span>{title}</span>
       </label>
       {(error || hint) && (
-        <small className={error ? 'ck-error' : 'ck-note'} id={id + '-desc'}>
+        <small className={error ? "ck-error" : "ck-note"} id={id + "-desc"}>
           {error || hint}
         </small>
       )}
@@ -74,7 +74,7 @@ export default function CustomerFields() {
     control,
     formState: { errors },
   } = useFormContext<CheckoutValues>();
-  const invoice = useWatch({ control, name: 'paymentMethod' }) === 'invoice';
+  const invoice = useWatch({ control, name: "paymentMethod" }) === "invoice";
   const id = useId();
   return (
     <div className="ck-fields">
@@ -116,7 +116,7 @@ export default function CustomerFields() {
         title="Почта"
         required
         autoComplete="email"
-        hint={invoice ? 'Счёт придёт на эту почту' : undefined}
+        hint={invoice ? "Счёт придёт на эту почту" : undefined}
       />
     </div>
   );

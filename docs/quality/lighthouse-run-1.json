@@ -1,0 +1,190 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "scores": {
+      "performance": 98,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 2229.6036000000004,
+    "cls": 0.00109956562886748,
+    "tbt": 24.999999999999545,
+    "findings": [
+      "interactive",
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "category",
+    "width": 375,
+    "scores": {
+      "performance": 98,
+      "accessibility": 97,
+      "best-practices": 92,
+      "seo": 69
+    },
+    "lcp": 2436.6138499999997,
+    "cls": 0.00109956562886748,
+    "tbt": 3,
+    "findings": [
+      "image-size-responsive",
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "product",
+    "width": 375,
+    "scores": {
+      "performance": 97,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 2668.140825,
+    "cls": 0.008751292193452886,
+    "tbt": 9.999999999999773,
+    "findings": [
+      "largest-contentful-paint",
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "cart",
+    "width": 375,
+    "scores": {
+      "performance": 95,
+      "accessibility": 96,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 2934.863700000001,
+    "cls": 0.001471871031408997,
+    "tbt": 6.5,
+    "findings": [
+      "largest-contentful-paint",
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "home",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 555.0491249999999,
+    "cls": 0,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "category",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 97,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 558.7291749999999,
+    "cls": 0,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "product",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 345.3635,
+    "cls": 0.003553610869984567,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "cart",
+    "width": 1440,
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 96,
+      "seo": 69
+    },
+    "lcp": 651.5443000000002,
+    "cls": 0,
+    "tbt": 0,
+    "findings": [
+      "color-contrast",
+      "unused-javascript",
+      "inspector-issues",
+      "is-crawlable",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

@@ -688,3 +688,41 @@
     animation: none;
   }
 }
+
+.ed-page > .crumbs {
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .ed-page > .crumbs {
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+    margin-bottom: 0.875rem;
+  }
+}
+
+.ed-page > .crumbs ol,
+.ed-page > .crumbs li {
+  flex-wrap: nowrap;
+}
+.ed-page > .crumbs li {
+  flex: none;
+}
+.ed-page > .crumbs li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.ed-page > .crumbs [aria-current] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .ed-filterbar button {
+    min-height: 3.125rem;
+  }
+  .ed-filterbar .ed-filter-icon {
+    width: 3.125rem;
+  }
+}

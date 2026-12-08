@@ -1,16 +1,16 @@
-import type { Metadata } from 'next';
-import { Breadcrumbs } from '@/components/ui';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import Success from '@/components/checkout/Success';
-import { catalog } from '@/lib/api/catalog';
-import { checkout } from '@/lib/checkout/server';
-import '@/styles/checkout.css';
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/ui";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import Success from "@/components/checkout/Success";
+import { catalog } from "@/lib/api/catalog";
+import { checkout } from "@/lib/checkout/server";
+import "@/styles/checkout.css";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: 'Подтверждение заказа',
-  description: 'Номер и состав оформленного заказа.',
+  title: "Подтверждение заказа",
+  description: "Номер и состав оформленного заказа.",
   robots: { index: false, follow: false },
 };
 export default async function SuccessPage({
@@ -28,14 +28,14 @@ export default async function SuccessPage({
     <>
       <Breadcrumbs
         items={[
-          { label: 'Корзина', href: '/cart' },
-          { label: 'Подтверждение' },
+          { label: "Корзина", href: "/cart" },
+          { label: "Подтверждение" },
         ]}
       />
       <Success
         receipt={receipt}
         id={id}
-        phone={contacts.factories[0]?.phone ?? ''}
+        phone={contacts.factories[0]?.phone ?? ""}
         email={contacts.company.email}
       />
     </>

@@ -1,0 +1,15 @@
+{
+  "pagesInspected": 38,
+  "internalLinks": 209,
+  "variantLinks": 113,
+  "errors": [],
+  "robots": "User-Agent: *\nDisallow: /\n\nSitemap: http://localhost:3000/sitemap.xml\n",
+  "meta": "noindex, nofollow",
+  "headers": {
+    "content-security-policy": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://api-maps.yandex.ru https://*.maps.yandex.net; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://*.maps.yandex.net https://*.yandex.ru; font-src 'self' data:; connect-src 'self' https://*.yandex.ru https://*.yandex.net ; worker-src 'self' blob:",
+    "x-frame-options": "DENY",
+    "x-content-type-options": "nosniff",
+    "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+    "referrer-policy": "strict-origin-when-cross-origin"
+  }
+}

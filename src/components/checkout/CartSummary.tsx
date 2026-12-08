@@ -1,9 +1,9 @@
-'use client';
-import { money } from '@/lib/money';
-import type { CartLine } from '@/store/cart';
-import type { DeliveryMethod } from '@/lib/schemas/checkout';
-import type { cartTotals, PromoResult } from '@/lib/checkout/pricing';
-import CartLineItem from './CartLineItem';
+"use client";
+import { money } from "@/lib/money";
+import type { CartLine } from "@/store/cart";
+import type { DeliveryMethod } from "@/lib/schemas/checkout";
+import type { cartTotals, PromoResult } from "@/lib/checkout/pricing";
+import CartLineItem from "./CartLineItem";
 
 export default function CartSummary({
   lines,
@@ -28,7 +28,7 @@ export default function CartSummary({
           <CartLineItem key={line.id} line={line} />
         ))}
       </ul>
-      {offer && (
+      {(offer || lines.some((line) => line.custom?.promoCode)) && (
         <dl className="ck-breakdown">
           <div>
             <dt>Товары</dt>
@@ -44,10 +44,10 @@ export default function CartSummary({
             <dt>Доставка</dt>
             <dd>
               {totals.delivery === 0
-                ? 'Бесплатно'
-                : method === 'pickup_point'
-                  ? 'По тарифу службы'
-                  : 'Уточнит менеджер'}
+                ? "Бесплатно"
+                : method === "pickup_point"
+                  ? "По тарифу службы"
+                  : "Уточнит менеджер"}
             </dd>
           </div>
         </dl>
@@ -68,10 +68,10 @@ export default function CartSummary({
           className="ck-button"
           disabled={busy}
         >
-          {busy ? 'Оформляем заказ…' : 'Оформить заказ'}
+          {busy ? "Оформляем заказ…" : "Оформить заказ"}
         </button>
         <small className="ck-note">
-          Нажимая «Оформить заказ», вы принимаете условия{' '}
+          Нажимая «Оформить заказ», вы принимаете условия{" "}
           <a href="/offer" target="_blank" rel="noopener noreferrer">
             публичной оферты
           </a>

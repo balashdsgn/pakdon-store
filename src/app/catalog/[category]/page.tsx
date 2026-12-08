@@ -1,2 +1,64 @@
-import {notFound} from 'next/navigation';import {catalog} from '@/lib/api/catalog';import {Breadcrumbs,LeadButton} from '@/components/ui';import {BagCalculator} from '@/components/calculator/BagCalculator';import {CategoryResults} from '@/components/catalog/CategoryResults';import {CategoryHero} from '@/components/catalog/CategoryHero';type Props={params:Promise<{category:string}>};export const revalidate=3600;export async function generateStaticParams(){return (await catalog.getCategories()).map(c=>({category:c.slug}))}export async function generateMetadata({params}:Props){const c=await catalog.getCategory((await params).category);return {title:c?.name??'Категория',description:c?'Размеры, фасовки и цены. '+c.name:undefined}}
-export default async function CategoryPage({params}:Props){const {category}=await params;const [c,page,popular]=await Promise.all([catalog.getCategory(category),catalog.getProducts({category}),catalog.getPopular()]);if(!c)notFound();return <div className="category-page"><Breadcrumbs items={[{label:'Каталог',href:'/catalog'},{label:c.name}]}/><CategoryHero category={c}/>{c.productCount?<CategoryResults key={category} category={c} initial={page} popular={popular}/>:<div className="surface empty-state"><h2>Скоро в каталоге</h2><p>Оставьте контакт, чтобы узнать о поступлении или обсудить размер упаковки.</p><LeadButton title={'Узнать о поступлении · '+c.name}>Узнать о поступлении</LeadButton></div>}{category==='paket-vpp'&&<div className="section"><BagCalculator/></div>}</div>}
+import { notFound } from "next/navigation";
+import { catalog } from "@/lib/api/catalog";
+import { Breadcrumbs, LeadButton } from "@/components/ui";
+import { BagCalculator } from "@/components/calculator/BagCalculator";
+import { CategoryResults } from "@/components/catalog/CategoryResults";
+import { CategoryHero } from "@/components/catalog/CategoryHero";
+import { pageMeta } from "@/lib/seo/metadata";
+type Props = { params: Promise<{ category: string }> };
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return (await catalog.getCategories()).map((c) => ({ category: c.slug }));
+}
+export async function generateMetadata({ params }: Props) {
+  const c = await catalog.getCategory((await params).category);
+  return c
+    ? pageMeta(
+        c.name,
+        "Размеры, фасовки и цены. " + c.name,
+        "/catalog/" + c.slug,
+        c.hero.image,
+      )
+    : { title: "Категория" };
+}
+export default async function CategoryPage({ params }: Props) {
+  const { category } = await params;
+  const [c, page, popular] = await Promise.all([
+    catalog.getCategory(category),
+    catalog.getProducts({ category }),
+    catalog.getPopular(),
+  ]);
+  if (!c) notFound();
+  return (
+    <div className="category-page">
+      <Breadcrumbs
+        items={[{ label: "Каталог", href: "/catalog" }, { label: c.name }]}
+      />
+      <CategoryHero category={c} />
+      {c.productCount ? (
+        <CategoryResults
+          key={category}
+          category={c}
+          initial={page}
+          popular={popular}
+        />
+      ) : (
+        <div className="surface empty-state">
+          <h2>Скоро в каталоге</h2>
+          <p>
+            Оставьте контакт, чтобы узнать о поступлении или обсудить размер
+            упаковки.
+          </p>
+          <LeadButton title={"Узнать о поступлении · " + c.name}>
+            Узнать о поступлении
+          </LeadButton>
+        </div>
+      )}
+      {category === "paket-vpp" && (
+        <div className="section">
+          <BagCalculator />
+        </div>
+      )}
+    </div>
+  );
+}

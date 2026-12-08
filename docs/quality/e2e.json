@@ -1,0 +1,240 @@
+{
+  "stats": {
+    "startTime": "2026-12-08T04:33:32.330Z",
+    "duration": 21501.831,
+    "expected": 38,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "file": "checkout.spec.ts",
+      "name": "количество, удаление и отмена",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "промокод, согласие и самовывоз с наличными",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "ПВЗ и СБП",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "доставка и счёт с автозаполнением",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "сбой отправки сохраняет форму и ключ заказа",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "кнопка чата не перекрывает нижний бар и оформление",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "выбор второго завода, возврат к карте и КПП для ИП",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "новая корзина очищает старый промежуточный экран оплаты",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "стоимость доставки меняется вместе с городом в форме и BFF",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "смешанный заказ сохраняет промокоды и характеристики в квитанции",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "количество, удаление и отмена",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "промокод, согласие и самовывоз с наличными",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "ПВЗ и СБП",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "доставка и счёт с автозаполнением",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "сбой отправки сохраняет форму и ключ заказа",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "кнопка чата не перекрывает нижний бар и оформление",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "выбор второго завода, возврат к карте и КПП для ИП",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "новая корзина очищает старый промежуточный экран оплаты",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "стоимость доставки меняется вместе с городом в форме и BFF",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "checkout.spec.ts",
+      "name": "смешанный заказ сохраняет промокоды и характеристики в квитанции",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "persistence.spec.ts",
+      "name": "покупки из двух вкладок сохраняются вместе",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "persistence.spec.ts",
+      "name": "Escape возвращает фокус на кнопку личного кабинета",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "persistence.spec.ts",
+      "name": "возврат со страницы товара восстанавливает поисковый запрос",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "persistence.spec.ts",
+      "name": "покупки из двух вкладок сохраняются вместе",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "persistence.spec.ts",
+      "name": "Escape возвращает фокус на кнопку личного кабинета",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "persistence.spec.ts",
+      "name": "возврат со страницы товара восстанавливает поисковый запрос",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "каталог, фильтр, вариант, корзина и восстановление URL",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "калькулятор конфигурирует тираж и заказную строку",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "поиск с клавиатуры, синонимы и пустая выдача",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "кабинет, промокод и работающая форма оптового каталога",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "ошибка 404 и переход на главную",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "фильтры открываются, сбрасываются, кнопка «Назад» возвращает запрос",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "каталог, фильтр, вариант, корзина и восстановление URL",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "калькулятор конфигурирует тираж и заказную строку",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "поиск с клавиатуры, синонимы и пустая выдача",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "кабинет, промокод и работающая форма оптового каталога",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "ошибка 404 и переход на главную",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "file": "shop.spec.ts",
+      "name": "фильтры открываются, сбрасываются, кнопка «Назад» возвращает запрос",
+      "project": "mobile",
+      "status": "passed"
+    }
+  ]
+}

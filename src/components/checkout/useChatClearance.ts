@@ -1,13 +1,13 @@
-'use client';
-import { useEffect } from 'react';
+"use client";
+import { useEffect } from "react";
 
 /** Keep the floating chat above the desktop submit button as the summary becomes sticky. */
 export function useChatClearance(active: boolean) {
   useEffect(() => {
     if (!active) return;
-    const chat = document.querySelector<HTMLElement>('.chat-action');
+    const chat = document.querySelector<HTMLElement>(".chat-action");
     const order = document.querySelector<HTMLElement>(
-      '.ck-order-action button',
+      ".ck-order-action button",
     );
     if (!chat || !order) return;
     let lift = 0,
@@ -31,7 +31,7 @@ export function useChatClearance(active: boolean) {
         bottom > button.top - gap
           ? Math.max(0, bottom - button.top + gap)
           : 0;
-      chat.style.setProperty('--ck-chat-lift', lift / fontSize + 'rem');
+      chat.style.setProperty("--ck-chat-lift", lift / fontSize + "rem");
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -39,18 +39,18 @@ export function useChatClearance(active: boolean) {
     const observer = new ResizeObserver(queue);
     observer.observe(order);
     observer.observe(chat);
-    document.addEventListener('scroll', queue, {
+    document.addEventListener("scroll", queue, {
       passive: true,
       capture: true,
     });
-    window.addEventListener('resize', queue);
+    window.addEventListener("resize", queue);
     queue();
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
-      document.removeEventListener('scroll', queue, true);
-      window.removeEventListener('resize', queue);
-      chat.style.removeProperty('--ck-chat-lift');
+      document.removeEventListener("scroll", queue, true);
+      window.removeEventListener("resize", queue);
+      chat.style.removeProperty("--ck-chat-lift");
     };
   }, [active]);
 }

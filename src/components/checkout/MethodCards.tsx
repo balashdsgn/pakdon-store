@@ -1,34 +1,34 @@
-'use client';
+"use client";
 export const deliveryLabels = {
-  pickup_point: 'ПВЗ',
-  factory_pickup: 'Самовывоз',
-  courier: 'Доставка',
+  pickup_point: "ПВЗ",
+  factory_pickup: "Самовывоз",
+  courier: "Доставка",
 } as const;
 export const paymentLabels = {
-  card: 'По карте',
-  sbp: 'СБП',
-  invoice: 'Счёт',
-  cash: 'Наличными',
+  card: "По карте",
+  sbp: "СБП",
+  invoice: "Счёт",
+  cash: "Наличными",
 } as const;
 export const carrierLabels = {
-  all: 'Любой',
-  cdek: 'СДЭК',
-  yandex: 'Яндекс Доставка',
-  ozon: 'OZON',
-  dellin: 'Деловые Линии',
-  pek: 'ПЭК',
-  dpd: 'DPD',
-  baikal: 'Байкал Сервис',
-  kit: 'КИТ',
+  all: "Любой",
+  cdek: "СДЭК",
+  yandex: "Яндекс Доставка",
+  ozon: "OZON",
+  dellin: "Деловые Линии",
+  pek: "ПЭК",
+  dpd: "DPD",
+  baikal: "Байкал Сервис",
+  kit: "КИТ",
 } as const;
 export function CheckoutIcon({ name }: { name: string }) {
-  const url = '/images/checkout/' + name + '.svg';
+  const url = "/images/checkout/" + name + ".svg";
   return (
     <span
       aria-hidden="true"
-      className={'ck-icon' + (name === 'sbp' ? ' ck-sbp' : '')}
+      className={"ck-icon" + (name === "sbp" ? " ck-sbp" : "")}
       style={
-        name === 'sbp'
+        name === "sbp"
           ? { backgroundImage: `url(${url})` }
           : { maskImage: `url(${url})` }
       }
@@ -56,7 +56,7 @@ export default function MethodCards<T extends string>({
       {values.map((code) => (
         <label
           key={code}
-          className={'ck-method' + (selected === code ? ' selected' : '')}
+          className={"ck-method" + (selected === code ? " selected" : "")}
         >
           <input
             type="radio"
