@@ -95,93 +95,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
-.calculator {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  padding: 1.5rem 0.75rem;
-  align-items: stretch;
-}
-.calc-fields {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
-}
-.calc-fields h1,
-.calc-fields h2 {
-  font-size: var(--text-h1);
-  margin-bottom: 0.75rem;
-}
-.calc-result {
-  display: grid;
-  gap: 0.5rem;
-  border-radius: var(--radius-l);
-  padding: 1rem;
-  background: var(--color-primary-soft);
-}
-.calc-result strong {
-  font-size: var(--text-h2);
-  font-weight: var(--font-medium);
-  letter-spacing: -0.04em;
-}
-.calc-result small {
-  font-size: var(--text-body-l);
-}
-.calc-result p {
-  display: flex;
-  gap: 0.4rem;
-  font-size: var(--text-label);
-  align-items: center;
-}
-.calc-art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  min-height: 18rem;
-  overflow: hidden;
-  background: var(--color-page);
-  border-radius: var(--radius-l);
-  isolation: isolate;
-}
-.calc-art img {
-  height: 83%;
-  width: 78%;
-  object-fit: contain;
-  position: absolute;
-  top: 0;
-  left: 15%;
-  transition: transform var(--dur-base);
-}
-.calc-art small {
-  position: absolute;
-  top: 8%;
-  left: 44%;
-  font-size: var(--text-body);
-}
-.measure-x,
-.measure-y {
-  position: absolute;
-  color: var(--color-ink);
-  font-size: var(--text-h2);
-  text-align: center;
-  background: var(--color-page);
-}
-.measure-x {
-  bottom: 4%;
-  left: 25%;
-  width: 58%;
-  border-top: 1px solid var(--color-ink);
-}
-.measure-y {
-  left: 10%;
-  top: 24%;
-  height: 55%;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  border-right: 1px solid var(--color-ink);
-  font-size: var(--text-price-l);
-}
 .category-page > .empty-state {
   margin-top: 1rem;
 }
@@ -219,24 +132,8 @@
   .filter-tool {
     width: 3rem;
   }
-  .calculator {
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-  }
-  .calc-art {
-    min-height: 18rem;
-    order: 0;
-  }
-  .calc-fields h1,
-  .calc-fields h2 {
-    font-size: var(--text-h3);
-  }
   .two-fields {
     gap: 0.5rem;
-  }
-  .calc-fields .btn {
-    font-size: var(--text-label);
   }
   .pagination .row {
     justify-content: center;

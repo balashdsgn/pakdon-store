@@ -251,6 +251,10 @@
 .form-select .form-field-label {
   right: 2.75rem;
 }
+.form-select[data-filled="true"] .form-field-label {
+  right: auto;
+  width: calc((100% - var(--form-pad) - 2.75rem) / .75);
+}
 .form-select-value {
   display: block;
   width: 100%;

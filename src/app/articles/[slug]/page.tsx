@@ -128,7 +128,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           />
           <h1>{article.title}</h1>
         </header>
-        <ArticleToc items={items} />
+        <ArticleToc items={items} minutes={article.readingTime} />
         <div className="ed-story-content">
           {article.sections.map((section, index) => (
             <Fragment key={section.id}>

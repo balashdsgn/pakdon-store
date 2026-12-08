@@ -34,7 +34,7 @@ export function SelectField({
     <>
       <span id={labelId} className="form-field-label">
         {label}
-      </span>
+      </span>{" "}
       <span id={valueId} className="form-select-value">
         {selected?.label}
       </span>

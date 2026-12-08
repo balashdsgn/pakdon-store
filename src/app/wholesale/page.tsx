@@ -83,7 +83,7 @@ export default async function WholesalePage() {
         {features.map((feature) => (
           <section key={feature.title} className="ed-wholesale-card ed-feature">
             <span>
-              <Icon name={feature.icon} size={24} />
+              <Icon name={feature.icon} size={20} />
             </span>
             <h2>{feature.title}</h2>
             <p>{feature.text}</p>
@@ -96,6 +96,27 @@ export default async function WholesalePage() {
           Пример расчёта для партии одного варианта. Количество штук в упаковке
           указано в карточке. Индивидуальные условия согласует менеджер.
         </p>
+        <div className="wholesale-mobile-prices">
+          {rows.map((entry) => (
+            <article key={entry.id}>
+              <h3>
+                <Link href={"/catalog/" + entry.slug}>{entry.name}</Link>
+              </h3>
+              <dl>
+                {[
+                  ["1–4 уп.", "Цена каталога"],
+                  ["От 5 уп.", entry.small],
+                  ["От 10 уп.", entry.large],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
         <div className="ed-wholesale-table">
           <table>
             <thead>

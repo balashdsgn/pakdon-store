@@ -1,7 +1,11 @@
 "use client";
-import {openAssistant} from "@/lib/assistant";
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { openAssistant } from "@/lib/assistant";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BagIllustration, bagImage } from "./BagIllustration";
+import { promoResult } from "@/lib/checkout/pricing";
+import "@/styles/calculator.css";
 import { z } from "zod";
 import { Button, Field, Icon, SelectField, useDialog } from "@/components/ui";
 import {
@@ -22,7 +26,7 @@ const opts = (v: string[][]) =>
 const valves = opts([
     ["none", "Без клапана"],
     ["with", "С клапаном"],
-    ["adhesive", "С клапаном + клеевой слой"],
+    ["adhesive", "Клапан + клеевой слой"],
   ]),
   colors = opts([
     ["transparent", "Прозрачный"],
@@ -37,19 +41,41 @@ export function BagCalculator({
   const [cfg, set] = useState(defaultConfig),
     [quoted, setQuoted] = useState(defaultConfig);
   const { toast, open } = useDialog();
+  const router = useRouter();
+  const adding = useRef(false);
+  const [lastAddition, setLastAddition] = useState("");
+  const reduced = useReducedMotion();
   const change = (v: Partial<CalculatorConfig>) => set((c) => ({ ...c, ...v }));
   const checked = schema.safeParse(cfg),
     valid = checked.success;
   const code = cfg.promoCode?.trim().toUpperCase() ?? "";
-  const validPromo = !code || ["START5", "PAK10", "FREESHIP"].includes(code);
+  const key = [
+    "custom",
+    cfg.width,
+    cfg.length,
+    cfg.valve,
+    cfg.density,
+    cfg.color,
+    code,
+  ].join("-");
+  const signature = key + ":" + cfg.quantity;
+  const alreadyAdded = useCart((state) =>
+    state.lines.some(
+      (line) =>
+        line.id === key &&
+        (line.packs === cfg.quantity || lastAddition === signature),
+    ),
+  );
+  const validPromo = !code || promoResult(code).valid;
   const pending = quoted !== cfg;
   useEffect(() => {
-    if (!valid || !validPromo) return;
     const t = setTimeout(() => setQuoted(cfg), 200);
     return () => clearTimeout(t);
-  }, [cfg, valid, validPromo]);
+  }, [cfg]);
   const amount = bagPrice(quoted),
     next = [1000, 5000, 15000].find((v) => v > quoted.quantity);
+  const displayPrice =
+    valid && validPromo && Number.isFinite(amount) ? money(amount) : "—";
   const field = (k: "width" | "length" | "quantity", label: string) => {
     const invalid = !schema.shape[k].safeParse(cfg[k]).success;
     return (
@@ -73,43 +99,49 @@ export function BagCalculator({
     );
   };
   async function add() {
-    if (!valid || !validPromo || pending) return;
+    if (!valid || !validPromo || pending || adding.current) return;
+    if (alreadyAdded) {
+      router.push("/cart");
+      return;
+    }
+    adding.current = true;
     const c = { ...cfg, promoCode: code };
-    const key = [
-      "custom",
-      c.width,
-      c.length,
-      c.valve,
-      c.density,
-      c.color,
-      code,
-    ].join("-");
     const name = customProductName(c);
-    await useCart.getState().add(
-      {
-        id: key,
-        productId: "custom",
-        variantId: key,
-        article: "PAD-CUSTOM",
-        name,
-        image: "/images/calculator/bag.webp",
-        externalId1C: null,
-        variantExternalId1C: null,
-        packQty: 1,
-        packs: c.quantity,
-        unit: "шт",
-        pricePerUnit: amount,
-        custom: c,
-      },
-      c.quantity,
-    );
-    toast("Товар добавлен в корзину");
+    try {
+      await useCart.getState().add(
+        {
+          id: key,
+          productId: "custom",
+          variantId: key,
+          article: "PAD-CUSTOM",
+          name,
+          image: bagImage(c.valve),
+          externalId1C: null,
+          variantExternalId1C: null,
+          packQty: 1,
+          packs: c.quantity,
+          unit: "шт",
+          pricePerUnit: amount,
+          custom: c,
+        },
+        c.quantity,
+      );
+      setLastAddition(signature);
+      toast("Товар добавлен в корзину");
+    } finally {
+      adding.current = false;
+    }
   }
   const Title = standalone ? "h1" : "h2";
   return (
     <section className="calculator surface">
+      <Title className="calc-title">Калькулятор пакетов ВПП</Title>
+      <BagIllustration
+        width={quoted.width}
+        length={quoted.length}
+        valve={cfg.valve}
+      />
       <div className="calc-fields">
-        <Title>Калькулятор пакетов ВПП</Title>
         <div className="two-fields">
           {field("width", "Ширина, см")}
           {field("length", "Длина, см")}
@@ -122,9 +154,9 @@ export function BagCalculator({
           <SelectField
             label="Плотность, г/м²"
             options={opts([
-              ["35", "35"],
-              ["50", "50"],
-              ["75", "75"],
+              ["35", "35 г/м²"],
+              ["50", "50 г/м²"],
+              ["75", "75 г/м²"],
             ])}
             value={String(cfg.density)}
             onChange={(v) =>
@@ -148,7 +180,22 @@ export function BagCalculator({
         />
         <div className="calc-result" aria-live="polite">
           <strong>
-            {valid && validPromo ? money(amount) : "—"} <small>/ шт.</small>
+            <span className="calc-price">
+              <span className="sr-only">{displayPrice}</span>
+              <AnimatePresence initial={false}>
+                <motion.span
+                  key={displayPrice}
+                  aria-hidden="true"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.15 }}
+                >
+                  {displayPrice}
+                </motion.span>
+              </AnimatePresence>
+            </span>{" "}
+            <small>/ шт.</small>
           </strong>
           {next && valid && validPromo && (
             <p>
@@ -158,38 +205,25 @@ export function BagCalculator({
             </p>
           )}
         </div>
-        <div className="two-fields">
+        <div className="calc-actions">
           <Button onClick={add} disabled={!valid || !validPromo || pending}>
-            Добавить в корзину
+            {alreadyAdded ? "Перейти в корзину" : "Добавить в корзину"}
           </Button>
           <Button
             tone="secondary"
-            onClick={() => openAssistant({source:"calculator"},()=>open("lead", "Помощь с подбором"))}
+            onClick={() =>
+              openAssistant(
+                {
+                  source: "calculator",
+                  config: { ...cfg, promoCode: cfg.promoCode ?? "" },
+                },
+                () => open("lead", "Помощь с подбором"),
+              )
+            }
           >
             Помощь с подбором
           </Button>
         </div>
-      </div>
-      <div
-        className="calc-art"
-        role="img"
-        aria-label={
-          "Размер пакета " + cfg.width + " на " + cfg.length + " сантиметров"
-        }
-      >
-        <Image
-          src="/images/calculator/bag.webp"
-          alt=""
-          width={388}
-          height={485}
-          sizes="(max-width:767px) 75vw,32vw"
-          style={{
-            transform: `scale(${Math.min(1.05, Math.max(0.65, cfg.width / cfg.length || 1))},1)`,
-          }}
-        />
-        {cfg.valve !== "none" && <small>Клеевой слой</small>}
-        <span className="measure-y">{cfg.length || "—"} см</span>
-        <span className="measure-x">{cfg.width || "—"} см</span>
       </div>
     </section>
   );
