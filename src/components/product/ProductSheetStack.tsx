@@ -324,7 +324,11 @@ export function ProductSheetStack({
             };
         }}
       >
-        <div className="shop-page-base" inert={Boolean(active)}>
+        <div
+          className="shop-page-base"
+          inert={Boolean(active)}
+          aria-hidden={active ? true : undefined}
+        >
           {base}
         </div>
         {outlet}
