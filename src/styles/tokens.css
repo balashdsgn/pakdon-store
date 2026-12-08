@@ -1,0 +1,8 @@
+@theme {
+ --color-primary:#00a0e3; --color-primary-hover:#008ecb; --color-primary-pressed:#087cae; --color-primary-dark:#23376c;
+ --color-page:#ecf0f2; --color-surface:#fff; --color-surface-muted:#ecf0f2; --color-ink:#23376c; --color-secondary:#66738e; --color-muted:#858fa6; --color-border:#dfe5e9; --color-danger:#c73347; --color-success:#167746; --color-purple:#7745ac; --color-star:#ffb800; --color-overlay:rgb(35 55 108 / 46%);
+ --font-sans:var(--onest),Arial,sans-serif; --radius-card:1rem; --radius-field:1rem; --radius-small:.5rem;
+ --text-display:3rem; --text-h1:2.25rem; --text-h2:1.75rem; --text-h3:1.25rem; --text-body:1rem; --text-small:.875rem; --text-caption:.75rem;
+ --breakpoint-md:768px; --breakpoint-lg:1024px; --breakpoint-xl:1200px; --breakpoint-2xl:1920px;
+}
+:root{--surface:#fff;--primary:#00a0e3;--ink:#23376c;--muted:#758198;--page:#ecf0f2;--danger:#c73347;--gutter:1.5rem;--section:2.5rem;--z-sticky:10;--z-header:20;--z-floating:30;--z-bar:40;--z-overlay:50;--z-modal:60;--z-toast:70;--ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-fast:150ms;--dur-base:220ms;--dur-slow:320ms;--bottom-bar-h:0rem}

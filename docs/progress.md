@@ -5,3 +5,5 @@
 - [x] 01. Инициализация Next.js и проверок. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/01.png).
 
 - [x] 02. Карта Figma, референсы и экспорт ассетов. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/02.png).
+
+- [x] 03. Токены и масштабирование от 390 и 1440. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/03.png).
