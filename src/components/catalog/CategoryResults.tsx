@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { SortControl } from "@/components/ui/SortControl";
 import { Button, Checkbox, Field, Icon, Overlay } from "@/components/ui";
 import {
@@ -18,6 +19,8 @@ const sorts = [
   { value: "price_desc", label: "Сначала дороже", direction: "desc" },
   { value: "size", label: "По размеру" },
 ] as const;
+const loadGridMotion = () =>
+  import("./grid-motion").then((module) => module.gridMotion);
 export function CategoryResults({
   category,
   initial,
@@ -224,39 +227,44 @@ export function CategoryResults({
         </div>
       )}
       <h2 className="sr-only">Товары категории</h2>
-      <motion.div
-        layout={!reduced}
-        className="product-grid catalog-grid"
-        aria-busy={pending}
-      >
-        <AnimatePresence initial={false} mode="popLayout">
-          {items.map((item, i) => (
-            <motion.div
-              key={item.variantId}
-              layout={!reduced}
-              initial={{ opacity: reduced ? 1 : 0, scale: reduced ? 1 : 0.96 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                transition: {
-                  duration: reduced ? 0 : 0.18,
-                  delay: reduced ? 0 : Math.min(i * 0.02, 0.24),
-                },
-              }}
-              exit={{
-                opacity: 0,
-                scale: reduced ? 1 : 0.96,
-                transition: { duration: reduced ? 0 : 0.18 },
-              }}
-              transition={{
-                layout: { type: "spring", stiffness: 400, damping: 38 },
-              }}
-            >
-              <ProductCard item={item} priority={i < 2} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <LazyMotion features={loadGridMotion}>
+        <m.div
+          layout={!reduced}
+          className="product-grid catalog-grid"
+          aria-busy={pending}
+        >
+          <AnimatePresence initial={false} mode="popLayout">
+            {items.map((item, i) => (
+              <m.div
+                key={item.variantId}
+                layout={!reduced}
+                initial={{
+                  opacity: reduced ? 1 : 0,
+                  scale: reduced ? 1 : 0.96,
+                }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  transition: {
+                    duration: reduced ? 0 : 0.18,
+                    delay: reduced ? 0 : Math.min(i * 0.02, 0.24),
+                  },
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: reduced ? 1 : 0.96,
+                  transition: { duration: reduced ? 0 : 0.18 },
+                }}
+                transition={{
+                  layout: { type: "spring", stiffness: 400, damping: 38 },
+                }}
+              >
+                <ProductCard item={item} priority={i < 2} />
+              </m.div>
+            ))}
+          </AnimatePresence>
+        </m.div>
+      </LazyMotion>
       {!items.length && (
         <div className="surface empty-state">
           <h2>Нет товаров с такими фильтрами</h2>
