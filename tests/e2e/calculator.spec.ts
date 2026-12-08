@@ -107,7 +107,14 @@ test("цвет и клапан выбирают одну из шести илл�
   await page.goto("/calculator");
   const calculator = page.locator(".calculator");
   const displayed = calculator.locator("image.bag-photo[data-visible=true]");
-  const original = await displayed.boundingBox();
+  const drawingBox = () =>
+    displayed.evaluate((el) => {
+      const { x, y, width, height } = (
+        el as unknown as SVGGraphicsElement
+      ).getBBox();
+      return { x, y, width, height };
+    });
+  const original = await drawingBox();
   async function pick(label: string, option: string) {
     await calculator
       .getByRole(isMobile ? "button" : "combobox", {
@@ -134,7 +141,7 @@ test("цвет и клапан выбирают одну из шести илл�
         "href",
         "/images/calculator/" + file,
       );
-      expect(await displayed.boundingBox()).toEqual(original);
+      expect(await drawingBox()).toEqual(original);
       expect(
         (await page.request.get("/images/calculator/" + file)).status(),
       ).toBe(200);
