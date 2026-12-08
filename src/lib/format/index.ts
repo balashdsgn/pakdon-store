@@ -17,12 +17,19 @@ export const money = (value: number, decimals: 0 | 2 = 2) =>
   (decimals === 0 ? roundCurrency : currency).format(value);
 export const formatMoney = money;
 export const formatNumber = (value: number) => numbers.format(value);
+type Forms = readonly [one: string, few: string, many: string];
+export function plural(count: number, forms: Forms): string;
 export function plural(
   count: number,
   one: string,
   few: string,
   many: string,
+): string;
+export function plural(
+  count: number,
+  ...args: [Forms] | [string, string, string]
 ): string {
+  const [one, few, many] = args.length === 1 ? args[0] : args;
   const form = rules.select(Math.abs(count));
   return form === "one" ? one : form === "few" ? few : many;
 }

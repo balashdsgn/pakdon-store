@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { PackDetails, PackUnit } from "@/lib/api/types";
 import { create } from "zustand";
 import {
   persist,
@@ -18,6 +19,9 @@ export interface CartLine {
   variantId: string;
   article: string;
   name: string;
+  shortName?: string;
+  packUnitLabel?: PackUnit;
+  packDetails?: PackDetails;
   image: string;
   pricePerUnit: number;
   packQty: number;
@@ -32,6 +36,7 @@ type Change =
   | { kind: "add"; line: CartLine; quantity: number }
   | { kind: "adjust"; id: string; delta: number }
   | { kind: "remove"; id: string }
+  | { kind: "restore"; line: CartLine; index: number }
   | { kind: "clear" };
 interface Snapshot {
   lines: CartLine[];
@@ -40,6 +45,7 @@ interface Snapshot {
 interface Cart extends Snapshot {
   add(line: CartLine, qty?: number): Promise<void>;
   setQuantity(id: string, n: number): Promise<void>;
+  restore(line: CartLine, index: number): Promise<void>;
   clear(): Promise<void>;
   flush(): Promise<void>;
 }
@@ -101,6 +107,18 @@ function applyChange(lines: CartLine[], change: Change): CartLine[] {
       return [];
     case "remove":
       return lines.filter((line) => line.id !== change.id);
+    case "restore": {
+      const current = lines.find((line) => line.id === change.line.id);
+      if (current)
+        return lines.map((line) =>
+          line === current
+            ? withQuantity(line, line.packs + change.line.packs)
+            : line,
+        );
+      const next = [...lines];
+      next.splice(Math.max(0, change.index), 0, change.line);
+      return next;
+    }
     case "adjust":
       return lines.map((line) =>
         line.id === change.id
@@ -193,6 +211,7 @@ export const useCart = create<Cart>()(
               : { kind: "adjust", id, delta: n - current },
           );
         },
+        restore: (line, index) => submit({ kind: "restore", line, index }),
         clear: () => submit({ kind: "clear" }),
       };
     },

@@ -4,13 +4,22 @@ import path from "node:path";
 import type {
   Badge,
   Characteristic,
-  ImageAsset,
+  Category,
   PackUnit,
   Product,
   ProductVariant,
   SourceRecord,
   Unit,
 } from "../src/lib/api/types";
+
+import {
+  axisLabel,
+  categoryOption,
+  presentation,
+} from "./catalog-presentation";
+
+import { gallery } from "./pakdon-gallery";
+import photoIndex from "./pakdon-photo-index.json";
 
 interface RawOffer {
   title: string;
@@ -174,6 +183,7 @@ async function compile() {
     valve: "Клапан + клеевой слой",
     series: "Серия",
     layers: "Количество слоёв",
+    bubble: "Диаметр пузыря",
     mass: "Масса рулона",
     flap: "Клапан",
     thickness: "Толщина",
@@ -201,7 +211,7 @@ async function compile() {
   function unitFor(family: string, axis: string) {
     if (axis === "mass") return "кг";
     if (axis === "thickness") return "мкм";
-    if (axis === "flap") return "мм";
+    if (axis === "flap" || axis === "bubble") return "мм";
     if (axis !== "width" && axis !== "length") return undefined;
     if (family === "paket-vpp" || family === "list-vpp") return "см";
     if (
@@ -215,9 +225,6 @@ async function compile() {
       return "мм";
     if (family === "kleykaya-lenta" && axis === "width") return "мм";
     return "м";
-  }
-  function makeImage(key: string, alt: string): ImageAsset {
-    return { src: `/images/catalog/${key}.webp`, alt, width: 716, height: 716 };
   }
   function getVariant(row: Mapping): ProductVariant {
     const raw =
@@ -243,12 +250,7 @@ async function compile() {
     const pack = row.pack ?? Number(count);
     if (!Number.isInteger(pack) || pack < 1)
       throw new Error(`У ${row.article} отсутствует фасовка`);
-    const media = [
-      makeImage(row.art + (row.illustrated ? "-measured" : ""), row.name),
-      makeImage(row.art + "-detail", `Фактура материала. ${row.name}`),
-    ];
-    if (row.illustrated)
-      media.push(makeImage(row.art, `Общий вид. ${row.name}`));
+    const media = gallery(row, photoIndex);
     const available = row.available !== false;
     const variantSpecs: Characteristic[] = [];
     for (const [key, value] of Object.entries(row.options)) {
@@ -327,7 +329,7 @@ async function compile() {
       externalId1C: null,
       article: row.article,
       name: row.name,
-      options: row.options,
+      ...presentation(row, variantSpecs),
       pricePerUnit: price,
       ...(badges.includes("sale")
         ? { oldPricePerUnit: Math.round((price / 0.8) * 100) / 100 }
@@ -374,7 +376,10 @@ async function compile() {
           code,
           label: labels[code] ?? code,
           unit: unitFor(slug, code),
-          values: values.map((value) => ({ value, label: display(value) })),
+          values: values.map((value) => ({
+            value,
+            label: axisLabel(code, value, display(value), unitFor(slug, code)),
+          })),
         };
       });
     products.push({
@@ -383,6 +388,10 @@ async function compile() {
       slug,
       article: `PAD-FAMILY-${slug.toUpperCase()}`,
       name,
+      shortName: first.shortName,
+      art: first.art,
+      measurements: first.measurements,
+      packDetails: first.packDetails,
       categoryId,
       description,
       images: first.images,
@@ -401,13 +410,13 @@ async function compile() {
         {
           minPacks: 5,
           discountPercent: 3,
-          label: "Выгода от 5 уп.",
+          label: `Выгода от 5 ${packUnitLabel}`,
           tone: "green",
         },
         {
           minPacks: 10,
           discountPercent: 7,
-          label: "Супервыгода от 10 уп.",
+          label: `Супервыгода от 10 ${packUnitLabel}`,
           tone: "purple",
         },
       ],
@@ -422,10 +431,56 @@ async function compile() {
   const allArticles = products.flatMap((p) => p.variants.map((v) => v.article));
   if (new Set(allArticles).size !== allArticles.length)
     throw new Error("В импорте повторяются артикулы");
-  const output = path.join(contentDir, "products.json"),
-    temporary = `${output}.${process.pid}.tmp`;
-  await writeFile(temporary, JSON.stringify(products, null, 2) + "\n");
-  await rename(temporary, output);
+  const categories: Category[] = JSON.parse(
+    await readFile(path.join(contentDir, "categories.json"), "utf8"),
+  );
+  for (const cat of categories) {
+    const families = products.filter(
+      (product) => product.categoryId === cat.id,
+    );
+    if (
+      cat.id === "vpp-plenka" &&
+      !cat.filters.some((f) => f.code === "bubble")
+    ) {
+      cat.filters.push({ code: "bubble", label: labels.bubble!, values: [] });
+    }
+    for (const filter of cat.filters) {
+      const available = new Map<string, string>();
+      for (const family of families) {
+        const axis = family.variantAxes.find((a) => a.code === filter.code);
+        if (!axis) continue;
+        for (const option of axis.values) {
+          const toCm =
+            cat.id === "paket-vpp" &&
+            ["width", "length"].includes(filter.code) &&
+            axis.unit === "мм";
+          const value = toCm ? String(Number(option.value) / 10) : option.value;
+          available.set(
+            value,
+            Number.isFinite(Number(value))
+              ? categoryOption(value, filter.code, cat.id, axis.unit)
+              : option.label,
+          );
+        }
+      }
+      filter.values = [...available].map(([value, label]) => ({
+        value,
+        label,
+      }));
+      if (filter.values.every((item) => Number.isFinite(Number(item.value)))) {
+        filter.values.sort((a, b) => Number(a.value) - Number(b.value));
+      }
+    }
+  }
+  for (const [file, value] of [
+    ["products", products],
+    ["categories", categories],
+  ] as const) {
+    const output = path.join(contentDir, `${file}.json`),
+      temporary = `${output}.${process.pid}.tmp`;
+    await writeFile(temporary, JSON.stringify(value, null, 2) + "\n");
+    await rename(temporary, output);
+  }
   console.info(
     `Проверено страниц: ${pages.length}. Семейств: ${products.length}. Вариантов: ${allArticles.length}.`,
   );

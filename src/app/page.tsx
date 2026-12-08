@@ -19,7 +19,7 @@ export default async function Home() {
       </h1>
       <Hero banners={banners} />
       <CategoryTiles categories={categories} />
-      <ProductRail title="Самые популярные" products={popular} />
+      <ProductRail priority title="Самые популярные" products={popular} />
       {banners[1] && <PromoBanner banner={banners[1]} />}
       <ProductRail title="Скидки до 20%" products={discount} />
       {banners[0] && <PromoBanner banner={banners[0]} />}

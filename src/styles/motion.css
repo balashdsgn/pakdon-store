@@ -110,12 +110,7 @@
   }
 }
 
-.rail-slide .card-body h3 {
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
+
 .rail-slide .card-price del {
   white-space: nowrap;
 }

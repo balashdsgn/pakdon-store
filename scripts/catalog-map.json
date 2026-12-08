@@ -1875,7 +1875,11 @@
         "hit"
       ],
       "rank": 8,
-      "illustrated": true
+      "illustrated": true,
+      "traits": {
+        "Длина намотки": "217 м"
+      },
+      "note": "На исходном фото завода в карточке sp500 указана намотка 217 м."
     },
     {
       "family": "stretch-plenka",

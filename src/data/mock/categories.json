@@ -432,11 +432,11 @@
         "values": [
           {
             "value": "2",
-            "label": "2"
+            "label": "2 слоя"
           },
           {
             "value": "3",
-            "label": "3"
+            "label": "3 слоя"
           }
         ]
       },
@@ -444,6 +444,10 @@
         "code": "width",
         "label": "Ширина",
         "values": [
+          {
+            "value": "0.4",
+            "label": "0,4 м"
+          },
           {
             "value": "0.6",
             "label": "0,6 м"
@@ -455,10 +459,6 @@
           {
             "value": "1.5",
             "label": "1,5 м"
-          },
-          {
-            "value": "0.4",
-            "label": "0,4 м"
           }
         ]
       },
@@ -466,6 +466,10 @@
         "code": "length",
         "label": "Длина",
         "values": [
+          {
+            "value": "5",
+            "label": "5 м"
+          },
           {
             "value": "25",
             "label": "25 м"
@@ -477,10 +481,6 @@
           {
             "value": "100",
             "label": "100 м"
-          },
-          {
-            "value": "5",
-            "label": "5 м"
           }
         ]
       },
@@ -543,6 +543,20 @@
           {
             "value": "UPAKUIKA",
             "label": "UPAKUIKA"
+          }
+        ]
+      },
+      {
+        "code": "bubble",
+        "label": "Диаметр пузыря",
+        "values": [
+          {
+            "value": "10",
+            "label": "Пузырь 10 мм"
+          },
+          {
+            "value": "25",
+            "label": "Пузырь 25 мм"
           }
         ]
       }

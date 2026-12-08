@@ -7,8 +7,10 @@ import type { ProductListItem } from "@/lib/api/types";
 export function ProductRail({
   title,
   products,
+  priority = false,
 }: {
   title: string;
+  priority?: boolean;
   products: ProductListItem[];
 }) {
   const [ref, api] = useEmblaCarousel({
@@ -16,8 +18,12 @@ export function ProductRail({
     containScroll: "trimSnaps",
     slidesToScroll: "auto",
     dragFree: true,
-    duration:28,
-    watchDrag:(_api,event)=>!(event.target instanceof Element && event.target.closest("[data-photo-slider]")),
+    duration: 28,
+    watchDrag: (_api, event) =>
+      !(
+        event.target instanceof Element &&
+        event.target.closest("[data-photo-slider]")
+      ),
   });
   const [ends, setEnds] = useState([false, true]);
   useEffect(() => {
@@ -37,14 +43,16 @@ export function ProductRail({
         <div className="rail-nav">
           <button
             aria-label={"Назад · " + title}
-            disabled={ends[0]} aria-disabled={ends[0]}
+            disabled={ends[0]}
+            aria-disabled={ends[0]}
             onClick={() => api?.scrollPrev()}
           >
             <Icon name="left" size={20} />
           </button>
           <button
             aria-label={"Далее · " + title}
-            disabled={ends[1]} aria-disabled={ends[1]}
+            disabled={ends[1]}
+            aria-disabled={ends[1]}
             onClick={() => api?.scrollNext()}
           >
             <Icon name="right" size={20} />
@@ -53,9 +61,9 @@ export function ProductRail({
       </div>
       <div className="rail-window" data-edge-ok="" ref={ref}>
         <div className="rail-track">
-          {products.map((i) => (
+          {products.map((i, index) => (
             <div className="rail-slide" key={i.variantId}>
-              <ProductCard item={i} />
+              <ProductCard item={i} priority={priority && index < 2} />
             </div>
           ))}
         </div>

@@ -55,7 +55,22 @@ export interface SourceRecord {
   demo: boolean;
   note?: string;
 }
-export interface ProductVariant {
+export type MeasureAxis =
+  "width" | "length" | "winding" | "mass" | "thickness" | "flap";
+export type Measurements = Partial<Record<MeasureAxis, string>>;
+export interface PackDetails {
+  areaM2?: number;
+  rollMassKg?: number;
+  widthMm?: number;
+}
+export interface ProductPresentation {
+  /** Optional for older HTTP responses and previously saved cart lines. */
+  shortName?: string;
+  art?: string;
+  measurements?: Measurements;
+  packDetails?: PackDetails;
+}
+export interface ProductVariant extends ProductPresentation {
   displayOrder?: number;
   id: string;
   externalId1C: string | null;
@@ -72,7 +87,7 @@ export interface ProductVariant {
   badges: Badge[];
   source: SourceRecord;
 }
-export interface ProductListItem {
+export interface ProductListItem extends ProductPresentation {
   id: string;
   slug: string;
   name: string;

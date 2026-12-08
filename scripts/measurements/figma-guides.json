@@ -1,0 +1,510 @@
+{
+  "bubble-double": {
+    "frame": "397:47891",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          225
+        ],
+        "to": [
+          220,
+          262
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      132,
+      146
+    ]
+  },
+  "bubble-large": {
+    "frame": "397:47931",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          225
+        ],
+        "to": [
+          236,
+          261
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      138,
+      146
+    ]
+  },
+  "bubble-mini": {
+    "frame": "397:48150",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          91,
+          111
+        ],
+        "to": [
+          271,
+          168
+        ],
+        "offset": -12
+      }
+    ],
+    "wind": [
+      111,
+      154
+    ]
+  },
+  "bubble-pool": {
+    "frame": "397:47951",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          212
+        ],
+        "to": [
+          214,
+          252
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      127,
+      151
+    ]
+  },
+  "bubble-sheet": {
+    "frame": "397:48169",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          150,
+          114
+        ],
+        "to": [
+          296,
+          144
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          65,
+          215
+        ],
+        "to": [
+          149,
+          114
+        ],
+        "offset": -14
+      }
+    ]
+  },
+  "bubble-triple": {
+    "frame": "397:47911",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          213
+        ],
+        "to": [
+          241,
+          247
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      99,
+      155
+    ]
+  },
+  "clear-open": {
+    "frame": "397:47826",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          150,
+          117
+        ],
+        "to": [
+          296,
+          138
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          65,
+          216
+        ],
+        "to": [
+          150,
+          117
+        ],
+        "offset": -14
+      }
+    ]
+  },
+  "clear-seal": {
+    "frame": "397:48381",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          162,
+          105
+        ],
+        "to": [
+          294,
+          126
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          65,
+          228
+        ],
+        "to": [
+          151,
+          129
+        ],
+        "offset": -14
+      }
+    ],
+    "adhesive": [
+      226,
+      124
+    ]
+  },
+  "courier": {
+    "frame": "397:47971",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          164,
+          105
+        ],
+        "to": [
+          295,
+          126
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          65,
+          229
+        ],
+        "to": [
+          148,
+          130
+        ],
+        "offset": -14
+      }
+    ],
+    "print": [
+      175,
+      191
+    ]
+  },
+  "courier-return": {
+    "frame": "397:47995",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          154,
+          105
+        ],
+        "to": [
+          295,
+          125
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          65,
+          229
+        ],
+        "to": [
+          136,
+          136
+        ],
+        "offset": -14
+      }
+    ],
+    "print": [
+      180,
+      195
+    ]
+  },
+  "insulation-al183": {
+    "frame": "397:48019",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          216
+        ],
+        "to": [
+          226,
+          253
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      135,
+      148
+    ]
+  },
+  "insulation-grid125": {
+    "frame": "397:48039",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          215
+        ],
+        "to": [
+          210,
+          259
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      146,
+      141
+    ],
+    "area": true
+  },
+  "insulation-multifoil": {
+    "frame": "397:48292",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          184
+        ],
+        "to": [
+          184,
+          262
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      115,
+      140
+    ]
+  },
+  "insulation-pp148": {
+    "frame": "397:48272",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          66,
+          211
+        ],
+        "to": [
+          193,
+          266
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      119,
+      147
+    ]
+  },
+  "metal-seal": {
+    "frame": "397:47847",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          168,
+          106
+        ],
+        "to": [
+          296,
+          126
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          66,
+          226
+        ],
+        "to": [
+          165,
+          107
+        ],
+        "offset": -14
+      }
+    ],
+    "adhesive": [
+      224,
+      122
+    ]
+  },
+  "stretch-hand": {
+    "frame": "397:48226",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          66,
+          200
+        ],
+        "to": [
+          243,
+          250
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      91,
+      142
+    ],
+    "note": "mass"
+  },
+  "stretch-machine": {
+    "frame": "397:48249",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          219
+        ],
+        "to": [
+          232,
+          261
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      103,
+      141
+    ],
+    "note": "mass"
+  },
+  "tape-brown": {
+    "source": "clean",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          145,
+          73
+        ],
+        "to": [
+          219,
+          82
+        ],
+        "offset": -12
+      }
+    ],
+    "wind": [
+      106,
+      146
+    ]
+  },
+  "tape-clear": {
+    "frame": "397:48190",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          65,
+          252
+        ],
+        "to": [
+          123,
+          272
+        ],
+        "offset": 8
+      }
+    ],
+    "wind": [
+      198,
+      141
+    ]
+  },
+  "tape-printed": {
+    "frame": "397:48209",
+    "dims": [],
+    "wind": [
+      207,
+      143
+    ],
+    "note": "thickness"
+  },
+  "white-kraft-seal": {
+    "frame": "397:47869",
+    "dims": [
+      {
+        "axis": "width",
+        "from": [
+          167,
+          106
+        ],
+        "to": [
+          295,
+          125
+        ],
+        "offset": -12
+      },
+      {
+        "axis": "length",
+        "from": [
+          65,
+          226
+        ],
+        "to": [
+          166,
+          107
+        ],
+        "offset": -14
+      }
+    ],
+    "adhesive": [
+      224,
+      122
+    ]
+  }
+}

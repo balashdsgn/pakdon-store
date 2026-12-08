@@ -1,0 +1,453 @@
+{
+  "referenceCommit": "2f0bad0",
+  "canvas": 716,
+  "art": {
+    "bubble-double": {
+      "figmaFrame": "397:47891",
+      "referenceSha256": "01de91a556022c466cc2bde959ad8327069bc24b76a173e0842f5edb3101ac20",
+      "cleanSha256": "25a47622c76d54c4034410a6bce46f4c10cd1bc4402af9b71e11d836e2abb724",
+      "inkPixels": 2349,
+      "inkBounds": [
+        97,
+        179,
+        435,
+        545
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 43,
+          "samples": 44
+        }
+      ]
+    },
+    "bubble-large": {
+      "figmaFrame": "397:47931",
+      "referenceSha256": "3bed654a4558bf8690f1f1fe9e7dc8fb50e5d53b65fe0f52ec00581553b85267",
+      "cleanSha256": "b737e920253d33d0070c299941cad7d62595936b909ac76bf01044a3627ef7dd",
+      "inkPixels": 2290,
+      "inkBounds": [
+        97,
+        179,
+        468,
+        543
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 43,
+          "samples": 44
+        }
+      ]
+    },
+    "bubble-mini": {
+      "figmaFrame": "397:48150",
+      "referenceSha256": "fc27a63f5db74d52fb364967d7e647451efe821a58ac98602b13be5e9b68661d",
+      "cleanSha256": "60ac635b4b0408a5469ddae3934ae0f1a33cd5b2974eeb346415f92e01c1f66a",
+      "inkPixels": 2142,
+      "inkBounds": [
+        59,
+        192,
+        549,
+        319
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "bubble-pool": {
+      "figmaFrame": "397:47951",
+      "referenceSha256": "e66d1c92bda05b22c6f43ad5aa38164414b159961a3531acdfd6e475a6d9a951",
+      "cleanSha256": "a16165b16972b6320175f291ca4438f2e7b768b0e32ac957b50654d6191ebf6d",
+      "inkPixels": 2196,
+      "inkBounds": [
+        91,
+        189,
+        686,
+        601
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "bubble-sheet": {
+      "figmaFrame": "397:48169",
+      "referenceSha256": "4bb370612dbc5f5cc78f04246ff948e5cb7be0b73621b2eb767ec214d768db46",
+      "cleanSha256": "627f2e4f40ba18c7c09cb9f1fc0214f8a9beb751b15b093f60663ca8b666b59f",
+      "inkPixels": 1527,
+      "inkBounds": [
+        102,
+        198,
+        596,
+        413
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 43,
+          "samples": 44
+        }
+      ]
+    },
+    "bubble-triple": {
+      "figmaFrame": "397:47911",
+      "referenceSha256": "0a1aed36933aacbd2cb8fadacf1484e35c26f28cf7cb4b67ce9ef4685c0f4e50",
+      "cleanSha256": "5909c88eaf8fa3daea3b36aa4543f8cc259247ffda65707732a9ff790f420efb",
+      "inkPixels": 2430,
+      "inkBounds": [
+        35,
+        197,
+        478,
+        516
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 43,
+          "samples": 44
+        }
+      ]
+    },
+    "clear-open": {
+      "figmaFrame": "397:47826",
+      "referenceSha256": "af58a17e792bbf1f0d55c32f647f674891b40cace9d29de6d6cb488667adeae5",
+      "cleanSha256": "3cffcf0dab9740ca2d9867089963c8e4b07ad31cd5e6751aaf829e3173442d69",
+      "inkPixels": 1541,
+      "inkBounds": [
+        103,
+        203,
+        594,
+        415
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 37,
+          "samples": 44
+        }
+      ]
+    },
+    "clear-seal": {
+      "figmaFrame": "397:48381",
+      "referenceSha256": "601590757258a8665a415d469174d47cb0a53d8c099a0e634b52c4f611655cf7",
+      "cleanSha256": "e0d8a96b2ae3bc8e4a6e2ce3db0b0984bd76d8521c0b0fb9dcfb6d7d050f1a1f",
+      "inkPixels": 1854,
+      "inkBounds": [
+        103,
+        179,
+        591,
+        439
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 37,
+          "samples": 44
+        }
+      ]
+    },
+    "courier": {
+      "figmaFrame": "397:47971",
+      "referenceSha256": "14f0b7fe77c76d4289af11d92896d726f2555215c2cad6e767d246f1f8475511",
+      "cleanSha256": "4bb6e5350cdbe9481f47bebfdf77d24a152463e79b232ca308aae116666e79d8",
+      "inkPixels": 3259,
+      "inkBounds": [
+        102,
+        179,
+        593,
+        441
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 43,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 42,
+          "samples": 44
+        }
+      ]
+    },
+    "courier-return": {
+      "figmaFrame": "397:47995",
+      "referenceSha256": "7d1d309a89f4e234de5b65e17ac09f4f9ee4505145e066c7514a6cbf24f5442d",
+      "cleanSha256": "052170720ad93b0506ff654ab1e2d71254570a70ff74996afee29354cb3830a2",
+      "inkPixels": 3395,
+      "inkBounds": [
+        101,
+        179,
+        592,
+        442
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 37,
+          "samples": 44
+        }
+      ]
+    },
+    "insulation-al183": {
+      "figmaFrame": "397:48019",
+      "referenceSha256": "9dd9a405e09220b48162ee70e840136fdc32c7d27e47f915d35593399fcada83",
+      "cleanSha256": "0d4c9f85bb2b2606e30ead1c410c907272c32682d5a1a1361ecfd948368c7ec0",
+      "inkPixels": 2225,
+      "inkBounds": [
+        97,
+        183,
+        447,
+        527
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 42,
+          "samples": 44
+        }
+      ]
+    },
+    "insulation-grid125": {
+      "figmaFrame": "397:48039",
+      "referenceSha256": "3e3e2900ac8b355acfdbbfcb1fcf60243cc2948afe9b067742635ac5b6468a49",
+      "cleanSha256": "c7b8f79556b7ffc3b81b69a54af2fa25b375d67b19245a3c1bfe685cd1dac2c3",
+      "inkPixels": 2517,
+      "inkBounds": [
+        97,
+        169,
+        415,
+        539
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "insulation-multifoil": {
+      "figmaFrame": "397:48292",
+      "referenceSha256": "55c0626f6d4b08de5bbf513b78052abb1533e50cba8312cf81fdd43edc46d4fc",
+      "cleanSha256": "74d2eedd4eddd1fda0c908e9641d00270cb96ca8d7ab323c3ae782c94cbc168d",
+      "inkPixels": 2135,
+      "inkBounds": [
+        67,
+        167,
+        361,
+        542
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "insulation-pp148": {
+      "figmaFrame": "397:48272",
+      "referenceSha256": "16e24bdfabf491d4d518c76ce3a30e931fd4a23c927e5fc6d0fd7b14d0bfd6cd",
+      "cleanSha256": "e2105606af4d8b180b97f9058caf23afdeb68dc92e0c655aa42c1b97eb5e0c9c",
+      "inkPixels": 2125,
+      "inkBounds": [
+        75,
+        181,
+        380,
+        552
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "metal-seal": {
+      "figmaFrame": "397:47847",
+      "referenceSha256": "1c6c65ceaf284fe9c7efb7b54a399ce144a8a2f9f7805f69585d8390ca61e1ed",
+      "cleanSha256": "3c79d59861ec6141d528ab421e1a4cef1329b1f5cb4c15d6cdcf4e55fb1d23b3",
+      "inkPixels": 2136,
+      "inkBounds": [
+        104,
+        181,
+        595,
+        435
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 39,
+          "samples": 44
+        }
+      ]
+    },
+    "stretch-hand": {
+      "figmaFrame": "397:48226",
+      "referenceSha256": "87f4c82337bbc04dadca7c68cc1bbba3b36e055ff35d2023072f7c5749e00faa",
+      "cleanSha256": "2125e6cdbb4858dc73c95f1ae3f3cfbcdfc67e9ab8185280428dd02a48f28540",
+      "inkPixels": 2760,
+      "inkBounds": [
+        31,
+        142,
+        481,
+        521
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "stretch-machine": {
+      "figmaFrame": "397:48249",
+      "referenceSha256": "a8f4c7f0fc7a5050fb0d9c332035298cee1c393c83f55387065ed84036657a49",
+      "cleanSha256": "45853a7669c03faac7879d16cfd3019da463b610537b31d3414b345613ddffd8",
+      "inkPixels": 2801,
+      "inkBounds": [
+        43,
+        142,
+        459,
+        543
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "tape-brown": {
+      "figmaFrame": null,
+      "reason": "В исходном коммите есть только чистая плитка. Ось проведена по верхним краям ленты, выноска указывает на намотку.",
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 0,
+          "samples": 44
+        }
+      ]
+    },
+    "tape-clear": {
+      "figmaFrame": "397:48190",
+      "referenceSha256": "1ccb2681e00f533c1bd1e5ddb01a2a3316b5b59b8dadee55e56f05f5213939bc",
+      "cleanSha256": "d9afd16322252e1612977b913aa04f981c46a132800aef9a7bf1333edc82e006",
+      "inkPixels": 2542,
+      "inkBounds": [
+        97,
+        169,
+        401,
+        583
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 44,
+          "samples": 44
+        }
+      ]
+    },
+    "tape-printed": {
+      "figmaFrame": "397:48209",
+      "referenceSha256": "749ce19c7973bc6cc60db572df9102d9f330830590877bca7f581d51847f121b",
+      "cleanSha256": "985d45cc97b3e62f64263d672b5068e179fb73d804d920643a174f6bc4b288df",
+      "inkPixels": 2876,
+      "inkBounds": [
+        97,
+        142,
+        687,
+        616
+      ],
+      "rails": []
+    },
+    "white-kraft-seal": {
+      "figmaFrame": "397:47869",
+      "referenceSha256": "13d994fe2f3a0995091ee465aae926f87a3185994d72481dc401f4575c3fd38d",
+      "cleanSha256": "bafe9804fd081447bacbf46745e0d932e3f0636e26a1bee656cb4e555ea75a71",
+      "inkPixels": 2108,
+      "inkBounds": [
+        103,
+        181,
+        592,
+        435
+      ],
+      "rails": [
+        {
+          "axis": "width",
+          "normalShift": 0,
+          "inkHits": 43,
+          "samples": 44
+        },
+        {
+          "axis": "length",
+          "normalShift": -1,
+          "inkHits": 38,
+          "samples": 44
+        }
+      ]
+    }
+  }
+}

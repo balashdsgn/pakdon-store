@@ -1,0 +1,474 @@
+[
+  {
+    "page": "paket",
+    "hook": "pvvp10.10",
+    "original": "https://static.tildacdn.com/tild3561-3765-4262-a436-346337313236/6611547028_1.jpg",
+    "sha256": "6fd734e803e924187220b5412e22523312f8a19ea23633c73097fca0e24432b5",
+    "alt": "Мелкие предметы в прозрачных пузырчатых пакетах",
+    "arts": [
+      "clear-open"
+    ],
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-1.webp",
+      "alt": "Мелкие предметы в прозрачных пузырчатых пакетах",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "485d19632dd06a7dc9efaff6a5787b03d3ce5242b5739eb13159ee80c68e1bfb"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvpp15.20",
+    "original": "https://static.tildacdn.com/tild3435-3935-4930-a466-623431343064/6611547029.jpg",
+    "sha256": "585a708b6723518e9ece83239f27cc89a019e5734525ce22b5e9462188ea5430",
+    "alt": "Прозрачный пакет ВПП. Пузырчатый слой крупным планом",
+    "arts": [
+      "clear-open",
+      "clear-seal"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-2.webp",
+      "alt": "Прозрачный пакет ВПП. Пузырчатый слой крупным планом",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "dee987edf5ddcc3717435857294112dc9cedc98702e2fce9d9822ff041d0b5d5"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvppkraft110*160",
+    "original": "https://static.tildacdn.com/tild6162-3233-4666-b834-373362326433/6658143910.jpg",
+    "sha256": "3d423d940141dc17c6cd4ce3d17b8099188da9db4480bba7a98e817eaf5e26b3",
+    "alt": "Белые крафтовые пакеты ВПП с клеевым клапаном",
+    "arts": [
+      "white-kraft-seal"
+    ],
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-kraft-1.webp",
+      "alt": "Белые крафтовые пакеты ВПП с клеевым клапаном",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "3a0f5d9d0447e67d07a499d615dd85f138a7bf17d0519c2eb777c43caf555aad"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvppkraft110*160",
+    "original": "https://static.tildacdn.com/tild3266-6563-4630-b665-643235646238/6658143901-_1_.jpg",
+    "sha256": "495d9b5ec03a04b835896308845eaf2e54b755309e071724a6a0bb356155cfd9",
+    "alt": "Внутренняя сторона белого крафтового пакета",
+    "arts": [
+      "white-kraft-seal"
+    ],
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-kraft-2.webp",
+      "alt": "Внутренняя сторона белого крафтового пакета",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "d26e52cde9721f046e8ac3207afb3bea1527bc8b40d89eaa5df4797aa07b0ecc"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvppkraft110*160",
+    "original": "https://static.tildacdn.com/tild6239-6633-4639-b633-383132303333/6658143903.jpg",
+    "sha256": "f426ae1062fc61b7e681275876edd43ee57ce38568254aac60c9bcfbb35535ef",
+    "alt": "Белая крафт-бумага и пузырчатый слой крупным планом",
+    "arts": [
+      "white-kraft-seal"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-kraft-3.webp",
+      "alt": "Белая крафт-бумага и пузырчатый слой крупным планом",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "a8899468c23fd08165058f8655b67b2304bfca270fbe63ab110981d46483aeab"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvpplavsan110*160",
+    "original": "https://static.tildacdn.com/stor3863-3066-4436-b966-333037323865/24323767.png",
+    "sha256": "7cff516cb0915c6db1d2b23c8aa26df3879f4c5c17b223f8b4c535dbe9be8972",
+    "alt": "Металлизированные пакеты с клапаном",
+    "arts": [
+      "metal-seal"
+    ],
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-lavsan-1.webp",
+      "alt": "Металлизированные пакеты с клапаном",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "2c4cbd07df8f335b161ac6df56cc61e27b8974bf65c8f9f4e067a6c15726f381"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvpplavsan110*160",
+    "original": "https://static.tildacdn.com/stor3565-3538-4831-a634-626636633238/21638194.png",
+    "sha256": "49b0ad2377c17019ac097a03833bfde3579bffc86d03a39c8e721e2410c1631d",
+    "alt": "Предмет в пакете из лавсана",
+    "arts": [
+      "metal-seal"
+    ],
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-lavsan-2.webp",
+      "alt": "Предмет в пакете из лавсана",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "7a259985b876fd2452c87af78135a39f489b8566882fd2d593b4eaf3accf3de2"
+  },
+  {
+    "page": "paket",
+    "hook": "pvvpplavsan110*160",
+    "original": "https://static.tildacdn.com/stor3361-3834-4563-b930-343533306430/87096418.png",
+    "sha256": "86d456bea6466a428060a938d247fb612720f7c162447eb6b5274e5ce4142750",
+    "alt": "Внутренний слой открытого металлизированного пакета",
+    "arts": [
+      "metal-seal"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/paket-vpp-lavsan-3.webp",
+      "alt": "Внутренний слой открытого металлизированного пакета",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "200509b230e6e7c0e8476811938aea5ce918b6cd17f1455c3d96a4c06597a67d"
+  },
+  {
+    "page": "plenka",
+    "hook": "vpp1.2m",
+    "original": "https://static.tildacdn.com/stor3166-3930-4938-a564-336230373434/32327876.jpg",
+    "sha256": "f8e39e9c10637b4f195a900da758d357ac62a8030ae9df5390f736d8b4671558",
+    "alt": "Стекло в упаковке из пузырчатой плёнки",
+    "arts": [
+      "bubble-double",
+      "bubble-triple",
+      "bubble-mini"
+    ],
+    "asset": {
+      "src": "/images/pakdon/vpp-v-rulonah-1.webp",
+      "alt": "Стекло в упаковке из пузырчатой плёнки",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "3dd50b6a7617a6b9b82e808ad3e9897df5fce8809bb455708de3d6d918f2cee2"
+  },
+  {
+    "page": "plenka",
+    "hook": "vpp1.2m",
+    "original": "https://static.tildacdn.com/stor3430-3835-4431-b361-323265613333/75375742.jpg",
+    "sha256": "be89269e3ebbfea80f3e1baadc061be2d37ef50351f8cd0ad696eed1a02bf94e",
+    "alt": "Фактура прозрачной пузырчатой плёнки при упаковке коробки",
+    "arts": [
+      "bubble-double",
+      "bubble-triple",
+      "bubble-mini"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/vpp-v-rulonah-2.webp",
+      "alt": "Фактура прозрачной пузырчатой плёнки при упаковке коробки",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "f37bb9619b4db859e477c9b3587aee6983de27c74e14d55b610470d5757ba368"
+  },
+  {
+    "page": "home",
+    "hook": "vppbp",
+    "original": "https://static.tildacdn.com/stor3638-3238-4136-b066-633362356235/37651924.jpg",
+    "sha256": "e760eaf585d2be76e7a2bf1236d9e9facee04cce760bc905917b20115e109b27",
+    "alt": "Упаковка изделия плёнкой с крупным пузырём",
+    "arts": [
+      "bubble-large"
+    ],
+    "asset": {
+      "src": "/images/pakdon/vpp-v-rulonah-3.webp",
+      "alt": "Упаковка изделия плёнкой с крупным пузырём",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "b4479a6327ef5ac6d3db79f0bccc61dd6105ca3d5b0a0176c60ba1572c5d5330"
+  },
+  {
+    "page": "home",
+    "hook": "vppbp",
+    "original": "https://static.tildacdn.com/stor6630-3966-4836-a238-373538306366/71426663.jpg",
+    "sha256": "f4e4a23f0462c92a8302d136069514b6db933bd5eec9abf86865f3134fe05557",
+    "alt": "Крупные пузыри плёнки вблизи",
+    "arts": [
+      "bubble-large"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/vpp-v-rulonah-4.webp",
+      "alt": "Крупные пузыри плёнки вблизи",
+      "width": 1200,
+      "height": 800
+    },
+    "webpSha256": "ea33d1001d7e06abd62d49a63fe92d54015483c77e48477ddf083659731ab7fa"
+  },
+  {
+    "page": "kurerskiepaketi",
+    "hook": "pk100",
+    "original": "https://static.tildacdn.com/tild3166-6439-4535-b861-316135353063/6775818986.jpg",
+    "sha256": "6dc2b05742643fd8b8a1b3138dd9be0cfab8b342b3c7c4bb4a83b36addb578bf",
+    "alt": "Курьерский пакет с клеевой полосой",
+    "arts": [
+      "courier"
+    ],
+    "asset": {
+      "src": "/images/pakdon/kurerskiy-paket-1.webp",
+      "alt": "Курьерский пакет с клеевой полосой",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "b0f7b5e377c60393c6e010dba70eeaff4f202eb3b95cd9f3d64e16f3ccad4102"
+  },
+  {
+    "page": "skotch",
+    "hook": "kls48",
+    "original": "https://static.tildacdn.com/tild3133-3365-4839-a461-613264633431/6775839189_1.png",
+    "sha256": "80cfc4b815c82d6df270027eebe303cee52e1b94c18b6bd7e95314822b595e83",
+    "alt": "Прозрачная упаковочная лента в рулонах",
+    "arts": [
+      "tape-clear"
+    ],
+    "asset": {
+      "src": "/images/pakdon/kleykaya-lenta-1.webp",
+      "alt": "Прозрачная упаковочная лента в рулонах",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "be360369fabbe9aab01b188ba034bb9e88afd25b81e54902db8f22a5e7715451"
+  },
+  {
+    "page": "skotch",
+    "hook": "kls48",
+    "original": "https://static.tildacdn.com/tild6364-6561-4662-a235-303131353762/6775839178_1.png",
+    "sha256": "a3d17e3d6351bfb4d0ea16508858ec651b58f33a4e4319c4292c9ab0ecbc6a60",
+    "alt": "Упаковка коробки клейкой лентой",
+    "arts": [
+      "tape-clear"
+    ],
+    "asset": {
+      "src": "/images/pakdon/kleykaya-lenta-2.webp",
+      "alt": "Упаковка коробки клейкой лентой",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "36a78a5e528970f4c09be7e78003f01ed61a99fc409b5f944d82793fe6eb5f2b"
+  },
+  {
+    "page": "skotch",
+    "hook": "kls5066",
+    "original": "https://static.tildacdn.com/tild6265-3232-4834-b064-366536333632/_Skreps_048_66.png",
+    "sha256": "c654047401d1c2e70f55ef49aa1ebabbe1bce8033d91ae61f73f54ac69d13fe5",
+    "alt": "Лента с печатью в рулоне",
+    "arts": [
+      "tape-printed"
+    ],
+    "asset": {
+      "src": "/images/pakdon/kleykaya-lenta-3.webp",
+      "alt": "Лента с печатью в рулоне",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "fde8e24fff43acaa50d94251832d40d2ae7edfe6843dfe702b88cfabf6123739"
+  },
+  {
+    "page": "stretch",
+    "hook": "sp500",
+    "original": "https://static.tildacdn.com/stor6334-6664-4534-b238-363063356337/87956898.jpg",
+    "sha256": "e37269ebb0150b0af5501aafd8179df2569ba43448fe13fbaee45dac90f51d64",
+    "alt": "Ручная стрейч-плёнка в рулоне",
+    "arts": [
+      "stretch-hand"
+    ],
+    "asset": {
+      "src": "/images/pakdon/stretch-plenka-1.webp",
+      "alt": "Ручная стрейч-плёнка в рулоне",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "ac1cf7f448aae69585e28a47598035b4e5e53fa7ceb04f0d466be61cca38e137"
+  },
+  {
+    "page": "stretch",
+    "hook": "sp500",
+    "original": "https://static.tildacdn.com/stor3438-3437-4562-b034-636332343065/45225259.jpg",
+    "sha256": "dce46ac046e618ecf89e3b415834cbe69a33a61a3e66a1a995f2928117ea7231",
+    "alt": "Ручной стрейч 1,8 кг. На схеме указаны ширина 500 мм и намотка 217 м",
+    "articles": [
+      "PAD-STR-1.8-H"
+    ],
+    "asset": {
+      "src": "/images/pakdon/stretch-plenka-2.webp",
+      "alt": "Ручной стрейч 1,8 кг. На схеме указаны ширина 500 мм и намотка 217 м",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "002b2502594794adc6cac6ea88fdcfaf86c4deca0d17ee06084815bdff58f7c6"
+  },
+  {
+    "page": "stretch",
+    "hook": "sp2",
+    "original": "https://static.tildacdn.com/stor6135-3533-4137-b935-383366393664/58018497.png",
+    "sha256": "b1fcd149be7539c537c2cff548da74517ef78e32bdb48c955dcac08a2d4aff34",
+    "alt": "Ручная стрейч-плёнка 2 кг, два рулона",
+    "articles": [
+      "PAD-STR-2-H"
+    ],
+    "asset": {
+      "src": "/images/pakdon/stretch-plenka-3.webp",
+      "alt": "Ручная стрейч-плёнка 2 кг, два рулона",
+      "width": 1200,
+      "height": 1050
+    },
+    "webpSha256": "581c0401086d5cd0f3df4e697a3d4fafa9f138beac03fa84c04fa0eece612bd1"
+  },
+  {
+    "page": "stretch",
+    "hook": "spm2",
+    "original": "https://static.tildacdn.com/stor6564-3033-4338-b462-303934376234/13599466.png",
+    "sha256": "fac9a912ac80fe4b02b3d7d633b3e11f32fdf2526ccc2422a11181f1ed0b7b7e",
+    "alt": "Машинная стрейч-плёнка в рулонах",
+    "arts": [
+      "stretch-machine"
+    ],
+    "asset": {
+      "src": "/images/pakdon/stretch-plenka-4.webp",
+      "alt": "Машинная стрейч-плёнка в рулонах",
+      "width": 1200,
+      "height": 1037
+    },
+    "webpSha256": "9c9e5dc5fcdbbe06253e59dc14af8ea25bb342413b57d2ff3b5a0d93aba14ec1"
+  },
+  {
+    "page": "stretch",
+    "hook": "spm2",
+    "original": "https://static.tildacdn.com/stor6238-3665-4236-b838-633832306562/47752158.jpg",
+    "sha256": "2abb6fe7ae0262e3b3b12f013d7caa3ece2880ff001845d3c9c73fa47447d1c3",
+    "alt": "Втулка и край машинной стрейч-плёнки",
+    "arts": [
+      "stretch-machine"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/stretch-plenka-5.webp",
+      "alt": "Втулка и край машинной стрейч-плёнки",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "15fcc57e315c604b949aa61c0b04be0315cdecb8cf2c96f72e1197f8e9be9439"
+  },
+  {
+    "page": "teplo",
+    "hook": "al183",
+    "original": "https://static.tildacdn.com/tild3164-3838-4837-b333-613830643039/6647524357.png",
+    "sha256": "73ebfc63b42641ea6a90d5816a5e6cec289138427f279aff6ba69bf28acfb645",
+    "alt": "Отражающая изоляция под напольным покрытием",
+    "articles": [
+      "PAD-ISO-AL183-1.2x25",
+      "PAD-ISO-PP125-1.2x25"
+    ],
+    "asset": {
+      "src": "/images/pakdon/teploizolyaciya-1.webp",
+      "alt": "Отражающая изоляция под напольным покрытием",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "b5a41eee9a33f0a80c0a45ed28c5706e4be159137d989eaacc7ff9dd7a2b02b5"
+  },
+  {
+    "page": "teplo",
+    "hook": "al183",
+    "original": "https://static.tildacdn.com/tild6237-3933-4462-b861-343839666537/6610834661.png",
+    "sha256": "b6cf08ae6540d5b81b4e79425512de9d751379fcffaae2d9638d7c354afd4560",
+    "alt": "Пузырчатый слой Алюбабл АЛ-Т 183 крупным планом",
+    "articles": [
+      "PAD-ISO-AL183-1.2x25"
+    ],
+    "closeUp": true,
+    "asset": {
+      "src": "/images/pakdon/teploizolyaciya-2.webp",
+      "alt": "Пузырчатый слой Алюбабл АЛ-Т 183 крупным планом",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "b4d6ad8d03719383433d8ea8ef5749cb053fecc9023ee3066eb087e5c264553f"
+  },
+  {
+    "page": "teplo",
+    "hook": "Alubable",
+    "original": "https://static.tildacdn.com/tild3438-6334-4833-b134-623830323832/-__12_100_12.png",
+    "sha256": "e7c19955cbfee548b1a031fad4707df85b4febfb73e520d1874593e6bb252f75",
+    "alt": "Рулон изоляции Алюбабл с печатной разметкой",
+    "articles": [
+      "PAD-ISO-AL-1.2x25"
+    ],
+    "asset": {
+      "src": "/images/pakdon/teploizolyaciya-3.webp",
+      "alt": "Рулон изоляции Алюбабл с печатной разметкой",
+      "width": 1200,
+      "height": 1281
+    },
+    "webpSha256": "581a19b4cb5a73d5a4641963e8a1cc82e4f68559aace8b1cf69e56a1f07ed168"
+  },
+  {
+    "page": "teplo",
+    "hook": "MULTIFOIL",
+    "original": "https://static.tildacdn.com/tild3766-3661-4434-b462-656530633537/6614844045.png",
+    "sha256": "52228d886920e560f7e85148b247c779f9c70cee50d592ce29cf7d0bacc20d18",
+    "alt": "Рулон MULTIFOIL и полотно с разметкой",
+    "arts": [
+      "insulation-multifoil"
+    ],
+    "asset": {
+      "src": "/images/pakdon/teploizolyaciya-4.webp",
+      "alt": "Рулон MULTIFOIL и полотно с разметкой",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "b708d1872080f3d84d53c9781f3286e3075dc14e365db0aa724425629e3b77f7"
+  },
+  {
+    "page": "teplo",
+    "hook": "al148",
+    "original": "https://static.tildacdn.com/tild3735-3534-4338-b633-616133656463/6647524280.png",
+    "sha256": "be017949b9e07e5c407f14264456bfd1f932824e17755bea96206b8827aca273",
+    "alt": "Рулон теплоизоляции Алюбабл ПП-Т 148",
+    "arts": [
+      "insulation-pp148"
+    ],
+    "asset": {
+      "src": "/images/pakdon/teploizolyaciya-5.webp",
+      "alt": "Рулон теплоизоляции Алюбабл ПП-Т 148",
+      "width": 1200,
+      "height": 1200
+    },
+    "webpSha256": "2ee2b6c1d706244f12c3255f14b6eda0abc25d595abe152aa92313883c11a73b"
+  },
+  {
+    "page": "teplo",
+    "hook": "al125",
+    "original": "https://static.tildacdn.com/tild3030-3131-4639-b833-623964613661/Group_84917_1.png",
+    "sha256": "d82bc7c3b6081c556d21deed5d3535a66864992e4524b8a463dbf699cbc6e11e",
+    "alt": "Рулон ПП-Т 125 с печатной разметкой",
+    "arts": [
+      "insulation-grid125"
+    ],
+    "asset": {
+      "src": "/images/pakdon/teploizolyaciya-6.webp",
+      "alt": "Рулон ПП-Т 125 с печатной разметкой",
+      "width": 1200,
+      "height": 1281
+    },
+    "webpSha256": "825d4cc638d42ec1c93a39e556ed51b57611735ab75c0be0a2f6a42996399e9a"
+  }
+]
