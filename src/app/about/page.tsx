@@ -1,3 +1,4 @@
+import { bindShortWords } from "@/lib/format/typography";
 import Image from "next/image";
 import Link from "next/link";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
@@ -57,7 +58,11 @@ export default async function AboutPage() {
         <header className="ed-wholesale-hero about-hero">
           <div>
             <h1>Завод «ПолиАэрПак-Дон»</h1>
-            <p>Производим воздушно-пузырчатую плёнку и упаковку с 1998 года.</p>
+            <p>
+              {bindShortWords(
+                "Производим воздушно-пузырчатую плёнку и упаковку с 1998 года.",
+              )}
+            </p>
           </div>
           <Image
             src="/images/editorial/factory-02.webp"
@@ -75,11 +80,11 @@ export default async function AboutPage() {
           <Stat label="Доставка транспортом завода" value="До 3 дней" />
         </dl>
         <section className="stack">
-          <h2>Что производим</h2>
+          <h2>{bindShortWords("Что производим")}</h2>
           <CategoryTiles categories={categories} />
         </section>
         <section className="ed-wholesale-card">
-          <h2>Кто использует нашу упаковку</h2>
+          <h2>{bindShortWords("Кто использует нашу упаковку")}</h2>
           <div className="about-clients">
             {clients.map((name) => (
               <span key={name}>{name}</span>
@@ -88,21 +93,22 @@ export default async function AboutPage() {
         </section>
         <div className="about-columns">
           <section className="ed-wholesale-card">
-            <h2>Пакеты по вашим размерам</h2>
+            <h2>{bindShortWords("Пакеты по вашим размерам")}</h2>
             <p>
-              Минимальный тираж — 1 000 штук, срок производства — от 5 дней. Для
-              крафтовых пакетов по индивидуальным размерам минимальный тираж —
-              30 000 штук.
+              {bindShortWords(
+                "Минимальный тираж — 1 000 штук, срок производства — от 5 дней. Для крафтовых пакетов по индивидуальным размерам минимальный тираж — 30 000 штук.",
+              )}
             </p>
             <Link href="/calculator" className="btn primary">
               Рассчитать пакет
             </Link>
           </section>
           <section className="ed-wholesale-card">
-            <h2>Поставки для бизнеса</h2>
+            <h2>{bindShortWords("Поставки для бизнеса")}</h2>
             <p>
-              Цены включают НДС. Поставляем упаковку по 44-ФЗ и 223-ФЗ. Для
-              юрлиц доступна отсрочка до 30 дней по согласованию с менеджером.
+              {bindShortWords(
+                "Цены включают НДС. Поставляем упаковку по 44-ФЗ и 223-ФЗ. Для юрлиц доступна отсрочка до 30 дней по согласованию с менеджером.",
+              )}
             </p>
             <Link href="/wholesale" className="btn primary">
               Оптовый каталог
@@ -110,7 +116,7 @@ export default async function AboutPage() {
           </section>
         </div>
         <section className="ed-wholesale-card">
-          <h2>Контакты заводов</h2>
+          <h2>{bindShortWords("Контакты заводов")}</h2>
           <div className="about-columns">
             {factories.map((f) => (
               <section key={f.id} id={"factory-" + f.id} tabIndex={-1}>
@@ -121,7 +127,7 @@ export default async function AboutPage() {
                 >
                   {f.phone}
                 </a>
-                <p>{f.address}</p>
+                <p>{bindShortWords(f.address)}</p>
                 <p>{company.schedule}</p>
                 <a
                   className="plain-link"
@@ -137,12 +143,12 @@ export default async function AboutPage() {
           <FactoryMap factories={factories} />
         </section>
         <section className="ed-wholesale-card">
-          <h2>Реквизиты</h2>
+          <h2>{bindShortWords("Реквизиты")}</h2>
           <p>{company.name}</p>
           <p>
             ИНН {company.inn} · КПП {company.kpp} · ОГРН {company.ogrn}
           </p>
-          <p>{company.legalAddress}</p>
+          <p>{bindShortWords(company.legalAddress)}</p>
           <LeadButton
             kind="company"
             className="btn secondary"

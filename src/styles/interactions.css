@@ -363,3 +363,9 @@ body:has(.site-head[data-menu-open="true"]) {
 #mobile-menu[data-state="open"] .nav-item {
   animation-delay: calc(var(--menu-delay, 0ms) + 50ms + var(--i) * 30ms);
 }
+@media (prefers-reduced-motion: reduce) {
+  #mobile-menu[data-state="open"],
+  #mobile-menu[data-state="open"] .nav-item {
+    animation-delay: 0s;
+  }
+}
