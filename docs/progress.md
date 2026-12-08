@@ -17,3 +17,5 @@
 - [x] 07. Главная страница, баннеры и карточки товаров. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/07.png).
 
 - [x] 08. Категории, фильтры, пагинация и калькулятор. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/08.png).
+
+- [x] 09. Страница товара, галерея, варианты и кнопка покупки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/09.png).
