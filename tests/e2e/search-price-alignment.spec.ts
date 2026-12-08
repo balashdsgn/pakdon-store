@@ -49,6 +49,10 @@ test("настольная подсказка выравнивает цену с
       const title = row.querySelector<HTMLElement>(".suggest-title")!;
       const pack = row.querySelector("small:not(.price-unit)")!;
       const price = row.querySelector(".search-price")!.getBoundingClientRect();
+      const amounts = Array.from(
+        row.querySelectorAll(".search-price > *"),
+        (part) => part.getBoundingClientRect(),
+      );
       const textRange = document.createRange();
       textRange.selectNodeContents(pack);
       const packText = textRange.getBoundingClientRect();
@@ -66,6 +70,9 @@ test("настольная подсказка выравнивает цену с
         priceRight: price.right,
         rowRight: box.right - parseFloat(style.paddingRight),
         baselineDifference: price.bottom - pack.getBoundingClientRect().bottom,
+        sharedPriceLine:
+          Math.min(...amounts.map((part) => part.bottom)) -
+          Math.max(...amounts.map((part) => part.top)),
       };
     }),
   );
@@ -78,6 +85,7 @@ test("настольная подсказка выравнивает цену с
     expect(row.priceLeft).toBeGreaterThan(row.textRight);
     expect(Math.abs(row.priceRight - row.rowRight)).toBeLessThan(1);
     expect(Math.abs(row.baselineDifference)).toBeLessThan(1);
+    expect(row.sharedPriceLine).toBeGreaterThan(0);
   }
   expect(
     Math.abs(geometry[0]!.priceRight - geometry[1]!.priceRight),

@@ -902,6 +902,10 @@ html[data-search="open"] :is(.floating-dock, .toast-region) {
 }
 
 @media (width >= 75em) {
+  .suggest .result-option > .search-price {
+    max-width: none;
+    flex-wrap: nowrap;
+  }
   .footer {
     padding: 1.5rem var(--gutter) calc(var(--dock-h, 3rem) + 1rem) 0;
   }
