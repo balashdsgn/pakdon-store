@@ -23,3 +23,5 @@
 - [x] 10. Корзина, получение, оплата и подтверждение заказа. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/10.png).
 
 - [x] 11. Статьи, поиск, оптовый каталог и документы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/11.png).
+
+- [x] 12. Планшет, экраны загрузки, пустые состояния и ошибки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/12.png).
