@@ -81,7 +81,7 @@
   animation-timing-function: var(--ease-in-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.crumbs a, .footer-tel, .footer-legal a, .nav-phones a, .ed-body a, .article-copy a, .plain-link) {
+  :is(.crumbs a, .footer-tel, .footer-legal a, .nav-phones a, .ed-prose a, .plain-link) {
     position: relative;
     width: fit-content;
   }
@@ -89,7 +89,7 @@
     .crumbs a,
     .footer-tel,
     .footer-legal a,
-    .nav-phones a, .ed-body a, .article-copy a,
+    .nav-phones a, .ed-prose a,
     .plain-link
   )::after {
     content: "";
@@ -99,14 +99,14 @@
     background: currentColor;
     transform-origin: var(--underline-origin, center) center;
     transform: scaleX(0);
-    transition: transform var(--dur-base) var(--ease-out);
+    transition: transform var(--dur-page) var(--ease-out);
     pointer-events: none;
   }
   :is(
     .crumbs a,
     .footer-tel,
     .footer-legal a,
-    .nav-phones a, .ed-body a, .article-copy a,
+    .nav-phones a, .ed-prose a,
     .plain-link
   ):hover {
     text-decoration: none;
@@ -115,7 +115,7 @@
       .crumbs a,
       .footer-tel,
       .footer-legal a,
-      .nav-phones a, .ed-body a, .article-copy a,
+      .nav-phones a, .ed-prose a,
       .plain-link
     ):hover::after {
     transform: scaleX(1);
