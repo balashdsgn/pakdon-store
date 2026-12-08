@@ -75,7 +75,6 @@ for (const name of [
     .png()
     .toBuffer();
   await sharp(surface)
-    .removeAlpha()
     .joinChannel(alpha, { raw: { width, height, channels: 1 } })
     .webp({ quality: 90, alphaQuality: 100, exact: true })
     .toFile(path.join(images, "calculator", name + ".webp"));
