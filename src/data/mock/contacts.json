@@ -1,0 +1,45 @@
+{
+  "company": {
+    "name": "ООО «ПолиАэрПак-Дон»",
+    "inn": "6122017154",
+    "kpp": "612201001",
+    "ogrn": "1126189001608",
+    "legalAddress": "346818, Ростовская обл., Мясниковский р-н, х. Ленинаван, ул. Ленина, зд. 1К",
+    "email": "s@pakdon.ru",
+    "schedule": "Пн–Пт: с 9:00 до 17:00, Сб–Вс: выходной"
+  },
+  "factories": [
+    {
+      "id": "rostov",
+      "city": "Ростов-на-Дону",
+      "phone": "+7 (863) 322-44-08",
+      "address": "Ростовская обл., Мясниковский р-н, х. Ленинаван, ул. Ленина, 1К, литера Б",
+      "coords": [
+        47.2635,
+        39.594
+      ],
+      "rating": 4.8,
+      "reviews": "100+",
+      "yandexUrl": "https://yandex.ru/maps/org/poliaerpak/1120221165"
+    },
+    {
+      "id": "krasnodar",
+      "city": "Краснодар",
+      "phone": "+7 (861) 205-70-75",
+      "address": "Краснодарский край, г. Краснодар, ул. Сормовская, 204/2, литера А",
+      "coords": [
+        45.0428,
+        39.0716
+      ],
+      "rating": 4.9,
+      "reviews": "80+",
+      "yandexUrl": "https://yandex.ru/maps/org/poliaerpak/55265440439",
+      "placeholder": true
+    }
+  ],
+  "messengers": {
+    "whatsapp": "https://wa.me/78632061288",
+    "telegram": "https://t.me/polyairpack_bot",
+    "max": "https://max.ru/id6122017154_bot"
+  }
+}

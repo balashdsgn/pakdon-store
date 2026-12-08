@@ -1,0 +1,26 @@
+[
+  {
+    "id": "finance",
+    "title": "Деньги на закупку",
+    "description": "До 30 дней для юр. лиц",
+    "action": "Узнать условия",
+    "target": "lead",
+    "image": "/images/banners/finance.webp"
+  },
+  {
+    "id": "discount",
+    "title": "−10% скидка",
+    "description": "На первый заказ при регистрации личного кабинета",
+    "action": "Зарегистрироваться",
+    "target": "account",
+    "image": "/images/banners/discount.webp"
+  },
+  {
+    "id": "delivery",
+    "title": "Доставка за 3 дня",
+    "description": "По Ростову-на-Дону и Краснодару бесплатно от 10 000 ₽",
+    "action": "Узнать условия",
+    "target": "lead",
+    "image": "/images/banners/delivery.webp"
+  }
+]

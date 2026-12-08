@@ -1,0 +1,2003 @@
+{
+  "families": {
+    "paket-vpp": [
+      "paket-vpp",
+      "Пакет ВПП",
+      "Пузырчатый пакет из трёхслойной плёнки. Выберите ширину, длину и исполнение клапана.",
+      "шт",
+      "уп."
+    ],
+    "paket-vpp-kraft": [
+      "paket-vpp",
+      "Пакет ВПП из белой крафт-бумаги",
+      "Почтовый конверт из белой крафт-бумаги с воздушно-пузырчатой подкладкой. Выбор размера ведётся по внутренней ширине и длине.",
+      "шт",
+      "уп."
+    ],
+    "paket-vpp-lavsan": [
+      "paket-vpp",
+      "Пакет ВПП из металлизированного лавсана",
+      "Внешний слой конверта выполнен из металлизированного лавсана, внутренний — из воздушно-пузырчатой плёнки. Размеры в списке указаны внутри конверта.",
+      "шт",
+      "уп."
+    ],
+    "list-vpp": [
+      "paket-vpp",
+      "Лист ВПП",
+      "Нарезанная трёхслойная плёнка для прокладки между предметами и оборачивания отдельных деталей.",
+      "шт",
+      "уп."
+    ],
+    "vpp-v-rulonah": [
+      "vpp-plenka",
+      "Воздушно-пузырчатая плёнка в рулоне",
+      "Рулон можно нарезать по размеру предмета. Выберите серию, ширину полотна и длину намотки.",
+      "рул",
+      "рул."
+    ],
+    "mini-rulon": [
+      "vpp-plenka",
+      "Мини-рулон UPAKUIKA",
+      "Короткая намотка для упаковки отдельных вещей. Типоразмер определяет ширину плёнки, длина рулона составляет 5 метров.",
+      "рул",
+      "рул."
+    ],
+    "kurerskiy-paket": [
+      "kurerskie-pakety",
+      "Курьерский пакет",
+      "Пакет из полиэтилена с клеевым клапаном для доставки мелких заказов. В обозначении формата последней указана высота клапана.",
+      "шт",
+      "уп."
+    ],
+    "kleykaya-lenta": [
+      "skotch",
+      "Клейкая лента",
+      "Упаковочная лента для закрытия коробов. При выборе рулона учитывайте ширину, толщину основы и длину намотки.",
+      "шт",
+      "кор."
+    ],
+    "stretch-plenka": [
+      "stretch",
+      "Стрейч-плёнка",
+      "Плёнка обтягивает груз и фиксирует его на палете. Для ручной и машинной упаковки предусмотрены разные рулоны.",
+      "рул",
+      "рул."
+    ],
+    "teploizolyaciya": [
+      "teploizolyaciya",
+      "Теплоизоляция ВПП",
+      "Рулонные материалы с отражающим слоем на основе воздушно-пузырчатой плёнки. Выберите конструкцию и покрытие.",
+      "рул",
+      "рул."
+    ]
+  },
+  "variants": [
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp15.20",
+      "options": {
+        "width": "15",
+        "length": "20",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-15x20-V",
+      "name": "Пакет ВПП 15×20 см",
+      "price": 4.99,
+      "pack": 1000,
+      "badges": [
+        "hit"
+      ],
+      "rank": 1,
+      "illustrated": true
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp10.10",
+      "options": {
+        "width": "10",
+        "length": "10",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-10x10-N",
+      "name": "Пакет ВПП 10×10 см",
+      "price": 1.85,
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp20.20",
+      "options": {
+        "width": "20",
+        "length": "20",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-20x20-N",
+      "name": "Пакет ВПП 20×20 см",
+      "price": 4.91,
+      "badges": [
+        "hit"
+      ],
+      "rank": 4,
+      "illustrated": true
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp20.25",
+      "options": {
+        "width": "20",
+        "length": "25",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-20x25-V",
+      "name": "Пакет ВПП 20×25 см",
+      "price": 5.84,
+      "pack": 350,
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft110*160",
+      "options": {
+        "width": "110",
+        "length": "160",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-110x160",
+      "name": "Пакет ВПП из белого крафта 110×160 мм",
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft150*210",
+      "options": {
+        "width": "150",
+        "length": "210",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-150x210",
+      "name": "Пакет ВПП из белого крафта 150×210 мм",
+      "badges": [
+        "hit"
+      ],
+      "rank": 2,
+      "illustrated": true
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan110*160",
+      "options": {
+        "width": "110",
+        "length": "160",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-110x160",
+      "name": "Пакет ВПП из лавсана 110×160 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan150*210",
+      "options": {
+        "width": "150",
+        "length": "210",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-150x210",
+      "name": "Пакет ВПП из лавсана 150×210 мм",
+      "badges": [
+        "hit"
+      ],
+      "rank": 3,
+      "illustrated": true
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp15.15",
+      "options": {
+        "width": "15",
+        "length": "15",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-15x15-N",
+      "name": "Пакет ВПП 15×15 см",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp25.25",
+      "options": {
+        "width": "25",
+        "length": "25",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-25x25-N",
+      "name": "Пакет ВПП 25×25 см",
+      "price": 5.7,
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp30.30",
+      "options": {
+        "width": "30",
+        "length": "30",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-30x30-N",
+      "name": "Пакет ВПП 30×30 см",
+      "price": 6.67,
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp35.35",
+      "options": {
+        "width": "35",
+        "length": "35",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-35x35-N",
+      "name": "Пакет ВПП 35×35 см",
+      "price": 7.81,
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp40.40",
+      "options": {
+        "width": "40",
+        "length": "40",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-40x40-N",
+      "name": "Пакет ВПП 40×40 см",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp45.45",
+      "options": {
+        "width": "45",
+        "length": "45",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-45x45-N",
+      "name": "Пакет ВПП 45×45 см",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvp50.50",
+      "options": {
+        "width": "50",
+        "length": "50",
+        "valve": "without",
+        "cover": "transparent"
+      },
+      "art": "clear-open",
+      "article": "PAD-VPP-50x50-N",
+      "name": "Пакет ВПП 50×50 см",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp10.10",
+      "options": {
+        "width": "10",
+        "length": "10",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-10x10-V",
+      "name": "Пакет ВПП 10×10 см",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp10.15",
+      "options": {
+        "width": "10",
+        "length": "15",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-10x15-V",
+      "name": "Пакет ВПП 10×15 см",
+      "price": 2.32,
+      "badges": [
+        "new"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp15.15",
+      "options": {
+        "width": "15",
+        "length": "15",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-15x15-V",
+      "name": "Пакет ВПП 15×15 см",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp20.20cl",
+      "options": {
+        "width": "20",
+        "length": "20",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-20x20-V",
+      "name": "Пакет ВПП 20×20 см",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp30.30",
+      "options": {
+        "width": "30",
+        "length": "30",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-30x30-V",
+      "name": "Пакет ВПП 30×30 см",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp30.35",
+      "options": {
+        "width": "30",
+        "length": "35",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-30x35-V",
+      "name": "Пакет ВПП 30×35 см",
+      "price": 8.06,
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp35.35",
+      "options": {
+        "width": "35",
+        "length": "35",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-35x35-V",
+      "name": "Пакет ВПП 35×35 см",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp40.40",
+      "options": {
+        "width": "40",
+        "length": "40",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-40x40-V",
+      "name": "Пакет ВПП 40×40 см",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp40.45",
+      "options": {
+        "width": "40",
+        "length": "45",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-40x45-V",
+      "name": "Пакет ВПП 40×45 см",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpp50.55",
+      "options": {
+        "width": "50",
+        "length": "55",
+        "valve": "with",
+        "cover": "transparent"
+      },
+      "art": "clear-seal",
+      "article": "PAD-VPP-50x55-V",
+      "name": "Пакет ВПП 50×55 см",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft120*210",
+      "options": {
+        "width": "120",
+        "length": "210",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-120x210",
+      "name": "Пакет ВПП из белого крафта 120×210 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft180*260",
+      "options": {
+        "width": "180",
+        "length": "260",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-180x260",
+      "name": "Пакет ВПП из белого крафта 180×260 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft220*260",
+      "options": {
+        "width": "220",
+        "length": "260",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-220x260",
+      "name": "Пакет ВПП из белого крафта 220×260 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft220*330",
+      "options": {
+        "width": "220",
+        "length": "330",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-220x330",
+      "name": "Пакет ВПП из белого крафта 220×330 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft240*330",
+      "options": {
+        "width": "240",
+        "length": "330",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-240x330",
+      "name": "Пакет ВПП из белого крафта 240×330 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft270*360",
+      "options": {
+        "width": "270",
+        "length": "360",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-270x360",
+      "name": "Пакет ВПП из белого крафта 270×360 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft300*440",
+      "options": {
+        "width": "300",
+        "length": "440",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-300x440",
+      "name": "Пакет ВПП из белого крафта 300×440 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-kraft",
+      "sourcePage": "paket",
+      "hook": "pvvppkraft350*470",
+      "options": {
+        "width": "350",
+        "length": "470",
+        "valve": "with",
+        "cover": "kraft"
+      },
+      "art": "white-kraft-seal",
+      "article": "PAD-KRAFT-350x470",
+      "name": "Пакет ВПП из белого крафта 350×470 мм",
+      "price": 33.9,
+      "note": "Демо-коррекция по ТЗ. В источнике 25,42 ₽.",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan120*210",
+      "options": {
+        "width": "120",
+        "length": "210",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-120x210",
+      "name": "Пакет ВПП из лавсана 120×210 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan180*260",
+      "options": {
+        "width": "180",
+        "length": "260",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-180x260",
+      "name": "Пакет ВПП из лавсана 180×260 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan220*260",
+      "options": {
+        "width": "220",
+        "length": "260",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-220x260",
+      "name": "Пакет ВПП из лавсана 220×260 мм",
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan220*330",
+      "options": {
+        "width": "220",
+        "length": "330",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-220x330",
+      "name": "Пакет ВПП из лавсана 220×330 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan240*330",
+      "options": {
+        "width": "240",
+        "length": "330",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-240x330",
+      "name": "Пакет ВПП из лавсана 240×330 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan270*360",
+      "options": {
+        "width": "270",
+        "length": "360",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-270x360",
+      "name": "Пакет ВПП из лавсана 270×360 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan300*440",
+      "options": {
+        "width": "300",
+        "length": "440",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-300x440",
+      "name": "Пакет ВПП из лавсана 300×440 мм",
+      "illustrated": false
+    },
+    {
+      "family": "paket-vpp-lavsan",
+      "sourcePage": "paket",
+      "hook": "pvvpplavsan350*470",
+      "options": {
+        "width": "350",
+        "length": "470",
+        "valve": "with",
+        "cover": "metal"
+      },
+      "art": "metal-seal",
+      "article": "PAD-LAV-350x470",
+      "name": "Пакет ВПП из лавсана 350×470 мм",
+      "illustrated": false
+    },
+    {
+      "family": "list-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpL30.30",
+      "options": {
+        "width": "30",
+        "length": "30",
+        "cover": "sheet"
+      },
+      "art": "bubble-sheet",
+      "article": "PAD-SHEET-30x30",
+      "name": "Лист ВПП 30×30 см",
+      "price": 5.7,
+      "badges": [
+        "hit"
+      ],
+      "rank": 9,
+      "illustrated": true
+    },
+    {
+      "family": "list-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpL40.40",
+      "options": {
+        "width": "40",
+        "length": "40",
+        "cover": "sheet"
+      },
+      "art": "bubble-sheet",
+      "article": "PAD-SHEET-40x40",
+      "name": "Лист ВПП 40×40 см",
+      "price": 9.13,
+      "illustrated": false
+    },
+    {
+      "family": "list-vpp",
+      "sourcePage": "paket",
+      "hook": "pvvpL50.50",
+      "options": {
+        "width": "50",
+        "length": "50",
+        "cover": "sheet"
+      },
+      "art": "bubble-sheet",
+      "article": "PAD-SHEET-50x50",
+      "name": "Лист ВПП 50×50 см",
+      "price": 12.3,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.2m",
+      "options": {
+        "width": "1.2",
+        "length": "50",
+        "series": "Д Basic",
+        "layers": "2"
+      },
+      "art": "bubble-double",
+      "article": "PAD-D-BASIC-1.2x50",
+      "name": "ВПП Д Basic 1,2×50 м",
+      "price": 1062,
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.2m100",
+      "options": {
+        "width": "1.2",
+        "length": "100",
+        "series": "Д Basic",
+        "layers": "2"
+      },
+      "art": "bubble-double",
+      "article": "PAD-D-BASIC-1.2x100",
+      "name": "ВПП Д Basic 1,2×100 м",
+      "price": 1320,
+      "pack": 1,
+      "badges": [
+        "hit"
+      ],
+      "rank": 5,
+      "illustrated": true
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.550d",
+      "options": {
+        "width": "1.5",
+        "length": "50",
+        "series": "Д Basic",
+        "layers": "2"
+      },
+      "art": "bubble-double",
+      "article": "PAD-D-BASIC-1.5x50",
+      "name": "ВПП Д Basic 1,5×50 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.2tm",
+      "options": {
+        "width": "1.2",
+        "length": "50",
+        "series": "Т Basic",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T-BASIC-1.2x50",
+      "name": "ВПП Т Basic 1,2×50 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5mu",
+      "options": {
+        "width": "1.5",
+        "length": "100",
+        "series": "Т Basic",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T-BASIC-1.5x100",
+      "name": "ВПП Т Basic 1,5×100 м",
+      "price": 2362.5,
+      "pack": 1,
+      "badges": [
+        "sale"
+      ],
+      "illustrated": true
+    },
+    {
+      "family": "mini-rulon",
+      "sourcePage": "plenka",
+      "hook": "vppmrp",
+      "options": {
+        "width": "0.4",
+        "length": "5",
+        "series": "UPAKUIKA",
+        "layers": "3"
+      },
+      "art": "bubble-mini",
+      "article": "PAD-MINI-0.4x5",
+      "name": "Мини-рулон UPAKUIKA 0,4×5 м",
+      "price": 80,
+      "pack": 1,
+      "badges": [
+        "new"
+      ],
+      "illustrated": true
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.2muu",
+      "options": {
+        "width": "1.2",
+        "length": "100",
+        "series": "Т Basic",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T-BASIC-1.2x100",
+      "name": "ВПП Т Basic 1,2×100 м",
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "t60",
+      "options": {
+        "width": "1.2",
+        "length": "100",
+        "series": "Т 60",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T60-1.2x100",
+      "name": "ВПП Т 60 1,2×100 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "t75",
+      "options": {
+        "width": "1.2",
+        "length": "100",
+        "series": "Т 70",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T70-1.2x100",
+      "name": "ВПП Т 70 1,2×100 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "t90",
+      "options": {
+        "width": "1.2",
+        "length": "100",
+        "series": "Т 90",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T90-1.2x100",
+      "name": "ВПП Т 90 1,2×100 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5m",
+      "options": {
+        "width": "1.5",
+        "length": "100",
+        "series": "Д Basic",
+        "layers": "2"
+      },
+      "art": "bubble-double",
+      "article": "PAD-D-BASIC-1.5x100",
+      "name": "ВПП Д Basic 1,5×100 м",
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5.50",
+      "options": {
+        "width": "1.5",
+        "length": "50",
+        "series": "Т Basic",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T-BASIC-1.5x50",
+      "name": "ВПП Т Basic 1,5×50 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5.1000",
+      "options": {
+        "width": "1.5",
+        "length": "100",
+        "series": "Т 60",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T60-1.5x100",
+      "name": "ВПП Т 60 1,5×100 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5.70",
+      "options": {
+        "width": "1.5",
+        "length": "100",
+        "series": "Т 70",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T70-1.5x100",
+      "name": "ВПП Т 70 1,5×100 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5.100",
+      "options": {
+        "width": "1.5",
+        "length": "50",
+        "series": "Т 100",
+        "layers": "3"
+      },
+      "art": "bubble-large",
+      "article": "PAD-T100-1.5x50",
+      "name": "ВПП Т 100 1,5×50 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": true
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "vpp1.5.148",
+      "options": {
+        "width": "1.5",
+        "length": "50",
+        "series": "Т 148",
+        "layers": "3"
+      },
+      "art": "bubble-large",
+      "article": "PAD-T148-1.5x50",
+      "name": "ВПП Т 148 1,5×50 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "mini-rulon",
+      "sourcePage": "plenka",
+      "hook": "vppmrp1.2",
+      "options": {
+        "width": "1.2",
+        "length": "5",
+        "series": "UPAKUIKA",
+        "layers": "3"
+      },
+      "art": "bubble-mini",
+      "article": "PAD-MINI-1.2x5",
+      "name": "Мини-рулон UPAKUIKA 1,2×5 м",
+      "price": 220,
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "t901/5",
+      "options": {
+        "width": "1.5",
+        "length": "100",
+        "series": "Т 90",
+        "layers": "3"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-T90-1.5x100",
+      "name": "ВПП Т 90 1,5×100 м",
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "d300",
+      "options": {
+        "width": "1.5",
+        "length": "25",
+        "series": "Д 380 Ультра",
+        "layers": "3"
+      },
+      "art": "bubble-pool",
+      "article": "PAD-D380-1.5x25",
+      "name": "ВПП Д 380 Ультра 1,5×25 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": true
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "plenka",
+      "hook": "d300/50",
+      "options": {
+        "width": "1.2",
+        "length": "50",
+        "series": "Д 300 Ультра"
+      },
+      "art": "bubble-pool",
+      "article": "PAD-D300-1.2x50",
+      "name": "ВПП Д 300 Ультра 1,2×50 м",
+      "pack": 1,
+      "note": "В описании указаны параметры Д 380. Для Д 300 использован размер из названия карточки. Состав и плотность нуждаются в подтверждении.",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "home",
+      "hook": "vpp1.2mp",
+      "options": {
+        "series": "Уплотнённая",
+        "width": "1.2",
+        "length": "100"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-ROLL-DENSE-1.2x100",
+      "name": "ВПП «Уплотнённая» 1,2×100 м",
+      "price": 5592,
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "home",
+      "hook": "vpp1.5mup",
+      "options": {
+        "series": "Плотная",
+        "width": "1.5",
+        "length": "100"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-ROLL-DENSE-1.5x100",
+      "name": "ВПП «Плотная» 1,5×100 м",
+      "price": 6990,
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "home",
+      "hook": "vppbp",
+      "options": {
+        "series": "Большой пузырь"
+      },
+      "art": "bubble-large",
+      "article": "PAD-ROLL-LARGE",
+      "name": "ВПП «Большой пузырь»",
+      "price": 3373,
+      "pack": 1,
+      "note": "В источнике не указан размер рулона.",
+      "illustrated": false
+    },
+    {
+      "family": "vpp-v-rulonah",
+      "sourcePage": "home",
+      "hook": "vpp0.6m",
+      "options": {
+        "series": "Узкий рулон",
+        "width": "0.6",
+        "length": "50"
+      },
+      "art": "bubble-triple",
+      "article": "PAD-ROLL-NARROW-0.6x50",
+      "name": "ВПП «Узкий рулон» 0,6×50 м",
+      "price": 277.2,
+      "pack": 1,
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk100",
+      "options": {
+        "width": "100",
+        "length": "150",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-100x150-40",
+      "name": "Курьерский пакет 100×150+40 мм",
+      "priceBasis": "listing",
+      "illustrated": true
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk210",
+      "options": {
+        "width": "110",
+        "length": "210",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-110x210-40",
+      "name": "Курьерский пакет 110×210+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk400",
+      "options": {
+        "width": "120",
+        "length": "400",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-120x400-40",
+      "name": "Курьерский пакет 120×400+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk150210",
+      "options": {
+        "width": "150",
+        "length": "210",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-150x210-40",
+      "name": "Курьерский пакет 150×210+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk170240",
+      "options": {
+        "width": "170",
+        "length": "240",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-170x240-40",
+      "name": "Курьерский пакет 170×240+40 мм",
+      "price": 1.92,
+      "badges": [
+        "hit"
+      ],
+      "rank": 6,
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk190240",
+      "options": {
+        "width": "190",
+        "length": "240",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-190x240-40",
+      "name": "Курьерский пакет 190×240+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk220320",
+      "options": {
+        "width": "220",
+        "length": "320",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-220x320-40",
+      "name": "Курьерский пакет 220×320+40 мм",
+      "priceBasis": "listing",
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk230400",
+      "options": {
+        "width": "230",
+        "length": "400",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-230x400-40",
+      "name": "Курьерский пакет 230×400+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk240320",
+      "options": {
+        "width": "240",
+        "length": "320",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-240x320-40",
+      "name": "Курьерский пакет 240×320+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk250360",
+      "options": {
+        "width": "250",
+        "length": "360",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-250x360-40",
+      "name": "Курьерский пакет 250×360+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk300400",
+      "options": {
+        "width": "300",
+        "length": "400",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-300x400-40",
+      "name": "Курьерский пакет 300×400+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk340460",
+      "options": {
+        "width": "340",
+        "length": "460",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-340x460-40",
+      "name": "Курьерский пакет 340×460+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk350500",
+      "options": {
+        "width": "350",
+        "length": "500",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-350x500-40",
+      "name": "Курьерский пакет 350×500+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk360500",
+      "options": {
+        "width": "360",
+        "length": "500",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-360x500-40",
+      "name": "Курьерский пакет 360×500+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk300600",
+      "options": {
+        "width": "300",
+        "length": "600",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-300x600-40",
+      "name": "Курьерский пакет 300×600+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk400400",
+      "options": {
+        "width": "400",
+        "length": "400",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-400x400-40",
+      "name": "Курьерский пакет 400×400+40 мм",
+      "priceBasis": "listing",
+      "note": "В заголовке 45 мкм, в описании и на витрине 40 мкм. На демо показано значение описания.",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk400500",
+      "options": {
+        "width": "400",
+        "length": "500",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-400x500-40",
+      "name": "Курьерский пакет 400×500+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk400600",
+      "options": {
+        "width": "400",
+        "length": "600",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-400x600-40",
+      "name": "Курьерский пакет 400×600+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk500500",
+      "options": {
+        "width": "500",
+        "length": "500",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-500x500-40",
+      "name": "Курьерский пакет 500×500+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk500600",
+      "options": {
+        "width": "500",
+        "length": "600",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-500x600-40",
+      "name": "Курьерский пакет 500×600+40 мм",
+      "priceBasis": "listing",
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": "kurerskiepaketi",
+      "hook": "pk",
+      "options": {
+        "width": "245",
+        "length": "385",
+        "flap": "60",
+        "cover": "return"
+      },
+      "art": "courier-return",
+      "article": "PAD-KUR-245x385-60",
+      "name": "Возвратный курьерский пакет 245×385+60 мм",
+      "priceBasis": "listing",
+      "badges": [
+        "new"
+      ],
+      "illustrated": true
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": null,
+      "hook": null,
+      "options": {
+        "width": "160",
+        "length": "230",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-160x230-40",
+      "name": "Курьерский пакет 160×230+40 мм",
+      "price": 1.71,
+      "pack": 1000,
+      "traits": {
+        "Материал": "ПВД",
+        "Толщина": "40 мкм",
+        "Количество слоёв": "3",
+        "Цвет": "светло-серый"
+      },
+      "demo": true,
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": null,
+      "hook": null,
+      "options": {
+        "width": "200",
+        "length": "300",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-200x300-40",
+      "name": "Курьерский пакет 200×300+40 мм",
+      "price": 2.25,
+      "pack": 1000,
+      "traits": {
+        "Материал": "ПВД",
+        "Толщина": "40 мкм",
+        "Количество слоёв": "3",
+        "Цвет": "светло-серый"
+      },
+      "demo": true,
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": null,
+      "hook": null,
+      "options": {
+        "width": "260",
+        "length": "350",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-260x350-40",
+      "name": "Курьерский пакет 260×350+40 мм",
+      "price": 2.66,
+      "pack": 1000,
+      "traits": {
+        "Материал": "ПВД",
+        "Толщина": "40 мкм",
+        "Количество слоёв": "3",
+        "Цвет": "светло-серый"
+      },
+      "demo": true,
+      "illustrated": false
+    },
+    {
+      "family": "kurerskiy-paket",
+      "sourcePage": null,
+      "hook": null,
+      "options": {
+        "width": "320",
+        "length": "450",
+        "flap": "40",
+        "cover": "standard"
+      },
+      "art": "courier",
+      "article": "PAD-KUR-320x450-40",
+      "name": "Курьерский пакет 320×450+40 мм",
+      "price": 3.98,
+      "pack": 500,
+      "traits": {
+        "Материал": "ПВД",
+        "Толщина": "40 мкм",
+        "Количество слоёв": "3",
+        "Цвет": "светло-серый"
+      },
+      "demo": true,
+      "available": false,
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls48",
+      "options": {
+        "width": "48",
+        "length": "66",
+        "thickness": "38",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x66-38",
+      "name": "Клейкая лента 48 мм × 66 м, 38 мкм",
+      "price": 51.1,
+      "badges": [
+        "hit"
+      ],
+      "rank": 7,
+      "illustrated": true
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls130",
+      "options": {
+        "width": "48",
+        "length": "130",
+        "thickness": "43",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x130-43",
+      "name": "Клейкая лента 48 мм × 130 м, 43 мкм",
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls150",
+      "options": {
+        "width": "48",
+        "length": "150",
+        "thickness": "38",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x150-38",
+      "name": "Клейкая лента 48 мм × 150 м, 38 мкм",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls48*66/43",
+      "options": {
+        "width": "48",
+        "length": "66",
+        "thickness": "43",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x66-43",
+      "name": "Клейкая лента 48 мм × 66 м, 43 мкм",
+      "note": "Размер и толщина из названия. Подробные характеристики частично повторяют данные соседней позиции.",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls48*66/45",
+      "options": {
+        "width": "48",
+        "length": "66",
+        "thickness": "45",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x66-45",
+      "name": "Клейкая лента 48 мм × 66 м, 45 мкм",
+      "note": "Размер и толщина из названия. Подробные характеристики частично повторяют данные соседней позиции.",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls48130/38",
+      "options": {
+        "width": "48",
+        "length": "130",
+        "thickness": "38",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x130-38",
+      "name": "Клейкая лента 48 мм × 130 м, 38 мкм",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls48130/45",
+      "options": {
+        "width": "48",
+        "length": "130",
+        "thickness": "45",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x130-45",
+      "name": "Клейкая лента 48 мм × 130 м, 45 мкм",
+      "note": "Размер и толщина из названия. Подробные характеристики частично повторяют данные соседней позиции.",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls150/43",
+      "options": {
+        "width": "48",
+        "length": "150",
+        "thickness": "43",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x150-43",
+      "name": "Клейкая лента 48 мм × 150 м, 43 мкм",
+      "note": "Размер и толщина из названия. Подробные характеристики частично повторяют данные соседней позиции.",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls150/45",
+      "options": {
+        "width": "48",
+        "length": "150",
+        "thickness": "45",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-48x150-45",
+      "name": "Клейкая лента 48 мм × 150 м, 45 мкм",
+      "note": "Размер и толщина из названия. Подробные характеристики частично повторяют данные соседней позиции.",
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": "skotch",
+      "hook": "kls5066",
+      "options": {
+        "width": "50",
+        "length": "66",
+        "thickness": "45",
+        "color": "printed",
+        "cover": "printed"
+      },
+      "art": "tape-printed",
+      "article": "PAD-TAPE-50x66-45-PRINT",
+      "name": "Клейкая лента с логотипом 50 мм × 66 м, 45 мкм",
+      "note": "Размер и толщина из названия. Подробные характеристики частично повторяют данные соседней позиции.",
+      "badges": [
+        "new"
+      ],
+      "illustrated": true
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": null,
+      "hook": null,
+      "options": {
+        "width": "48",
+        "length": "66",
+        "thickness": "43",
+        "color": "brown",
+        "cover": "brown"
+      },
+      "art": "tape-brown",
+      "article": "PAD-TAPE-48x66-43-BROWN",
+      "name": "Клейкая лента коричневая 48 мм × 66 м",
+      "price": 57.6,
+      "pack": 36,
+      "traits": {
+        "Цвет": "коричневый"
+      },
+      "demo": true,
+      "available": false,
+      "illustrated": false
+    },
+    {
+      "family": "kleykaya-lenta",
+      "sourcePage": null,
+      "hook": null,
+      "options": {
+        "width": "72",
+        "length": "66",
+        "thickness": "43",
+        "color": "clear",
+        "cover": "clear"
+      },
+      "art": "tape-clear",
+      "article": "PAD-TAPE-72x66-43-CLEAR",
+      "name": "Клейкая лента 72 мм × 66 м",
+      "price": 79.8,
+      "pack": 24,
+      "traits": {
+        "Цвет": "прозрачный"
+      },
+      "demo": true,
+      "illustrated": false
+    },
+    {
+      "family": "stretch-plenka",
+      "sourcePage": "stretch",
+      "hook": "sp500",
+      "options": {
+        "mass": "1.8",
+        "cover": "hand",
+        "width": "500"
+      },
+      "art": "stretch-hand",
+      "article": "PAD-STR-1.8-H",
+      "name": "Стрейч-плёнка ручная, 1,8 кг",
+      "pack": 1,
+      "badges": [
+        "hit"
+      ],
+      "rank": 8,
+      "illustrated": true
+    },
+    {
+      "family": "stretch-plenka",
+      "sourcePage": "stretch",
+      "hook": "sp2",
+      "options": {
+        "mass": "2",
+        "cover": "hand",
+        "width": "500"
+      },
+      "art": "stretch-hand",
+      "article": "PAD-STR-2-H",
+      "name": "Стрейч-плёнка ручная, 2 кг",
+      "pack": 1,
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "stretch-plenka",
+      "sourcePage": "stretch",
+      "hook": "spm2",
+      "options": {
+        "mass": "15",
+        "cover": "machine"
+      },
+      "art": "stretch-machine",
+      "article": "PAD-STR-15-M",
+      "name": "Стрейч-плёнка машинная, 15 кг",
+      "price": 2932.25,
+      "pack": 1,
+      "illustrated": true
+    },
+    {
+      "family": "teploizolyaciya",
+      "sourcePage": "teplo",
+      "hook": "al183",
+      "options": {
+        "width": "1.2",
+        "length": "25",
+        "series": "Алюбабл АЛ-Т 183"
+      },
+      "art": "insulation-al183",
+      "article": "PAD-ISO-AL183-1.2x25",
+      "name": "Алюбабл АЛ-Т 183 1,2×25 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "note": "На исходном сайте общий Алюбабл и отдельная карточка АЛ-Т 183 имеют разные характеристики. Сопоставление этих позиций с 1С требует подтверждения.",
+      "illustrated": true
+    },
+    {
+      "family": "teploizolyaciya",
+      "sourcePage": "teplo",
+      "hook": "MULTIFOIL",
+      "options": {
+        "width": "1.2",
+        "length": "25",
+        "series": "MULTIFOIL"
+      },
+      "art": "insulation-multifoil",
+      "article": "PAD-ISO-MF-1.2x25",
+      "name": "MULTIFOIL 1,2×25 м",
+      "price": 8430,
+      "pack": 1,
+      "badges": [
+        "hit"
+      ],
+      "rank": 10,
+      "illustrated": true
+    },
+    {
+      "family": "teploizolyaciya",
+      "sourcePage": "teplo",
+      "hook": "Alubable",
+      "options": {
+        "width": "1.2",
+        "length": "25",
+        "series": "Алюбабл"
+      },
+      "art": "insulation-al183",
+      "article": "PAD-ISO-AL-1.2x25",
+      "name": "Алюбабл 1,2×25 м",
+      "price": 6540,
+      "pack": 1,
+      "note": "На исходном сайте общий Алюбабл и отдельная карточка АЛ-Т 183 имеют разные характеристики. Сопоставление этих позиций с 1С требует подтверждения.",
+      "badges": [
+        "sale"
+      ],
+      "illustrated": false
+    },
+    {
+      "family": "teploizolyaciya",
+      "sourcePage": "teplo",
+      "hook": "al148",
+      "options": {
+        "width": "1.2",
+        "length": "25",
+        "series": "Алюбабл ПП-Т 148"
+      },
+      "art": "insulation-pp148",
+      "article": "PAD-ISO-PP148-1.2x25",
+      "name": "Алюбабл ПП-Т 148 1,2×25 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": true
+    },
+    {
+      "family": "teploizolyaciya",
+      "sourcePage": "teplo",
+      "hook": "al125",
+      "options": {
+        "width": "1.2",
+        "length": "25",
+        "series": "ПП-Т 125 с разметкой"
+      },
+      "art": "insulation-grid125",
+      "article": "PAD-ISO-PP125-1.2x25",
+      "name": "ПП-Т 125 с разметкой 1,2×25 м",
+      "pack": 1,
+      "priceBasis": "listing",
+      "illustrated": true
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "cdek-1",
+    "carrier": "cdek",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, ул. Ленина, 43",
+    "coords": [
+      47.2558,
+      39.7139
+    ],
+    "freeDelivery": true
+  },
+  {
+    "id": "yandex-2",
+    "carrier": "yandex",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, пр. Космонавтов, 12",
+    "coords": [
+      47.3024,
+      39.7165
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "ozon-3",
+    "carrier": "ozon",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, ул. Пушкинская, 105",
+    "coords": [
+      47.2256,
+      39.716
+    ],
+    "freeDelivery": true
+  },
+  {
+    "id": "dellin-4",
+    "carrier": "dellin",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, ул. Малиновского, 9",
+    "coords": [
+      47.2193,
+      39.6127
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "pek-5",
+    "carrier": "pek",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, ул. Доватора, 142",
+    "coords": [
+      47.2446,
+      39.6165
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "dpd-6",
+    "carrier": "dpd",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Уральская, 126",
+    "coords": [
+      45.0325,
+      39.0865
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "baikal-7",
+    "carrier": "baikal",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Сормовская, 12",
+    "coords": [
+      45.0372,
+      39.0582
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "kit-8",
+    "carrier": "kit",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Восточно-Кругликовская, 24",
+    "coords": [
+      45.0444,
+      39.0265
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "cdek-9",
+    "carrier": "cdek",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Красная, 145",
+    "coords": [
+      45.043,
+      38.977
+    ],
+    "freeDelivery": true
+  },
+  {
+    "id": "ozon-10",
+    "carrier": "ozon",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Новороссийская, 77",
+    "coords": [
+      45.0265,
+      39.038
+    ],
+    "freeDelivery": true
+  }
+]

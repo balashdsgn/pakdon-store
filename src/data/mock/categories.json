@@ -1,0 +1,854 @@
+[
+  {
+    "id": "paket-vpp",
+    "slug": "paket-vpp",
+    "externalId1C": null,
+    "name": "Пакеты ВПП",
+    "icon": "paket-vpp",
+    "image": "/images/categories/paket-vpp.webp",
+    "hero": {
+      "title": "Пакеты ВПП",
+      "specs": [
+        {
+          "label": "Конструкция",
+          "value": "3 слоя"
+        },
+        {
+          "label": "Плотность плёнки",
+          "value": "50 г/м²"
+        },
+        {
+          "label": "Пузырёк",
+          "value": "10 мм"
+        }
+      ],
+      "image": "/images/banners/category-vpp.webp"
+    },
+    "sort": 1,
+    "filters": [
+      {
+        "code": "cover",
+        "label": "Исполнение",
+        "values": [
+          {
+            "value": "transparent",
+            "label": "Прозрачный"
+          },
+          {
+            "value": "kraft",
+            "label": "Белый крафт"
+          },
+          {
+            "value": "metal",
+            "label": "Металлизированный"
+          },
+          {
+            "value": "sheet",
+            "label": "Лист"
+          }
+        ]
+      },
+      {
+        "code": "valve",
+        "label": "Клапан + клеевой слой",
+        "values": [
+          {
+            "value": "with",
+            "label": "С клапаном"
+          },
+          {
+            "value": "without",
+            "label": "Без клапана"
+          }
+        ]
+      },
+      {
+        "code": "width",
+        "label": "Ширина",
+        "values": [
+          {
+            "value": "10",
+            "label": "10 см"
+          },
+          {
+            "value": "11",
+            "label": "11 см"
+          },
+          {
+            "value": "12",
+            "label": "12 см"
+          },
+          {
+            "value": "15",
+            "label": "15 см"
+          },
+          {
+            "value": "18",
+            "label": "18 см"
+          },
+          {
+            "value": "20",
+            "label": "20 см"
+          },
+          {
+            "value": "22",
+            "label": "22 см"
+          },
+          {
+            "value": "24",
+            "label": "24 см"
+          },
+          {
+            "value": "25",
+            "label": "25 см"
+          },
+          {
+            "value": "27",
+            "label": "27 см"
+          },
+          {
+            "value": "30",
+            "label": "30 см"
+          },
+          {
+            "value": "35",
+            "label": "35 см"
+          },
+          {
+            "value": "40",
+            "label": "40 см"
+          },
+          {
+            "value": "45",
+            "label": "45 см"
+          },
+          {
+            "value": "50",
+            "label": "50 см"
+          }
+        ]
+      },
+      {
+        "code": "length",
+        "label": "Длина",
+        "values": [
+          {
+            "value": "10",
+            "label": "10 см"
+          },
+          {
+            "value": "15",
+            "label": "15 см"
+          },
+          {
+            "value": "16",
+            "label": "16 см"
+          },
+          {
+            "value": "20",
+            "label": "20 см"
+          },
+          {
+            "value": "21",
+            "label": "21 см"
+          },
+          {
+            "value": "25",
+            "label": "25 см"
+          },
+          {
+            "value": "26",
+            "label": "26 см"
+          },
+          {
+            "value": "30",
+            "label": "30 см"
+          },
+          {
+            "value": "33",
+            "label": "33 см"
+          },
+          {
+            "value": "35",
+            "label": "35 см"
+          },
+          {
+            "value": "36",
+            "label": "36 см"
+          },
+          {
+            "value": "40",
+            "label": "40 см"
+          },
+          {
+            "value": "44",
+            "label": "44 см"
+          },
+          {
+            "value": "45",
+            "label": "45 см"
+          },
+          {
+            "value": "47",
+            "label": "47 см"
+          },
+          {
+            "value": "50",
+            "label": "50 см"
+          },
+          {
+            "value": "55",
+            "label": "55 см"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kurerskie-pakety",
+    "slug": "kurerskie-pakety",
+    "externalId1C": null,
+    "name": "Курьерские пакеты",
+    "icon": "kurerskie-pakety",
+    "image": "/images/categories/kurerskie-pakety.webp",
+    "hero": {
+      "title": "Курьерские пакеты",
+      "specs": [
+        {
+          "label": "Материал",
+          "value": "ПВД"
+        },
+        {
+          "label": "Плёнка",
+          "value": "40 мкм"
+        },
+        {
+          "label": "Клапан",
+          "value": "40–60 мм"
+        }
+      ],
+      "image": "/images/categories/kurerskie-pakety.webp"
+    },
+    "sort": 2,
+    "filters": [
+      {
+        "code": "cover",
+        "label": "Исполнение",
+        "values": [
+          {
+            "value": "standard",
+            "label": "Стандартный"
+          },
+          {
+            "value": "return",
+            "label": "Возвратный"
+          }
+        ]
+      },
+      {
+        "code": "width",
+        "label": "Ширина",
+        "values": [
+          {
+            "value": "100",
+            "label": "100 мм"
+          },
+          {
+            "value": "110",
+            "label": "110 мм"
+          },
+          {
+            "value": "120",
+            "label": "120 мм"
+          },
+          {
+            "value": "150",
+            "label": "150 мм"
+          },
+          {
+            "value": "160",
+            "label": "160 мм"
+          },
+          {
+            "value": "170",
+            "label": "170 мм"
+          },
+          {
+            "value": "190",
+            "label": "190 мм"
+          },
+          {
+            "value": "200",
+            "label": "200 мм"
+          },
+          {
+            "value": "220",
+            "label": "220 мм"
+          },
+          {
+            "value": "230",
+            "label": "230 мм"
+          },
+          {
+            "value": "240",
+            "label": "240 мм"
+          },
+          {
+            "value": "245",
+            "label": "245 мм"
+          },
+          {
+            "value": "250",
+            "label": "250 мм"
+          },
+          {
+            "value": "260",
+            "label": "260 мм"
+          },
+          {
+            "value": "300",
+            "label": "300 мм"
+          },
+          {
+            "value": "320",
+            "label": "320 мм"
+          },
+          {
+            "value": "340",
+            "label": "340 мм"
+          },
+          {
+            "value": "350",
+            "label": "350 мм"
+          },
+          {
+            "value": "360",
+            "label": "360 мм"
+          },
+          {
+            "value": "400",
+            "label": "400 мм"
+          },
+          {
+            "value": "500",
+            "label": "500 мм"
+          }
+        ]
+      },
+      {
+        "code": "length",
+        "label": "Длина",
+        "values": [
+          {
+            "value": "150",
+            "label": "150 мм"
+          },
+          {
+            "value": "210",
+            "label": "210 мм"
+          },
+          {
+            "value": "230",
+            "label": "230 мм"
+          },
+          {
+            "value": "240",
+            "label": "240 мм"
+          },
+          {
+            "value": "300",
+            "label": "300 мм"
+          },
+          {
+            "value": "320",
+            "label": "320 мм"
+          },
+          {
+            "value": "350",
+            "label": "350 мм"
+          },
+          {
+            "value": "360",
+            "label": "360 мм"
+          },
+          {
+            "value": "385",
+            "label": "385 мм"
+          },
+          {
+            "value": "400",
+            "label": "400 мм"
+          },
+          {
+            "value": "450",
+            "label": "450 мм"
+          },
+          {
+            "value": "460",
+            "label": "460 мм"
+          },
+          {
+            "value": "500",
+            "label": "500 мм"
+          },
+          {
+            "value": "600",
+            "label": "600 мм"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vpp-plenka",
+    "slug": "vpp-plenka",
+    "externalId1C": null,
+    "name": "Воздушно-пузырчатая плёнка",
+    "icon": "vpp-plenka",
+    "image": "/images/categories/vpp-plenka.webp",
+    "hero": {
+      "title": "Воздушно-пузырчатая плёнка",
+      "specs": [
+        {
+          "label": "Конструкция",
+          "value": "2 или 3 слоя"
+        },
+        {
+          "label": "Длина намотки",
+          "value": "5–100 м"
+        },
+        {
+          "label": "Пузырёк",
+          "value": "10 или 25 мм"
+        }
+      ],
+      "image": "/images/categories/vpp-plenka.webp"
+    },
+    "sort": 3,
+    "filters": [
+      {
+        "code": "layers",
+        "label": "Количество слоёв",
+        "values": [
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          }
+        ]
+      },
+      {
+        "code": "width",
+        "label": "Ширина",
+        "values": [
+          {
+            "value": "0.6",
+            "label": "0,6 м"
+          },
+          {
+            "value": "1.2",
+            "label": "1,2 м"
+          },
+          {
+            "value": "1.5",
+            "label": "1,5 м"
+          },
+          {
+            "value": "0.4",
+            "label": "0,4 м"
+          }
+        ]
+      },
+      {
+        "code": "length",
+        "label": "Длина",
+        "values": [
+          {
+            "value": "25",
+            "label": "25 м"
+          },
+          {
+            "value": "50",
+            "label": "50 м"
+          },
+          {
+            "value": "100",
+            "label": "100 м"
+          },
+          {
+            "value": "5",
+            "label": "5 м"
+          }
+        ]
+      },
+      {
+        "code": "series",
+        "label": "Серия",
+        "values": [
+          {
+            "value": "Д Basic",
+            "label": "Д Basic"
+          },
+          {
+            "value": "Т Basic",
+            "label": "Т Basic"
+          },
+          {
+            "value": "Т 60",
+            "label": "Т 60"
+          },
+          {
+            "value": "Т 70",
+            "label": "Т 70"
+          },
+          {
+            "value": "Т 90",
+            "label": "Т 90"
+          },
+          {
+            "value": "Т 100",
+            "label": "Т 100"
+          },
+          {
+            "value": "Т 148",
+            "label": "Т 148"
+          },
+          {
+            "value": "Д 380 Ультра",
+            "label": "Д 380 Ультра"
+          },
+          {
+            "value": "Д 300 Ультра",
+            "label": "Д 300 Ультра"
+          },
+          {
+            "value": "Уплотнённая",
+            "label": "Уплотнённая"
+          },
+          {
+            "value": "Плотная",
+            "label": "Плотная"
+          },
+          {
+            "value": "Большой пузырь",
+            "label": "Большой пузырь"
+          },
+          {
+            "value": "Узкий рулон",
+            "label": "Узкий рулон"
+          },
+          {
+            "value": "UPAKUIKA",
+            "label": "UPAKUIKA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teploizolyaciya",
+    "slug": "teploizolyaciya",
+    "externalId1C": null,
+    "name": "Теплоизоляция ВПП",
+    "icon": "teploizolyaciya",
+    "image": "/images/categories/teploizolyaciya.webp",
+    "hero": {
+      "title": "Теплоизоляция ВПП",
+      "specs": [
+        {
+          "label": "Ширина полотна",
+          "value": "1,2 м"
+        },
+        {
+          "label": "Длина намотки",
+          "value": "25 м"
+        },
+        {
+          "label": "Площадь",
+          "value": "30 м²"
+        }
+      ],
+      "image": "/images/categories/teploizolyaciya.webp"
+    },
+    "sort": 4,
+    "filters": [
+      {
+        "code": "series",
+        "label": "Серия",
+        "values": [
+          {
+            "value": "MULTIFOIL",
+            "label": "MULTIFOIL"
+          },
+          {
+            "value": "Алюбабл АЛ-Т 183",
+            "label": "Алюбабл АЛ-Т 183"
+          },
+          {
+            "value": "Алюбабл",
+            "label": "Алюбабл"
+          },
+          {
+            "value": "Алюбабл ПП-Т 148",
+            "label": "Алюбабл ПП-Т 148"
+          },
+          {
+            "value": "ПП-Т 125 с разметкой",
+            "label": "ПП-Т 125 с разметкой"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skotch",
+    "slug": "skotch",
+    "externalId1C": null,
+    "name": "Скотч",
+    "icon": "skotch",
+    "image": "/images/categories/skotch.webp",
+    "hero": {
+      "title": "Скотч",
+      "specs": [
+        {
+          "label": "Ширина",
+          "value": "48–72 мм"
+        },
+        {
+          "label": "Намотка",
+          "value": "66–150 м"
+        },
+        {
+          "label": "Толщина",
+          "value": "38–45 мкм"
+        }
+      ],
+      "image": "/images/categories/skotch.webp"
+    },
+    "sort": 5,
+    "filters": [
+      {
+        "code": "color",
+        "label": "Цвет",
+        "values": [
+          {
+            "value": "clear",
+            "label": "Прозрачная"
+          },
+          {
+            "value": "printed",
+            "label": "С логотипом"
+          },
+          {
+            "value": "brown",
+            "label": "Коричневая"
+          }
+        ]
+      },
+      {
+        "code": "width",
+        "label": "Ширина",
+        "values": [
+          {
+            "value": "48",
+            "label": "48 мм"
+          },
+          {
+            "value": "50",
+            "label": "50 мм"
+          },
+          {
+            "value": "72",
+            "label": "72 мм"
+          }
+        ]
+      },
+      {
+        "code": "length",
+        "label": "Длина",
+        "values": [
+          {
+            "value": "66",
+            "label": "66 м"
+          },
+          {
+            "value": "130",
+            "label": "130 м"
+          },
+          {
+            "value": "150",
+            "label": "150 м"
+          }
+        ]
+      },
+      {
+        "code": "thickness",
+        "label": "Толщина",
+        "values": [
+          {
+            "value": "38",
+            "label": "38 мкм"
+          },
+          {
+            "value": "43",
+            "label": "43 мкм"
+          },
+          {
+            "value": "45",
+            "label": "45 мкм"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stretch",
+    "slug": "stretch",
+    "externalId1C": null,
+    "name": "Стрейч-плёнка",
+    "icon": "stretch",
+    "image": "/images/categories/stretch.webp",
+    "hero": {
+      "title": "Стрейч-плёнка",
+      "specs": [
+        {
+          "label": "Исполнение",
+          "value": "Ручная и машинная"
+        },
+        {
+          "label": "Масса рулона",
+          "value": "1,8–15 кг"
+        }
+      ],
+      "image": "/images/categories/stretch.webp"
+    },
+    "sort": 6,
+    "filters": [
+      {
+        "code": "cover",
+        "label": "Исполнение",
+        "values": [
+          {
+            "value": "hand",
+            "label": "Ручная"
+          },
+          {
+            "value": "machine",
+            "label": "Машинная"
+          }
+        ]
+      },
+      {
+        "code": "mass",
+        "label": "Масса рулона",
+        "values": [
+          {
+            "value": "1.8",
+            "label": "1,8 кг"
+          },
+          {
+            "value": "2",
+            "label": "2 кг"
+          },
+          {
+            "value": "15",
+            "label": "15 кг"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zip-pakety",
+    "slug": "zip-pakety",
+    "externalId1C": null,
+    "name": "Зип-пакеты",
+    "icon": "paket-vpp",
+    "image": "/images/categories/zip-pakety.webp",
+    "hero": {
+      "title": "Зип-пакеты",
+      "specs": [],
+      "image": "/images/categories/zip-pakety.webp"
+    },
+    "sort": 7,
+    "filters": []
+  },
+  {
+    "id": "teplichnaya-plenka",
+    "slug": "teplichnaya-plenka",
+    "externalId1C": null,
+    "name": "Тепличная плёнка",
+    "icon": "paket-vpp",
+    "image": "/images/categories/teplichnaya-plenka.webp",
+    "hero": {
+      "title": "Тепличная плёнка",
+      "specs": [],
+      "image": "/images/categories/teplichnaya-plenka.webp"
+    },
+    "sort": 8,
+    "filters": []
+  },
+  {
+    "id": "pakety-pvd",
+    "slug": "pakety-pvd",
+    "externalId1C": null,
+    "name": "Пакеты ПВД",
+    "icon": "paket-vpp",
+    "image": "/images/categories/pakety-pvd.webp",
+    "hero": {
+      "title": "Пакеты ПВД",
+      "specs": [],
+      "image": "/images/categories/pakety-pvd.webp"
+    },
+    "sort": 9,
+    "filters": []
+  },
+  {
+    "id": "pvd-plenka",
+    "slug": "pvd-plenka",
+    "externalId1C": null,
+    "name": "ПВД плёнка",
+    "icon": "paket-vpp",
+    "image": "/images/categories/pvd-plenka.webp",
+    "hero": {
+      "title": "ПВД плёнка",
+      "specs": [],
+      "image": "/images/categories/pvd-plenka.webp"
+    },
+    "sort": 10,
+    "filters": []
+  },
+  {
+    "id": "samokleyashchiesya-karmany",
+    "slug": "samokleyashchiesya-karmany",
+    "externalId1C": null,
+    "name": "Самоклеящиеся карманы",
+    "icon": "paket-vpp",
+    "image": "/images/categories/samokleyashchiesya-karmany.webp",
+    "hero": {
+      "title": "Самоклеящиеся карманы",
+      "specs": [],
+      "image": "/images/categories/samokleyashchiesya-karmany.webp"
+    },
+    "sort": 11,
+    "filters": []
+  },
+  {
+    "id": "vspenennyj-polietilen",
+    "slug": "vspenennyj-polietilen",
+    "externalId1C": null,
+    "name": "Вспененный полиэтилен",
+    "icon": "paket-vpp",
+    "image": "/images/categories/vspenennyj-polietilen.webp",
+    "hero": {
+      "title": "Вспененный полиэтилен",
+      "specs": [],
+      "image": "/images/categories/vspenennyj-polietilen.webp"
+    },
+    "sort": 12,
+    "filters": []
+  }
+]
