@@ -25,3 +25,5 @@
 - [x] 11. Статьи, поиск, оптовый каталог и документы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/11.png).
 
 - [x] 12. Планшет, экраны загрузки, пустые состояния и ошибки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/12.png).
+
+- [x] 13. Анимации переходов, карусели и фиксированные элементы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/13.png).
