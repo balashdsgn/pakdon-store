@@ -204,7 +204,7 @@ await writeFile(
   JSON.stringify(schemas, null, 2) + "\n",
 );
 await writeFile(
-  "docs/audit/measure-calibration.json",
+  "tests/fixtures/measure-calibration.json",
   JSON.stringify({ referenceCommit: base, canvas: 716, art: report }, null, 2) +
     "\n",
 );

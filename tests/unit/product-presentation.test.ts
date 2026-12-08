@@ -14,7 +14,7 @@ import {
   formatPriceUnit,
 } from "@/lib/format/pack";
 import photoIndex from "../../scripts/pakdon-photo-index.json";
-import calibration from "../../docs/audit/measure-calibration.json";
+import calibration from "../fixtures/measure-calibration.json";
 
 const products = await mockCatalog.getAllProducts();
 const variants = products.flatMap((p) => p.variants);
