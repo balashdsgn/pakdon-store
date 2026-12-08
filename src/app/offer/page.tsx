@@ -1,0 +1,14 @@
+import { LegalDocument } from "@/components/editorial/LegalDocument";
+import { legalDocuments } from "@/lib/content/legal";
+import { editorialMetadata } from "@/lib/content/metadata";
+
+const document = legalDocuments["offer"];
+export const metadata = editorialMetadata(
+  document.title,
+  document.description,
+  "/offer",
+);
+
+export default function Page() {
+  return <LegalDocument slug="offer" />;
+}

@@ -21,3 +21,5 @@
 - [x] 09. Страница товара, галерея, варианты и кнопка покупки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/09.png).
 
 - [x] 10. Корзина, получение, оплата и подтверждение заказа. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/10.png).
+
+- [x] 11. Статьи, поиск, оптовый каталог и документы. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/11.png).
