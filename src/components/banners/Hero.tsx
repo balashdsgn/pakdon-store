@@ -3,7 +3,7 @@ import { bindShortWords } from "@/lib/format/typography";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { Icon, useDialog } from "@/components/ui";
+import { Button, Icon, useDialog } from "@/components/ui";
 import type { Banner } from "@/lib/api/site";
 export function PromoBanner({
   banner,
@@ -34,8 +34,8 @@ export function PromoBanner({
         <h2>{banner.title}</h2>
         <p>{bindShortWords(banner.description)}</p>
       </div>
-      <button
-        className="btn primary"
+      <Button
+        size="m"
         onClick={() =>
           open(
             banner.target,
@@ -46,7 +46,7 @@ export function PromoBanner({
         }
       >
         {banner.action}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -57,8 +57,16 @@ export function Hero({ banners }: { banners: Banner[] }) {
     duration: 30,
   });
   const [paused, setPaused] = useState(false);
-  const [selected,setSelected]=useState(0);
-  useEffect(()=>{if(!api)return;const sync=()=>setSelected(api.selectedScrollSnap());sync();api.on("select",sync);return()=>{api.off("select",sync)}},[api]);
+  const [selected, setSelected] = useState(0);
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => setSelected(api.selectedScrollSnap());
+    sync();
+    api.on("select", sync);
+    return () => {
+      api.off("select", sync);
+    };
+  }, [api]);
   useEffect(() => {
     if (
       !api ||
@@ -86,11 +94,21 @@ export function Hero({ banners }: { banners: Banner[] }) {
       <div ref={ref} className="hero-window" data-edge-ok="">
         <div className="hero-track">
           {banners.map((b, i) => (
-            <div className="hero-slide" key={b.id} inert={i!==selected} aria-hidden={i!==selected}>
+            <div
+              className="hero-slide"
+              key={b.id}
+              inert={i !== selected}
+              aria-hidden={i !== selected}
+            >
               <PromoBanner hero priority={!i} banner={b} />
             </div>
           ))}
         </div>
+      </div>
+      <div className="hero-dots" aria-hidden="true">
+        {banners.map((b, i) => (
+          <i key={b.id} className={selected === i ? "on" : ""} />
+        ))}
       </div>
       <button
         className="hero-prev"

@@ -162,6 +162,7 @@ export interface ProductQuery {
   width?: string;
   length?: string;
   options?: Record<string, string>;
+  optionSets?:Record<string,string[]>;
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;

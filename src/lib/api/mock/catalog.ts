@@ -1,3 +1,4 @@
+import { filterValue as sizeForFilter } from "@/lib/catalog/filter-grid";
 import productData from "@/data/mock/products.json";
 import categoryData from "@/data/mock/categories.json";
 import contactData from "@/data/mock/contacts.json";
@@ -97,19 +98,6 @@ const index = new Map(
     return [item.variantId, compact(words.filter(Boolean).join(" "))];
   }),
 );
-function sizeForFilter(
-  item: ProductListItem,
-  code: string,
-): string | undefined {
-  const value = item.options[code];
-  if (
-    value &&
-    ["width", "length"].includes(code) &&
-    ["paket-vpp-kraft", "paket-vpp-lavsan"].includes(item.slug)
-  )
-    return String(Number(value) / 10);
-  return value;
-}
 function filterTiles(query: ProductQuery) {
   const words = query.q ? normaliseQuery(query.q) : [];
   const filters = {
@@ -128,6 +116,13 @@ function filterTiles(query: ProductQuery) {
       return false;
     for (const [code, value] of Object.entries(filters))
       if (value && sizeForFilter(item, code) !== value) return false;
+    if (
+      Object.entries(query.optionSets ?? {}).some(
+        ([code, values]) =>
+          values.length && !values.includes(sizeForFilter(item, code) ?? ""),
+      )
+    )
+      return false;
     const haystack = index.get(item.variantId) ?? "";
     return words.every((word) => haystack.includes(word));
   });
@@ -177,7 +172,11 @@ export const mockCatalog: CatalogRepository = {
     snapshot(categories.find((category) => category.slug === slug) ?? null),
   async getProducts(query = {}) {
     const items = sortTiles(filterTiles(query), query.sort);
-    const pageSize = integer(query.pageSize, 12, 1000);
+    const pageSize = integer(
+      query.pageSize,
+      query.category ? Math.max(1, items.length) : 12,
+      1000,
+    );
     const totalPages = Math.ceil(items.length / pageSize);
     const page = integer(query.page, 1, Math.max(totalPages, 1));
     return snapshot({

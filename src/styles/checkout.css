@@ -1008,15 +1008,9 @@
   position: relative;
 }
 
-[data-page="cart"] .page-transition > .crumbs {
-  margin-bottom: 0.75rem;
-}
+
 @media (max-width: 47.9375em) {
-  [data-page="cart"] .page-transition > .crumbs {
-    font-size: var(--text-body);
-    line-height: 1.0625rem;
-    margin-bottom: 1.5rem;
-  }
+
 }
 
 .ck-loading,

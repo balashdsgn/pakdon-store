@@ -5,7 +5,7 @@
     "description": "До 30 дней для юр. лиц",
     "action": "Узнать условия",
     "target": "lead",
-    "image": "/images/banners/finance.webp"
+    "image": "/images/banners/normalized/finance.webp"
   },
   {
     "id": "discount",
@@ -13,7 +13,7 @@
     "description": "На первый заказ при регистрации личного кабинета",
     "action": "Зарегистрироваться",
     "target": "account",
-    "image": "/images/banners/discount.webp"
+    "image": "/images/banners/normalized/discount.webp"
   },
   {
     "id": "delivery",
@@ -21,6 +21,6 @@
     "description": "По Ростову-на-Дону и Краснодару бесплатно от 10 000 ₽",
     "action": "Узнать условия",
     "target": "lead",
-    "image": "/images/banners/delivery.webp"
+    "image": "/images/banners/normalized/delivery.webp"
   }
 ]

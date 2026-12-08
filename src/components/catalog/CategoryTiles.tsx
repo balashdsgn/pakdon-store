@@ -1,3 +1,4 @@
+import { TileStrip } from "./TileStrip";
 import Link from "next/link";
 import Image from "next/image";
 import type { Category } from "@/lib/api/types";
@@ -56,12 +57,13 @@ export function CategoryTiles({
   return expanded ? (
     <div className="all-tiles">{[...first.slice(1), ...second].map(tile)}</div>
   ) : (
-    <nav className="tile-window" data-edge-ok="" aria-label="Категории товаров">
-      {[first, second].map((row, i) => (
-        <div className="tile-row" key={i}>
-          {row.map(tile)}
+    <TileStrip>
+      {Array.from({ length: second.length }, (_, i) => (
+        <div className="tile-pair" key={second[i]}>
+          {first[i] ? tile(first[i]!) : <span aria-hidden="true" />}
+          {tile(second[i]!)}
         </div>
       ))}
-    </nav>
+    </TileStrip>
   );
 }

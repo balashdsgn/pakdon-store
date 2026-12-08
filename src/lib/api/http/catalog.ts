@@ -31,6 +31,9 @@ function toQuery(query: ProductQuery) {
   const { options, ...topLevel } = query;
   for (const [key, value] of Object.entries({ ...options, ...topLevel }))
     if (value !== undefined) params.set(key, String(value));
+  params.delete("optionSets");
+  for (const [key, values] of Object.entries(query.optionSets ?? {}))
+    for (const value of values) params.append(key, value);
   return params.toString();
 }
 export const httpCatalog: CatalogRepository = {
