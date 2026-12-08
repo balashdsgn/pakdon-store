@@ -1,13 +1,19 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import type { CalculatorConfig } from "@/lib/pricing/calculator";
 
-export function bagImage(valve: CalculatorConfig["valve"]) {
-  return (
-    "/images/calculator/" +
-    (valve === "none" ? "without-flap" : "with-flap") +
-    ".webp"
-  );
+const materials = ["transparent", "white", "metallic"] as const;
+export function bagImage(
+  valve: CalculatorConfig["valve"],
+  color: CalculatorConfig["color"],
+) {
+  const shape = valve === "none" ? "without" : "with";
+  const stem =
+    color === "transparent"
+      ? shape + "-flap"
+      : (color === "white" ? "white-" : "silver-") + shape;
+  return "/images/calculator/" + stem + ".webp";
 }
 
 function Measure({ value, position }: { value: string; position: string }) {
@@ -20,7 +26,7 @@ function Measure({ value, position }: { value: string; position: string }) {
       fill="currentColor"
     >
       <AnimatePresence initial={false}>
-        <motion.text
+        <m.text
           key={value}
           x={0}
           y={0}
@@ -32,7 +38,7 @@ function Measure({ value, position }: { value: string; position: string }) {
           transition={{ duration: reduced ? 0 : 0.15 }}
         >
           {value} см
-        </motion.text>
+        </m.text>
       </AnimatePresence>
     </g>
   );
@@ -42,7 +48,8 @@ export function BagIllustration({
   width,
   length,
   valve,
-}: Pick<CalculatorConfig, "width" | "length" | "valve">) {
+  color,
+}: Pick<CalculatorConfig, "width" | "length" | "valve" | "color">) {
   const label = (n: number) =>
     Number.isFinite(n) && n >= 5 && n <= 150 ? n.toLocaleString("ru-RU") : "—";
   const w = label(width),
@@ -67,18 +74,20 @@ export function BagIllustration({
         aria-hidden="true"
         focusable="false"
       >
-        {(["none", "adhesive"] as const).map((v) => (
-          <image
-            key={v}
-            href={bagImage(v)}
-            x="100"
-            y="24"
-            width="338"
-            height="435"
-            className="bag-photo"
-            data-visible={flap === (v !== "none")}
-          />
-        ))}
+        {materials.flatMap((material) =>
+          (["none", "adhesive"] as const).map((v) => (
+            <image
+              key={material + v}
+              href={bagImage(v, material)}
+              x="100"
+              y="24"
+              width="338"
+              height="435"
+              className="bag-photo"
+              data-visible={color === material && flap === (v !== "none")}
+            />
+          )),
+        )}
         <text
           className="bag-liner"
           data-visible={flap}

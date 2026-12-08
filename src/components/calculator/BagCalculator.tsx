@@ -2,7 +2,8 @@
 import { openAssistant } from "@/lib/assistant";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import { BagIllustration, bagImage } from "./BagIllustration";
 import { promoResult } from "@/lib/checkout/pricing";
 import "@/styles/calculator.css";
@@ -115,7 +116,7 @@ export function BagCalculator({
           variantId: key,
           article: "PAD-CUSTOM",
           name,
-          image: bagImage(c.valve),
+          image: bagImage(c.valve, c.color),
           externalId1C: null,
           variantExternalId1C: null,
           packQty: 1,
@@ -140,6 +141,7 @@ export function BagCalculator({
         width={quoted.width}
         length={quoted.length}
         valve={cfg.valve}
+        color={cfg.color}
       />
       <div className="calc-fields">
         <div className="two-fields">
@@ -183,7 +185,7 @@ export function BagCalculator({
             <span className="calc-price">
               <span className="sr-only">{displayPrice}</span>
               <AnimatePresence initial={false}>
-                <motion.span
+                <m.span
                   key={displayPrice}
                   aria-hidden="true"
                   initial={{ opacity: 0 }}
@@ -192,7 +194,7 @@ export function BagCalculator({
                   transition={{ duration: reduced ? 0 : 0.15 }}
                 >
                   {displayPrice}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </span>{" "}
             <small>/ шт.</small>

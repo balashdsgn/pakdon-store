@@ -62,9 +62,6 @@
   padding: 0.75rem;
   background: var(--color-primary);
   color: var(--color-on-primary);
-  text-shadow:
-    0 0 0.12em var(--color-ink),
-    0 0.02em 0.14em color-mix(in srgb, var(--color-ink) 40%, transparent);
 }
 .calc-result strong {
   display: flex;
