@@ -55,6 +55,8 @@ function changeDesktop(direction: "forward" | "back", apply: () => void) {
   const html = document.documentElement;
   html.dataset.productDirection = direction;
   const transition = document.startViewTransition(() => flushSync(apply));
+  // A second navigation can supersede the animation before its first frame.
+  void transition.ready.catch(() => {});
   transition.finished
     .finally(() => {
       if (html.dataset.productDirection === direction)
