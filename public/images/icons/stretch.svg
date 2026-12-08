@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#273668" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <title>Стрейч-плёнка</title>
-  <g transform="translate(0 1) rotate(26 12 12)">
-    <rect x="5" y="5" width="8" height="14" rx="2"/>
-    <path d="M9 2.25V5m0 14v2.75"/>
-    <path d="M13 7c2.6 0 3.8-1.8 6-1.8v11.6c-2.2 0-3.4 1.8-6 1.8"/>
-  </g>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.81247 3.76381L11.8084 5.22505C12.6357 5.62856 12.9793 6.62634 12.5758 7.45366L8.92273 14.9436C8.51922 15.7709 7.52144 16.1145 6.69412 15.711L3.69814 14.2498C2.87083 13.8462 2.52726 12.8485 2.93077 12.0211L6.58386 4.53118C6.98737 3.70387 7.98516 3.3603 8.81247 3.76381Z" stroke-linecap="round" stroke-linejoin="round" stroke="#23376C"/>
+<path d="M11.3145 2.43481L10.3099 4.49455M5.19552 14.9805L4.19092 17.0402" stroke-linecap="round" stroke-linejoin="round" stroke="#23376C"/>
+<path d="M12.575 7.45367C14.5224 8.40347 16.0787 7.49365 17.7265 8.29733L13.4889 16.9857C11.8411 16.182 10.2848 17.0918 8.3374 16.142" stroke-linecap="round" stroke-linejoin="round" stroke="#23376C"/>
 </svg>

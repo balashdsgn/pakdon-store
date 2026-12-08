@@ -345,17 +345,21 @@ const IconStretch = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
-    stroke="currentColor"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    strokeWidth={2}
-    viewBox="0 0 24 24"
+    viewBox="0 0 20 20"
     {...props}
   >
-    <g transform="rotate(26 9.834 12.5)">
-      <rect width={8} height={14} x={5} y={5} rx={2} />
-      <path d="M9 2.25V5m0 14v2.75M13 7c2.6 0 3.8-1.8 6-1.8v11.6c-2.2 0-3.4 1.8-6 1.8" />
-    </g>
+    <path
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m8.812 3.764 2.996 1.461a1.667 1.667 0 0 1 .768 2.229l-3.653 7.49a1.667 1.667 0 0 1-2.229.767L3.698 14.25a1.667 1.667 0 0 1-.767-2.229l3.653-7.49a1.667 1.667 0 0 1 2.228-.767M11.315 2.435l-1.005 2.06M5.196 14.98 4.19 17.04"
+    />
+    <path
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12.575 7.454c1.947.95 3.504.04 5.152.843l-4.238 8.689c-1.648-.804-3.204.106-5.152-.844"
+    />
   </svg>
 );
 

@@ -81,7 +81,7 @@
   animation-timing-function: var(--ease-in-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.crumbs a, .footer-tel, .footer-legal a, .nav-phones a, .plain-link) {
+  :is(.crumbs a, .footer-tel, .footer-legal a, .nav-phones a, .ed-body a, .article-copy a, .plain-link) {
     position: relative;
     width: fit-content;
   }
@@ -89,7 +89,7 @@
     .crumbs a,
     .footer-tel,
     .footer-legal a,
-    .nav-phones a,
+    .nav-phones a, .ed-body a, .article-copy a,
     .plain-link
   )::after {
     content: "";
@@ -106,7 +106,7 @@
     .crumbs a,
     .footer-tel,
     .footer-legal a,
-    .nav-phones a,
+    .nav-phones a, .ed-body a, .article-copy a,
     .plain-link
   ):hover {
     text-decoration: none;
@@ -115,7 +115,7 @@
       .crumbs a,
       .footer-tel,
       .footer-legal a,
-      .nav-phones a,
+      .nav-phones a, .ed-body a, .article-copy a,
       .plain-link
     ):hover::after {
     transform: scaleX(1);
@@ -303,4 +303,8 @@ body:has(.site-head[data-menu-open="true"]) {
 }
 @media (width < 48em) {
   .footer-legal {grid-template-columns:1fr;justify-items:start;gap:.65rem;padding-bottom:0;}
+}
+/* Dynamic scroll padding makes WebKit adjust the document position while the header moves. */
+@media (width < 75em) {
+  html { scroll-padding-top: calc(var(--head-h) + .75rem); }
 }

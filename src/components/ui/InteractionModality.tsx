@@ -24,7 +24,7 @@ export function InteractionModality() {
       if (event.pointerType !== "mouse" || !(event.target instanceof Element))
         return;
       const link = event.target.closest<HTMLElement>(
-        ".crumbs a,.footer-tel,.footer-legal a,.nav-phones a,.plain-link",
+        ".crumbs a,.footer-tel,.footer-legal a,.nav-phones a,.ed-body a,.article-copy a,.plain-link",
       );
       if (
         !link ||
