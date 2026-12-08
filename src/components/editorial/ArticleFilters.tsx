@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
 import { SortControl } from "@/components/ui/SortControl";
 import { Icon, Overlay } from "@/components/ui";
@@ -159,7 +160,7 @@ export function ArticleFilters({
         >
           <AnimatePresence initial={false}>
             {active && (
-              <motion.div
+              <m.div
                 key="applied"
                 className="ed-applied row"
                 ref={chips}
@@ -198,7 +199,7 @@ export function ArticleFilters({
                     <Icon name="close" size={14} />
                   </button>
                 )}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
