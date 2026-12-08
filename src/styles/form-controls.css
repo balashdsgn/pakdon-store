@@ -200,25 +200,45 @@
 .form-radio-dot[data-state="checked"] {
   border-color: var(--color-primary);
 }
-.form-check-box[data-state="checked"] {
+.form-check-box {
+  border-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+}
+.form-check-box::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
   background: var(--color-primary);
+  transform: scale(0);
+  transition: transform 140ms var(--ease-out);
+}
+.form-check-box[data-state="checked"]::after {
+  transform: scale(1);
+  transition-duration: var(--dur-pop);
 }
 .form-check-box[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
 .form-check-mark {
+  z-index: 1;
   display: grid;
+  place-items: center;
+  pointer-events: none;
 }
-.form-check-mark path,
-.form-check-mark polyline {
-  stroke-dasharray: 30;
+.form-check-mark svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.form-check-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 140ms var(--ease-out);
+}
+.form-check-box[data-state="checked"] .form-check-mark path {
   stroke-dashoffset: 0;
-  animation: form-check-draw var(--dur-base) var(--ease-out);
-}
-@keyframes form-check-draw {
-  from {
-    stroke-dashoffset: 30;
-  }
+  transition: stroke-dashoffset 220ms var(--ease-out);
 }
 .form-radio-row {
   align-items: center;
@@ -253,7 +273,7 @@
 }
 .form-select[data-filled="true"] .form-field-label {
   right: auto;
-  width: calc((100% - var(--form-pad) - 2.75rem) / .75);
+  width: calc((100% - var(--form-pad) - 2.75rem) / 0.75);
 }
 .form-select-value {
   display: block;
@@ -362,8 +382,7 @@
   animation: form-accordion-open var(--dur-slow) var(--ease-out);
 }
 .form-accordion-content[data-state="closed"] {
-  animation: form-accordion-close var(--dur-base)
-    var(--ease-in);
+  animation: form-accordion-close var(--dur-base) var(--ease-in);
 }
 @keyframes form-accordion-open {
   from {
@@ -430,5 +449,21 @@
   .form-accordion-content[data-state],
   .form-select-popup[data-state] {
     animation: none;
+  }
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+input:is([type="number"], [type="search"])::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button,
+input[type="search"]::-webkit-search-cancel-button,
+input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-check-box::after,
+  .form-check-box .form-check-mark path {
+    transition: none;
   }
 }

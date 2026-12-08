@@ -7,52 +7,42 @@
   gap: 0.5rem;
   width: 100%;
 }
-.ck-choices-payment[data-count="4"] {
+.ck-choices-payment {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @container checkout-methods (min-width: 22.75rem) {
-  .ck-choices-payment[data-count="4"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .ck-choices-payment {
+    grid-template-columns: repeat(var(--method-count), minmax(0, 1fr));
   }
 }
-.ck-choices .ck-method,
-.ck-choices .ck-method.selected {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.ck-choices-payment[data-count="3"] {
+  --method-count: 3;
+}
+.ck-choices-payment[data-count="4"] {
+  --method-count: 4;
+}
+.ck-choices .ck-method {
   min-width: 0;
   background: var(--color-surface-muted);
   color: var(--color-ink);
   transition:
+    background-color var(--dur-base) var(--ease-out),
     color var(--dur-base) var(--ease-out),
-    transform var(--dur-slow) var(--ease-spring);
-}
-.ck-choices .ck-method::before {
-  content: "";
-  z-index: -1;
-  position: absolute;
-  inset: 0;
-  background: var(--color-action);
-  clip-path: circle(0 at 50% 50%);
-  transition: clip-path var(--dur-base) var(--ease-out);
+    transform var(--dur-press) var(--ease-out);
 }
 .ck-choices .ck-method.selected {
   color: var(--color-surface);
-  transition-delay: var(--dur-press), var(--dur-press);
-}
-.ck-choices .ck-method.selected::before {
-  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-  transition-duration: var(--dur-slow);
+  background: var(--color-primary);
 }
 .ck-choices .ck-method:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 .ck-method-transition {
-  display: grid;
+  min-width: 0;
+  overflow-anchor: none;
 }
-.ck-method-transition > div {
-  min-height: 0;
-  overflow: hidden;
+.ck-method-transition[data-motion] {
+  overflow: clip;
 }
 .ck-payment-info {
   display: flex;
@@ -99,8 +89,7 @@
 .ck-total strong {
   font-weight: var(--font-semibold);
 }
-.ck-total strong,
-.ck-fixed-submit strong {
+.ck-total strong {
   font-variant-numeric: tabular-nums;
   min-inline-size: 6ch;
   text-align: end;
@@ -167,31 +156,6 @@
 .ck-line .ck-swipe-delete .icon {
   transform: scale(var(--swipe-icon-scale, 0.8));
 }
-.ck-line .ck-desktop-delete {
-  position: static;
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  opacity: 1;
-  color: var(--color-muted);
-  background: var(--color-surface-muted);
-}
-.ck-line .ck-desktop-delete .icon {
-  inline-size: 1.35rem;
-  block-size: 1.35rem;
-}
-@media (hover: hover) {
-  .ck-line .ck-desktop-delete:hover {
-    color: var(--color-danger);
-    background: color-mix(
-      in srgb,
-      var(--color-danger) 9%,
-      var(--color-surface)
-    );
-  }
-}
 @media (min-width: 64em) {
   .ck-summary {
     top: calc(var(--head-visible) + 1rem);
@@ -202,9 +166,6 @@
   }
 }
 @media (max-width: 47.9375em) {
-  .ck-line .ck-desktop-delete {
-    display: none;
-  }
   .ck-swipe-track {
     background: var(--color-danger);
   }
@@ -219,7 +180,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ck-choices .ck-method,
-  .ck-choices .ck-method::before,
   .ck-line .ck-line-front,
   .ck-line[data-exit],
   .ck-summary {
@@ -236,4 +196,63 @@
   .ck-panel.ck-promo {
     padding-block: 0.53125rem;
   }
+}
+
+.ck-address-combo {
+  position: relative;
+}
+.ck-address-options {
+  position: absolute;
+  z-index: 4;
+  inset: calc(100% + 0.25rem) 0 auto;
+  max-height: 12.5rem;
+  overflow: auto;
+  padding: 0.25rem;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
+  overscroll-behavior: contain;
+}
+.ck-address-options button {
+  display: block;
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--field-text);
+  line-height: 1.3;
+  text-align: start;
+}
+.ck-address-options button[aria-selected="true"],
+.ck-address-options button:hover {
+  background: var(--color-primary-soft);
+}
+@media (min-width: 48em) {
+  .ck-line .stepper {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+    inline-size: 9.5rem;
+    flex: none;
+    padding-inline: 0;
+  }
+  .ck-line .stepper > button {
+    justify-self: center;
+  }
+  .ck-line .step-count {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+/* The floating demo chat is visible, but swipes reach the cart row underneath. */
+html[data-page="cart"] .floating-dock,
+html[data-page="cart"] .dock-chat:disabled {
+  pointer-events: none;
+}
+html[data-page="cart"] .floating-dock :is(a, button:not(:disabled)) {
+  pointer-events: auto;
 }

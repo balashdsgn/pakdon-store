@@ -20,6 +20,7 @@ import {
   useDialog,
 } from "@/components/ui";
 import type { MapLocation } from "./AddressMap";
+import CourierAddress from "./CourierAddress";
 import { MethodContent } from "./MethodContent";
 import CustomerFields, { TextField } from "./CustomerFields";
 import MethodCards, {
@@ -191,18 +192,7 @@ export default function DeliveryFields({
         )}
         {!factory && !pickup && (
           <>
-            <TextField
-              name="address"
-              title="Адрес доставки"
-              required
-              autoComplete="street-address"
-              list="pad-addresses"
-            />
-            <datalist id="pad-addresses">
-              {suggestions.map((v) => (
-                <option value={v.address} key={v.address} />
-              ))}
-            </datalist>
+            <CourierAddress suggestions={suggestions} />
             <TextField name="apartment" title="Квартира или офис" />
             <TextField name="driverComment" title="Комментарий для водителя" />
           </>

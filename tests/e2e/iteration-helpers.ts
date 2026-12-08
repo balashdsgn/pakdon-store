@@ -35,6 +35,20 @@ export async function drag(
   chromium: boolean,
 ) {
   await target.scrollIntoViewIfNeeded();
+  // Native input uses viewport coordinates. Wait until the route transition has
+  // exposed the row/gallery to hit testing, just as Playwright does for taps.
+  await expect
+    .poll(() =>
+      target.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(
+          rect.right - 12,
+          rect.top + rect.height / 2,
+        );
+        return hit !== null && el.contains(hit);
+      }),
+    )
+    .toBe(true);
   const box = await target.boundingBox();
   if (!box) throw Error("Элемент для жеста не виден");
   const x = box.x + box.width - 12,

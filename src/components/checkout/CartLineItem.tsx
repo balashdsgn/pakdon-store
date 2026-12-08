@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type PointerEvent } from "react";
 import { usePresence } from "motion/react";
-import { Icon, IconButton, Stepper, useDialog } from "@/components/ui";
+import { Icon, Stepper, useDialog } from "@/components/ui";
 import { formatLineQuantity } from "@/lib/format/pack";
 import { money } from "@/lib/money";
 import { linePrices } from "@/lib/checkout/pricing";
@@ -235,13 +235,6 @@ export default function CartLineItem({
                 <strong>{money(linePrices(line).total)}</strong>
               </div>
             </div>
-            <IconButton
-              icon="trash"
-              label={"Удалить позицию " + line.name}
-              className="ck-desktop-delete"
-              tone="secondary"
-              onClick={remove}
-            />
           </div>
         </div>
       </div>

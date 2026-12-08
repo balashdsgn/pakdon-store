@@ -137,7 +137,8 @@ export default function AddressMap({
         for (const location of items) {
           const pin = document.createElement("button");
           pin.type = "button";
-          pin.className = "ck-live-pin";
+          pin.className =
+            "ck-live-pin" + (location.id === selected ? " selected" : "");
           pin.textContent = location.label;
           pin.setAttribute(
             "aria-label",
@@ -221,23 +222,13 @@ export default function AddressMap({
                 onClick={() => setFocused(p.id)}
                 aria-label={p.label + ", " + p.address}
               >
-                <span aria-hidden="true" className="ck-pin-shape">
-                  <i />
-                </span>
                 {p.badge === "factory" ? (
                   <Image
                     src="/images/checkout/factory-logo.webp"
                     className="ck-brand-pin"
                     width={88}
                     height={17}
-                    alt=""
-                  />
-                ) : p.badge ? (
-                  <Image
-                    src={"/images/checkout/pin-" + p.badge + ".svg"}
-                    width={60}
-                    height={15}
-                    alt=""
+                    alt="Завод"
                   />
                 ) : (
                   p.label

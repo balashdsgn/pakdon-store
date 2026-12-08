@@ -363,11 +363,8 @@
 .ck-live-pin {
   transform: translate(-50%, -100%);
 }
-.ck-pin span {
-  color: var(--color-primary);
-}
 .ck-pin.selected,
-.ck-live-pin {
+.ck-live-pin.selected {
   color: var(--color-surface);
   background: var(--color-primary);
 }
@@ -934,61 +931,43 @@
   padding-left: 1.75rem;
   min-height: 1.35rem;
 }
-.ck-pin-shape {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 1.3rem;
-  height: 1.3rem;
-  border: 2px solid var(--color-surface);
-  border-radius: var(--shape-map-pin);
-  background: var(--color-primary);
-  transform: translateY(-56%) rotate(-45deg);
-  box-shadow: var(--shadow-float);
-}
-.ck-pin-shape i {
-  position: absolute;
-  inset: 30%;
-  border-radius: var(--shape-circle);
-  background: var(--color-surface);
-}
 .ck-pin .ck-brand-pin {
-  width: 5.5rem;
-  height: 1.1rem;
-  object-fit: cover;
+  width: 4.5rem;
+  height: auto;
 }
-.ck-pin img:not(.ck-brand-pin) {
-  width: auto;
-  height: 0.65rem;
-  max-width: 5.4rem;
+.ck-pin,
+.ck-live-pin {
+  min-height: 1.5rem;
+  padding: 0.3rem 0.55rem;
+  box-shadow: var(--shadow-pop);
+  font-size: var(--text-caption);
 }
-.ck-pin.badge-factory,
-.ck-pin.badge-ozon {
-  background: var(--color-primary);
-  min-height: 1.65rem;
-}
-.ck-pin.badge-factory {
-  padding-right: 0.75rem;
-}
-.ck-pin.badge-cdek,
-.ck-pin.badge-dellin {
-  background: var(--color-surface);
-}
-.ck-pin.badge-cdek .ck-pin-shape {
-  background: var(--color-brand-cdek);
-}
-.ck-pin.badge-dellin .ck-pin-shape {
-  background: var(--color-star);
-}
-.ck-bottom-bar {
+.ck-fixed-wrap .ck-bottom-bar {
   padding: 0 0 env(safe-area-inset-bottom);
-  background: var(--color-action);
+  background: var(--color-primary);
   border-radius: var(--radius-l) var(--radius-l) 0 0;
 }
 .ck-bottom-bar .ck-fixed-submit {
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   background: transparent;
   min-height: 5rem;
-  padding: 0.5rem 1rem;
+  padding: 1rem;
+  font-weight: var(--font-medium);
+}
+.ck-bottom-bar .ck-fixed-submit span {
+  font-size: var(--text-label);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  opacity: 0.6;
+}
+.ck-bottom-bar .ck-fixed-submit strong {
+  font-size: var(--text-h2);
+  font-weight: var(--font-medium);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .ck-panel > .ck-choices + .ck-fields {

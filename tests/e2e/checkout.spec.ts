@@ -62,23 +62,17 @@ const agree = (page: Page) =>
 const submit = (page: Page) =>
   page.getByRole("button", { name: /Оформить заказ/ }).click();
 
-test("количество, удаление и отмена", async ({ page }, info) => {
+test("количество, удаление и отмена", async ({ page }) => {
   await cart(page);
   await page.getByRole("button", { name: /Увеличить количество/ }).click();
   await expect(page.locator(".ck-line .stepper")).toContainText("2 уп.");
-  if (info.project.use.isMobile) {
-    await page.getByRole("button", { name: /Уменьшить количество/ }).click();
-    await page.getByRole("button", { name: /Уменьшить количество/ }).click();
-  } else {
-    await page.getByRole("button", { name: /Удалить позицию/ }).click();
-  }
+  await page.getByRole("button", { name: /Уменьшить количество/ }).click();
+  await page.getByRole("button", { name: /Уменьшить количество/ }).click();
   await expect(
     page.getByRole("heading", { name: "В корзине пока пусто" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Отменить", exact: true }).click();
-  await expect(page.locator(".ck-line .stepper")).toContainText(
-    info.project.use.isMobile ? "1 уп." : "2 уп.",
-  );
+  await expect(page.locator(".ck-line .stepper")).toContainText("1 уп.");
 });
 
 test("промокод, согласие и самовывоз с наличными", async ({ page }) => {
