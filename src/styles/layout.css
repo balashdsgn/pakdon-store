@@ -84,8 +84,19 @@
   top: calc(100% + 0.35rem);
   left: 0;
   right: 0;
-  max-height: 62dvh;
-  overflow: auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 62dvh;
+  max-block-size: calc(100dvh - var(--head-h) - 1rem);
+  overflow: hidden;
+}
+.suggest .search-options {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.suggest .search-options[aria-busy="true"] {
+  overflow-y: hidden;
 }
 .suggest button {
   display: flex;
@@ -119,6 +130,7 @@
   color: var(--color-primary-text);
   justify-content: space-between;
   margin-top: 0.4rem;
+  min-block-size: var(--tap-min);
 }
 .site-grid {
   display: grid;

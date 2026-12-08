@@ -1,7 +1,8 @@
 .ed-page {
+  --ed-gap: 0.75rem;
   display: grid;
   min-width: 0;
-  gap: 0.75rem;
+  gap: var(--ed-gap);
   color: var(--color-ink);
 }
 .ed-page > *,
@@ -578,7 +579,7 @@
 }
 @media (max-width: 47.9988em) {
   .ed-page {
-    gap: 0.625rem;
+    --ed-gap: 0.625rem;
   }
   .ed-filterbar {
     gap: 0.375rem;
@@ -867,8 +868,37 @@
 }
 .ed-wholesale-card > p + :is(.wholesale-mobile-prices,.ed-wholesale-table) {margin-top:var(--space-4,1rem);}
 .ed-download legend + .row {margin-top:.75rem;}
-.ed-applied {gap:.5rem;}
-.ed-applied .chip {gap:.5rem;}
+.ed-filter-results {
+  display: grid;
+  align-items: start;
+}
+.ed-applied-layer,
+.ed-filtered-list {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.ed-applied-layer {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.ed-applied {
+  gap: .5rem;
+  padding-block-end: var(--ed-gap);
+}
+.ed-applied .chip {
+  gap: .5rem;
+  pointer-events: auto;
+}
+.ed-filtered-list {
+  /* The chips and articles share an origin. Only their measured separation moves. */
+  transform: translateY(var(--applied-height, 0rem));
+  margin-block-end: var(--applied-height, 0rem);
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-filtered-list {transition: none;}
+}
 .site-head {transition: border-radius var(--dur-overlay) var(--ease-out),box-shadow var(--dur-overlay);}
 @media (width < 75em) {
   body:has(.reading-strip) .site-head {border-bottom-left-radius:0;border-bottom-right-radius:0;}

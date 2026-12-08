@@ -73,12 +73,27 @@ export function SearchBox({
     [hint, setHint] = useState(0);
   const local = useRef<HTMLInputElement>(null),
     modal = useRef<HTMLInputElement>(null),
+    list = useRef<HTMLDivElement>(null),
     restore = useRef(false),
     id = useId(),
     router = useRouter(),
     { open } = useDialog();
   const active = focus || full,
-    searching = active && q.trim().length >= 2;
+    searching = active && q.trim().length >= 2,
+    hasOptions = searching && status === "ready" && items.length > 0;
+  useEffect(() => {
+    if (index < 0 || !list.current) return;
+    const option = document.getElementById(id + index);
+    const area = full
+      ? list.current.closest(".search-screen-body")
+      : list.current;
+    if (!option || !area) return;
+    const item = option.getBoundingClientRect();
+    const viewport = area.getBoundingClientRect();
+    if (item.top < viewport.top) area.scrollTop += item.top - viewport.top;
+    else if (item.bottom > viewport.bottom)
+      area.scrollTop += item.bottom - viewport.bottom;
+  }, [full, id, index]);
   useEffect(() => {
     if (active || q || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
@@ -207,9 +222,12 @@ export function SearchBox({
     }
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) {
       e.preventDefault();
-      setIndex(
-        (i) =>
-          (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length,
+      setIndex((i) =>
+        e.key === "ArrowDown"
+          ? (i + 1) % items.length
+          : i <= 0
+            ? items.length - 1
+            : i - 1,
       );
       setFocus(true);
     }
@@ -231,9 +249,11 @@ export function SearchBox({
             role="combobox"
             aria-label="Поиск по магазину"
             aria-autocomplete="list"
-            aria-controls={id + "-list"}
-            aria-expanded={searching}
-            aria-activedescendant={index >= 0 ? id + index : undefined}
+            aria-controls={hasOptions ? id + "-list" : undefined}
+            aria-expanded={hasOptions}
+            aria-activedescendant={
+              hasOptions && index >= 0 ? id + index : undefined
+            }
             autoComplete="off"
             enterKeyHint="search"
             value={q}
@@ -268,15 +288,18 @@ export function SearchBox({
   function results() {
     return (
       <div
+        ref={list}
         className="search-options"
         id={id + "-list"}
-        role="listbox"
-        aria-label="Подсказки поиска"
+        role={hasOptions ? "listbox" : "status"}
+        aria-label={hasOptions ? "Подсказки поиска" : undefined}
+        aria-busy={status === "loading"}
       >
         {status === "loading" ? (
-          <div aria-label="Идёт поиск" className="search-loading">
-            {[1, 2, 3].map((n) => (
-              <i key={n} className="skeleton" />
+          <div className="search-loading">
+            <span className="sr-only">Идёт поиск</span>
+            {Array.from({ length: full ? 3 : 9 }, (_, i) => (
+              <i key={i} className="skeleton" aria-hidden="true" />
             ))}
           </div>
         ) : status === "error" ? (
@@ -370,10 +393,15 @@ export function SearchBox({
       >
         {field(false)}
         {searching && !full && (
-          <div className="suggest scroll-area">
+          <div className="suggest">
             {results()}
-            <button type="button" className="all-results" onClick={() => go()}>
-              Все результаты · {total}
+            <button
+              type="button"
+              className="all-results"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => go()}
+            >
+              Все результаты{status === "ready" && ` · ${total}`}
               <Icon name="chevron" size={16} />
             </button>
           </div>
@@ -451,7 +479,7 @@ export function SearchBox({
             {q.trim().length >= 2 && (
               <div className="search-screen-bottom">
                 <button className="btn primary" onClick={() => go()}>
-                  Показать все результаты · {total}
+                  Показать все результаты{status === "ready" && ` · ${total}`}
                 </button>
               </div>
             )}

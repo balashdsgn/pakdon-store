@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { SortControl } from "@/components/ui/SortControl";
 import { Icon, Overlay } from "@/components/ui";
@@ -29,10 +31,65 @@ export function ArticleFilters({
   articles: ArticleListItem[];
   categories: FilterCategory[];
 }) {
-  const [topic, setTopic] = useState<ArticleTopic | "">("");
-  const [category, setCategory] = useState("");
+  const [{ topic, category }, setFilters] = useState<{
+    topic: ArticleTopic | "";
+    category: string;
+  }>({ topic: "", category: "" });
   const [sort, setSort] = useState<Sort>("newest");
   const [panel, setPanel] = useState(false);
+  const body = useRef<HTMLDivElement>(null);
+  const chips = useRef<HTMLDivElement>(null);
+  const categoryTrigger = useRef<HTMLButtonElement>(null);
+  const topicTrigger = useRef<HTMLButtonElement>(null);
+  const active = Boolean(topic || category);
+  const reduced = useReducedMotion();
+  const footerMotion = useRef<Animation | undefined>(undefined);
+  useEffect(() => () => footerMotion.current?.cancel(), []);
+  function apply(next: { topic?: ArticleTopic | ""; category?: string }) {
+    const updated = { topic, category, ...next };
+    if (topic === updated.topic && category === updated.category) return;
+    const footer = document.querySelector<HTMLElement>("footer.footer");
+    if (reduced || !footer?.animate) {
+      setFilters(updated);
+      return;
+    }
+    // Filtering may remove an entire row. Keep the footer at its visible
+    // position on that frame, then move it to the new end of the page.
+    const previousTop = footer.getBoundingClientRect().top;
+    footerMotion.current?.cancel();
+    flushSync(() => setFilters(updated));
+    const offset = previousTop - footer.getBoundingClientRect().top;
+    if (Math.abs(offset) < 1) return;
+    const style = getComputedStyle(footer);
+    footerMotion.current = footer.animate(
+      [
+        { transform: `translateY(${offset}px)` },
+        { transform: "translateY(0)" },
+      ],
+      {
+        duration: parseFloat(style.getPropertyValue("--dur-slow")),
+        easing: style.getPropertyValue("--ease-in-out").trim(),
+      },
+    );
+  }
+  useLayoutEffect(() => {
+    const stack = body.current;
+    const row = chips.current;
+    if (!stack || !active || !row) {
+      stack?.style.removeProperty("--applied-height");
+      return;
+    }
+    // Measure the actual row, including wrapped chips and its gap to the articles.
+    const measure = () =>
+      stack.style.setProperty(
+        "--applied-height",
+        row.getBoundingClientRect().height + "px",
+      );
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [active, category, topic]);
   const results = useMemo(
     () =>
       articles
@@ -65,6 +122,7 @@ export function ArticleFilters({
           defaultValue="newest"
         />
         <button
+          ref={categoryTrigger}
           type="button"
           className="ed-filter-icon"
           aria-label="Фильтр по категории товара"
@@ -83,65 +141,94 @@ export function ArticleFilters({
         {topics.map((item) => (
           <button
             key={item}
+            ref={topic === item ? topicTrigger : undefined}
             type="button"
             aria-pressed={topic === item}
-            onClick={() => setTopic(topic === item ? "" : item)}
+            onClick={() => apply({ topic: topic === item ? "" : item })}
           >
             {item}
           </button>
         ))}
       </div>
-      {(topic || category) && (
-        <div className="ed-applied row" aria-label="Применённые фильтры">
-          {topic && (
-            <button
-              className="chip"
-              onClick={() => setTopic("")}
-              aria-label={"Убрать фильтр " + topic}
-            >
-              {topic}
-              <Icon name="close" size={14} />
-            </button>
-          )}
-          {category && (
-            <button
-              className="chip"
-              onClick={() => setCategory("")}
-              aria-label={
-                "Убрать фильтр " +
-                (categories.find((c) => c.slug === category)?.name ?? category)
-              }
-            >
-              {categories.find((c) => c.slug === category)?.name}
-              <Icon name="close" size={14} />
-            </button>
+      <div className="ed-filter-results" ref={body}>
+        <div
+          className="ed-applied-layer"
+          role={active ? "group" : undefined}
+          aria-label={active ? "Применённые фильтры" : undefined}
+          inert={!active}
+        >
+          <AnimatePresence initial={false}>
+            {active && (
+              <motion.div
+                key="applied"
+                className="ed-applied row"
+                ref={chips}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduced ? 0 : 0.16 }}
+              >
+                {topic && (
+                  <button
+                    className="chip"
+                    onClick={() => {
+                      topicTrigger.current?.focus({ preventScroll: true });
+                      apply({ topic: "" });
+                    }}
+                    aria-label={"Убрать фильтр " + topic}
+                  >
+                    {topic}
+                    <Icon name="close" size={14} />
+                  </button>
+                )}
+                {category && (
+                  <button
+                    className="chip"
+                    onClick={() => {
+                      categoryTrigger.current?.focus({ preventScroll: true });
+                      apply({ category: "" });
+                    }}
+                    aria-label={
+                      "Убрать фильтр " +
+                      (categories.find((c) => c.slug === category)?.name ??
+                        category)
+                    }
+                  >
+                    {categories.find((c) => c.slug === category)?.name}
+                    <Icon name="close" size={14} />
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <p className="ed-sr" role="status">
+          Найдено статей: {results.length}
+        </p>
+        <div className="ed-filtered-list">
+          {results.length ? (
+            <div className="ed-grid" key={`${topic}/${category}/${sort}`}>
+              {results.map((entry) => (
+                <ArticleCard article={entry} key={entry.slug} />
+              ))}
+            </div>
+          ) : (
+            <section className="ed-empty">
+              <h2>Статей с такими фильтрами пока нет</h2>
+              <button
+                className="ed-primary"
+                type="button"
+                onClick={() => {
+                  categoryTrigger.current?.focus({ preventScroll: true });
+                  apply({ category: "", topic: "" });
+                }}
+              >
+                Сбросить фильтры
+              </button>
+            </section>
           )}
         </div>
-      )}
-      <p className="ed-sr" role="status">
-        Найдено статей: {results.length}
-      </p>
-      {results.length ? (
-        <div className="ed-grid">
-          {results.map((entry) => (
-            <ArticleCard article={entry} key={entry.slug} />
-          ))}
-        </div>
-      ) : (
-        <section className="ed-empty">
-          <h2>Статей с такими фильтрами пока нет</h2>
-          <button
-            className="ed-primary"
-            type="button"
-            onClick={() => {
-              setCategory("");
-              setTopic("");
-            }}
-          >
-            Сбросить фильтры
-          </button>
-        </section>
-      )}
+      </div>
       <Overlay
         title="Категория товара"
         open={panel}
@@ -154,7 +241,7 @@ export function ArticleFilters({
               type="button"
               aria-pressed={category === item.slug}
               onClick={() => {
-                setCategory(item.slug);
+                apply({ category: item.slug });
                 setPanel(false);
               }}
             >
