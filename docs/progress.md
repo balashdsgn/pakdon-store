@@ -13,3 +13,5 @@
 - [x] 05. Импорт ассортимента, цены, фасовки и адаптеры. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/05.png).
 
 - [x] 06. Шапка, навигация, подвал и плавающие кнопки. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/06.png).
+
+- [x] 07. Главная страница, баннеры и карточки товаров. Проверки: lint, typecheck, unit. [Снимок](screenshots/stages/07.png).
