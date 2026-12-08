@@ -1,13 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState, type CSSProperties } from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon, useDialog } from "@/components/ui";
 import type { Category, Contacts } from "@/lib/api/types";
 export function Navigation({
@@ -20,13 +14,25 @@ export function Navigation({
   onChoose?: () => void;
 }) {
   const path = usePathname(),
-    group = useId(),
-    reduced = useReducedMotion(),
+    nav = useRef<HTMLElement>(null),
+    previousLink = useRef<HTMLElement | null>(null),
     { productCategory } = useDialog();
   const [pending, setPending] = useState<{ from: string; to: string } | null>(
     null,
   );
   const target = pending?.from === path ? pending.to : path;
+  useLayoutEffect(() => {
+    const current = nav.current?.querySelector<HTMLElement>(".nav-item.active");
+    const previous = previousLink.current;
+    previousLink.current = current ?? null;
+    if (!current || !previous?.isConnected || current === previous || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dy = previous.getBoundingClientRect().top - current.getBoundingClientRect().top;
+    const animation = current.querySelector(".nav-pill")?.animate(
+      [{transform:"translateY(" + dy + "px)"},{transform:"translateY(0)"}],
+      {duration:280,easing:"cubic-bezier(.22,1,.36,1)"}
+    );
+    return () => animation?.cancel();
+  }, [target, productCategory]);
   useEffect(() => {
     if (!pending) return;
     const timer = setTimeout(() => setPending(null), 4000);
@@ -57,23 +63,7 @@ export function Navigation({
         style={{ "--i": index } as CSSProperties}
         aria-current={current ? "location" : undefined}
       >
-        <AnimatePresence>
-          {current && (
-            <motion.i
-              aria-hidden="true"
-              className="nav-pill"
-              layoutId="nav-pill"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={
-                reduced
-                  ? { duration: 0 }
-                  : { type: "spring", stiffness: 520, damping: 42 }
-              }
-            />
-          )}
-        </AnimatePresence>
+        {current && <i aria-hidden="true" className="nav-pill" />}
         <Icon name={icon} size={20} />
         <span>{label}</span>
         {count !== undefined && <small>{count}</small>}
@@ -82,8 +72,7 @@ export function Navigation({
   }
   const visible = categories.filter((c) => c.productCount > 0);
   return (
-    <LayoutGroup id={group}>
-      <nav className="nav-card" aria-label="Каталог и разделы">
+      <nav ref={nav} className="nav-card" aria-label="Каталог и разделы">
         <Link href="/catalog" className="nav-title" onClick={onChoose}>
           Каталог продукции
         </Link>
@@ -118,6 +107,5 @@ export function Navigation({
           ))}
         </div>
       </nav>
-    </LayoutGroup>
   );
 }
