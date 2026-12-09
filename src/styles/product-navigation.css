@@ -140,44 +140,35 @@
   }
 }
 
-/* Desktop: the product opens like a panel laid over the list — it slides
-   in from the right while the list stays in place and gently dims; going
-   back, the product slides away to the right and the list fades in. */
-@media (width >= 48em) {
+/* Keep the catalogue still behind the moving product snapshot. */
+@media (width >= 48em) and (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(catalog-content),
+  ::view-transition-new(catalog-content) {
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
   ::view-transition-old(catalog-content) {
-    animation: catalog-stay 340ms var(--ease-out) both;
+    animation: none;
   }
   ::view-transition-new(catalog-content) {
-    animation: catalog-panel-in 340ms var(--ease-out) both;
+    animation: product-enter 340ms var(--ease-out) both;
   }
   html[data-product-direction="back"]::view-transition-old(catalog-content) {
-    animation: catalog-panel-out 280ms var(--ease-in-out) both;
-    mix-blend-mode: plus-lighter;
+    z-index: 2;
+    animation: product-exit 300ms var(--ease-in-out) both;
   }
   html[data-product-direction="back"]::view-transition-new(catalog-content) {
-    animation: catalog-return 280ms var(--ease-out) both;
-    mix-blend-mode: plus-lighter;
+    z-index: 1;
+    animation: none;
   }
 }
-@keyframes catalog-stay {
-  to {
-    opacity: 0.6;
-  }
-}
-@keyframes catalog-panel-in {
+@keyframes product-enter {
   from {
-    transform: translateX(4rem);
-    opacity: 0;
+    transform: translateX(100%);
   }
 }
-@keyframes catalog-panel-out {
+@keyframes product-exit {
   to {
-    transform: translateX(4rem);
-    opacity: 0;
-  }
-}
-@keyframes catalog-return {
-  from {
-    opacity: 0;
+    transform: translateX(100%);
   }
 }

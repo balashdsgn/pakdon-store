@@ -112,15 +112,72 @@ test.describe("мобильная навигация итерации 02", () =>
           requestAnimationFrame(() => requestAnimationFrame(() => done())),
         );
       }, top);
-    // Within the height of the top row the header stays whole.
-    await step(30);
-    await expect(root).toHaveAttribute("data-head", "full");
-    for (const y of [120, 200, 280]) await step(y);
+    const header = page.locator("header.site-head");
+    const initial = await bounds(header);
+    for (const y of [8, 18, 30, 20, 6]) {
+      await step(y);
+      await expect(root).toHaveAttribute("data-head", "partial");
+      expect(
+        Math.abs(initial.top - (await bounds(header)).top - y),
+      ).toBeLessThan(1.1);
+    }
+    await step(280);
     await expect(root).toHaveAttribute("data-head", "compact");
-    await step(240);
-    await expect(root).toHaveAttribute("data-head", "full");
+    const compact = await bounds(header);
+    await step(270);
+    expect(
+      Math.abs((await bounds(header)).top - compact.top - 10),
+    ).toBeLessThan(1.1);
     await step(0);
     await expect(root).toHaveAttribute("data-head", "full");
+  });
+
+  test("при возврате из товара шапка остаётся на месте в каждом кадре", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await go(page, "/catalog/paket-vpp");
+    await page.evaluate(() =>
+      window.scrollTo({ top: 900, behavior: "instant" }),
+    );
+    await expect(page.locator("html")).toHaveAttribute("data-head", "compact");
+    const header = page.locator("header.site-head");
+    const original = (await bounds(header)).top;
+    const visibleLink = page
+      .locator(".product-grid .card-picture .photo-link")
+      .first();
+    // Programmatic activation preserves the measured list position at exactly 900 px.
+    await visibleLink.evaluate((a: HTMLAnchorElement) => a.click());
+    const sheet = page.locator('.product-sheet-panel[data-current="true"]');
+    await expect(sheet).toBeVisible();
+    const headerRect = await bounds(header);
+    const sheetRect = await bounds(sheet);
+    expect(sheetRect.top).toBeCloseTo(headerRect.bottom, 0);
+    const samples = page.evaluate(
+      () =>
+        new Promise<number[]>((resolve) => {
+          const values: number[] = [];
+          const start = performance.now();
+          const el = document.querySelector("header.site-head")!;
+          const frame = () => {
+            values.push(el.getBoundingClientRect().top);
+            if (performance.now() - start > 1000) resolve(values);
+            else requestAnimationFrame(frame);
+          };
+          frame();
+        }),
+    );
+    await sheet
+      .getByRole("button", { name: /Назад в каталог/ })
+      .first()
+      .click();
+    await expect(sheet).toHaveCount(0);
+    const positions = await samples;
+    expect(positions.length).toBeGreaterThan(2);
+    expect(
+      Math.max(...positions.map((top) => Math.abs(top - original))),
+    ).toBeLessThan(1.1);
+    expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(900, 0);
   });
 
   test("двадцать живых подсказок прокручиваются внутри поиска", async ({
@@ -182,7 +239,7 @@ test.describe("настольная навигация итерации 02", () 
       await expect(
         nav.getByRole("link", { name: "О компании", exact: true }),
       ).toBeVisible();
-      const phones = side.getByRole("link", { name: /\+7/ });
+      const phones = side.getByRole("button", { name: /\+7/ });
       await expect(phones).toHaveCount(2);
       expect((await bounds(phones.last())).bottom).toBeLessThanOrEqual(
         height + 1,
@@ -225,17 +282,17 @@ test("основные кнопки, теги и цена калькулятор
   expect(shadows.every((shadow) => shadow === "none")).toBe(true);
 });
 
-test("поле адреса доставки открывает доступные подсказки приложения", async ({
+test("адрес доставки сохраняет ручной ввод без списка подсказок", async ({
   page,
 }) => {
   await fillCart(page, 1);
   await selectMethod(page, "Способ получения", "Доставка");
-  const address = page.getByRole("combobox", { name: /Адрес\sдоставки/ });
-  await expect(address).toBeVisible();
-  await expect(page.locator("datalist, input[list]")).toHaveCount(0);
-  await address.fill("Ростов");
-  await expect(address).toHaveAttribute("aria-expanded", "true");
-  await address.press("ArrowDown");
-  await address.press("Enter");
-  await expect(address).not.toHaveValue("Ростов");
+  const address = page.getByRole("textbox", { name: /Адрес\sдоставки/ });
+  await expect(address).toHaveAttribute("autocomplete", "off");
+  await address.fill("Ростов-на-Дону, ул. Садовая, 15");
+  await address.press("Tab");
+  await expect(address).toHaveValue("Ростов-на-Дону, ул. Садовая, 15");
+  await expect(
+    page.locator("datalist, input[list], [role=listbox]:visible"),
+  ).toHaveCount(0);
 });

@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 series = {
+    "paket-vpp": "kraft-bag",
     "kurerskie-pakety": "courier",
     "vpp-plenka": "bubble-film",
     "teploizolyaciya": "insulation",
@@ -15,6 +16,12 @@ series = {
     "pvd-plenka": "ldpe-film",
     "samokleyashchiesya-karmany": "doc-pocket",
     "vspenennyj-polietilen": "foam",
+    "korobki": "case-box",
+    "pochtovye-pakety": "postal",
+    "termoetiketki": "labels",
+    "doypak": "doypack",
+    "termousadochnaya-plenka": "shrink",
+    "wholesale": "metal-bag",
 }
 
 
@@ -26,7 +33,6 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     source = args.source_root / "Pakdon-Category-Covers/Raw"
     files = {slug: source / (name + ".png") for slug, name in series.items()}
-    files["paket-vpp"] = args.source_root / "Pakdon-Category-Hero/box-in-bubble-pouch.png"
     for slug, file in files.items():
         with Image.open(file) as original:
             if "A" not in original.getbands():
@@ -36,10 +42,26 @@ def main():
         if not bounds:
             raise ValueError(f"{file} contains no visible subject")
         image = image.crop(bounds)
-        image.thumbnail((652, 652), Image.Resampling.LANCZOS)
-        canvas = Image.new("RGBA", (768, 768))
-        canvas.alpha_composite(image, ((768 - image.width) // 2, (768 - image.height) // 2))
-        canvas.save(output / (slug + ".webp"), format="WEBP", method=6, quality=86)
+        # Keep the transparent title area in the file so all consumers get
+        # the same bottom/right bleed, including the wholesale hero.
+        width = 805
+        height = round(image.height * width / image.width)
+        if height > 1040:
+            width = round(width * 1040 / height)
+            height = 1040
+        subject = image.resize((width, height), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (1536, 1536))
+        canvas.alpha_composite(subject, (860, 1595 - height))
+        target = output / (slug + ".webp")
+        for quality in (87, 80, 72, 64):
+            canvas.save(target, format="WEBP", method=6, quality=quality)
+            if target.stat().st_size <= 120_000:
+                break
+        else:
+            raise ValueError(f"{target} exceeds 120 KB")
+        if slug in {"korobki", "pochtovye-pakety", "termoetiketki", "doypak", "termousadochnaya-plenka"}:
+            image.thumbnail((360, 360), Image.Resampling.LANCZOS)
+            image.save(output.parent / "categories" / (slug + ".webp"), method=6, quality=86)
 
 
 if __name__ == "__main__":

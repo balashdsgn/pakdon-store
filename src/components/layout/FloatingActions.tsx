@@ -48,7 +48,6 @@ export function FloatingActions() {
   }, []);
   const show =
     total > 0 &&
-    !path.startsWith("/product/") &&
     !path.startsWith("/order/") &&
     path !== "/cart";
   return (

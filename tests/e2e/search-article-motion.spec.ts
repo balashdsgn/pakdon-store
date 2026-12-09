@@ -134,7 +134,8 @@ test("строка активных фильтров плавно сдвигае
   const grid = page.locator(".ed-grid");
   const bar = page.getByRole("group", { name: "Фильтры статей" });
   const category = bar.getByRole("button", {
-    name: "Фильтр по категории товара",
+    name: "Фильтры",
+    exact: true,
   });
   const firstY = await top(grid);
   const naturalGap = await page
@@ -145,11 +146,15 @@ test("строка активных фильтров плавно сдвигае
   );
   expect(Math.abs(firstY - belowBar - naturalGap)).toBeLessThan(1);
   await category.click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Пакеты ВПП", exact: true })
+    .click();
   await followGrid(
     page,
     page
       .getByRole("dialog")
-      .getByRole("button", { name: "Пакеты ВПП", exact: true }),
+      .getByRole("button", { name: "Применить", exact: true }),
   );
   const applied = page.getByRole("group", { name: "Применённые фильтры" });
   const clear = applied.getByRole("button", {
@@ -185,4 +190,22 @@ test("при уменьшении движения фильтры статей �
   await expect(topic).toBeFocused();
   await expect(topic).toHaveAttribute("aria-pressed", "false");
   expect(Math.abs((await top(grid)) - y)).toBeLessThan(1);
+});
+
+test("можно применить две категории статей и снять каждую отдельно", async ({
+  page,
+}) => {
+  await go(page, "/articles");
+  const filters = page.getByRole("button", { name: "Фильтры", exact: true });
+  await filters.click();
+  const panel = page.getByRole("dialog", { name: "Фильтры" });
+  const choices = panel.locator("button[aria-pressed]");
+  const labels = await choices.allTextContents();
+  for (const index of [0, 1]) await choices.nth(index).click();
+  await panel.getByRole("button", { name: "Применить" }).click();
+  await expect(filters).toHaveAttribute("data-active", "true");
+  for (const label of labels.slice(0, 2)) {
+    await page.getByRole("button", { name: "Убрать фильтр " + label }).click();
+  }
+  await expect(filters).toHaveAttribute("data-active", "false");
 });

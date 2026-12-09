@@ -180,7 +180,7 @@ export default function Checkout({
     defaultValues: defaults,
     mode: "onTouched",
     reValidateMode: "onChange",
-    shouldFocusError: true,
+    shouldFocusError: false,
   });
   const all = useWatch({ control: form.control });
   const method = all.deliveryMethod ?? defaults.deliveryMethod,
@@ -244,7 +244,7 @@ export default function Checkout({
   }
   function invalid(fields: FieldErrors<CheckoutValues>) {
     const key = Object.keys(fields)[0] as keyof CheckoutValues | undefined;
-    function focusFirst() {
+    function scrollToFirstError() {
       requestAnimationFrame(() => {
         const first = document
           .getElementById("ck-order")
@@ -258,7 +258,6 @@ export default function Checkout({
               document.querySelector<HTMLElement>('[name="' + key + '"]'))
             : null);
         if (!target) return;
-        target.focus({ preventScroll: true });
         target.scrollIntoView({
           block: "center",
           behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -270,9 +269,12 @@ export default function Checkout({
     const count = Object.keys(fields).length;
     toast(
       "Заполните " + count + " " + plural(count, ["поле", "поля", "полей"]),
-      { tone: "danger", action: { label: "Показать", onClick: focusFirst } },
+      {
+        tone: "danger",
+        action: { label: "Показать", onClick: scrollToFirstError },
+      },
     );
-    focusFirst();
+    scrollToFirstError();
   }
   async function submit(v: CheckoutValues) {
     if (lock.current || done.current || !lines.length) return;
@@ -416,11 +418,9 @@ export default function Checkout({
   }
   if (!lines.length && !exitingCart) {
     if (placed) return <LoadingCart />;
-    const image = popular[0]?.images[0];
     return (
       <>
         <section className="ck-panel ck-empty">
-          {image && <Image src={image.src} alt="" width={154} height={154} />}
           <h1>В корзине пока пусто</h1>
           <p>
             Добавьте товары из каталога или рассчитайте пакет под свой размер.

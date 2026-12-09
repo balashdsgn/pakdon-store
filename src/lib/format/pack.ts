@@ -1,5 +1,6 @@
 import type { PackDetails, PackUnit, Unit } from "../api/types";
 import { formatNumber, plural } from "./index";
+import { typo } from "./typo";
 
 type PackItem = {
   packQty: number;
@@ -14,6 +15,10 @@ export function formatPriceUnit(unit = "шт"): string {
 }
 
 export function formatPack(item: PackItem): string {
+  return typo(packDescription(item));
+}
+
+function packDescription(item: PackItem): string {
   const { packQty, unit, packDetails } = item;
   if (packQty > 1) {
     return `${formatNumber(packQty)} ${formatPriceUnit(unit)} / ${item.packUnitLabel ?? "уп."}`;

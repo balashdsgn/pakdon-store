@@ -78,7 +78,14 @@ test("галерея синхронизирует миниатюры, клави
   await expect(dialog).toBeVisible();
   await expect(
     dialog.getByRole("button", { name: "Предыдущая фотография" }),
-  ).toBeDisabled();
+  ).toBeEnabled();
+  const total = await dialog.locator(".lightbox-thumbs button").count();
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog.locator(".lightbox-top span")).toHaveText(
+    `${total} / ${total}`,
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.locator(".lightbox-top span")).toHaveText(`1 / ${total}`);
   await page.keyboard.press("ArrowRight");
   await expect(dialog.locator(".lightbox-top span")).toHaveText(/^2 \/ /);
   await expect(
@@ -128,7 +135,7 @@ test("покупка с клавиатуры на ПК или через ниж�
   await field.press("Enter");
   await expect(field).toHaveValue("12");
   await expect(
-    page.locator(".product-tier-tags [data-active=true]"),
+    page.locator(".product-tier-tags .purple[data-active=true]"),
   ).toContainText("Супервыгода");
   await field.fill("50");
   await field.press("Escape");
@@ -141,11 +148,19 @@ test("покупка с клавиатуры на ПК или через ниж�
   await field.press("Enter");
   await expect(field).toHaveValue("9999");
   await expect(page.getByText(/Максимум\s9\s999/)).toBeVisible();
-  await field.fill("0");
-  await field.press("Enter");
-  await expect(
-    page.getByRole("button", { name: "Отменить", exact: true }),
-  ).toBeVisible();
+  const undo = page.getByRole("button", { name: "Отменить", exact: true });
+  const add = page
+    .locator(".detail-actions")
+    .getByRole("button", { name: "Добавить в корзину" });
+  for (const key of ["Enter", "Tab"]) {
+    await field.fill("");
+    await field.press(key);
+    await expect(add).toBeVisible();
+    await expect(undo).toBeVisible();
+    await undo.click();
+    await expect(field).toHaveValue("9999");
+    await expect(undo).toHaveCount(0);
+  }
 });
 
 test("страница товара сохраняет фотографию, выбранную в карточке", async ({

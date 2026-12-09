@@ -71,8 +71,9 @@ test("страницы сохраняют ширину на пяти мобил�
           if (box.closest("[inert]")) continue;
           const img = box.querySelector("img");
           if (!img) continue;
-          await img.decode().catch(() => undefined);
-          if (!img.naturalWidth) continue;
+          // Offscreen banners remain lazy on WebKit until the test requests them.
+          img.loading = "eager";
+          await img.decode();
           const surface = box.getBoundingClientRect(),
             art = img.getBoundingClientRect();
           const canvas = document.createElement("canvas");

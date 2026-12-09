@@ -1,3 +1,5 @@
+import { promoDiscounts } from "./promo";
+
 export type CalculatorConfig = {
   width: number;
   length: number;
@@ -31,7 +33,11 @@ export function bagPrice(c: CalculatorConfig) {
           ? 1
           : 0.85;
   const promo = c.promoCode?.trim().toUpperCase();
-  const discount = promo === "PAK10" ? 0.9 : promo === "START5" ? 0.95 : 1;
+  const discount =
+    1 -
+    (promo && Object.hasOwn(promoDiscounts, promo)
+      ? promoDiscounts[promo]! / 100
+      : 0);
   return Math.max(
     1.8,
     Math.round(

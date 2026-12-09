@@ -8,8 +8,8 @@ export function CategoryHero({ category: c }: { category: Category }) {
       <Image
         src={c.hero.image}
         alt=""
-        width={768}
-        height={768}
+        width={1536}
+        height={1536}
         sizes="(max-width:767px) 64vw,(max-width:1199px) 38vw,26vw"
         preload
       />

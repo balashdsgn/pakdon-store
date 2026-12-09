@@ -416,6 +416,7 @@
   }
 }
 .ed-wholesale-hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: center;
@@ -445,9 +446,13 @@
   line-height: 1.35;
 }
 .ed-wholesale-hero img {
-  width: 100%;
-  height: 13.5rem;
-  object-fit: contain;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: 175%;
+  max-width: none;
+  pointer-events: none;
 }
 .ed-wholesale-features {
   display: grid;
@@ -647,7 +652,7 @@
     font-size: var(--text-label);
   }
   .ed-wholesale-hero img {
-    height: 10rem;
+    height: 135%;
   }
   .ed-wholesale-features {
     grid-template-columns: minmax(0, 1fr);
@@ -922,4 +927,20 @@
 .sheet .ed-toc .reading-list a {
   min-height: var(--control-h);
   font-size: var(--text-body-l);
+}
+
+.ed-wholesale-hero button.ed-primary {
+  border: 0;
+  cursor: pointer;
+}
+@media (width < 48em) {
+  .ed-toc.ed-toc-mobile {
+    display: none;
+  }
+  .reading-strip > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

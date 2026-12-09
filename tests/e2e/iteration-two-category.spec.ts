@@ -16,14 +16,21 @@ test("обложка обрезает фото в углу, а параметр�
       right: art.right - rect.right,
       bottom: art.bottom - rect.bottom,
       width: art.width / rect.width,
-      gaps: specs.slice(1).map((s, i) => s.left - specs[i]!.right),
+      gaps: specs
+        .slice(1)
+        .flatMap((s, i) =>
+          Math.abs(s.top - specs[i]!.top) < 1 ? [s.left - specs[i]!.right] : [],
+        ),
+      gap: parseFloat(getComputedStyle(el.querySelector("dl")!).columnGap),
       opacity: getComputedStyle(el.querySelector("dt")!).opacity,
     };
   });
-  expect(bounds.right).toBeGreaterThan(0);
-  expect(bounds.bottom).toBeGreaterThan(0);
-  expect(bounds.width).toBeGreaterThan(0.3);
-  expect(Math.abs(bounds.gaps[1]! - bounds.gaps[0]!)).toBeLessThan(1);
+  expect(Math.abs(bounds.right)).toBeLessThan(1);
+  expect(Math.abs(bounds.bottom)).toBeLessThan(1);
+  expect(bounds.width).toBeGreaterThan(0);
+  expect(bounds.gaps.length).toBeGreaterThan(0);
+  for (const gap of bounds.gaps)
+    expect(Math.abs(gap - bounds.gap)).toBeLessThan(1);
   expect(bounds.opacity).toBe("0.6");
   await go(page, "/catalog/zip-pakety");
   await expect(page.locator(".category-hero img")).toHaveAttribute(
@@ -34,7 +41,6 @@ test("обложка обрезает фото в углу, а параметр�
 
 test("сортировка показывает выбор, а применённый фильтр — только значение", async ({
   page,
-  isMobile,
 }) => {
   await go(page, "/catalog/paket-vpp");
   const sort = page.getByRole("button", { name: /^Сортировка/ });

@@ -11,6 +11,8 @@ import { flushSync } from "react-dom";
 import { Dialog } from "radix-ui";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import type { ProductListItem } from "@/lib/api/types";
+import { ProductRail } from "@/components/catalog/ProductRail";
 import { Price } from "@/components/ui/Price";
 import { Icon, useDialog } from "@/components/ui";
 import { rememberProductOrigin } from "@/lib/product-navigation";
@@ -57,9 +59,13 @@ function Match({ text, q }: { text: string; q: string }) {
 }
 export function SearchBox({
   onNavigate,
+  phone,
+  onPhones,
   landmark = "Поиск в шапке",
 }: {
   onNavigate?: () => void;
+  phone?: string;
+  onPhones?: () => void;
   landmark?: string;
 }) {
   const [q, setQ] = useState(""),
@@ -78,6 +84,18 @@ export function SearchBox({
     id = useId(),
     router = useRouter(),
     { open } = useDialog();
+  const [recommended, setRecommended] = useState<ProductListItem[]>([]);
+  useEffect(() => {
+    if (!full || recommended.length) return;
+    const controller = new AbortController();
+    fetch("/api/search/popular", { signal: controller.signal })
+      .then(async (response) => {
+        if (response.ok && !controller.signal.aborted)
+          setRecommended(await response.json());
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [full, recommended.length]);
   const active = focus || full,
     searching = active && q.trim().length >= 2,
     hasOptions = searching && status === "ready" && items.length > 0;
@@ -305,7 +323,11 @@ export function SearchBox({
         ) : status === "error" ? (
           <p>Поиск временно недоступен. Попробуйте ещё раз.</p>
         ) : items.length === 0 ? (
-          <p>Ничего не найдено</p>
+          <p>
+            {full
+              ? `По запросу “${q.trim()}” ничего не найдено`
+              : "Ничего не найдено"}
+          </p>
         ) : (
           items.map((s, i) => (
             <div key={s.href}>
@@ -359,7 +381,7 @@ export function SearchBox({
   function popular() {
     return (
       <div className="search-popular">
-        <h3>Популярное</h3>
+        <h3>Популярные запросы</h3>
         <div className="row">
           {examples.map((text) => (
             <button
@@ -435,6 +457,34 @@ export function SearchBox({
             }}
           >
             <Dialog.Title className="sr-only">Поиск по магазину</Dialog.Title>
+            <div className="search-screen-tools">
+              {phone && (
+                <button
+                  className="phone-trigger"
+                  type="button"
+                  onClick={() => {
+                    close();
+                    onPhones?.();
+                  }}
+                >
+                  {phone}
+                  <Icon name="down" size={16} />
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label="Личный кабинет"
+                onClick={() => {
+                  close();
+                  open("account");
+                }}
+              >
+                <Icon name="user" />
+              </button>
+              <button type="button" aria-label="Отмена" onClick={close}>
+                <Icon name="close" />
+              </button>
+            </div>
             <div className="search-screen-head">
               <form
                 role="search"
@@ -444,39 +494,75 @@ export function SearchBox({
               >
                 {field(true)}
               </form>
-              <button onClick={close}>Отмена</button>
             </div>
-            <div className="search-screen-body scroll-area">
+            <div
+              className="search-screen-body scroll-area"
+              onScroll={() => modal.current?.blur()}
+              onTouchMove={() => modal.current?.blur()}
+              onWheel={() => modal.current?.blur()}
+            >
               {searching ? results() : null}
               {!searching && recent.length > 0 && (
                 <div>
-                  <h3>Недавние запросы</h3>
-                  {recent.map((text) => (
-                    <div key={text} className="recent-row">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setQ(text);
-                          modal.current?.focus();
-                        }}
-                      >
-                        {text}
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={"Удалить запрос " + text}
-                        onClick={() => save(recent.filter((t) => t !== text))}
-                      >
-                        <Icon name="close" size={16} />
-                      </button>
-                    </div>
-                  ))}
+                  <h3>История</h3>
+                  <div className="search-chips">
+                    {recent.map((text) => (
+                      <div key={text} className="recent-row">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQ(text);
+                            modal.current?.focus();
+                          }}
+                        >
+                          {text}
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={"Удалить запрос " + text}
+                          onClick={() => save(recent.filter((t) => t !== text))}
+                        >
+                          <Icon name="close" size={16} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
+              {!searching && popular()}
               {(!searching || (status === "ready" && !items.length)) &&
-                popular()}
+                recommended.length > 0 && (
+                  <div
+                    className="search-recommendations"
+                    onClickCapture={(event) => {
+                      const link = (event.target as Element).closest("a[href]");
+                      if (
+                        !(link instanceof HTMLAnchorElement) ||
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                      )
+                        return;
+                      // Replace the search modal's history entry with the selected product.
+                      event.preventDefault();
+                      setFull(false);
+                      setFocus(false);
+                      router.replace(link.pathname + link.search);
+                    }}
+                  >
+                    <ProductRail
+                      title={
+                        searching
+                          ? "Возможно, вам подойдёт"
+                          : "Популярные товары"
+                      }
+                      products={recommended}
+                    />
+                  </div>
+                )}
             </div>
-            {q.trim().length >= 2 && (
+            {q.trim().length >= 2 && (status !== "ready" || total > 0) && (
               <div className="search-screen-bottom">
                 <button className="btn primary" onClick={() => go()}>
                   Показать все результаты{status === "ready" && ` · ${total}`}

@@ -1,5 +1,6 @@
 import type { DeliveryMethod } from "../schemas/checkout";
 import { lineUnitPrice } from "../pricing/calculator";
+import { promoDiscounts as discounts } from "../pricing/promo";
 
 export interface PromoResult {
   valid: boolean;
@@ -15,7 +16,6 @@ export interface BillableLine {
   packs: number;
   priceTiers?: ReadonlyArray<{ minPacks: number; discountPercent: number }>;
 }
-const discounts: Record<string, number> = { PAK10: 10, START5: 5, FREESHIP: 0 };
 export function promoResult(input: string): PromoResult {
   const code = input.trim().toUpperCase();
   const valid = Object.hasOwn(discounts, code);

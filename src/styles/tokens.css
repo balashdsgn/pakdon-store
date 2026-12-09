@@ -7,6 +7,10 @@
   --color-benefit: #bceacf;
   --color-super-benefit: #e2c1ee;
   --color-super-ink: #593476;
+  --color-benefit-active: #36cd6a;
+  --color-super-active: #b513d8;
+  --color-photo-overlay: rgb(35 55 108 / 50%);
+  --color-photo-arrow: rgb(0 160 227 / 50%);
   /* The fill used by every button, chip and bar in the mockups (#479EDD). */
   --color-primary: #479edd;
   --color-primary-hover: #3c90d0;
@@ -38,6 +42,13 @@
   --color-light: #f6f8fa;
   --color-skeleton: #e1e7eb;
   --color-line-light: #dce4e9;
+  --color-brand-ozon: #005bff;
+  --color-brand-yandex: #a74d00;
+  --color-brand-dellin: #73560a;
+  --color-brand-pek: #203c79;
+  --color-brand-dpd: #b02042;
+  --color-brand-baikal: #147481;
+  --color-brand-kit: #763c80;
   --color-brand-cdek: #00a952;
   --color-on-primary: #fff;
   --font-sans: var(--onest), Arial, sans-serif;
@@ -75,6 +86,7 @@
   --text-caption--letter-spacing: -0.02em;
   --radius-xs: 0.25rem;
   --radius-s: 0.5rem;
+  --radius-control: 0.75rem;
   --radius-m: 1rem;
   --radius-l: 1rem;
   --breakpoint-md: 48rem;
@@ -99,6 +111,8 @@
   --shadow-float:
     0 0.25rem 1rem color-mix(in srgb, var(--color-ink) 10%, transparent),
     0 0.0625rem 0.1875rem color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --shadow-autofill: inset 0 0 0 100rem var(--color-surface);
+  --shadow-location-selected: inset 0.2rem 0 var(--color-primary);
   --shadow-pop: 0 0.5rem 1.5rem
     color-mix(in srgb, var(--color-ink) 18%, transparent);
   --z-sticky: 10;
@@ -148,4 +162,9 @@
     --color-muted: #394b67;
     --color-secondary: #394b67;
   }
+}
+:root {
+  --category-stat-gap:24px;
+  --dur-card-hover:250ms;
+  --shadow-card-hover:0 .5rem 1.75rem rgb(35 55 108 / 9%);
 }

@@ -76,9 +76,10 @@ test("вариант сохраняет сетку, а описание раск
   expect(middle).toBeGreaterThan(first);
   expect(middle).toBeLessThan(await height());
   await expect(
-    page.locator(
-      ".product-tier-tags .badge svg,.product-photo-badges,.product-sticky",
-    ),
+    page.locator(".product-photo-badges,.product-sticky"),
+  ).toHaveCount(0);
+  await expect(
+    page.locator(".product-tier-tags .badge[data-active=true]"),
   ).toHaveCount(0);
 });
 
@@ -103,7 +104,8 @@ test("перехваченный товар хранит предыдущий э
   if (isMobile) {
     await expect(current).toHaveAttribute("aria-modal", "true");
     const box = await current.boundingBox();
-    expect(box!.y).toBeCloseTo(0, 0);
+    const header = await page.locator("header.site-head").boundingBox();
+    expect(box!.y).toBeCloseTo(header!.y + header!.height, 0);
     await current.getByRole("button", { name: "Назад в каталог" }).click();
   } else {
     const share = current.getByRole("button", { name: "Поделиться товаром" });
@@ -164,7 +166,16 @@ test("краевой жест закрывает товар, свайп гале
       await cdp.detach();
     }
   };
-  await swipe(viewport.width * 0.8, viewport.width * 0.25, 160, true);
+  const photo = await panel
+    .locator(".product-gallery-slide")
+    .first()
+    .boundingBox();
+  await swipe(
+    viewport.width * 0.8,
+    viewport.width * 0.25,
+    photo!.y + photo!.height * 0.6,
+    true,
+  );
   await expect(panel.locator(".thumbs button").nth(1)).toHaveAttribute(
     "aria-pressed",
     "true",

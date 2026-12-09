@@ -105,7 +105,7 @@ test("телефоны открываются снизу, шеврон разв�
     });
   const before = await rotation();
   await trigger.tap();
-  const dialog = page.getByRole("dialog", { name: /Позвонить\sна\sзавод/ });
+  const dialog = page.getByRole("dialog", { name: /Связаться\sс\sзаводом/ });
   await expect(dialog.getByRole("link", { name: /Позвонить/ })).toHaveCount(2);
   await expect
     .poll(() => rotation().then((v) => Math.abs(v - before) % 360))
@@ -261,7 +261,7 @@ test("свайп 60% удаляет среднюю позицию, отмена 
   await expect.poll(names).toEqual(prior);
 });
 
-test("оформление показывает разные пояснения, заполняет ИНН и переводит фокус к ошибке", async ({
+test("оформление показывает пояснения, заполняет ИНН и прокручивает к ошибке без фокуса", async ({
   page,
 }) => {
   await fillCart(page, 1);
@@ -285,12 +285,25 @@ test("оформление показывает разные пояснения,
     .getByRole("button", { name: /Оформить\sзаказ/ })
     .filter({ visible: true })
     .last();
+  const firstError = page.getByRole("textbox", { name: "ФИО", exact: true });
+  await page.evaluate(() =>
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "instant",
+    }),
+  );
+  await expect(firstError).not.toBeInViewport();
   await submit.click();
   await expect(page.getByText(/Заполните\s+\d+\s+пол/)).toBeVisible();
-  await page.getByRole("button", { name: "Показать", exact: true }).click();
+  await expect(firstError).toHaveAttribute("aria-invalid", "true");
   await expect(
-    page.locator("main input[aria-invalid=true]:visible").first(),
-  ).toBeFocused();
+    page.locator(".form-field[data-error=true]").filter({ has: firstError }),
+  ).toBeVisible();
+  await expect(firstError).toBeInViewport();
+  await expect(firstError).not.toBeFocused();
+  await page.getByRole("button", { name: "Показать", exact: true }).click();
+  await expect(firstError).toBeInViewport();
+  await expect(firstError).not.toBeFocused();
 });
 
 test("поиск из меню открывает одну панель и принимает ввод", async ({

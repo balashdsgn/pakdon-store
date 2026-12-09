@@ -34,9 +34,6 @@ function TierTags({
   qty: number;
   unit: PackUnit;
 }) {
-  const active = tiers
-    .filter((t) => qty >= t.minPacks)
-    .sort((a, b) => b.discountPercent - a.discountPercent)[0];
   const units =
     unit === "кор." ? "коробок" : unit === "рул." ? "рулонов" : "упаковок";
   return (
@@ -46,10 +43,11 @@ function TierTags({
           <Popover.Trigger
             type="button"
             className={`badge ${t.tone}`}
-            data-active={active?.minPacks === t.minPacks}
-            aria-label={`${t.label} · скидка ${t.discountPercent}%`}
+            data-active={qty >= t.minPacks}
+            aria-label={`${typo(t.label)} · скидка ${t.discountPercent}%`}
           >
-            {t.label}
+            <Icon name={t.tone === "purple" ? "percent" : "thumb-up"} size={20} />
+            {typo(t.label)}
           </Popover.Trigger>
           <Popover.Portal>
             <Popover.Content
@@ -57,7 +55,9 @@ function TierTags({
               sideOffset={7}
               collisionPadding={14}
             >
-              −{t.discountPercent}% при заказе от {t.minPacks} {units}
+              {typo(
+                `−${t.discountPercent}% при заказе от ${t.minPacks} ${units}`,
+              )}
               <Popover.Arrow />
             </Popover.Content>
           </Popover.Portal>
@@ -229,7 +229,7 @@ export function ProductView({
                               if (target && target.id !== v.id) pick(target);
                             }}
                           >
-                            {o.label}
+                            {typo(o.label)}
                           </button>
                         );
                       })}
@@ -248,7 +248,7 @@ export function ProductView({
               type="button"
               onClick={() => (v.available ? change(1) : requestOrder())}
             >
-              {v.available ? "Добавить в корзину" : "Под заказ"}
+              {v.available ? "Добавить в корзину" : "Под заказ"}
             </button>
           </div>
           <div className="bar-count" inert={!qty} aria-hidden={!qty}>

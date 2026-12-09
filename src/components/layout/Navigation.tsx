@@ -17,7 +17,7 @@ export function Navigation({
 }: {
   categories: Category[];
   contacts: Contacts;
-  onChoose?: () => void;
+  onChoose?: (href: string) => void;
 }) {
   const path = usePathname(),
     nav = useRef<HTMLElement>(null),
@@ -26,6 +26,24 @@ export function Navigation({
   const [pending, setPending] = useState<{ from: string; to: string } | null>(
     null,
   );
+  const [copied, setCopied] = useState<string | null>(null);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+  async function copyNumber(number: string) {
+    try {
+      await navigator.clipboard.writeText(number);
+    } catch {
+      return;
+    }
+    setCopied(number);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(null), 1500);
+  }
   const target = pending?.from === path ? pending.to : path;
   useLayoutEffect(() => {
     const current = nav.current?.querySelector<HTMLElement>(".nav-item.active");
@@ -76,7 +94,7 @@ export function Navigation({
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           setPending({ from: path, to: href });
-          onChoose?.();
+          onChoose?.(href);
         }}
         className={"nav-item" + (current ? " active" : "")}
         style={{ "--i": index } as CSSProperties}
@@ -92,7 +110,11 @@ export function Navigation({
   const visible = categories.filter((c) => c.productCount > 0);
   return (
     <nav ref={nav} className="nav-card" aria-label="Каталог и разделы">
-      <Link href="/catalog" className="nav-title" onClick={onChoose}>
+      <Link
+        href="/catalog"
+        className="nav-title"
+        onClick={() => onChoose?.("/catalog")}
+      >
         Каталог продукции
       </Link>
       <div>
@@ -115,8 +137,19 @@ export function Navigation({
       <div className="nav-phones">
         {contacts.factories.map((f) => (
           <div key={f.id}>
-            <small>Завод {f.city}</small>
-            <a href={"tel:+" + f.phone.replace(/\D/g, "")}>{f.phone}</a>
+            <small aria-live="polite">
+              {copied === f.phone ? "Скопировано" : "Завод " + f.city}
+            </small>
+            <a className="nav-call" href={"tel:+" + f.phone.replace(/\D/g, "")}>
+              {f.phone}
+            </a>
+            <button
+              type="button"
+              className="nav-copy"
+              onClick={() => copyNumber(f.phone)}
+            >
+              {f.phone}
+            </button>
           </div>
         ))}
       </div>

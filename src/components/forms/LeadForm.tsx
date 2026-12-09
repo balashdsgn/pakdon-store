@@ -21,9 +21,11 @@ type Lead = z.infer<typeof schema>;
 export function LeadForm({
   kind = "lead",
   title,
+  onSent,
 }: {
   kind?: string;
   title: string;
+  onSent?: () => void;
 }) {
   const [sent, setSent] = useState(false),
     [error, setError] = useState("");
@@ -64,7 +66,7 @@ export function LeadForm({
     );
   return (
     <form
-      className="stack"
+      className="stack lead-form"
       onSubmit={handleSubmit(async (data) => {
         setError("");
         try {
@@ -79,6 +81,7 @@ export function LeadForm({
           });
           if (!r.ok) throw Error();
           setSent(true);
+          onSent?.();
         } catch {
           setError(
             "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.",

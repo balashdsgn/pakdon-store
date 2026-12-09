@@ -423,7 +423,7 @@ body:has(.site-head[data-menu-open="true"]) {
   .footer-grid > section:last-child {
     align-self: end;
   }
-  .side .nav-phones a {
+  .side .nav-phones :is(a, button) {
     font-size: var(--text-price-m);
   }
 }
@@ -497,4 +497,177 @@ body:has(.site-head[data-menu-open="true"]) {
   transition:
     opacity 320ms var(--ease-in-out),
     visibility 320ms;
+}
+
+.mobile-header-space,
+.nav-copy {
+  display: none;
+}
+@media (width < 48em) {
+  .mobile-header-space {
+    display: block;
+    height: var(--head-h);
+  }
+  html:has(.canonical-product):not([data-product-sheet="open"])
+    .mobile-header-space {
+    display: none;
+  }
+  html[data-head] {
+    --head-visible-h: calc(var(--head-h) - var(--head-offset, 0rem));
+  }
+  html[data-head] .site-head {
+    position: fixed;
+    inset: 0 0 auto;
+    transform: translate3d(0, calc(-1 * var(--head-offset, 0rem)), 0);
+    transition: box-shadow var(--dur-overlay);
+  }
+  html[data-head] .mobile-tools {
+    opacity: var(--head-opacity, 1);
+    transform: translateY(calc(var(--head-offset, 0rem) * 0.28));
+    transition: none;
+  }
+  html[data-head="compact"] .mobile-tools {
+    visibility: hidden;
+  }
+  #mobile-menu[data-state="open"] {
+    animation-duration: 280ms;
+  }
+  #mobile-menu[data-state="open"] :is(.nav-title, .nav-item, hr, .nav-phones) {
+    animation-delay: calc(var(--menu-delay, 0ms) + 280ms + var(--i, 0) * 22ms);
+  }
+  #mobile-menu[data-state="closed"] {
+    animation: menu-fold 320ms var(--ease-in-out) 150ms both;
+  }
+  html:has(.site-head[data-menu-open="true"])::view-transition-old(
+      .route-fade
+    ) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-menu[data-state],
+    #mobile-menu[data-state] :is(.nav-title, .nav-item, hr, .nav-phones) {
+      animation-duration: 1ms;
+      animation-delay: 0s;
+    }
+  }
+}
+@media (width >= 75em) {
+  .side .nav-call {
+    display: none;
+  }
+  .side .nav-copy {
+    display: block;
+    font-size: var(--text-price-l);
+    font-weight: var(--font-semibold);
+    letter-spacing: -0.045em;
+    color: inherit;
+  }
+}
+.toast[data-undo="true"] {
+  min-height: 3.125rem;
+  padding-inline: 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border-radius: var(--radius-m);
+}
+.toast[data-undo="true"] button {
+  color: var(--color-surface);
+}
+
+html[data-search="open"],
+html[data-search="open"] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.search-screen {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.search-screen-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+.search-screen-tools > button {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-screen-tools .phone-trigger {
+  margin-right: auto;
+  gap: 0.35rem;
+}
+.search-screen-body {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: hidden;
+  touch-action: pan-x pan-y;
+}
+.search-screen .result-option {
+  width: 100%;
+  margin: 0;
+}
+.search-screen .result-option:has(> svg) {
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+}
+.search-screen .result-option mark {
+  color: var(--color-primary);
+}
+.search-screen h3,
+.search-screen .search-recommendations .rail-heading h2 {
+  font-size: var(--text-label);
+  font-weight: var(--font-medium);
+  color: var(--color-muted);
+  margin: 0 0 0.5rem;
+}
+.search-chips,
+.search-popular .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.search-chips .recent-row,
+.search-popular .chip {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control-h-s);
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-page);
+}
+.recent-row button {
+  min-height: var(--control-h-s);
+}
+.search-recommendations .rail-heading {
+  margin: 0;
+}
+.search-recommendations .rail-nav {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .search-screen-head {
+    animation: search-enter var(--dur-base) var(--ease-out);
+  }
+}
+@keyframes search-enter {
+  from {
+    opacity: 0.5;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (width < 48em) {
+  html[data-product-sheet="open"]
+    :is(.product-sheet-panel, .product-sheet-dimmer) {
+    top: var(--head-visible-h);
+  }
+  .recent-row button {
+    font-size: var(--text-body);
+  }
 }

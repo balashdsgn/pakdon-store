@@ -128,7 +128,7 @@ export function BagCalculator({
         c.quantity,
       );
       setLastAddition(signature);
-      toast("Товар добавлен в корзину");
+      toast("Товар добавлен в корзину");
     } finally {
       adding.current = false;
     }
@@ -201,15 +201,15 @@ export function BagCalculator({
           </strong>
           {next && valid && validPromo && (
             <p>
-              <Icon name="info" size={16} /> При заказе{" "}
-              {next.toLocaleString("ru-RU")} шт. стоимость будет{" "}
+              <Icon name="info" size={16} /> При заказе{" "}
+              {next.toLocaleString("ru-RU")} шт. стоимость будет{" "}
               {money(bagPrice({ ...quoted, quantity: next }))}/шт.
             </p>
           )}
         </div>
         <div className="calc-actions">
           <Button onClick={add} disabled={!valid || !validPromo || pending}>
-            {alreadyAdded ? "Перейти в корзину" : "Добавить в корзину"}
+            {alreadyAdded ? "Перейти в корзину" : "Добавить в корзину"}
           </Button>
           <Button
             tone="secondary"

@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import type { CarrierCode } from "@/lib/api/types";
 import { MapPreview } from "./MapPreview";
 import { useEffect, useRef, useState } from "react";
 import { CheckoutIcon } from "./MethodCards";
@@ -8,7 +9,7 @@ import { typo } from "@/lib/format/typo";
 export interface MapLocation {
   id: string;
   label: string;
-  badge?: "factory" | "cdek" | "ozon" | "dellin";
+  badge?: "factory" | CarrierCode;
   address: string;
   coords: [number, number];
   free?: boolean;
@@ -139,7 +140,9 @@ export default function AddressMap({
           const pin = document.createElement("button");
           pin.type = "button";
           pin.className =
-            "ck-live-pin" + (location.id === selected ? " selected" : "");
+            "ck-live-pin badge-" +
+            (location.badge ?? "address") +
+            (location.id === selected ? " selected" : "");
           pin.textContent = location.label;
           pin.setAttribute(
             "aria-label",

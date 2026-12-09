@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { money } from "@/lib/money";
 import {
@@ -22,6 +22,26 @@ export default function Success({
   email: string;
 }) {
   const [local, setLocal] = useState<OrderReceipt | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
+  const resetCopy = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (resetCopy.current) clearTimeout(resetCopy.current);
+    },
+    [],
+  );
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+    if (resetCopy.current) clearTimeout(resetCopy.current);
+    resetCopy.current = setTimeout(() => setCopyState("idle"), 1500);
+  }
   useEffect(() => {
     if (readPendingPayment()?.id === id) sessionRemove("pending-payment");
     const stored = sessionRead<OrderReceipt>("receipt-" + id);
@@ -70,9 +90,24 @@ export default function Success({
         <span aria-hidden="true">·</span>{" "}
         <a href={"mailto:" + email}>{email}</a>
       </p>
-      <Link className="ck-button" href="/catalog">
-        Вернуться в каталог
-      </Link>
+      <p>Сохраните ссылку — на этой странице будет информация о заказе.</p>
+      <div className="ck-receipt-actions">
+        <Link className="ck-button" href="/catalog">
+          Вернуться в каталог
+        </Link>
+        <button
+          className="ck-button soft"
+          type="button"
+          onClick={copyLink}
+          aria-live="polite"
+        >
+          {copyState === "copied"
+            ? "Скопировано"
+            : copyState === "failed"
+              ? "Скопируйте адрес страницы"
+              : "Скопировать ссылку"}
+        </button>
+      </div>
     </section>
   );
 }
