@@ -160,7 +160,7 @@ test("товар открывается поверх сохранённого с
 }) => {
   await go(page, "/catalog/paket-vpp");
   const grid = page.locator(".catalog-grid");
-  const link = grid.locator(".product-card h3 a").nth(5);
+  const link = grid.locator(".product-card h3 a").nth(isMobile ? 5 : 12);
   await link.scrollIntoViewIfNeeded();
   await grid.evaluate((el) => el.setAttribute("data-state-probe", "present"));
   const listY = await page.evaluate(() => window.scrollY);

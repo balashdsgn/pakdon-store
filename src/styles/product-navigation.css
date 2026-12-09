@@ -20,44 +20,12 @@
   .product-sheet-panel[data-current="false"] {
     display: none;
   }
-  html[data-product-direction] .product-presentation {
-    view-transition-name: catalog-content;
+  html[data-product-layer="background"] .product-presentation {
+    view-transition-name: product-background;
   }
-  ::view-transition-old(catalog-content) {
-    animation: catalog-out 180ms ease-in both;
-  }
-  ::view-transition-new(catalog-content) {
-    animation: catalog-in 300ms var(--ease-out) both;
-  }
-  html[data-product-direction="back"]::view-transition-old(catalog-content) {
-    animation-name: catalog-out-back;
-  }
-  html[data-product-direction="back"]::view-transition-new(catalog-content) {
-    animation-name: catalog-in-back;
-  }
-}
-@keyframes catalog-out {
-  to {
-    transform: translateX(-2rem);
-    opacity: 0;
-  }
-}
-@keyframes catalog-in {
-  from {
-    transform: translateX(2rem);
-    opacity: 0;
-  }
-}
-@keyframes catalog-out-back {
-  to {
-    transform: translateX(2rem);
-    opacity: 0;
-  }
-}
-@keyframes catalog-in-back {
-  from {
-    transform: translateX(-2rem);
-    opacity: 0;
+  html[data-product-layer="product"] .product-presentation {
+    view-transition-name: product-foreground;
+    background-color: var(--color-page);
   }
 }
 @media (width < 48em) {
@@ -132,42 +100,42 @@
     padding-bottom: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(catalog-content),
-  ::view-transition-new(catalog-content) {
-    animation: none;
-  }
-}
-
-/* Keep the catalogue still behind the moving product snapshot. */
+/* Each snapshot retains its own geometry when the listing is scrolled. */
 @media (width >= 48em) and (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(catalog-content),
-  ::view-transition-new(catalog-content) {
-    mix-blend-mode: normal;
-    opacity: 1;
-  }
-  ::view-transition-old(catalog-content) {
+  ::view-transition-group(product-background),
+  ::view-transition-old(product-background),
+  ::view-transition-new(product-background),
+  ::view-transition-old(product-foreground),
+  ::view-transition-new(product-foreground) {
     animation: none;
   }
-  ::view-transition-new(catalog-content) {
-    animation: product-enter 340ms var(--ease-out) both;
-  }
-  html[data-product-direction="back"]::view-transition-old(catalog-content) {
-    z-index: 2;
-    animation: product-exit 300ms var(--ease-in-out) both;
-  }
-  html[data-product-direction="back"]::view-transition-new(catalog-content) {
+  ::view-transition-group(product-foreground) {
     z-index: 1;
-    animation: none;
+  }
+  html[data-product-layer]::view-transition-group(site-header),
+  html[data-product-layer]::view-transition-group(floating-dock) {
+    z-index: 2;
+  }
+  html[data-product-layer="product"]::view-transition-group(product-foreground) {
+    animation: product-rise 340ms var(--ease-out) both;
+  }
+  html[data-product-layer="background"]::view-transition-group(product-foreground) {
+    animation: product-lower 300ms var(--ease-in-out) both;
   }
 }
-@keyframes product-enter {
+@keyframes product-lower {
   from {
-    transform: translateX(100%);
+    translate: 0 0;
+  }
+  to {
+    translate: 0 100dvh;
   }
 }
-@keyframes product-exit {
+@keyframes product-rise {
+  from {
+    translate: 0 100dvh;
+  }
   to {
-    transform: translateX(100%);
+    translate: 0 0;
   }
 }
