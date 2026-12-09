@@ -1,10 +1,12 @@
 import "@/styles/editorial.css";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { RouteTransition } from "@/components/layout/RouteTransition";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { catalog } from "@/lib/api/catalog";
 import { searchInput, searchShop } from "@/lib/api/search";
-import { Breadcrumbs, Icon, LeadButton } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Icon } from "@/components/ui/Icon";
+import { LeadButton } from "@/components/ui/state";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductRail } from "@/components/catalog/ProductRail";
 import { pageMeta } from "@/lib/seo/metadata";

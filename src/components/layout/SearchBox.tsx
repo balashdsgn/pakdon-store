@@ -8,13 +8,15 @@ import {
   type KeyboardEvent,
 } from "react";
 import { flushSync } from "react-dom";
-import { Dialog } from "radix-ui";
+import { DeferredDialog, loadDialog } from "@/components/ui/DeferredDialog";
+import { canPrefetchOnIntent } from "@/components/ui/StoreLink";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import type { ProductListItem } from "@/lib/api/types";
 import { ProductRail } from "@/components/catalog/ProductRail";
 import { Price } from "@/components/ui/Price";
-import { Icon, useDialog } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { useDialog } from "@/components/ui/state";
 import { rememberProductOrigin } from "@/lib/product-navigation";
 export type Suggestion = {
   label: string;
@@ -341,10 +343,28 @@ export function SearchBox({
                 aria-selected={index === i}
                 id={id + i}
                 onMouseDown={(e) => e.preventDefault()}
+                onPointerEnter={(e) => {
+                  if (
+                    e.pointerType === "mouse" &&
+                    s.href.startsWith("/product/") &&
+                    canPrefetchOnIntent()
+                  )
+                    router.prefetch(s.href);
+                }}
+                onTouchStart={() => {
+                  if (s.href.startsWith("/product/") && canPrefetchOnIntent())
+                    router.prefetch(s.href);
+                }}
                 onClick={() => go(s)}
               >
                 {s.image ? (
-                  <Image src={s.image} alt="" width={48} height={48} />
+                  <Image
+                    src={s.image}
+                    alt=""
+                    width={48}
+                    height={48}
+                    sizes="3rem"
+                  />
                 ) : (
                   <Icon
                     name={
@@ -406,6 +426,12 @@ export function SearchBox({
         className="searchbox"
         role="search"
         aria-label={landmark}
+        onPointerDownCapture={() => {
+          void loadDialog();
+        }}
+        onFocusCapture={() => {
+          void loadDialog();
+        }}
         aria-hidden={full || undefined}
         onSubmit={submit}
         onBlur={(e) => {
@@ -429,149 +455,160 @@ export function SearchBox({
           </div>
         )}
       </form>
-      <Dialog.Root
-        open={full}
-        onOpenChange={(v) => {
-          if (!v) close();
-        }}
-      >
-        <Dialog.Portal>
-          <Dialog.Content
-            className="search-screen"
-            aria-describedby={undefined}
-            onOpenAutoFocus={(e) => {
-              e.preventDefault();
-              modal.current?.focus({ preventScroll: true });
-            }}
-            onCloseAutoFocus={(e) => {
-              e.preventDefault();
-              restore.current = true;
-              requestAnimationFrame(() => {
-                restore.current = false;
-              });
-            }}
-            onEscapeKeyDown={(e) => {
-              e.preventDefault();
-              if (q) clear();
-              else close();
+      <DeferredDialog open={full}>
+        {(Dialog) => (
+          <Dialog.Root
+            open={full}
+            onOpenChange={(v) => {
+              if (!v) close();
             }}
           >
-            <Dialog.Title className="sr-only">Поиск по магазину</Dialog.Title>
-            <div className="search-screen-tools">
-              {phone && (
-                <button
-                  className="phone-trigger"
-                  type="button"
-                  onClick={() => {
-                    close();
-                    onPhones?.();
-                  }}
-                >
-                  {phone}
-                  <Icon name="down" size={16} />
-                </button>
-              )}
-              <button
-                type="button"
-                aria-label="Личный кабинет"
-                onClick={() => {
-                  close();
-                  open("account");
+            <Dialog.Portal>
+              <Dialog.Content
+                className="search-screen"
+                aria-describedby={undefined}
+                onOpenAutoFocus={(e) => {
+                  e.preventDefault();
+                  modal.current?.focus({ preventScroll: true });
+                }}
+                onCloseAutoFocus={(e) => {
+                  e.preventDefault();
+                  restore.current = true;
+                  requestAnimationFrame(() => {
+                    restore.current = false;
+                  });
+                }}
+                onEscapeKeyDown={(e) => {
+                  e.preventDefault();
+                  if (q) clear();
+                  else close();
                 }}
               >
-                <Icon name="user" />
-              </button>
-              <button type="button" aria-label="Отмена" onClick={close}>
-                <Icon name="close" />
-              </button>
-            </div>
-            <div className="search-screen-head">
-              <form
-                role="search"
-                aria-label="Полноэкранный поиск"
-                className="searchbox"
-                onSubmit={submit}
-              >
-                {field(true)}
-              </form>
-            </div>
-            <div
-              className="search-screen-body scroll-area"
-              onScroll={() => modal.current?.blur()}
-              onTouchMove={() => modal.current?.blur()}
-              onWheel={() => modal.current?.blur()}
-            >
-              {searching ? results() : null}
-              {!searching && recent.length > 0 && (
-                <div>
-                  <h3>История</h3>
-                  <div className="search-chips">
-                    {recent.map((text) => (
-                      <div key={text} className="recent-row">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setQ(text);
-                            modal.current?.focus();
-                          }}
-                        >
-                          {text}
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={"Удалить запрос " + text}
-                          onClick={() => save(recent.filter((t) => t !== text))}
-                        >
-                          <Icon name="close" size={16} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {!searching && popular()}
-              {(!searching || (status === "ready" && !items.length)) &&
-                recommended.length > 0 && (
-                  <div
-                    className="search-recommendations"
-                    onClickCapture={(event) => {
-                      const link = (event.target as Element).closest("a[href]");
-                      if (
-                        !(link instanceof HTMLAnchorElement) ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      // Replace the search modal's history entry with the selected product.
-                      event.preventDefault();
-                      setFull(false);
-                      setFocus(false);
-                      router.replace(link.pathname + link.search);
+                <Dialog.Title className="sr-only">
+                  Поиск по магазину
+                </Dialog.Title>
+                <div className="search-screen-tools">
+                  {phone && (
+                    <button
+                      className="phone-trigger"
+                      type="button"
+                      onClick={() => {
+                        close();
+                        onPhones?.();
+                      }}
+                    >
+                      {phone}
+                      <Icon name="down" size={16} />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Личный кабинет"
+                    onClick={() => {
+                      close();
+                      open("account");
                     }}
                   >
-                    <ProductRail
-                      title={
-                        searching
-                          ? "Возможно, вам подойдёт"
-                          : "Популярные товары"
-                      }
-                      products={recommended}
-                    />
+                    <Icon name="user" />
+                  </button>
+                  <button type="button" aria-label="Отмена" onClick={close}>
+                    <Icon name="close" />
+                  </button>
+                </div>
+                <div className="search-screen-head">
+                  <form
+                    role="search"
+                    aria-label="Полноэкранный поиск"
+                    className="searchbox"
+                    onSubmit={submit}
+                  >
+                    {field(true)}
+                  </form>
+                </div>
+                <div
+                  className="search-screen-body scroll-area"
+                  onScroll={() => modal.current?.blur()}
+                  onTouchMove={() => modal.current?.blur()}
+                  onWheel={() => modal.current?.blur()}
+                >
+                  {searching ? results() : null}
+                  {!searching && recent.length > 0 && (
+                    <div>
+                      <h3>История</h3>
+                      <div className="search-chips">
+                        {recent.map((text) => (
+                          <div key={text} className="recent-row">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setQ(text);
+                                modal.current?.focus();
+                              }}
+                            >
+                              {text}
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={"Удалить запрос " + text}
+                              onClick={() =>
+                                save(recent.filter((t) => t !== text))
+                              }
+                            >
+                              <Icon name="close" size={16} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {!searching && popular()}
+                  {(!searching || (status === "ready" && !items.length)) &&
+                    recommended.length > 0 && (
+                      <div
+                        className="search-recommendations"
+                        onClickCapture={(event) => {
+                          const link = (event.target as Element).closest(
+                            "a[href]",
+                          );
+                          if (
+                            !(link instanceof HTMLAnchorElement) ||
+                            event.metaKey ||
+                            event.ctrlKey ||
+                            event.shiftKey ||
+                            event.altKey
+                          )
+                            return;
+                          // Replace the search modal's history entry with the selected product.
+                          event.preventDefault();
+                          setFull(false);
+                          setFocus(false);
+                          router.replace(link.pathname + link.search);
+                        }}
+                      >
+                        <ProductRail
+                          title={
+                            searching
+                              ? "Возможно, вам подойдёт"
+                              : "Популярные товары"
+                          }
+                          products={recommended}
+                        />
+                      </div>
+                    )}
+                </div>
+                {q.trim().length >= 2 && (status !== "ready" || total > 0) && (
+                  <div className="search-screen-bottom">
+                    <button className="btn primary" onClick={() => go()}>
+                      Показать все результаты
+                      {status === "ready" && ` · ${total}`}
+                    </button>
                   </div>
                 )}
-            </div>
-            {q.trim().length >= 2 && (status !== "ready" || total > 0) && (
-              <div className="search-screen-bottom">
-                <button className="btn primary" onClick={() => go()}>
-                  Показать все результаты{status === "ready" && ` · ${total}`}
-                </button>
-              </div>
-            )}
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        )}
+      </DeferredDialog>
     </>
   );
 }

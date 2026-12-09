@@ -1,24 +1,35 @@
 import { expect, test } from "@playwright/test";
 const url = "/product/paket-vpp?w=30&l=30&valve=without&v=pad-vpp-30x30-n";
 
-test("сервер сразу отдаёт выбранный размер без JavaScript", async ({
+test("сервер отдаёт базовый товар, клиент применяет вариант из ссылки", async ({
   browser,
   baseURL,
+  page,
 }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     baseURL,
   });
   try {
-    const page = await context.newPage();
-    await page.goto(url);
-    await expect(page.locator("h1")).toHaveText(/30×30/);
-    await expect(
-      page.locator(".product-photo-surface").first().locator("svg text"),
-    ).toHaveText(["30 см", "30 см"]);
+    const staticPage = await context.newPage();
+    const first = await staticPage.goto("/product/paket-vpp");
+    expect(first?.status()).toBe(200);
+    const name = await staticPage.locator("h1").innerText();
+    const queried = await staticPage.goto(url);
+    expect(queried?.status()).toBe(200);
+    await expect(staticPage.locator("h1")).toHaveText(name);
+    await expect(staticPage.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      /\/product\/paket-vpp$/,
+    );
   } finally {
     await context.close();
   }
+  await page.goto(url);
+  await expect(page.locator("h1")).toHaveText(/30×30/);
+  await expect(
+    page.locator(".product-photo-surface").first().locator("svg text"),
+  ).toHaveText(["30 см", "30 см"]);
 });
 
 test("выбор, условия скидки, характеристики и недоступные сертификаты", async ({

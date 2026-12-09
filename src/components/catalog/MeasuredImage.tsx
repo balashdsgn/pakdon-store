@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import type { ImageAsset, ProductPresentation } from "@/lib/api/types";
 import {
   measureAnnotations,
@@ -120,7 +120,10 @@ export function MeasuredImage({
     annotations = measureAnnotations(item);
   const description = alt ?? image.alt;
   return (
-    <span className={[styles.frame, className].filter(Boolean).join(" ")}>
+    <span
+      data-measured-frame=""
+      className={[styles.frame, className].filter(Boolean).join(" ")}
+    >
       <Image
         className={styles.image}
         src={image.src}

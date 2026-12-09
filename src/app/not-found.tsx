@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { catalog } from "@/lib/api/catalog";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
 import { SearchBox } from "@/components/layout/SearchBox";

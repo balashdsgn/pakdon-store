@@ -1,6 +1,6 @@
 "use client";
 import { isPageAvailable } from "@/lib/page-availability";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -9,14 +9,15 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { Icon, useDialog } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { useDialog } from "@/components/ui/state";
 import type { Category, Contacts } from "@/lib/api/types";
 export function Navigation({
   categories,
   contacts,
   onChoose,
 }: {
-  categories: Category[];
+  categories: Pick<Category, "slug" | "name" | "productCount">[];
   contacts: Contacts;
   onChoose?: (href: string) => void;
 }) {
@@ -107,8 +108,8 @@ export function Navigation({
       <Link
         key={href}
         href={href}
-        onClick={(e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        transitionTypes={onChoose ? ["menu-navigation"] : undefined}
+        onNavigate={() => {
           setPending({ from: path, to: href });
           onChoose?.(href);
         }}
@@ -135,7 +136,8 @@ export function Navigation({
       <Link
         href="/catalog"
         className="nav-title"
-        onClick={() => onChoose?.("/catalog")}
+        transitionTypes={onChoose ? ["menu-navigation"] : undefined}
+        onNavigate={() => onChoose?.("/catalog")}
       >
         Каталог продукции
       </Link>

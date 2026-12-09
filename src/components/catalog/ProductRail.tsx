@@ -1,7 +1,7 @@
 "use client";
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect, useState } from "react";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { ProductCard } from "./ProductCard";
 import type { ProductListItem } from "@/lib/api/types";
 export function ProductRail({

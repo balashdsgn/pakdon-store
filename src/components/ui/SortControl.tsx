@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { Popover } from "radix-ui";
+import dynamic from "next/dynamic";
+const loadPopover = () => import("./SortPopover");
+const SortPopover = dynamic(loadPopover, { ssr: false });
 import { Icon } from "./Icon";
 import { Overlay, useSmallScreen } from "./Overlay";
 
@@ -22,6 +24,7 @@ export function SortControl<T extends string>({
 }) {
   const small = useSmallScreen();
   const [open, setOpen] = useState(false);
+  const [desktopReady, setDesktopReady] = useState(false);
   const option = options.find((item) => item.value === value) ?? options[0];
   const active = value !== defaultValue;
   const trigger = (
@@ -33,7 +36,28 @@ export function SortControl<T extends string>({
       aria-expanded={open}
       data-active={active}
       data-descending={option?.direction === "desc"}
-      onClick={small ? () => setOpen(true) : undefined}
+      onPointerEnter={
+        small
+          ? undefined
+          : () => {
+              void loadPopover();
+            }
+      }
+      onFocus={
+        small
+          ? undefined
+          : () => {
+              void loadPopover();
+            }
+      }
+      onClick={
+        small || !desktopReady
+          ? () => {
+              if (!small) setDesktopReady(true);
+              setOpen(true);
+            }
+          : undefined
+      }
     >
       {/* The mockup's own icon; the button fills when a sort is chosen. */}
       <span className="sort-symbol" aria-hidden="true">
@@ -68,20 +92,8 @@ export function SortControl<T extends string>({
         </Overlay>
       </>
     );
+  if (!desktopReady) return trigger;
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger asChild>{trigger}</Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          className="catalog-sort-pop"
-          aria-label="Сортировка"
-          sideOffset={6}
-          collisionPadding={12}
-          align="start"
-        >
-          {list}
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+    <SortPopover open={open} setOpen={setOpen} trigger={trigger} list={list} />
   );
 }

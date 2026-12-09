@@ -91,6 +91,13 @@
   pointer-events: none;
 }
 
+.promo-art-preview {
+  aspect-ratio: 5 / 4;
+  background-size: contain;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+}
+
 /* Carousel banners: the picture keeps its top inside the banner. */
 .hero-banner {
   --banner-h: 10.5rem;

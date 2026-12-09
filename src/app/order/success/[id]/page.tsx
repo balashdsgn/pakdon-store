@@ -1,7 +1,7 @@
 import { DemoOrderNotice } from "@/components/checkout/DemoOrderNotice";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import Success from "@/components/checkout/Success";

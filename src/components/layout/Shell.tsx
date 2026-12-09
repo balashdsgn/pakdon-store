@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { catalog } from "@/lib/api/catalog";
-import { UiProvider } from "@/components/ui";
+import { UiProvider } from "@/components/ui/state";
 import { InteractionModality } from "@/components/ui/InteractionModality";
 import { CartHydration } from "@/store/cart";
 import { PageTransition } from "./PageTransition";
@@ -21,6 +21,11 @@ export async function Shell({
     catalog.getCategories(),
     catalog.getContacts(),
   ]);
+  const navigation = categories.map(({ slug, name, productCount }) => ({
+    slug,
+    name,
+    productCount,
+  }));
   return (
     <UiProvider>
       <CartHydration />
@@ -28,16 +33,16 @@ export async function Shell({
       <a href="#main" className="skip">
         Перейти к содержанию
       </a>
-      <Header categories={categories} contacts={contacts} />
+      <Header categories={navigation} contacts={contacts} />
       <div className="site-grid">
         <aside className="side" aria-label="Разделы каталога">
-          <Navigation categories={categories} contacts={contacts} />
+          <Navigation categories={navigation} contacts={contacts} />
         </aside>
         <main id="main">
           <ProductSheetStack
             base={<PageTransition>{children}</PageTransition>}
             outlet={sheet}
-            footer={<Footer contacts={contacts} anchored={false} />}
+            contacts={contacts}
           />
         </main>
       </div>

@@ -15,8 +15,10 @@ services:
       TRUST_PROXY: ${TRUST_PROXY:-false}
       DATA_SOURCE: ${DATA_SOURCE:-mock}
       API_BASE_URL: ${API_BASE_URL:-}
-      MOCK_LATENCY: ${MOCK_LATENCY:-true}
+      MOCK_LATENCY: ${MOCK_LATENCY:-false}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    volumes:
+      - next-cache:/app/.next/cache
     ports:
       - "127.0.0.1:${DEMO_PORT:-3000}:3000"
     restart: unless-stopped
@@ -26,3 +28,6 @@ services:
       timeout: 5s
       start_period: 10s
       retries: 3
+
+volumes:
+  next-cache:

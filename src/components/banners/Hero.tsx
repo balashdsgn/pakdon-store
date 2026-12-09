@@ -1,22 +1,31 @@
 "use client";
+import { bannerPhotoSizes } from "@/lib/catalog/banner-photos";
+import { blurFor } from "@/lib/image-preview";
 import { bindShortWords } from "@/lib/format/typography";
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { Dots } from "@/components/ui/Dots";
 import useEmblaCarousel from "embla-carousel-react";
-import { Button, Icon, useDialog } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { useDialog } from "@/components/ui/state";
 import type { Banner } from "@/lib/api/site";
 export function PromoBanner({
   banner,
   hero = false,
   priority = false,
+  renderArt = true,
+  warm = false,
 }: {
   banner: Banner;
   hero?: boolean;
   priority?: boolean;
+  renderArt?: boolean;
+  warm?: boolean;
 }) {
   const { open } = useDialog();
+  const preview = blurFor(banner.image);
   const [copyLabel, setCopyLabel] = useState("");
   const reset = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -41,15 +50,25 @@ export function PromoBanner({
         "promo-banner " + (hero ? "hero-banner " : "") + "promo-" + banner.id
       }
     >
-      <Image
-        className="promo-art"
-        src={banner.image}
-        alt=""
-        width={500}
-        height={400}
-        sizes="(max-width:767px) 50vw,28vw"
-        preload={priority}
-      />
+      {renderArt ? (
+        <Image
+          className="promo-art"
+          src={banner.image}
+          alt=""
+          width={500}
+          height={400}
+          sizes={bannerPhotoSizes(banner.id, hero)}
+          loading={warm && !priority ? "eager" : undefined}
+          fetchPriority={warm && !priority ? "low" : undefined}
+          preload={priority}
+        />
+      ) : preview ? (
+        <span
+          aria-hidden="true"
+          className="promo-art promo-art-preview"
+          style={{ backgroundImage: `url("${preview}")` }}
+        />
+      ) : null}
       <div className="promo-copy">
         <h2>{bindShortWords(banner.title)}</h2>
         {banner.description && <p>{bindShortWords(banner.description)}</p>}
@@ -95,9 +114,24 @@ export function Hero({ banners }: { banners: Banner[] }) {
     [autoplay],
   );
   const [selected, setSelected] = useState(0);
+  const [visited, setVisited] = useState([0]);
+  const [pageLoaded, setPageLoaded] = useState(false);
+  useEffect(() => {
+    const ready = () => setPageLoaded(true);
+    if (document.readyState === "complete") ready();
+    else window.addEventListener("load", ready, { once: true });
+    return () => window.removeEventListener("load", ready);
+  }, []);
+  const next = (selected + 1) % banners.length;
   useEffect(() => {
     if (!api) return;
-    const sync = () => setSelected(api.selectedScrollSnap());
+    const sync = () => {
+      const current = api.selectedScrollSnap();
+      setSelected(current);
+      setVisited((seen) =>
+        seen.includes(current) ? seen : [...seen, current],
+      );
+    };
     sync();
     api.on("select", sync);
     return () => {
@@ -166,7 +200,17 @@ export function Hero({ banners }: { banners: Banner[] }) {
               inert={i !== selected}
               aria-hidden={i !== selected}
             >
-              <PromoBanner hero priority={!i} banner={b} />
+              <PromoBanner
+                hero
+                priority={i === 0}
+                banner={b}
+                renderArt={
+                  visited.includes(i) ||
+                  i === selected ||
+                  (pageLoaded && i === next)
+                }
+                warm={i === selected || (pageLoaded && i === next)}
+              />
             </div>
           ))}
         </div>

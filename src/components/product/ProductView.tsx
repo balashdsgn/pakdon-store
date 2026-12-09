@@ -1,14 +1,18 @@
 "use client";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 import { useSearchParams } from "next/navigation";
 import { Price } from "@/components/ui/Price";
 import { VariantValue } from "./VariantValue";
-import { Popover } from "radix-ui";
+import { TierTags } from "./TierTags";
 import type {
   Product,
   ProductVariant,
-  PriceTier,
-  PackUnit,
 } from "@/lib/api/types";
 import { formatPack, formatPriceUnit } from "@/lib/format/pack";
 import { money } from "@/lib/money";
@@ -20,52 +24,15 @@ import {
 import { toCartLine } from "@/lib/pricing/cart-line";
 import { lineUnitPrice } from "@/lib/pricing/calculator";
 import { useCart } from "@/store/cart";
-import { Icon, Button, BottomBar, useDialog, Stepper } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { Button } from "@/components/ui/Button";
+import { BottomBar } from "@/components/ui/BottomBar";
+import { useDialog } from "@/components/ui/state";
+import { Stepper } from "@/components/ui/Stepper";
 import { ProductGallery } from "./ProductGallery";
 import { ProductSpecs } from "./ProductSpecs";
 import { typo } from "@/lib/format/typo";
 
-function TierTags({
-  tiers,
-  qty,
-  unit,
-}: {
-  tiers: PriceTier[];
-  qty: number;
-  unit: PackUnit;
-}) {
-  const units =
-    unit === "кор." ? "коробок" : unit === "рул." ? "рулонов" : "упаковок";
-  return (
-    <div className="product-tier-tags">
-      {tiers.map((t) => (
-        <Popover.Root key={t.minPacks}>
-          <Popover.Trigger
-            type="button"
-            className={`badge ${t.tone}`}
-            data-active={qty >= t.minPacks}
-            aria-label={`${typo(t.label)} · скидка ${t.discountPercent}%`}
-          >
-            <Icon name={t.tone === "purple" ? "percent" : "thumb-up"} size={20} />
-            {typo(t.label)}
-          </Popover.Trigger>
-          <Popover.Portal>
-            <Popover.Content
-              className="product-tier-tip"
-              sideOffset={7}
-              collisionPadding={14}
-            >
-              {typo(
-                `−${t.discountPercent}% при заказе от ${t.minPacks} ${units}`,
-              )}
-              <Popover.Arrow />
-            </Popover.Content>
-          </Popover.Portal>
-        </Popover.Root>
-      ))}
-    </div>
-  );
-}
 function VariantLocation({
   product,
   onChange,
@@ -74,7 +41,7 @@ function VariantLocation({
   onChange: (v: ProductVariant) => void;
 }) {
   const params = useSearchParams();
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (params) onChange(selectVariant(product, params));
   }, [product, params, onChange]);
   return null;

@@ -94,6 +94,7 @@
   cursor: zoom-in;
 }
 .product-photo-surface {
+  background: var(--color-surface-muted);
   position: relative;
   display: block;
 }

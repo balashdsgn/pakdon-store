@@ -9,11 +9,19 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import dynamic from "next/dynamic";
+import type { Contacts } from "@/lib/api/types";
+const SheetFooter = dynamic(() =>
+  import("@/components/layout/Footer").then((m) => m.Footer),
+);
 import { flushSync } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import type { ProductContent, ProductScreenData } from "./ProductContent";
 import { ProductBack } from "./ProductBack";
-import { releaseProductScroll, restoreListScroll } from "@/lib/product-navigation";
+import {
+  releaseProductScroll,
+  restoreListScroll,
+} from "@/lib/product-navigation";
 
 type Content = typeof ProductContent;
 export const RegisterProductSheet = createContext<
@@ -78,11 +86,11 @@ function changeDesktop(direction: "forward" | "back", apply: () => void) {
 export function ProductSheetStack({
   base,
   outlet,
-  footer,
+  contacts,
 }: {
   base: ReactNode;
   outlet: ReactNode;
-  footer: ReactNode;
+  contacts: Contacts;
 }) {
   const mobileViewport = useSyncExternalStore(watchPhone, phone, () => false);
   const pathname = usePathname(),
@@ -196,7 +204,11 @@ export function ProductSheetStack({
     const sync = () => {
       if (query.matches) {
         const header = document.querySelector(".site-head");
-        if (header) html.style.setProperty("--sheet-header-h", `${header.getBoundingClientRect().bottom}px`);
+        if (header)
+          html.style.setProperty(
+            "--sheet-header-h",
+            `${header.getBoundingClientRect().bottom}px`,
+          );
         html.dataset.productSheet = "open";
         if (stack.length === 1 && window.scrollY !== baseScroll.current)
           window.scrollTo({ top: baseScroll.current, behavior: "instant" });
@@ -382,7 +394,9 @@ export function ProductSheetStack({
                     />
                   </div>
                   {current && (
-                    <div className="product-sheet-footer">{footer}</div>
+                    <div className="product-sheet-footer">
+                      <SheetFooter contacts={contacts} anchored={false} />
+                    </div>
                   )}
                 </div>
                 {current && (

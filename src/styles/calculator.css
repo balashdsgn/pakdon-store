@@ -44,12 +44,16 @@
   width: 100%;
   height: 100%;
 }
-.bag-photo,
+.bag-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .bag-liner {
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease-out);
 }
-.bag-photo[data-visible="true"],
 .bag-liner[data-visible="true"] {
   opacity: 1;
 }

@@ -8,8 +8,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
-import { Toast, type ToastItem, type ToastOptions } from "./Toast";
+import dynamic from "next/dynamic";
+import type { ToastItem, ToastOptions } from "./Toast";
+const ToastList = dynamic(() => import("./ToastList"));
 type Active = { kind: string; detail?: string };
 type Actions = {
   productCategory: string | null;
@@ -34,12 +35,14 @@ export function UiProvider({ children }: { children: ReactNode }) {
   const [active, setActive] = useState<Active | null>(null);
   const [notices, setNotices] = useState<ToastItem[]>([]);
   const serial = useRef(0);
+  const [hasNotices, setHasNotices] = useState(false);
   const dismiss = useCallback(
     (id: number) => setNotices((current) => current.filter((n) => n.id !== id)),
     [],
   );
   const toast = useCallback(
     (message: string, options: ToastOptions | (() => void) = {}) => {
+      setHasNotices(true);
       const normalized =
         typeof options === "function"
           ? { action: { label: "Отменить", onClick: options } }
@@ -68,20 +71,14 @@ export function UiProvider({ children }: { children: ReactNode }) {
         toast,
       }}
     >
-      <LazyMotion features={domAnimation}>
-        {children}
-        <div
-          className="toast-region"
-          aria-live="polite"
-          aria-relevant="additions"
-        >
-          <AnimatePresence initial={false}>
-            {notices.map((item) => (
-              <Toast key={item.id} item={item} dismiss={dismiss} />
-            ))}
-          </AnimatePresence>
-        </div>
-      </LazyMotion>
+      {children}
+      <div
+        className="toast-region"
+        aria-live="polite"
+        aria-relevant="additions"
+      >
+        {hasNotices && <ToastList notices={notices} dismiss={dismiss} />}
+      </div>
     </Dialogs.Provider>
   );
 }

@@ -7,10 +7,10 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import useEmblaCarousel from "embla-carousel-react";
 import type { ProductListItem } from "@/lib/api/types";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { ZoomPhoto } from "./ZoomPhoto";
 export function FullscreenGallery({
   item,
@@ -235,7 +235,7 @@ export function FullscreenGallery({
               alt=""
               width={72}
               height={72}
-              sizes="4.5rem"
+              sizes="5rem"
             />
           </button>
         ))}

@@ -1,19 +1,28 @@
 "use client";
+import { getImageProps } from "next/image";
+import { PhotoImage } from "@/components/ui/PhotoImage";
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import type { CalculatorConfig } from "@/lib/pricing/calculator";
 
-const materials = ["transparent", "white", "metallic"] as const;
-export function bagImage(
-  valve: CalculatorConfig["valve"],
-  color: CalculatorConfig["color"],
-) {
-  const shape = valve === "none" ? "without" : "with";
-  const stem =
-    color === "transparent"
-      ? shape + "-flap"
-      : (color === "white" ? "white-" : "silver-") + shape;
-  return "/images/calculator/" + stem + ".webp";
+import {
+  bagPhotoProps,
+  bagPhotoSources,
+  bagImage,
+} from "@/lib/catalog/bag-photos";
+const warmed = new Set<string>();
+
+export function warmBagPhotos(current: string) {
+  for (const src of bagPhotoSources) {
+    if (src === current || warmed.has(src)) continue;
+    warmed.add(src);
+    const { props } = getImageProps({ ...bagPhotoProps, src });
+    const photo = new window.Image();
+    photo.fetchPriority = "low";
+    photo.sizes = props.sizes ?? bagPhotoProps.sizes;
+    photo.srcset = props.srcSet ?? "";
+    photo.src = props.src;
+  }
 }
 
 function Measure({ value, position }: { value: string; position: string }) {
@@ -74,20 +83,15 @@ export function BagIllustration({
         aria-hidden="true"
         focusable="false"
       >
-        {materials.flatMap((material) =>
-          (["none", "adhesive"] as const).map((v) => (
-            <image
-              key={material + v}
-              href={bagImage(v, material)}
-              x="100"
-              y="24"
-              width="338"
-              height="435"
-              className="bag-photo"
-              data-visible={color === material && flap === (v !== "none")}
-            />
-          )),
-        )}
+        <foreignObject x="100" y="24" width="338" height="435">
+          <PhotoImage
+            {...bagPhotoProps}
+            src={bagImage(valve, color)}
+            alt=""
+            loading="lazy"
+            className="bag-photo"
+          />
+        </foreignObject>
         <text
           className="bag-liner"
           data-visible={flap}

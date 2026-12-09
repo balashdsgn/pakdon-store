@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
-import { Checkbox, Field, Icon } from "@/components/ui";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { Field } from "@/components/ui/Field";
+import { Icon } from "@/components/ui/Icon";
 import {
   allowedPayments,
   validInn,

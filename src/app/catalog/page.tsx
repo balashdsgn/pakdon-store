@@ -1,6 +1,6 @@
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { catalog } from "@/lib/api/catalog";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
 import { ProductRail } from "@/components/catalog/ProductRail";
 import { pageMeta } from "@/lib/seo/metadata";
@@ -15,7 +15,7 @@ export default async function CatalogPage() {
     catalog.getPopular(),
   ]);
   return (
-    <RouteTransition>
+    <RouteTransition menuPath="/catalog">
       <>
         <Breadcrumbs items={[{ label: "Каталог" }]} />
         <div className="home-stack">

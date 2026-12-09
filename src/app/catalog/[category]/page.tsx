@@ -1,8 +1,10 @@
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { notFound } from "next/navigation";
 import { catalog } from "@/lib/api/catalog";
-import { Breadcrumbs, LeadButton } from "@/components/ui";
-import { BagCalculator } from "@/components/calculator/BagCalculator";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { LeadButton } from "@/components/ui/state";
+import { CategoryCalculator } from "@/components/calculator/CategoryCalculator";
+import { packCards } from "@/lib/catalog/card-payload";
 import { CategoryResults } from "@/components/catalog/CategoryResults";
 import { CategoryHero } from "@/components/catalog/CategoryHero";
 import { pageMeta } from "@/lib/seo/metadata";
@@ -32,7 +34,7 @@ export default async function CategoryPage({ params }: Props) {
   ]);
   if (!c) notFound();
   return (
-    <RouteTransition>
+    <RouteTransition menuPath={`/catalog/${category}`}>
       <div className="category-page">
         <Breadcrumbs
           items={[{ label: "Каталог", href: "/catalog" }, { label: c.name }]}
@@ -41,9 +43,9 @@ export default async function CategoryPage({ params }: Props) {
         {c.productCount ? (
           <CategoryResults
             key={category}
-            category={c}
-            initial={page}
-            popular={popular}
+            category={{ filters: c.filters }}
+            payload={packCards([...page.items, ...popular])}
+            count={page.items.length}
           />
         ) : (
           <div className="surface empty-state">
@@ -57,11 +59,7 @@ export default async function CategoryPage({ params }: Props) {
             </LeadButton>
           </div>
         )}
-        {category === "paket-vpp" && (
-          <div className="section">
-            <BagCalculator />
-          </div>
-        )}
+        {category === "paket-vpp" && <CategoryCalculator />}
       </div>
     </RouteTransition>
   );

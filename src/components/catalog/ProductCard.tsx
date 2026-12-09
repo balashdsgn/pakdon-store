@@ -1,20 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { rememberProductOrigin } from "@/lib/product-navigation";
 import useEmblaCarousel from "embla-carousel-react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/ui/StoreLink";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import type { ProductListItem } from "@/lib/api/types";
 import { toCartLine } from "@/lib/pricing/cart-line";
 import { formatPack, formatPriceUnit } from "@/lib/format/pack";
 import { Price } from "@/components/ui/Price";
+import { blurFor, productCardSizes } from "@/lib/image-preview";
 import { Dots } from "@/components/ui/Dots";
 import { MeasuredImage } from "./MeasuredImage";
 import { AddToCart } from "./AddToCart";
 import { typo } from "@/lib/format/typo";
 export const badges = { hit: "Хит", new: "Новинка", sale: "Скидка" };
-const sizes = "(max-width:767px) 46vw,(max-width:1199px) 32vw,18vw";
 export function ProductCard({
   item,
   priority = false,
@@ -24,7 +23,6 @@ export function ProductCard({
   priority?: boolean;
   scope?: string;
 }) {
-  const router = useRouter();
   const [ref, api] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -34,9 +32,15 @@ export function ProductCard({
   });
   const [photo, setPhoto] = useState(0),
     pack = formatPack(item);
+  const [loadedThrough, setLoadedThrough] = useState(0);
+  const prepareSecond = () => setLoadedThrough((n) => Math.max(n, 1));
   useEffect(() => {
     if (!api) return;
-    const sync = () => setPhoto(api.selectedScrollSnap());
+    const sync = () => {
+      const current = api.selectedScrollSnap();
+      setPhoto(current);
+      if (current > 0) setLoadedThrough((n) => Math.max(n, current + 1));
+    };
     api.on("select", sync);
     sync();
     return () => {
@@ -48,9 +52,11 @@ export function ProductCard({
       className="product-card"
       data-card={item.variantId}
       data-scope={scope}
-      onPointerDown={(e) => {
-        if ((e.target as Element).closest("a")) router.prefetch(item.href);
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") prepareSecond();
       }}
+      onFocusCapture={prepareSecond}
+      onTouchStart={prepareSecond}
       onClickCapture={(e) => {
         if (
           e.button === 0 &&
@@ -65,6 +71,7 @@ export function ProductCard({
       <div
         className="card-picture"
         data-gallery=""
+        onPointerDown={prepareSecond}
         data-photo-slider=""
         ref={ref}
         onPointerMove={(e) => {
@@ -95,20 +102,28 @@ export function ProductCard({
       >
         <div className="card-photo-track">
           {item.images.map((image, index) => (
-            <div className="card-photo-slide" key={image.src}>
+            <div
+              className="card-photo-slide"
+              key={image.src}
+              style={loadedThrough > 0 && index > 0 && blurFor(image.src)
+                ? { backgroundImage: `url("${blurFor(image.src)}")` }
+                : undefined}
+            >
               {index === 0 ? (
-                <MeasuredImage item={item} sizes={sizes} priority={priority} />
-              ) : (
+                <MeasuredImage item={item} sizes={productCardSizes} priority={priority} />
+              ) : index <= loadedThrough ? (
                 <Image
                   draggable={false}
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes={sizes}
-                  loading="lazy"
+                  sizes={productCardSizes}
+                  loading="eager"
+                  fetchPriority="low"
                 />
-              )}
+              ) : null}
               <Link
+                intent
                 className="photo-link"
                 draggable={false}
                 tabIndex={-1}
@@ -135,6 +150,7 @@ export function ProductCard({
         />
         <h3>
           <Link
+                intent
             scroll={false}
             transitionTypes={["nav-forward"]}
             href={item.href}

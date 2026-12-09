@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Icon, Overlay } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { Overlay } from "@/components/ui/Overlay";
 export interface TocItem {
   id: string;
   title: string;

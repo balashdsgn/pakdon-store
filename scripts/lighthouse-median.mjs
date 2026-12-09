@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-const dir = "docs/quality";
+const dir = process.env.LH_DIR ?? "docs/quality";
 const trials = await Promise.all(
   [1, 2, 3].map(async (n) =>
     JSON.parse(await readFile(dir + "/lighthouse-run-" + n + ".json", "utf8")),

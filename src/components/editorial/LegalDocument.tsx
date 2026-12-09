@@ -1,6 +1,6 @@
 import { typo } from "@/lib/format/typo";
-import Link from "next/link";
-import { Breadcrumbs } from "@/components/ui";
+import Link from "@/components/ui/StoreLink";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { catalog } from "@/lib/api/catalog";
 import { legalDocuments, type LegalSlug } from "@/lib/content/legal";
 import "@/styles/editorial.css";

@@ -1,16 +1,19 @@
 "use client";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { SortControl } from "@/components/ui/SortControl";
-import { Button, Checkbox, Field, Icon, Overlay } from "@/components/ui";
-import {
-  categorySelection,
-  filterValue,
-  toggleOption,
-} from "@/lib/catalog/filter-grid";
-import type { Category, Paginated, ProductListItem } from "@/lib/api/types";
-import { plural } from "@/lib/money";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { Overlay } from "@/components/ui/Overlay";
+import { categorySelection, toggleOption } from "@/lib/catalog/filter-grid";
+import type { Category } from "@/lib/api/types";
+import dynamic from "next/dynamic";
+const CategoryFilterForm = dynamic(() => import("./CategoryFilterForm"), {
+  ssr: false,
+});
+import { unpackCards, type CardPayload } from "@/lib/catalog/card-payload";
+import { DeferredCard } from "./DeferredCard";
 import { ProductCard } from "./ProductCard";
 import { ProductRail } from "./ProductRail";
 const sorts = [
@@ -19,17 +22,30 @@ const sorts = [
   { value: "price_desc", label: "Сначала дороже", direction: "desc" },
   { value: "size", label: "По размеру" },
 ] as const;
+let enableGridMotion: () => void;
+const gridInteraction = new Promise<void>((ready) => {
+  enableGridMotion = ready;
+});
 const loadGridMotion = () =>
-  import("./grid-motion").then((module) => module.gridMotion);
+  gridInteraction
+    .then(() => import("./grid-motion"))
+    .then((module) => module.gridMotion);
 export function CategoryResults({
   category,
-  initial,
-  popular,
+  payload,
+  count: initialCount,
 }: {
-  category: Category;
-  initial: Paginated<ProductListItem>;
-  popular: ProductListItem[];
+  category: Pick<Category, "filters">;
+  payload: CardPayload;
+  count: number;
 }) {
+  const all = useMemo(() => unpackCards(payload), [payload]);
+  const initial = useMemo(
+    () => all.slice(0, initialCount),
+    [all, initialCount],
+  );
+  const popular = useMemo(() => all.slice(initialCount), [all, initialCount]);
+  const [allMounted, setAllMounted] = useState(false);
   const [query, setQuery] = useState(""),
     [draft, setDraft] = useState(""),
     [open, setOpen] = useState(false),
@@ -43,10 +59,10 @@ export function CategoryResults({
     return () => window.removeEventListener("popstate", read);
   }, []);
   const params = new URLSearchParams(query),
-    proposed = new URLSearchParams(draft),
-    items = categorySelection(initial.items, category, params),
-    count = categorySelection(initial.items, category, proposed).length;
-  function apply(next: URLSearchParams) {
+    items = categorySelection(initial, category, params);
+  async function apply(next: URLSearchParams) {
+    enableGridMotion();
+    await loadGridMotion();
     next.delete("page");
     next.delete("limit");
     const s = next.toString();
@@ -63,12 +79,7 @@ export function CategoryResults({
         }),
       );
   }
-  function change(key: string, v: string) {
-    const p = new URLSearchParams(draft);
-    if (v) p.set(key, v);
-    else p.delete(key);
-    setDraft(p.toString());
-  }
+
   const applied = [...params].filter(
       ([key]) => key !== "sort" && key !== "page" && key !== "limit",
     ),
@@ -86,7 +97,13 @@ export function CategoryResults({
   }, [applied.length, reduced]);
   return (
     <div ref={top} className="category-results">
-      <div className="filters-row bleed-scroll" data-edge-ok="">
+      <div
+        className="filters-row bleed-scroll"
+        data-edge-ok=""
+        onPointerEnter={enableGridMotion}
+        onPointerDown={enableGridMotion}
+        onFocusCapture={enableGridMotion}
+      >
         <SortControl
           value={params.get("sort") || "popular"}
           options={sorts}
@@ -106,6 +123,7 @@ export function CategoryResults({
           }
           data-active={applied.length > 0}
           onClick={() => {
+            setAllMounted(true);
             setDraft(query);
             setOpen(true);
           }}
@@ -127,92 +145,15 @@ export function CategoryResults({
         ))}
       </div>
       <Overlay open={open} onClose={() => setOpen(false)} title="Фильтры">
-        <form
-          className="filter-form stack"
-          onSubmit={(e) => {
-            e.preventDefault();
-            apply(proposed);
-          }}
-        >
-          {category.filters.map((f) => {
-            const possible = new Set(
-              categorySelection(initial.items, category, proposed, f.code).map(
-                (i) => filterValue(i, f.code),
-              ),
-            );
-            return (
-              <fieldset key={f.code}>
-                <legend>{f.label}</legend>
-                <div className="row">
-                  {f.values.map((o) => {
-                    const picked = proposed.getAll(f.code).includes(o.value),
-                      unavailable = !picked && !possible.has(o.value);
-                    return (
-                      <button
-                        key={o.value}
-                        type="button"
-                        className={"chip" + (picked ? " selected" : "")}
-                        aria-pressed={picked}
-                        disabled={unavailable}
-                        title={
-                          unavailable
-                            ? "Нет товаров с этим сочетанием"
-                            : undefined
-                        }
-                        onClick={() =>
-                          setDraft(
-                            toggleOption(proposed, f.code, o.value).toString(),
-                          )
-                        }
-                      >
-                        {o.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            );
-          })}
-          <fieldset>
-            <legend>Цена</legend>
-            <div className="two-fields">
-              {[
-                ["minPrice", "Цена от, ₽"],
-                ["maxPrice", "Цена до, ₽"],
-              ].map(([key, label]) => (
-                <Field
-                  key={key}
-                  label={label!}
-                  type="number"
-                  step=".01"
-                  min="0"
-                  inputMode="decimal"
-                  value={proposed.get(key!) ?? ""}
-                  onChange={(e) => change(key!, e.target.value)}
-                />
-              ))}
-            </div>
-          </fieldset>
-          <Checkbox
-            label="Только в наличии"
-            checked={proposed.get("stock") === "1"}
-            onCheckedChange={(v) => change("stock", v ? "1" : "")}
+        {allMounted && (
+          <CategoryFilterForm
+            initial={initial}
+            category={category}
+            draft={draft}
+            setDraft={setDraft}
+            apply={apply}
           />
-          <div className="filter-actions">
-            <Button type="submit">
-              Показать{" "}
-              <span aria-live="polite" className="filter-count">
-                <span key={count} className="filter-count-value">
-                  {count}
-                </span>
-              </span>{" "}
-              {plural(count, ["товар", "товара", "товаров"])}
-            </Button>
-            <Button tone="secondary" onClick={() => setDraft("")}>
-              Сбросить
-            </Button>
-          </div>
-        </form>
+        )}
       </Overlay>
       {applied.length > 0 && (
         <div ref={chipRow} className="applied-filters bleed-scroll">
@@ -273,7 +214,11 @@ export function CategoryResults({
                   layout: { type: "spring", stiffness: 400, damping: 38 },
                 }}
               >
-                <ProductCard item={item} priority={i < 2} />
+                {allMounted || i < 8 ? (
+                  <ProductCard item={item} priority={i < 2} />
+                ) : (
+                  <DeferredCard item={item} />
+                )}
               </m.div>
             ))}
           </AnimatePresence>

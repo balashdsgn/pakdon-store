@@ -1,5 +1,5 @@
 import { RouteTransition } from "@/components/layout/RouteTransition";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleFilters } from "@/components/editorial/ArticleFilters";
 import { catalog } from "@/lib/api/catalog";
 import { content } from "@/lib/content";
@@ -19,7 +19,7 @@ export default async function ArticlesPage() {
   ]);
   const used = new Set(articles.map((item) => item.catalogCategory));
   return (
-    <RouteTransition>
+    <RouteTransition menuPath="/articles">
       <div className="ed-page">
         <Breadcrumbs
           items={[{ label: "Главная", href: "/" }, { label: "Статьи" }]}

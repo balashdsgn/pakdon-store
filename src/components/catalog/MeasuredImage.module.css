@@ -1,5 +1,7 @@
 .frame {
   position: relative;
+  background: var(--color-surface-muted) var(--frame-preview, none) center /
+    contain no-repeat;
   display: block;
   width: 100%;
   height: 100%;
@@ -23,4 +25,29 @@
   font-family: var(--onest, Onest), Arial, sans-serif;
   line-height: 1;
   letter-spacing: normal;
+}
+
+.overlay {
+  opacity: 0;
+}
+.image[data-photo-ready] ~ .overlay {
+  opacity: 1;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image[data-photo-ready="fresh"] ~ .overlay {
+    animation: reveal var(--dur-pop) var(--ease-out);
+  }
+}
+@media (scripting: none) {
+  .overlay {
+    opacity: 1;
+  }
 }

@@ -4,7 +4,11 @@ import { load } from "cheerio";
 
 for (const [kind, path, staticDocument] of [
   ["отсутствующая страница", "/nesuschestvuyuschaya-stranitsa", true],
-  ["отсутствующий товар", "/product/несуществующий", false],
+  [
+    "отсутствующий товар",
+    "/product/несуществующий",
+    process.env.DATA_SOURCE !== "http",
+  ],
 ] as const) {
   test(`404: ${kind} гидрируется и открывает меню`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -16,8 +20,7 @@ for (const [kind, path, staticDocument] of [
       .find((value) => value.trim().startsWith("script-src "))!;
     expect(scripts).not.toContain("'unsafe-inline'");
     const document = load(await response!.text());
-    // Development builds render error documents on demand. Production emits
-    // a reusable 404 document only for URLs with no primary route.
+    // Production serves the same static error page for absent routes and unknown mock products.
     if (staticDocument && !scripts.includes("'unsafe-eval'")) {
       expect(scripts).not.toContain("'nonce-");
       expect(scripts).not.toContain("'strict-dynamic'");

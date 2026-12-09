@@ -31,7 +31,13 @@ function mapPin(location: MapLocation) {
     badge === "factory"
       ? pinAssets[badge]
       : pinAssets.point;
-  return { ...asset, src: `/images/checkout/map-pin-${asset.name}.svg` };
+  return {
+    ...asset,
+    src:
+      asset.name === "factory"
+        ? "/images/checkout/map-pin-factory-2x.webp"
+        : `/images/checkout/map-pin-${asset.name}.svg`,
+  };
 }
 type Coordinate = [number, number];
 interface YMapInstance {

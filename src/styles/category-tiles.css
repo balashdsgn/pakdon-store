@@ -17,6 +17,9 @@
     box-shadow var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out);
 }
+.cat-tile:has(img:not([data-photo-ready])) {
+  background-color: var(--color-surface-muted);
+}
 .cat-tile-label {
   position: relative;
   z-index: 1;

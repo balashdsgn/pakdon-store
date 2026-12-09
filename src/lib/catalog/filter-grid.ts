@@ -12,7 +12,7 @@ export function filterValue(item: ProductListItem, code: string) {
 const numeric = new Intl.Collator("ru", { numeric: true });
 export function categorySelection(
   all: ProductListItem[],
-  category: Category,
+  category: Pick<Category, "filters">,
   params: URLSearchParams,
   ignored?: string,
 ) {

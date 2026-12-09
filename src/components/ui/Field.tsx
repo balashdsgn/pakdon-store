@@ -5,10 +5,9 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
-import { IMaskInput } from "react-imask";
 import { typo } from "@/lib/format/typo";
 
-type Common = {
+export type Common = {
   label: string;
   hint?: string;
   error?: string;
@@ -16,7 +15,7 @@ type Common = {
   highlighted?: boolean;
 };
 
-function useFieldIds(id?: string) {
+export function useFieldIds(id?: string) {
   const localId = useId();
   const fieldId = id ?? localId;
   return { fieldId, descriptionId: fieldId + "-description" };
@@ -47,7 +46,7 @@ export function FieldMessage({
   );
 }
 
-function FieldShell({
+export function FieldShell({
   fieldId,
   descriptionId,
   label,
@@ -83,7 +82,7 @@ function FieldShell({
   );
 }
 
-function accessibility(
+export function accessibility(
   id: string,
   desc: string,
   other: string | undefined,
@@ -153,64 +152,6 @@ export function TextareaField({
           hint,
         )}
         placeholder=" "
-      />
-    </FieldShell>
-  );
-}
-
-type PhoneProps = Common &
-  Pick<
-    ComponentPropsWithRef<"input">,
-    "id" | "ref" | "onBlur" | "name" | "disabled" | "required"
-  > & {
-    value: string;
-    onValueChange: (value: string) => void;
-  };
-
-export function PhoneField({
-  id,
-  ref,
-  label,
-  error,
-  hint,
-  value,
-  onValueChange,
-  onBlur,
-  ...props
-}: PhoneProps) {
-  const ids = useFieldIds(id);
-  const [focused, setFocused] = useState(false);
-  return (
-    <FieldShell {...ids} label={label} error={error} hint={hint}>
-      <IMaskInput
-        {...props}
-        {...accessibility(
-          ids.fieldId,
-          ids.descriptionId,
-          undefined,
-          error,
-          hint,
-        )}
-        inputRef={ref}
-        type="tel"
-        inputMode="tel"
-        autoComplete="tel"
-        mask="+{7} (000) 000-00-00"
-        lazy={!focused}
-        value={value}
-        placeholder=" "
-        onFocus={() => setFocused(true)}
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-        onAccept={(masked: string) => {
-          const digits = masked.replace(/\D/g, "");
-          const lastDigit = masked.search(/\d(?!.*\d)/);
-          onValueChange(
-            digits.length > 1 ? masked.slice(0, lastDigit + 1) : "",
-          );
-        }}
       />
     </FieldShell>
   );

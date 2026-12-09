@@ -468,7 +468,7 @@
   display: grid;
   gap: 1.5rem;
 }
-.ck-line {
+:is(.ck-line, .ck-preview-row) {
   border-bottom: 1px solid var(--color-border);
   padding: 0 0 1.5rem;
   position: relative;
@@ -1051,4 +1051,21 @@
 @media (width < 48em) {
   .ck-receipt-actions { width: 100%; }
   .ck-receipt-actions .ck-button { min-width: 0; flex: 1; padding-inline: 0.5rem; }
+}
+
+.cart-preview-empty, body:has(script[data-empty-cart]) .cart-preview-loading { display: none; }
+body:has(script[data-empty-cart]) .cart-preview-empty { display: contents; }
+
+.ck-preview .ck-main { min-height: 100svh; }
+.ck-preview-name, .ck-preview-quantity {
+  display: inline-block;
+  max-width: 90%;
+  border-radius: var(--radius-s);
+}
+.ck-preview-name { width: 12rem; }
+.ck-preview-quantity { width: 5rem; }
+body:has(script[data-cart-preview-count="1"]) .ck-lines[data-placeholder] > :nth-child(n + 2),
+body:has(script[data-cart-preview-count="2"]) .ck-lines[data-placeholder] > :nth-child(n + 3),
+body:has(script[data-cart-preview-count="3"]) .ck-lines[data-placeholder] > :nth-child(n + 4) {
+  display: none;
 }

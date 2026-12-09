@@ -1,6 +1,8 @@
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { catalog } from "@/lib/api/catalog";
 import { getBanners } from "@/lib/api/site";
+import { WarmPhotoTemplate } from "@/components/ui/WarmPhotoTemplate";
+import { bannerPhotoSizes } from "@/lib/catalog/banner-photos";
 import { Hero, PromoBanner } from "@/components/banners/Hero";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
 import { ProductRail } from "@/components/catalog/ProductRail";
@@ -22,6 +24,14 @@ export default async function Home() {
           Интернет-магазин упаковки ПолиАэрПак-Дон
         </h1>
         <Hero banners={banners} />
+        <WarmPhotoTemplate
+          photos={banners.slice(1).map((banner) => ({
+            src: banner.image,
+            width: 500,
+            height: 400,
+            sizes: bannerPhotoSizes(banner.id),
+          }))}
+        />
         <CategoryTiles categories={categories} storefront />
         <ProductRail priority title="Самые популярные" products={popular} />
         {delivery && <PromoBanner banner={delivery} />}
