@@ -7,17 +7,22 @@ import {
 } from "@/lib/product-navigation";
 export function PageTransition({ children }: { children: ReactNode }) {
   const path = usePathname(),
-    previous = useRef(path);
+    previous = useRef(path),
+    surface = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const from = previous.current;
     previous.current = path;
     if (!from.startsWith("/product/") || from === path) return;
+    // The desktop sheet restores the listing after capturing the outgoing product.
+    if (surface.current?.closest("[inert]") && matchMedia("(min-width:768px)").matches)
+      return;
     restoreListScroll();
     const frame = requestAnimationFrame(restoreListScroll);
     return () => cancelAnimationFrame(frame);
   }, [path]);
   return (
     <div
+      ref={surface}
       className="page-transition"
       onClickCapture={(e) => {
         const a =

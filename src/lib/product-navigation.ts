@@ -2,10 +2,20 @@
 type Source = { href: string; y: number; product: string };
 const key = "pakdon:product-return";
 let selected: { variant: string; index: number } | null = null;
+let nativeScrollMode: ScrollRestoration | undefined;
 export function rememberProductOrigin(href: string, variant = "", photo = 0) {
   const url = new URL(href, location.href);
   if (url.origin !== location.origin || !url.pathname.startsWith("/product/"))
     return;
+  // Mark the originating history entry before the router pushes the product.
+  // Otherwise Back scrolls the outgoing product before its snapshot is taken.
+  if (
+    history.scrollRestoration === "auto" &&
+    matchMedia("(min-width:768px)").matches
+  ) {
+    nativeScrollMode = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+  }
   if (variant) selected = { variant, index: photo };
   if (location.pathname.startsWith("/product/")) return;
   try {
@@ -43,6 +53,11 @@ export function restoreListScroll() {
   const saved = source();
   if (saved?.href === location.pathname + location.search)
     window.scrollTo({ top: saved.y, behavior: "instant" });
+}
+export function releaseProductScroll() {
+  if (nativeScrollMode === undefined) return;
+  history.scrollRestoration = nativeScrollMode;
+  nativeScrollMode = undefined;
 }
 export function navigateBack(
   router: { back: () => void; push: (href: string) => void },

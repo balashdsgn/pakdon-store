@@ -13,7 +13,7 @@ import { flushSync } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import type { ProductContent, ProductScreenData } from "./ProductContent";
 import { ProductBack } from "./ProductBack";
-import { restoreListScroll } from "@/lib/product-navigation";
+import { releaseProductScroll, restoreListScroll } from "@/lib/product-navigation";
 
 type Content = typeof ProductContent;
 export const RegisterProductSheet = createContext<
@@ -47,20 +47,30 @@ function movePanel(from: number, to: number, duration: number, spring = false) {
     },
   );
 }
+let desktopTransition: ViewTransition | undefined;
 function changeDesktop(direction: "forward" | "back", apply: () => void) {
   if (!document.startViewTransition || reduced()) {
     apply();
     return;
   }
   const html = document.documentElement;
-  html.dataset.productDirection = direction;
-  const transition = document.startViewTransition(() => flushSync(apply));
+  const forward = direction === "forward";
+  // Separate snapshots keep each page at its own scroll position.
+  html.dataset.productLayer = forward ? "background" : "product";
+  const transition = document.startViewTransition(() => {
+    flushSync(apply);
+    if (desktopTransition === transition)
+      html.dataset.productLayer = forward ? "product" : "background";
+  });
+  desktopTransition = transition;
   // A second navigation can supersede the animation before its first frame.
   void transition.ready.catch(() => {});
   transition.finished
     .finally(() => {
-      if (html.dataset.productDirection === direction)
-        delete html.dataset.productDirection;
+      if (desktopTransition === transition) {
+        delete html.dataset.productLayer;
+        desktopTransition = undefined;
+      }
     })
     .catch(() => {});
 }
@@ -78,6 +88,11 @@ export function ProductSheetStack({
   const pathname = usePathname(),
     router = useRouter();
   const [stack, setStack] = useState<Layer[]>([]);
+  const restoreDesktopPosition = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    restoreDesktopPosition.current?.();
+    restoreDesktopPosition.current = null;
+  }, [stack]);
   const latest = useRef<Layer[]>([]),
     animation = useRef<Animation | null>(null),
     closing = useRef(false);
@@ -136,7 +151,8 @@ export function ProductSheetStack({
       setStack(next);
       closing.current = false;
       if (!mobile)
-        window.scrollTo({ top: next.at(-1)!.scroll, behavior: "instant" });
+        restoreDesktopPosition.current = () =>
+          window.scrollTo({ top: next.at(-1)!.scroll, behavior: "instant" });
     };
     if (mobile) {
       apply();
@@ -155,14 +171,19 @@ export function ProductSheetStack({
   useLayoutEffect(() => {
     if (pathname.startsWith("/product/") || !latest.current.length) return;
     latest.current = [];
+    const restore = () => {
+      restoreListScroll();
+      releaseProductScroll();
+      if (lastActive.current?.isConnected)
+        lastActive.current.focus({ preventScroll: true });
+    };
     const apply = () => {
       animation.current?.cancel();
       document.documentElement.style.removeProperty("--sheet-close");
       setStack([]);
       closing.current = false;
-      restoreListScroll();
-      if (lastActive.current?.isConnected)
-        lastActive.current.focus({ preventScroll: true });
+      if (phone()) restore();
+      else restoreDesktopPosition.current = restore;
     };
     if (phone()) apply();
     else changeDesktop("back", apply);
