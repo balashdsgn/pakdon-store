@@ -155,6 +155,10 @@ async function setup(page, id) {
     await page.getByRole("textbox", { name: "Введите промокод" }).fill("BAD");
     await button("Применить промокод").click();
     await page.getByText("Промокод не найден или истёк").waitFor();
+    await page.locator(".ck-promo").evaluate((el) => {
+      const top = Math.max(0, scrollY + el.getBoundingClientRect().top - 100);
+      scrollTo({ top, behavior: "instant" });
+    });
   }
   if (id === "swipe") {
     const row = page.locator(".ck-line-front").first();
@@ -180,7 +184,13 @@ async function setup(page, id) {
       await cdp.detach();
     }
   }
-  if (id === "account") await button("Личный кабинет").click();
+  if (id === "account") {
+    await button("Личный кабинет").click();
+    await page
+      .getByRole("dialog")
+      .getByRole("heading", { name: /Личный кабинет скоро появится/ })
+      .waitFor();
+  }
   if (id === "chat") await button("Чат с консультантом").waitFor();
   if (id === "menu") await button("Открыть меню").click();
   if (id === "company")
@@ -201,9 +211,14 @@ async function setup(page, id) {
         .waitFor();
     }
   }
-  if (id === "sort")
+  if (id === "sort") {
     await page.getByRole("button", { name: /^Сортировка:/ }).click();
-  if (id === "filters") await button("Фильтры").click();
+    await page.locator(".sort-options button").first().waitFor();
+  }
+  if (id === "filters") {
+    await button("Фильтры").click();
+    await page.locator(".filter-form fieldset").first().waitFor();
+  }
   if (id === "no-products")
     await page
       .getByRole("heading", { name: "Нет товаров с такими фильтрами" })
@@ -220,7 +235,11 @@ async function setup(page, id) {
       })
       .click();
   }
-  if (id === "promo") await button("Промокод").click();
+  if (id === "promo") {
+    await button("Промокод").click();
+    await page.getByRole("textbox", { name: "Введите промокод" }).waitFor();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  }
   if (id === "invoice") await pick("Способы оплаты", "Счёт");
   if (id === "courier") await pick("Способ получения", "Доставка");
 }
@@ -284,6 +303,13 @@ async function capture(browser, w, h) {
             .locator(".ck-map-image")
             .first()
             .waitFor({ state: "attached" });
+        if (["checkout", "promo", "cart-scroll"].includes(id)) {
+          await pg.locator(".ck-pin,.ck-live-pin").first().waitFor();
+          await pg.locator(".ck-map-image").first().evaluate(async (img) => {
+            img.loading = "eager";
+            await img.decode();
+          });
+        }
         await pg.evaluate(() => document.fonts.ready);
         await setup(pg, id);
         if (!state) {

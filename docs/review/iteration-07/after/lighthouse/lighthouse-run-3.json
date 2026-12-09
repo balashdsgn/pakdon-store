@@ -1,0 +1,93 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "url": "/",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1580.8674999999998,
+    "cls": 0,
+    "tbt": 47,
+    "findings": [
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "category",
+    "width": 375,
+    "url": "/catalog/paket-vpp",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1430.8449999999998,
+    "cls": 0,
+    "tbt": 29.999999999999773,
+    "findings": [
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "product",
+    "width": 375,
+    "url": "/product/paket-vpp",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 96
+    },
+    "lcp": 2707.2162500000004,
+    "cls": 0,
+    "tbt": 25,
+    "findings": [
+      "largest-contentful-paint",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "catalog",
+    "width": 375,
+    "url": "/catalog",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 96
+    },
+    "lcp": 2814.3912499999997,
+    "cls": 0,
+    "tbt": 30,
+    "findings": [
+      "largest-contentful-paint",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

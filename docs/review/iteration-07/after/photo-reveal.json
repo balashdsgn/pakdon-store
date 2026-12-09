@@ -1,0 +1,399 @@
+[
+  {
+    "engine": "Chromium",
+    "mode": "cold",
+    "waiting": {
+      "complete": false,
+      "image": 0,
+      "lines": 0,
+      "preview": 1,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": ""
+    },
+    "painted": {
+      "complete": true,
+      "image": 1,
+      "lines": 1,
+      "preview": 0,
+      "hasPreview": true,
+      "animation": "HmCm2a_arrive",
+      "hydrated": false,
+      "w": "1080"
+    },
+    "frames": [
+      [
+        167,
+        0,
+        0
+      ],
+      [
+        173,
+        0,
+        0
+      ],
+      [
+        181,
+        0,
+        0
+      ],
+      [
+        189,
+        0,
+        0
+      ],
+      [
+        198,
+        0.200671,
+        0.200671
+      ],
+      [
+        205,
+        0.359811,
+        0.359811
+      ],
+      [
+        214,
+        0.522348,
+        0.522348
+      ],
+      [
+        223,
+        0.640789,
+        0.640789
+      ],
+      [
+        231,
+        0.734211,
+        0.734211
+      ],
+      [
+        239,
+        0.805266,
+        0.805266
+      ],
+      [
+        248,
+        0.858005,
+        0.858005
+      ],
+      [
+        256,
+        0.897365,
+        0.897365
+      ],
+      [
+        264,
+        0.926581,
+        0.926581
+      ],
+      [
+        272,
+        0.947712,
+        0.947712
+      ],
+      [
+        281,
+        0.964158,
+        0.964158
+      ],
+      [
+        289,
+        0.975757,
+        0.975757
+      ],
+      [
+        298,
+        0.983979,
+        0.983979
+      ],
+      [
+        306,
+        0.989787,
+        0.989787
+      ],
+      [
+        313,
+        0.993432,
+        0.993432
+      ],
+      [
+        322,
+        0.996311,
+        0.996311
+      ],
+      [
+        331,
+        0.998184,
+        0.998184
+      ],
+      [
+        339,
+        0.999129,
+        0.999129
+      ],
+      [
+        347,
+        0.999674,
+        0.999674
+      ],
+      [
+        356,
+        0.999938,
+        0.999938
+      ],
+      [
+        364,
+        0.999997,
+        0.999997
+      ],
+      [
+        373,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "engine": "Chromium",
+    "mode": "reduced",
+    "waiting": {
+      "complete": false,
+      "image": 0,
+      "lines": 0,
+      "preview": 1,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": ""
+    },
+    "painted": {
+      "complete": true,
+      "image": 1,
+      "lines": 1,
+      "preview": 0,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": "1080"
+    },
+    "frames": [
+      [
+        99,
+        0,
+        0
+      ],
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        109,
+        0,
+        0
+      ],
+      [
+        117,
+        0,
+        0
+      ],
+      [
+        125,
+        0,
+        0
+      ],
+      [
+        134,
+        1,
+        1
+      ],
+      [
+        141,
+        1,
+        1
+      ],
+      [
+        150,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "engine": "Chromium",
+    "mode": "noJS",
+    "visible": {
+      "complete": true,
+      "image": 1,
+      "lines": 1,
+      "preview": 0,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": "1080"
+    }
+  },
+  {
+    "engine": "WebKit",
+    "mode": "cold",
+    "waiting": {
+      "complete": false,
+      "image": 0,
+      "lines": 0,
+      "preview": 1,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": "1080"
+    },
+    "painted": {
+      "complete": true,
+      "image": 1,
+      "lines": 1,
+      "preview": 0,
+      "hasPreview": true,
+      "animation": "HmCm2a_arrive",
+      "hydrated": false,
+      "w": "1080"
+    },
+    "frames": [
+      [
+        360,
+        0,
+        0
+      ],
+      [
+        369,
+        0,
+        0
+      ],
+      [
+        385,
+        0,
+        0
+      ],
+      [
+        402,
+        0.38202,
+        0.38202
+      ],
+      [
+        418,
+        0.650009,
+        0.650009
+      ],
+      [
+        436,
+        0.812016,
+        0.812016
+      ],
+      [
+        451,
+        0.898734,
+        0.898734
+      ],
+      [
+        489,
+        0.980004,
+        0.980004
+      ],
+      [
+        490,
+        0.98098,
+        0.98098
+      ],
+      [
+        502,
+        0.989982,
+        0.989982
+      ],
+      [
+        518,
+        0.996654,
+        0.996654
+      ],
+      [
+        536,
+        0.99927,
+        0.99927
+      ],
+      [
+        552,
+        0.999942,
+        0.999942
+      ],
+      [
+        568,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "engine": "WebKit",
+    "mode": "reduced",
+    "waiting": {
+      "complete": false,
+      "image": 0,
+      "lines": 0,
+      "preview": 1,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": "1080"
+    },
+    "painted": {
+      "complete": true,
+      "image": 1,
+      "lines": 1,
+      "preview": 0,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": "1080"
+    },
+    "frames": [
+      [
+        220,
+        0,
+        0
+      ],
+      [
+        234,
+        0,
+        0
+      ],
+      [
+        271,
+        1,
+        1
+      ],
+      [
+        301,
+        1,
+        1
+      ],
+      [
+        316,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "engine": "WebKit",
+    "mode": "noJS",
+    "visible": {
+      "complete": true,
+      "image": 1,
+      "lines": 1,
+      "preview": 0,
+      "hasPreview": true,
+      "animation": "none",
+      "hydrated": false,
+      "w": "1080"
+    }
+  }
+]

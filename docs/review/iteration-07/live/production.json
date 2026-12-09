@@ -1,0 +1,40 @@
+{
+  "build": "wjfeYcBPshccRNFk0XnYe",
+  "categoryBytes": 259334,
+  "categoryWithoutScripts": 156158,
+  "noindex": "noindex, nofollow",
+  "images": {
+    "image/avif": {
+      "mime": "image/avif",
+      "nextCache": "HIT",
+      "bytes": 26791
+    },
+    "image/webp": {
+      "mime": "image/webp",
+      "nextCache": "HIT",
+      "bytes": 57632
+    }
+  },
+  "files": {
+    "/images/brand/header-2x.webp": {
+      "bytes": 6438,
+      "cache": "public, max-age=2592000, stale-while-revalidate=86400",
+      "contentType": "image/webp"
+    },
+    "/images/brand/footer-2x.webp": {
+      "bytes": 9892,
+      "cache": "public, max-age=2592000, stale-while-revalidate=86400",
+      "contentType": "image/webp"
+    },
+    "/images/checkout/map-pin-factory-2x.webp": {
+      "bytes": 5162,
+      "cache": "public, max-age=2592000, stale-while-revalidate=86400",
+      "contentType": "image/webp"
+    },
+    "/docs/certificate-1.pdf": {
+      "bytes": 23487,
+      "cache": "public, max-age=86400",
+      "contentType": "application/pdf"
+    }
+  }
+}

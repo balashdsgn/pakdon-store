@@ -1,0 +1,118 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "url": "/",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1581.3325,
+    "cls": 0,
+    "tbt": 50,
+    "findings": [
+      "max-potential-fid",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      1582,
+      1581,
+      1581
+    ]
+  },
+  {
+    "name": "category",
+    "width": 375,
+    "url": "/catalog/paket-vpp",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1430.8449999999998,
+    "cls": 0,
+    "tbt": 30.500000000000227,
+    "findings": [
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      1432,
+      1431,
+      1431
+    ]
+  },
+  {
+    "name": "product",
+    "width": 375,
+    "url": "/product/paket-vpp",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 96
+    },
+    "lcp": 2707.2162500000004,
+    "cls": 0,
+    "tbt": 25,
+    "findings": [
+      "largest-contentful-paint",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      2717,
+      2706,
+      2707
+    ]
+  },
+  {
+    "name": "catalog",
+    "width": 375,
+    "url": "/catalog",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 96
+    },
+    "lcp": 2814.3912499999997,
+    "cls": 0,
+    "tbt": 30,
+    "findings": [
+      "largest-contentful-paint",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "runs": 3,
+    "lcpRange": [
+      2815,
+      2814,
+      2814
+    ]
+  }
+]

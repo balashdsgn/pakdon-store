@@ -1,0 +1,26 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "url": "/",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1394.4962500000001,
+    "cls": 0,
+    "tbt": 67,
+    "findings": [
+      "max-potential-fid",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

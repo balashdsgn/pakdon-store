@@ -1,0 +1,5 @@
+storefront pakdon-store:6fd4bb0-cb1aac78fa healthy
+1000
+57M	/app/.next/cache/images
+false
+pakdon-store_next-cache

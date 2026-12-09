@@ -1,0 +1,70 @@
+[
+  {
+    "id": "23kCd7qulW67TgJf800021edQ",
+    "path": "/",
+    "probes": [
+      {
+        "city": "Moscow",
+        "country": "RU",
+        "status": 200,
+        "timings": {
+          "total": 34,
+          "dns": 1,
+          "tcp": 1,
+          "tls": 7,
+          "firstByte": 18,
+          "download": 7
+        },
+        "outcome": "finished"
+      },
+      {
+        "city": "Moscow",
+        "country": "RU",
+        "status": 200,
+        "timings": {
+          "total": 50,
+          "dns": 20,
+          "tcp": 5,
+          "tls": 13,
+          "firstByte": 11,
+          "download": 1
+        },
+        "outcome": "finished"
+      }
+    ]
+  },
+  {
+    "id": "2w7lG3xEvQhZXZueO00021edQ",
+    "path": "/catalog/paket-vpp",
+    "probes": [
+      {
+        "city": "Moscow",
+        "country": "RU",
+        "status": 200,
+        "timings": {
+          "total": 18,
+          "dns": 1,
+          "tcp": 0,
+          "tls": 6,
+          "firstByte": 11,
+          "download": 0
+        },
+        "outcome": "finished"
+      },
+      {
+        "city": "Moscow",
+        "country": "RU",
+        "status": 200,
+        "timings": {
+          "total": 39,
+          "dns": 1,
+          "tcp": 2,
+          "tls": 14,
+          "firstByte": 18,
+          "download": 4
+        },
+        "outcome": "finished"
+      }
+    ]
+  }
+]
