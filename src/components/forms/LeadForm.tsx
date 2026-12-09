@@ -1,16 +1,13 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { useState } from "react";
 import { useForm, useWatch, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Button,
-  Checkbox,
-  Field,
-  PhoneField,
-  TextareaField,
-} from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { Field, TextareaField } from "@/components/ui/Field";
+import { PhoneField } from "@/components/ui/PhoneField";
 import { leadSchema } from "@/lib/schemas/lead";
 const schema = leadSchema.extend({
   comment: z.string().trim().max(1000, "Введите до 1000 символов"),

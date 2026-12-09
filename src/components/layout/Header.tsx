@@ -1,12 +1,20 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Dialog } from "radix-ui";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import type { Category, Contacts } from "@/lib/api/types";
 import { cartTotal, useCart } from "@/store/cart";
-import { Icon, IconButton, Overlay, useDialog } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { IconButton } from "@/components/ui/Button";
+import { Overlay } from "@/components/ui/Overlay";
+import { useDialog } from "@/components/ui/state";
 import { money } from "@/lib/money";
 import { Navigation } from "./Navigation";
 import { SearchBox } from "./SearchBox";
@@ -23,11 +31,18 @@ export function Header({
   categories,
   contacts,
 }: {
-  categories: Category[];
+  categories: Pick<Category, "slug" | "name" | "productCount">[];
   contacts: Contacts;
 }) {
-  const [menu, setMenu] = useState(false),
+  const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed"),
     [phones, setPhones] = useState(false);
+  const menu = phase === "open",
+    present = phase !== "closed";
+  const [destination, setDestination] = useState<string | null>(null);
+  const closeMenu = useCallback(() => {
+    setDestination(null);
+    setPhase((current) => (current === "closed" ? current : "closing"));
+  }, []);
   const head = useRef<HTMLElement>(null),
     panel = useRef<HTMLDivElement>(null),
     burger = useRef<HTMLButtonElement>(null),
@@ -53,7 +68,7 @@ export function Header({
     if (panel.current) observer.observe(panel.current);
     measure();
     return () => observer.disconnect();
-  }, [menu]);
+  }, [present]);
   useEffect(() => {
     const root = document.documentElement;
     const mobile = matchMedia("(width < 75em)");
@@ -90,21 +105,125 @@ export function Header({
     };
   }, []);
   const path = usePathname();
-  const [destination, setDestination] = useState<string | null>(null);
   useEffect(() => {
-    if (!menu || path !== destination) return;
-    const timeout = setTimeout(() => setMenu(false), 80);
-    return () => clearTimeout(timeout);
-  }, [menu, path, destination]);
+    if (!menu || !destination || path !== destination) return;
+    const main = document.getElementById("main");
+    if (!main) return;
+    let frame = 0,
+      pause = 0;
+    const observer = new MutationObserver(ready);
+    function ready() {
+      const content = main?.querySelector(
+        `[data-menu-page="${CSS.escape(destination!)}"]`,
+      );
+      if (!content?.getClientRects().length) return;
+      observer.disconnect();
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          pause = window.setTimeout(
+            closeMenu,
+            matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 100,
+          );
+        });
+      });
+    }
+    observer.observe(main, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-menu-page"],
+    });
+    ready();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      clearTimeout(pause);
+    };
+  }, [menu, destination, path, closeMenu]);
+  useLayoutEffect(() => {
+    if (phase === "open") {
+      panel.current
+        ?.querySelector<HTMLAnchorElement>(".nav-title")
+        ?.focus({ preventScroll: true });
+      return;
+    }
+    if (phase !== "closing") return;
+    const finish = () => {
+      setPhase("closed");
+      if (!redirectingFocus.current)
+        burger.current?.focus({ preventScroll: true });
+      redirectingFocus.current = false;
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    const el = panel.current!;
+    const completed = (event: AnimationEvent) => {
+      if (event.target === el) finish();
+    };
+    el.addEventListener("animationend", completed);
+    const motion = getComputedStyle(el).animationDuration;
+    const fallback = setTimeout(
+      finish,
+      parseFloat(motion) * (motion.endsWith("ms") ? 1 : 1000) + 35,
+    );
+    return () => {
+      clearTimeout(fallback);
+      el.removeEventListener("animationend", completed);
+    };
+  }, [phase]);
+  useEffect(() => {
+    if (!menu) return;
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (
+        event.key !== "Tab" ||
+        !panel.current?.contains(document.activeElement)
+      )
+        return;
+      const stops = [
+        ...panel.current.querySelectorAll<HTMLElement>(
+          "a[href],button:not(:disabled)",
+        ),
+      ].filter((node) => node.getClientRects().length);
+      const first = stops[0],
+        last = stops.at(-1);
+      const next =
+        event.shiftKey && document.activeElement === first
+          ? last
+          : !event.shiftKey && document.activeElement === last
+            ? first
+            : null;
+      if (next) {
+        event.preventDefault();
+        next.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener("keydown", key);
+    window.addEventListener("popstate", closeMenu);
+    return () => {
+      document.removeEventListener("keydown", key);
+      window.removeEventListener("popstate", closeMenu);
+    };
+  }, [menu, closeMenu]);
   function toggleMenu() {
+    if (menu) {
+      closeMenu();
+      return;
+    }
     setDestination(null);
     const header = head.current;
-    if (!menu && header)
+    if (!present && header)
       header.style.setProperty(
         "--menu-pin-top",
         `${header.getBoundingClientRect().top}px`,
       );
-    setMenu(!menu);
+    setPhase("open");
   }
   const phone = (
     <button
@@ -114,7 +233,7 @@ export function Header({
       onClick={(e) => {
         phoneSource.current = menu ? burger.current : e.currentTarget;
         redirectingFocus.current = menu;
-        if (menu) setMenu(false);
+        if (menu) closeMenu();
         setPhones(true);
       }}
     >
@@ -130,7 +249,7 @@ export function Header({
       onClick={() => {
         if (close) {
           redirectingFocus.current = true;
-          setMenu(false);
+          closeMenu();
         }
         open("account");
       }}
@@ -139,7 +258,7 @@ export function Header({
     </button>
   );
   useEffect(() => {
-    if (!menu) return;
+    if (!present) return;
     const background = [
       ...document.querySelectorAll<HTMLElement>(
         ".site-grid,.footer,.floating-dock",
@@ -151,7 +270,7 @@ export function Header({
     });
     const mq = matchMedia("(min-width:1200px)");
     const resize = () => {
-      if (mq.matches) setMenu(false);
+      if (mq.matches) closeMenu();
     };
     mq.addEventListener("change", resize);
     return () => {
@@ -160,7 +279,7 @@ export function Header({
       });
       mq.removeEventListener("change", resize);
     };
-  }, [menu]);
+  }, [present, closeMenu]);
   return (
     <>
       <header
@@ -170,7 +289,7 @@ export function Header({
         onFocusCapture={(e) => {
           if (menu && e.target instanceof HTMLInputElement) {
             redirectingFocus.current = true;
-            setMenu(false);
+            closeMenu();
           }
         }}
       >
@@ -183,7 +302,7 @@ export function Header({
           >
             <Image
               unoptimized
-              src="/images/brand/header.svg"
+              src="/images/brand/header-2x.webp"
               width={240}
               height={37}
               alt="ПолиАэрПак-Дон"
@@ -226,30 +345,16 @@ export function Header({
             </span>
           </Link>
         </div>
-        <Dialog.Root modal={false} open={menu} onOpenChange={setMenu}>
-          <Dialog.Content
+        {present && (
+          <div
             ref={panel}
             className="dialog menu-dialog"
             id="mobile-menu"
-            onInteractOutside={(event) => {
-              if (head.current?.contains(event.target as Node))
-                event.preventDefault();
-            }}
-            onOpenAutoFocus={(event) => {
-              event.preventDefault();
-              panel.current
-                ?.querySelector<HTMLAnchorElement>(".nav-title")
-                ?.focus({ preventScroll: true });
-            }}
-            aria-describedby={undefined}
-            onCloseAutoFocus={(e) => {
-              e.preventDefault();
-              if (!redirectingFocus.current)
-                burger.current?.focus({ preventScroll: true });
-              redirectingFocus.current = false;
-            }}
+            role="dialog"
+            aria-label="Меню"
+            data-state={menu ? "open" : "closed"}
+            inert={!menu}
           >
-            <Dialog.Title className="sr-only">Меню</Dialog.Title>
             <div className="menu-body scroll-area">
               <Navigation
                 contacts={contacts}
@@ -257,14 +362,15 @@ export function Header({
                 onChoose={setDestination}
               />
             </div>
-          </Dialog.Content>
-        </Dialog.Root>
+          </div>
+        )}
       </header>
+      {present && <div className="menu-head-space" aria-hidden="true" />}
       <div
         className="menu-scrim"
         data-open={menu}
         aria-hidden="true"
-        onClick={() => setMenu(false)}
+        onClick={() => closeMenu()}
       />
       <Overlay
         open={phones}

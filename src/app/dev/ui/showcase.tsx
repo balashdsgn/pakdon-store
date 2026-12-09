@@ -1,16 +1,13 @@
 "use client";
 import { useState } from "react";
-import {
-  Button,
-  IconButton,
-  Icon,
-  iconNames,
-  Overlay,
-  SelectField,
-  Stepper,
-  useDialog,
-} from "@/components/ui";
-import { Field, PhoneField } from "@/components/ui/Field";
+import { Button, IconButton } from "@/components/ui/Button";
+import { Icon, iconNames } from "@/components/ui/Icon";
+import { Overlay } from "@/components/ui/Overlay";
+import { SelectField } from "@/components/ui/SelectField";
+import { Stepper } from "@/components/ui/Stepper";
+import { useDialog } from "@/components/ui/state";
+import { Field } from "@/components/ui/Field";
+import { PhoneField } from "@/components/ui/PhoneField";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Radio, RadioGroup } from "@/components/ui/Radio";
 import { Accordion } from "@/components/ui/Accordion";

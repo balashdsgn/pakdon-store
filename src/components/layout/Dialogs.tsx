@@ -1,9 +1,11 @@
 "use client";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Button, Overlay, useDialog } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Overlay } from "@/components/ui/Overlay";
+import { useDialog } from "@/components/ui/state";
 import type { Contacts } from "@/lib/api/types";
 const LeadForm = dynamic(() =>
   import("../forms/LeadForm").then((m) => m.LeadForm),

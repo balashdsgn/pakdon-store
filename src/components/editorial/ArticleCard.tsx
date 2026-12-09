@@ -1,6 +1,6 @@
 import { bindShortWords } from "@/lib/format/typography";
-import Image from "next/image";
-import Link from "next/link";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
+import Link from "@/components/ui/StoreLink";
 import type { ArticleListItem } from "@/lib/content/types";
 
 export function ArticleCard({ article }: { article: ArticleListItem }) {
@@ -16,7 +16,7 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
             src={article.cover}
             alt=""
             fill
-            sizes="(max-width:767px) 94vw, (max-width:1199px) 46vw, 23vw"
+            sizes="(max-width:767px) calc(100vw - 2rem), (max-width:1199px) calc(50vw - 1.5rem), 20.625rem"
           />
           <div className="ed-card-badges">
             <span>{article.badge}</span>

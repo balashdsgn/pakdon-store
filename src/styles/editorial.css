@@ -886,11 +886,6 @@
     transition: none;
   }
 }
-.site-head {
-  transition:
-    border-radius var(--dur-overlay) var(--ease-out),
-    box-shadow var(--dur-overlay);
-}
 @media (width < 75em) {
   body:has(.reading-strip) .site-head {
     border-bottom-left-radius: 0;

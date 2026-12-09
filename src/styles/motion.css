@@ -127,6 +127,9 @@
 }
 .site-head {
   view-transition-name: site-header;
+  transition:
+    border-radius var(--dur-overlay) var(--ease-out),
+    box-shadow var(--dur-overlay);
 }
 .floating-dock {
   view-transition-name: floating-dock;

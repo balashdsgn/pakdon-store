@@ -2,9 +2,14 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import {
+  LazyMotion,
+  domAnimation,
+  AnimatePresence,
+  useReducedMotion,
+} from "motion/react";
 import * as m from "motion/react-m";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import {
   topics,
   type ArticleListItem,
@@ -93,147 +98,151 @@ export function ArticleFilters({
   );
 
   return (
-    <>
-      <div
-        className="ed-article-filters"
-        role="group"
-        aria-label="Фильтры статей"
-      >
-        <div role="group" aria-labelledby="article-categories">
-          <span id="article-categories">Категории товаров</span>
-          <div className="ed-filterbar">
-            {categories.map(({ slug, name }) => (
-              <button
-                key={slug}
-                ref={(node) => {
-                  triggers.current[slug] = node;
-                }}
-                type="button"
-                aria-pressed={category.includes(slug)}
-                onClick={() =>
-                  apply({
-                    category: category.includes(slug)
-                      ? category.filter((value) => value !== slug)
-                      : [...category, slug],
-                  })
-                }
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div role="group" aria-labelledby="article-topics">
-          <span id="article-topics">Темы статей</span>
-          <div className="ed-filterbar">
-            {topics.map((item) => (
-              <button
-                key={item}
-                ref={(node) => {
-                  triggers.current[item] = node;
-                }}
-                type="button"
-                aria-pressed={topic.includes(item)}
-                onClick={() =>
-                  apply({
-                    topic: topic.includes(item)
-                      ? topic.filter((value) => value !== item)
-                      : [...topic, item],
-                  })
-                }
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="ed-filter-results" ref={body}>
+    <LazyMotion features={domAnimation}>
+      <>
         <div
-          className="ed-applied-layer"
-          role={active ? "group" : undefined}
-          aria-label={active ? "Применённые фильтры" : undefined}
-          inert={!active}
+          className="ed-article-filters"
+          role="group"
+          aria-label="Фильтры статей"
         >
-          <AnimatePresence initial={false}>
-            {active && (
-              <m.div
-                key="applied"
-                className="ed-applied row"
-                ref={chips}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduced ? 0 : 0.16 }}
-              >
-                {topic.map((item) => (
-                  <button
-                    key={item}
-                    className="chip"
-                    onClick={() => {
-                      triggers.current[item]?.focus({
-                        preventScroll: true,
-                      });
-                      apply({ topic: topic.filter((value) => value !== item) });
-                    }}
-                    aria-label={"Убрать фильтр " + item}
-                  >
-                    {item}
-                    <Icon name="close" size={14} />
-                  </button>
-                ))}
-                {category.map((slug) => (
-                  <button
-                    key={slug}
-                    className="chip"
-                    onClick={() => {
-                      triggers.current[slug]?.focus({ preventScroll: true });
-                      apply({
-                        category: category.filter((value) => value !== slug),
-                      });
-                    }}
-                    aria-label={
-                      "Убрать фильтр " +
-                      (categories.find((c) => c.slug === slug)?.name ?? slug)
-                    }
-                  >
-                    {categories.find((c) => c.slug === slug)?.name}
-                    <Icon name="close" size={14} />
-                  </button>
-                ))}
-              </m.div>
-            )}
-          </AnimatePresence>
-        </div>
-        <p className="ed-sr" role="status">
-          Найдено статей: {results.length}
-        </p>
-        <div className="ed-filtered-list">
-          {results.length ? (
-            <div className="ed-grid" key={`${topic}/${category}`}>
-              {results.map((entry) => (
-                <ArticleCard article={entry} key={entry.slug} />
+          <div role="group" aria-labelledby="article-categories">
+            <span id="article-categories">Категории товаров</span>
+            <div className="ed-filterbar">
+              {categories.map(({ slug, name }) => (
+                <button
+                  key={slug}
+                  ref={(node) => {
+                    triggers.current[slug] = node;
+                  }}
+                  type="button"
+                  aria-pressed={category.includes(slug)}
+                  onClick={() =>
+                    apply({
+                      category: category.includes(slug)
+                        ? category.filter((value) => value !== slug)
+                        : [...category, slug],
+                    })
+                  }
+                >
+                  {name}
+                </button>
               ))}
             </div>
-          ) : (
-            <section className="ed-empty">
-              <h2>Статей с такими фильтрами пока нет</h2>
-              <button
-                className="ed-primary"
-                type="button"
-                onClick={() => {
-                  Object.values(triggers.current)
-                    .find(Boolean)
-                    ?.focus({ preventScroll: true });
-                  apply({ category: [], topic: [] });
-                }}
-              >
-                Сбросить фильтры
-              </button>
-            </section>
-          )}
+          </div>
+          <div role="group" aria-labelledby="article-topics">
+            <span id="article-topics">Темы статей</span>
+            <div className="ed-filterbar">
+              {topics.map((item) => (
+                <button
+                  key={item}
+                  ref={(node) => {
+                    triggers.current[item] = node;
+                  }}
+                  type="button"
+                  aria-pressed={topic.includes(item)}
+                  onClick={() =>
+                    apply({
+                      topic: topic.includes(item)
+                        ? topic.filter((value) => value !== item)
+                        : [...topic, item],
+                    })
+                  }
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </>
+        <div className="ed-filter-results" ref={body}>
+          <div
+            className="ed-applied-layer"
+            role={active ? "group" : undefined}
+            aria-label={active ? "Применённые фильтры" : undefined}
+            inert={!active}
+          >
+            <AnimatePresence initial={false}>
+              {active && (
+                <m.div
+                  key="applied"
+                  className="ed-applied row"
+                  ref={chips}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.16 }}
+                >
+                  {topic.map((item) => (
+                    <button
+                      key={item}
+                      className="chip"
+                      onClick={() => {
+                        triggers.current[item]?.focus({
+                          preventScroll: true,
+                        });
+                        apply({
+                          topic: topic.filter((value) => value !== item),
+                        });
+                      }}
+                      aria-label={"Убрать фильтр " + item}
+                    >
+                      {item}
+                      <Icon name="close" size={14} />
+                    </button>
+                  ))}
+                  {category.map((slug) => (
+                    <button
+                      key={slug}
+                      className="chip"
+                      onClick={() => {
+                        triggers.current[slug]?.focus({ preventScroll: true });
+                        apply({
+                          category: category.filter((value) => value !== slug),
+                        });
+                      }}
+                      aria-label={
+                        "Убрать фильтр " +
+                        (categories.find((c) => c.slug === slug)?.name ?? slug)
+                      }
+                    >
+                      {categories.find((c) => c.slug === slug)?.name}
+                      <Icon name="close" size={14} />
+                    </button>
+                  ))}
+                </m.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <p className="ed-sr" role="status">
+            Найдено статей: {results.length}
+          </p>
+          <div className="ed-filtered-list">
+            {results.length ? (
+              <div className="ed-grid" key={`${topic}/${category}`}>
+                {results.map((entry) => (
+                  <ArticleCard article={entry} key={entry.slug} />
+                ))}
+              </div>
+            ) : (
+              <section className="ed-empty">
+                <h2>Статей с такими фильтрами пока нет</h2>
+                <button
+                  className="ed-primary"
+                  type="button"
+                  onClick={() => {
+                    Object.values(triggers.current)
+                      .find(Boolean)
+                      ?.focus({ preventScroll: true });
+                    apply({ category: [], topic: [] });
+                  }}
+                >
+                  Сбросить фильтры
+                </button>
+              </section>
+            )}
+          </div>
+        </div>
+      </>
+    </LazyMotion>
   );
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { Icon } from "./Icon";
 export function Breadcrumbs({
   items,

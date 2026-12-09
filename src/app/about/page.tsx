@@ -1,10 +1,11 @@
 import { isPageAvailable } from "@/lib/page-availability";
 import { notFound } from "next/navigation";
 import { bindShortWords } from "@/lib/format/typography";
-import Image from "next/image";
-import Link from "next/link";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
+import Link from "@/components/ui/StoreLink";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
-import { Breadcrumbs, LeadButton } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { LeadButton } from "@/components/ui/state";
 import { Stat } from "@/components/ui/Stat";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { catalog } from "@/lib/api/catalog";

@@ -2,7 +2,7 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { Characteristic, Product, ProductVariant } from "@/lib/api/types";
 import { productSpecs } from "@/lib/catalog/variant";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { Stat } from "@/components/ui/Stat";
 import { VariantValue } from "./VariantValue";
 import { typo } from "@/lib/format/typo";

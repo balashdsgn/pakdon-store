@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import { MeasuredImage } from "@/components/catalog/MeasuredImage";
 import type { ProductListItem } from "@/lib/api/types";
 export function ProductPhoto({

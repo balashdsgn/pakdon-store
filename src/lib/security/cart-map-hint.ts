@@ -2,6 +2,8 @@
 export const cartMapHint = `try {
   const saved = JSON.parse(localStorage.getItem('pad-shop-cart-v1') || 'null');
   const count = saved?.state?.lines?.length || 0;
+  if (count && document.currentScript) document.currentScript.dataset.cartPreviewCount = String(Math.min(4, count));
+  if (!count && !sessionStorage.getItem('pad:pending-payment') && document.currentScript) document.currentScript.dataset.emptyCart = 'true';
   if (count && (innerWidth >= 1024 || (count === 1 && innerHeight >= 700))) {
     const link = document.createElement('link');
     link.rel = 'preload'; link.as = 'image';

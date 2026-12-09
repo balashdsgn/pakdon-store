@@ -99,7 +99,7 @@ try {
       const map = page.getByRole("region", { name: "Карта адресов" }).first();
       await snap("12-factory", map);
       if (phase === "after")
-        await map.locator('img[src$="map-pin-factory.svg"]').waitFor();
+        await map.locator('img[src$="map-pin-factory-2x.webp"]').waitFor();
       const addresses = page
         .getByRole("button", { name: /^Адрес\sзавода/ })
         .first();

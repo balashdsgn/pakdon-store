@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useRef, type PointerEvent } from "react";
 import { usePresence } from "motion/react";
-import { Icon, Stepper, useDialog } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { Stepper } from "@/components/ui/Stepper";
+import { useDialog } from "@/components/ui/state";
 import { Price } from "@/components/ui/Price";
 import { formatLineQuantity } from "@/lib/format/pack";
 import { linePrices } from "@/lib/checkout/pricing";

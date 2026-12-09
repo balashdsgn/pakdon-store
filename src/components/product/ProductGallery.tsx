@@ -6,7 +6,7 @@ import { ProductBack } from "./ProductBack";
 import { formatPack } from "@/lib/format/pack";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import useEmblaCarousel from "embla-carousel-react";
 import type { ProductListItem } from "@/lib/api/types";
 import {
@@ -14,7 +14,7 @@ import {
   selectedProductPhoto,
   clearOpeningPhoto,
 } from "@/lib/product-navigation";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "./ProductPhoto";
 import { typo } from "@/lib/format/typo";
 const FullscreenGallery = dynamic(
@@ -166,7 +166,7 @@ export function ProductGallery({
             aria-pressed={n === index}
             onClick={() => api?.scrollTo(n)}
           >
-            <Image src={image.src} alt="" width={80} height={80} sizes="5rem" />
+            <Image src={image.src} alt="" width={80} height={80} sizes="(max-width:767px) 4rem, 5rem" />
           </button>
         ))}
       </div>
@@ -188,7 +188,8 @@ export function ProductGallery({
                   <ProductPhoto
                     item={item}
                     index={n}
-                    sizes="(max-width:767px) 94vw,(max-width:1199px) 44vw,31vw"
+                    sizes="(max-width:767px) calc(100vw - 2rem), (max-width:1199px) 43vw, 26rem"
+                    eager={n === index || n === (index + 1) % item.images.length}
                     priority={n === 0}
                   />
                 </span>

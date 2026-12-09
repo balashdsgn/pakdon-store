@@ -1,7 +1,9 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { type CartLine, useCart } from "@/store/cart";
-import { Button, Stepper, useDialog } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Stepper } from "@/components/ui/Stepper";
+import { useDialog } from "@/components/ui/state";
 import { openAssistant } from "@/lib/assistant";
 export function AddToCart({
   line,

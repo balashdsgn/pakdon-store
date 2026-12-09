@@ -1,0 +1,13 @@
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo[data-photo-ready="fresh"] {
+    animation: arrive var(--dur-pop) var(--ease-out);
+  }
+}

@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/ui/StoreLink";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import type { Category } from "@/lib/api/types";
+import { productCardSizes } from "@/lib/image-preview";
 import { frameProperties, storefrontPlacements } from "./storefront-placements";
 
 /**
@@ -102,8 +103,8 @@ export function CategoryTiles({
           alt=""
           sizes={
             expanded
-              ? "(max-width: 767px) 46vw, (max-width: 1199px) 32vw, 18vw"
-              : storefront ? "(min-width: 1200px) 7rem, 5.5rem" : "(max-width: 1199px) 22vw, 10vw"
+              ? productCardSizes
+              : placement ? `(min-width: 1200px) ${placement.desktop[2] / 16}rem, ${placement.phone[2] / 16}rem` : "(max-width: 1199px) 22vw, 10vw"
           }
         />
       </Link>

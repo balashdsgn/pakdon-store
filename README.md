@@ -38,7 +38,17 @@ demo.example.org {
 
 Демо на Timeweb запущено через Docker Compose в `/opt/pakdon-store`. Caddy обслуживает HTTPS и добавляет заголовок `X-Robots-Tag: noindex, nofollow` для страниц и файлов. В сборке установлены `NEXT_PUBLIC_SITE_URL=https://pakdon.balash-design.ru`, `NEXT_PUBLIC_DEMO=true` и `DATA_SOURCE=mock`. [Результаты проверки публичного адреса](docs/quality/public-deployment.json)
 
-На другом Node-хостинге установите зависимости, выполните `pnpm build`, затем запустите `DEMO_HOST=0.0.0.0 pnpm start` с портом платформы. Для развёртывания из артефакта скопируйте `.next/standalone`, `.next/static` и `public` по схеме в Dockerfile.
+Если на сервере развёрнут Git-репозиторий с исходниками, выполните команды из его корня.
+
+```sh
+git pull --ff-only
+docker compose up -d --build
+docker compose exec -T storefront node scripts/warm-images.mjs http://127.0.0.1:3000
+```
+
+На этом сервере в `/opt/pakdon-store` хранится Compose с готовым образом. После обновления образа выполните последнюю команду в этой папке. Скрипт обходит sitemap, каталог и корзину, запрашивает варианты AVIF и WebP и одновременно держит до двух запросов. Именованный том `next-cache` сохраняет результат между пересозданиями контейнера. Кэш изображений действует 30 дней. При замене фотографии используйте новое имя файла и обновите ссылку. Для локальной проверки скелетонов можно включить `MOCK_LATENCY=true`.
+
+На другом Node-хостинге установите зависимости, выполните `pnpm build`, затем запустите `DEMO_HOST=0.0.0.0 pnpm start` с портом платформы. Для развёртывания из артефакта скопируйте `.next/standalone`, `.next/static`, `public` и `scripts/warm-images.mjs` по схеме в Dockerfile.
 
 ## Переменные
 

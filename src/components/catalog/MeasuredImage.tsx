@@ -1,10 +1,11 @@
-import Image from "next/image";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
 import type { ImageAsset, ProductPresentation } from "@/lib/api/types";
 import {
   measureAnnotations,
   measureLabels,
   type MeasureGuide,
 } from "@/lib/catalog/measurements";
+import "@/data/generated/measured-previews.css";
 import styles from "./MeasuredImage.module.css";
 
 type Item = ProductPresentation & { images: ImageAsset[] };
@@ -120,7 +121,10 @@ export function MeasuredImage({
     annotations = measureAnnotations(item);
   const description = alt ?? image.alt;
   return (
-    <span className={[styles.frame, className].filter(Boolean).join(" ")}>
+    <span
+      data-measured-frame={image.src}
+      className={[styles.frame, className].filter(Boolean).join(" ")}
+    >
       <Image
         className={styles.image}
         src={image.src}

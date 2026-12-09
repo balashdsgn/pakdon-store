@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
+import { EmptyCart, LoadingCart } from "./CartPreview";
 import {
   FormProvider,
   useForm,
@@ -10,8 +10,8 @@ import {
   type FieldErrors,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BottomBar, useDialog } from "@/components/ui";
-import { ProductRail } from "@/components/catalog/ProductRail";
+import { BottomBar } from "@/components/ui/BottomBar";
+import { useDialog } from "@/components/ui/state";
 import { useCart, useCartReady, type CartLine } from "@/store/cart";
 import type { Factory, PickupPoint, ProductListItem } from "@/lib/api/types";
 import { money, plural } from "@/lib/money";
@@ -137,20 +137,6 @@ function clearPurchased(purchased: CartLine[]) {
       state.setQuantity(old.id, Math.max(0, current.packs - old.packs));
   }
 }
-function LoadingCart() {
-  return (
-    <div
-      className="ck-panel ck-loading"
-      aria-busy="true"
-      aria-label="Загружаем корзину"
-    >
-      <h1>Корзина</h1>
-      {[1, 2, 3].map((i) => (
-        <div key={i} className="ck-skeleton ck-skeleton-line" />
-      ))}
-    </div>
-  );
-}
 export default function Checkout({
   factories,
   points,
@@ -258,11 +244,32 @@ export default function Checkout({
               document.querySelector<HTMLElement>('[name="' + key + '"]'))
             : null);
         if (!target) return;
-        target.scrollIntoView({
-          block: "center",
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
+        // Position the viewport after error messages have changed the layout.
+        // On iOS a keyboard or sticky-bar resize can interrupt a native smooth scroll.
+        requestAnimationFrame(() => {
+          const reduced = matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          const center = (behavior: ScrollBehavior) =>
+            target.scrollIntoView({ block: "center", behavior });
+          center(reduced ? "instant" : "smooth");
+          if (reduced) return;
+          const interaction = new AbortController();
+          const cancel = () => interaction.abort();
+          for (const type of ["pointerdown", "wheel", "keydown"])
+            window.addEventListener(type, cancel, {
+              once: true,
+              passive: true,
+              signal: interaction.signal,
+            });
+          window.setTimeout(() => {
+            const interruptedByUser = interaction.signal.aborted;
+            cancel();
+            if (interruptedByUser || !target.isConnected) return;
+            const bounds = target.getBoundingClientRect();
+            if (bounds.bottom <= 0 || bounds.top >= window.innerHeight)
+              center("instant");
+          }, 900);
         });
       });
     }
@@ -420,21 +427,7 @@ export default function Checkout({
     if (placed) return <LoadingCart />;
     return (
       <>
-        <section className="ck-panel ck-empty">
-          <h1>В корзине пока пусто</h1>
-          <p>
-            Добавьте товары из каталога или рассчитайте пакет под свой размер.
-          </p>
-          <div>
-            <Link className="ck-button" href="/catalog">
-              Перейти в каталог
-            </Link>
-            <Link className="ck-button soft" href="/calculator">
-              Калькулятор пакетов
-            </Link>
-          </div>
-        </section>
-        <ProductRail title="Самые популярные" products={popular} />
+        <EmptyCart popular={popular} />
       </>
     );
   }

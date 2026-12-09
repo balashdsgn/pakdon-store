@@ -1,7 +1,8 @@
 "use client";
 import { Controller, useFormContext } from "react-hook-form";
 import type { ComponentProps } from "react";
-import { Field, PhoneField } from "@/components/ui";
+import { Field } from "@/components/ui/Field";
+import { PhoneField } from "@/components/ui/PhoneField";
 import type { CheckoutValues } from "@/lib/schemas/checkout";
 
 type TextFieldName =

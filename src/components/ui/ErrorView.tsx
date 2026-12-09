@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { Button } from "./Button";
 export function ErrorView({
   reset,

@@ -1,8 +1,8 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Icon } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { cartTotal, useCart } from "@/store/cart";
 import { money } from "@/lib/money";
 import { assistantEnabled, openAssistant } from "@/lib/assistant";

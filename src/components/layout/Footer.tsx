@@ -1,8 +1,8 @@
 import { isPageAvailable } from "@/lib/page-availability";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/StoreLink";
 import type { Contacts } from "@/lib/api/types";
-import { LeadButton } from "@/components/ui";
+import { LeadButton } from "@/components/ui/state";
 import { typo } from "@/lib/format/typo";
 export function Footer({
   contacts,
@@ -18,8 +18,8 @@ export function Footer({
         <Link className="footer-brand" href="/">
           <Image
             unoptimized
-            src="/images/brand/footer.svg"
-            loading="eager"
+            src="/images/brand/footer-2x.webp"
+            loading="lazy"
             width={316}
             height={60}
             alt="ПолиАэрПак"

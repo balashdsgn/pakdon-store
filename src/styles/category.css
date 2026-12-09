@@ -73,6 +73,10 @@
   .category-hero > img {
     width: min(69.833%, 15.625rem);
   }
+  .category-hero picture img:not([data-photo-ready]) {
+    background-image: var(--phone-preview) !important;
+    background-size: 100% 100%;
+  }
   .category-hero picture img {
     aspect-ratio: 250 / 180;
   }

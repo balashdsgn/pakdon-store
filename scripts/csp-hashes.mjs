@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -24,15 +24,21 @@ for (const file of await readdir(app, {
   }
   manifest[route === "index" ? "/" : "/" + route] = [...hashes];
 }
-for (const required of ["/", "/_not-found"]) {
-  if (!manifest[required]?.length)
-    throw Error("Нет хешей HTML для " + required);
-}
-const [appPaths, routes] = await Promise.all(
-  ["app-path-routes-manifest.json", "routes-manifest.json"].map(async (name) =>
+const [appPaths, routes, prerender] = await Promise.all(
+  [
+    "app-path-routes-manifest.json",
+    "routes-manifest.json",
+    "prerender-manifest.json",
+  ].map(async (name) =>
     JSON.parse(await readFile(path.resolve(".next", name), "utf8")),
   ),
 );
+// Only documents Next actually prerendered have build-time hashes. Other pages
+// (including the home page and error page with an HTTP catalog) use per-request nonces.
+for (const [pathname, route] of Object.entries(prerender.routes)) {
+  if (route.routeType === "page" && !manifest[pathname]?.length)
+    throw Error("Нет хешей HTML для " + pathname);
+}
 // A catch-all in a parallel slot (@sheet) also appears in the router manifest.
 // Only a primary page can provide the document for a direct navigation.
 const documentPages = new Set(
@@ -45,7 +51,11 @@ const runtimePatterns = [...routes.staticRoutes, ...routes.dynamicRoutes]
     ({ page }) => documentPages.has(page) && !Object.hasOwn(manifest, page),
   )
   .map(({ regex }) => regex);
-const data = JSON.stringify({ pages: manifest, runtimePatterns });
+const data = JSON.stringify({
+  pages: manifest,
+  runtimePatterns,
+  renderKey: randomBytes(32).toString("hex"),
+});
 await Promise.all(
   [".next/server", ".next/standalone/.next/server"].map((dir) =>
     writeFile(path.join(dir, "csp-hashes.json"), data),

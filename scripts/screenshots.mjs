@@ -3,7 +3,10 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { makeFixture, seed, demoOrder } from "./qa-fixture.mjs";
 const base = process.env.TEST_URL ?? "http://127.0.0.1:4368",
-  dir = "docs/screenshots";
+  dir = process.env.SHOT_DIR ?? "docs/screenshots";
+const filter = process.env.SHOT_FILTER
+  ? new RegExp(process.env.SHOT_FILTER)
+  : null;
 const line = await makeFixture();
 const cartLines = await Promise.all([0, 1, 2].map(makeFixture));
 const categories = JSON.parse(
@@ -13,7 +16,12 @@ const categories = JSON.parse(
   articles = (await readdir("src/content/articles"))
     .filter((n) => n.endsWith(".mdx"))
     .map((n) => n.slice(0, -4));
-const success = await demoOrder(base, line);
+const includeOrder =
+  !filter ||
+  [375, 390, 768, 1024, 1440, 1920].some((w) =>
+    filter.test("order-success@" + w),
+  );
+const success = includeOrder ? await demoOrder(base, line) : "";
 const key = (path) =>
   path === "/" ? "home" : path.replace(/^\//, "").replace(/[^a-z0-9-]+/g, "-");
 const pages = [
@@ -24,7 +32,8 @@ const pages = [
   ["Калькулятор", "/calculator"],
   ["Статьи", "/articles"],
   ...articles.map((a) => [a, "/articles/" + a]),
-  ["Опт", "/wholesale"],
+  ["Опт (раздел на паузе)", "/wholesale"],
+  ["О компании (раздел на паузе)", "/about"],
   ["Результаты поиска", "/search?q=скотч", "search"],
   ["Пустой поиск", "/search?q=ыыыыыррр", "empty-search"],
   ["Политика", "/privacy"],
@@ -40,7 +49,7 @@ const states = [
   ["Личный кабинет", "/", "account"],
   ["Заявка на отсрочку", "/", "lead"],
   ["Успех заявки", "/", "lead-success"],
-  ["Чат", "/", "chat"],
+  ["Кнопка чата с консультантом", "/", "chat"],
   ["Меню каталога", "/", "menu"],
   ["Реквизиты", "/", "company"],
   ["Сортировка", "/catalog/paket-vpp", "sort"],
@@ -60,7 +69,11 @@ const states = [
   ["Удаление свайпом", "/cart", "swipe"],
   ["Оформление после прокрутки", "/cart", "cart-scroll"],
   ["Фильтр карты", "/cart", "map-filter"],
-  ["Полоса покупки после прокрутки", "/product/paket-vpp", "product-sticky"],
+  [
+    "Карточка после прокрутки до условий покупки",
+    "/product/paket-vpp",
+    "product-sticky",
+  ],
   ["Неверный промокод", "/cart", "promo-invalid"],
   [
     "Товар под заказ",
@@ -90,10 +103,9 @@ const sizes = [
   [1920, 1080],
 ];
 const all = [],
-  failed = [];
-const filter = process.env.SHOT_FILTER
-  ? new RegExp(process.env.SHOT_FILTER)
-  : null;
+  failed = [],
+  attempted = new Set();
+
 async function setup(page, id) {
   const button = (name) =>
     page
@@ -131,7 +143,8 @@ async function setup(page, id) {
       .evaluate((el) =>
         window.scrollTo(0, el.getBoundingClientRect().bottom + scrollY + 180),
       );
-    await page.locator(".product-sticky").waitFor();
+    if (page.viewportSize().width < 768)
+      await page.locator(".product-bottom .product-buy-bar").waitFor();
   }
   if (id === "map-filter") {
     await pick("Способ получения", "ПВЗ");
@@ -168,12 +181,12 @@ async function setup(page, id) {
     }
   }
   if (id === "account") await button("Личный кабинет").click();
-  if (id === "chat") await button("Открыть чат").click();
+  if (id === "chat") await button("Чат с консультантом").waitFor();
   if (id === "menu") await button("Открыть меню").click();
   if (id === "company")
     await page.getByRole("button", { name: /ИНН 612/ }).click();
   if (id === "lead" || id === "lead-success") {
-    await page.locator(".hero-slide .promo-finance .btn").click();
+    await page.locator(".home-stack > .promo-finance .btn").click();
     await page
       .getByRole("dialog", { name: "Отсрочка 0% до 30 дней" })
       .waitFor();
@@ -188,8 +201,9 @@ async function setup(page, id) {
         .waitFor();
     }
   }
-  if (id === "sort" || id === "filters")
-    await button(id === "sort" ? "Сортировка" : "Фильтры").click();
+  if (id === "sort")
+    await page.getByRole("button", { name: /^Сортировка:/ }).click();
+  if (id === "filters") await button("Фильтры").click();
   if (id === "no-products")
     await page
       .getByRole("heading", { name: "Нет товаров с такими фильтрами" })
@@ -229,8 +243,8 @@ async function capture(browser, w, h) {
       if (id === "menu" && w >= 1200) continue;
       if (filter && !filter.test(id + "@" + w)) continue;
       if (state && w === 1920) continue;
-      if ((id === "swipe" && w >= 768) || (id === "product-sticky" && w < 768))
-        continue;
+      if (id === "swipe" && w >= 768) continue;
+      attempted.add(id + "@" + w);
       const sub = (w === 768 || w === 1024 ? "tablet/" : "") + w;
       const file = sub + "/" + id + ".webp";
       try {
@@ -243,7 +257,12 @@ async function capture(browser, w, h) {
         const response = await pg.goto(base + path, {
           waitUntil: "domcontentloaded",
         });
-        if ((response?.status() ?? 500) >= 400 && id !== "404")
+        const expect404 = ["404", "wholesale", "about"].includes(id);
+        if (
+          expect404
+            ? response?.status() !== 404
+            : (response?.status() ?? 500) >= 400
+        )
           throw Error("HTTP " + response?.status() + " " + path);
         await pg.locator("html[data-shop-ready=true] main").waitFor();
         if (id === "articles") await pg.locator(".ed-card").first().waitFor();
@@ -252,7 +271,10 @@ async function capture(browser, w, h) {
         if (!state)
           await pg.locator("main h1").first().waitFor({ state: "attached" });
         if (path.startsWith("/product/"))
-          await pg.locator(".product-panel .photo-open").waitFor();
+          await pg
+            .locator(".gallery .photo-open[tabindex='0']")
+            .first()
+            .waitFor();
         if (path === "/cart" && id === "empty-cart")
           await pg.locator(".ck-empty").waitFor();
         if (path === "/cart" && id !== "empty-cart")
@@ -265,6 +287,28 @@ async function capture(browser, w, h) {
         await pg.evaluate(() => document.fonts.ready);
         await setup(pg, id);
         if (!state) {
+          // A full-page screenshot does not scroll through the grid. Visit deferred
+          // rows so the image shows the same controls and artwork a reader sees.
+          const previews = pg.locator(
+            '.product-card[data-scope="grid"]:has(> .card-picture > img)',
+          );
+          const pending = await previews.count();
+          for (let i = 0; i < pending && (await previews.count()); i++) {
+            const row = previews.first();
+            const id = await row.getAttribute("data-card");
+            await row.scrollIntoViewIfNeeded();
+            await pg.waitForFunction(
+              (id) =>
+                !Array.from(
+                  document.querySelectorAll('.product-card[data-scope="grid"]'),
+                ).some(
+                  (el) =>
+                    el.getAttribute("data-card") === id &&
+                    el.querySelector(":scope > .card-picture > img"),
+                ),
+              id,
+            );
+          }
           await pg.evaluate(async () => {
             for (const img of document.images) img.loading = "eager";
             await Promise.all(
@@ -346,11 +390,18 @@ const prior = filter
   ? JSON.parse(await readFile(dir + "/manifest.json", "utf8").catch(() => "[]"))
   : [];
 const records = [
-  ...prior.filter((p) => !all.some((x) => x.id === p.id && x.w === p.w)),
+  ...prior.filter((p) => !attempted.has(p.id + "@" + p.w)),
   ...all,
 ].sort((a, b) => a.id.localeCompare(b.id) || a.w - b.w);
 await writeFile(dir + "/manifest.json", JSON.stringify(records, null, 2));
-await writeFile(dir + "/checks.json", JSON.stringify(failed, null, 2));
+const oldChecks = filter
+  ? JSON.parse(await readFile(dir + "/checks.json", "utf8").catch(() => "[]"))
+  : [];
+const checks = [
+  ...oldChecks.filter((p) => !attempted.has(p.id + "@" + p.w)),
+  ...failed,
+];
+await writeFile(dir + "/checks.json", JSON.stringify(checks, null, 2));
 const escape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 const rows = [...new Set(records.map((x) => x.id))]
@@ -384,8 +435,8 @@ await writeFile(
     rows +
     "</tbody></table></main></html>",
 );
-console.log(records.length + " файлов; замечаний: " + failed.length);
-if (failed.length) {
-  console.log(JSON.stringify(failed).slice(0, 2500));
+console.log(records.length + " файлов; замечаний: " + checks.length);
+if (checks.length) {
+  console.log(JSON.stringify(checks).slice(0, 2500));
   process.exitCode = 1;
 }

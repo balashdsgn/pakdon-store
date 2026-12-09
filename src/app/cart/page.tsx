@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/seo/metadata";
-import Checkout from "@/components/checkout/Checkout";
+import { CartEntry } from "@/components/checkout/CartEntry";
 import { catalog } from "@/lib/api/catalog";
 import { checkout } from "@/lib/checkout/server";
 
@@ -14,5 +14,5 @@ export default async function CartPage() {
     checkout.getPickupPoints({}),
     catalog.getPopular(),
   ]);
-  return <Checkout factories={factories} points={points} popular={popular} />;
+  return <CartEntry factories={factories} points={points} popular={popular} />;
 }

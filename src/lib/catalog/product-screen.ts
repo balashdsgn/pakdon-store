@@ -5,14 +5,14 @@ import { catalog } from "@/lib/api/catalog";
 import { selectVariant } from "./variant";
 export type ProductRouteProps = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 export const productBySlug = cache((slug: string) => catalog.getProduct(slug));
 export async function getProductScreen({
   params,
   searchParams,
 }: ProductRouteProps) {
-  const [{ slug }, query] = await Promise.all([params, searchParams]);
+  const [{ slug }, query] = await Promise.all([params, searchParams ?? {}]);
   const product = await productBySlug(slug);
   if (!product) notFound();
   const initial = selectVariant(

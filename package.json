@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/gen-placeholders.mjs",
     "build": "next build && node scripts/csp-hashes.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint src scripts tests --no-warn-ignored && node scripts/quality.mjs css && node scripts/typograph.mjs --check",

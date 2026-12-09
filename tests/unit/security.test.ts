@@ -1,4 +1,5 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import { productDocumentPolicy } from "../../src/lib/security/product-document";
 import { describe, expect, it, vi } from "vitest";
 import { readJsonBody } from "../../src/lib/security/request-body";
 import {
@@ -184,4 +185,33 @@ it("оптимизатор получает доступ ровно к выбр�
   expect(authorizedSource(url, credential)).toBe(false);
   url.searchParams.set("url", "/cart");
   expect(optimizerSource(url, credential)).toBeUndefined();
+});
+
+describe("CSP регенерированной карточки", () => {
+  const policy = "default-src 'self'; script-src 'self'; style-src 'self'";
+  const hash = (content: string) =>
+    "'sha256-" + createHash("sha256").update(content).digest("base64") + "'";
+  it("добавляет разрешения для изменённых данных товара и сериализации Next", () => {
+    const data = '{"@context":"https://schema.org","name":"Новая цена"}';
+    const record = 'self.__next_f.push([1,"Обновлённые данные"])';
+    const response = productDocumentPolicy(
+      '<script type="application/ld+json">' +
+        data +
+        "</script><script>" +
+        record +
+        "</script>",
+      policy,
+    );
+    expect(response).toContain(hash(data));
+    expect(response).toContain(hash(record));
+    expect(response).not.toContain("'unsafe-inline'");
+  });
+  it("сохраняет политику для обычного скрипта и неподходящего формата данных", () => {
+    expect(
+      productDocumentPolicy(
+        '<script>window.showPreview()</script><script>self.__next_f.push(["wrong",{}])</script>',
+        policy,
+      ),
+    ).toBe(policy);
+  });
 });

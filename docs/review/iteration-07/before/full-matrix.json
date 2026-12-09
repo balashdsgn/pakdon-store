@@ -1,0 +1,414 @@
+{
+  "files": 445,
+  "widths": {
+    "375": 80,
+    "390": 80,
+    "768": 79,
+    "1024": 79,
+    "1440": 78,
+    "1920": 49
+  },
+  "checks": [],
+  "pagesAndStates": [
+    [
+      "404",
+      "/nesuschestvuyuschaya-stranitsa",
+      "Страница 404"
+    ],
+    [
+      "about",
+      "/about",
+      "О компании (раздел на паузе)"
+    ],
+    [
+      "account",
+      "/",
+      "Личный кабинет"
+    ],
+    [
+      "articles",
+      "/articles",
+      "Статьи"
+    ],
+    [
+      "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "/articles/dvuhsloynaya-ili-trehsloynaya-vpp",
+      "dvuhsloynaya-ili-trehsloynaya-vpp"
+    ],
+    [
+      "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+      "kak-vybrat-razmer-puzyrchatogo-paketa"
+    ],
+    [
+      "articles-kraft-lavsan-ili-prozrachnyy",
+      "/articles/kraft-lavsan-ili-prozrachnyy",
+      "kraft-lavsan-ili-prozrachnyy"
+    ],
+    [
+      "articles-kurerskie-pakety-dlya-marketpleysov",
+      "/articles/kurerskie-pakety-dlya-marketpleysov",
+      "kurerskie-pakety-dlya-marketpleysov"
+    ],
+    [
+      "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "/articles/skolko-plyonki-nuzhno-na-pereezd",
+      "skolko-plyonki-nuzhno-na-pereezd"
+    ],
+    [
+      "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "/articles/streych-plyonka-ruchnaya-ili-mashinnaya",
+      "streych-plyonka-ruchnaya-ili-mashinnaya"
+    ],
+    [
+      "calculator",
+      "/calculator",
+      "Калькулятор"
+    ],
+    [
+      "carrier",
+      "/cart",
+      "Служба доставки"
+    ],
+    [
+      "cart-scroll",
+      "/cart",
+      "Оформление после прокрутки"
+    ],
+    [
+      "catalog",
+      "/catalog",
+      "Каталог"
+    ],
+    [
+      "catalog-doypak",
+      "/catalog/doypak",
+      "Пакеты дой-пак"
+    ],
+    [
+      "catalog-korobki",
+      "/catalog/korobki",
+      "Коробки"
+    ],
+    [
+      "catalog-kurerskie-pakety",
+      "/catalog/kurerskie-pakety",
+      "Курьерские пакеты"
+    ],
+    [
+      "catalog-paket-vpp",
+      "/catalog/paket-vpp",
+      "Пакеты ВПП"
+    ],
+    [
+      "catalog-pakety-pvd",
+      "/catalog/pakety-pvd",
+      "Пакеты ПВД"
+    ],
+    [
+      "catalog-pochtovye-pakety",
+      "/catalog/pochtovye-pakety",
+      "Почтовые пакеты"
+    ],
+    [
+      "catalog-pvd-plenka",
+      "/catalog/pvd-plenka",
+      "ПВД плёнка"
+    ],
+    [
+      "catalog-samokleyashchiesya-karmany",
+      "/catalog/samokleyashchiesya-karmany",
+      "Самоклеящиеся карманы"
+    ],
+    [
+      "catalog-skotch",
+      "/catalog/skotch",
+      "Скотч"
+    ],
+    [
+      "catalog-stretch",
+      "/catalog/stretch",
+      "Стрейч-плёнка"
+    ],
+    [
+      "catalog-teplichnaya-plenka",
+      "/catalog/teplichnaya-plenka",
+      "Тепличная плёнка"
+    ],
+    [
+      "catalog-teploizolyaciya",
+      "/catalog/teploizolyaciya",
+      "Теплоизоляция ВПП"
+    ],
+    [
+      "catalog-termoetiketki",
+      "/catalog/termoetiketki",
+      "Термоэтикетки"
+    ],
+    [
+      "catalog-termousadochnaya-plenka",
+      "/catalog/termousadochnaya-plenka",
+      "Термоусадочная плёнка"
+    ],
+    [
+      "catalog-vpp-plenka",
+      "/catalog/vpp-plenka",
+      "Воздушно-пузырчатая плёнка"
+    ],
+    [
+      "catalog-vspenennyj-polietilen",
+      "/catalog/vspenennyj-polietilen",
+      "Вспененный полиэтилен"
+    ],
+    [
+      "catalog-zip-pakety",
+      "/catalog/zip-pakety",
+      "Зип-пакеты"
+    ],
+    [
+      "chat",
+      "/",
+      "Кнопка чата с консультантом"
+    ],
+    [
+      "checkout",
+      "/cart",
+      "Оформление"
+    ],
+    [
+      "company",
+      "/",
+      "Реквизиты"
+    ],
+    [
+      "courier",
+      "/cart",
+      "Доставка курьером"
+    ],
+    [
+      "courier-cash",
+      "/cart",
+      "Доставка и наличные"
+    ],
+    [
+      "courier-sbp",
+      "/cart",
+      "Доставка и СБП"
+    ],
+    [
+      "empty-cart",
+      "/cart",
+      "Пустая корзина"
+    ],
+    [
+      "empty-search",
+      "/search?q=ыыыыыррр",
+      "Пустой поиск"
+    ],
+    [
+      "factory",
+      "/cart",
+      "Выбор завода"
+    ],
+    [
+      "factory-card",
+      "/cart",
+      "Самовывоз и оплата картой"
+    ],
+    [
+      "filters",
+      "/catalog/paket-vpp",
+      "Фильтры"
+    ],
+    [
+      "gallery",
+      "/product/paket-vpp",
+      "Увеличенная фотография"
+    ],
+    [
+      "home",
+      "/",
+      "Главная"
+    ],
+    [
+      "invoice",
+      "/cart",
+      "Оформление по счёту"
+    ],
+    [
+      "lead",
+      "/",
+      "Заявка на отсрочку"
+    ],
+    [
+      "lead-success",
+      "/",
+      "Успех заявки"
+    ],
+    [
+      "loading-article",
+      "/dev/ui/states?kind=article",
+      "Загрузка статьи"
+    ],
+    [
+      "loading-cart",
+      "/dev/ui/states?kind=cart",
+      "Загрузка корзины"
+    ],
+    [
+      "loading-catalog",
+      "/dev/ui/states?kind=catalog",
+      "Загрузка каталога"
+    ],
+    [
+      "loading-product",
+      "/dev/ui/states?kind=product",
+      "Загрузка товара"
+    ],
+    [
+      "map-filter",
+      "/cart",
+      "Фильтр карты"
+    ],
+    [
+      "menu",
+      "/",
+      "Меню каталога"
+    ],
+    [
+      "no-products",
+      "/catalog/paket-vpp?maxPrice=0.01",
+      "Нет подходящих товаров"
+    ],
+    [
+      "offer",
+      "/offer",
+      "Оферта"
+    ],
+    [
+      "order-success",
+      "/order/success/[id]",
+      "Успех заказа"
+    ],
+    [
+      "personal-data",
+      "/personal-data",
+      "Согласие"
+    ],
+    [
+      "pickup-invoice",
+      "/cart",
+      "ПВЗ и оплата по счёту"
+    ],
+    [
+      "points",
+      "/cart",
+      "Пункты выдачи"
+    ],
+    [
+      "privacy",
+      "/privacy",
+      "Политика"
+    ],
+    [
+      "product-kleykaya-lenta",
+      "/product/kleykaya-lenta",
+      "Клейкая лента"
+    ],
+    [
+      "product-kurerskiy-paket",
+      "/product/kurerskiy-paket",
+      "Курьерский пакет"
+    ],
+    [
+      "product-list-vpp",
+      "/product/list-vpp",
+      "Лист ВПП"
+    ],
+    [
+      "product-mini-rulon",
+      "/product/mini-rulon",
+      "Мини-рулон UPAKUIKA"
+    ],
+    [
+      "product-paket-vpp",
+      "/product/paket-vpp",
+      "Пакет ВПП"
+    ],
+    [
+      "product-paket-vpp-kraft",
+      "/product/paket-vpp-kraft",
+      "Пакет ВПП из белой крафт-бумаги"
+    ],
+    [
+      "product-paket-vpp-lavsan",
+      "/product/paket-vpp-lavsan",
+      "Пакет ВПП из металлизированного лавсана"
+    ],
+    [
+      "product-sticky",
+      "/product/paket-vpp",
+      "Карточка после прокрутки до условий покупки"
+    ],
+    [
+      "product-stretch-plenka",
+      "/product/stretch-plenka",
+      "Стрейч-плёнка"
+    ],
+    [
+      "product-teploizolyaciya",
+      "/product/teploizolyaciya",
+      "Теплоизоляция ВПП"
+    ],
+    [
+      "product-vpp-v-rulonah",
+      "/product/vpp-v-rulonah",
+      "Воздушно-пузырчатая плёнка в рулоне"
+    ],
+    [
+      "promo",
+      "/cart",
+      "Промокод"
+    ],
+    [
+      "promo-invalid",
+      "/cart",
+      "Неверный промокод"
+    ],
+    [
+      "search",
+      "/search?q=скотч",
+      "Результаты поиска"
+    ],
+    [
+      "server-error",
+      "/dev/ui/states?kind=error",
+      "Ошибка сервера"
+    ],
+    [
+      "sort",
+      "/catalog/paket-vpp",
+      "Сортировка"
+    ],
+    [
+      "swipe",
+      "/cart",
+      "Удаление свайпом"
+    ],
+    [
+      "ui",
+      "/dev/ui",
+      "Компоненты"
+    ],
+    [
+      "unavailable",
+      "/product/kurerskiy-paket?v=pad-kur-320x450-40",
+      "Товар под заказ"
+    ],
+    [
+      "wholesale",
+      "/wholesale",
+      "Опт (раздел на паузе)"
+    ]
+  ]
+}

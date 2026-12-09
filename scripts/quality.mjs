@@ -7,26 +7,29 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { makeFixture, seed } from "./qa-fixture.mjs";
 import { checkStyles } from "./quality-css.mjs";
-await checkStyles();
-if (process.argv[2] === "css") process.exit(0);
-execFileSync("pnpm", ["audit", "--prod", "--audit-level=high"], {
-  stdio: "inherit",
-});
-if (process.argv[2] === "security") process.exit(0);
+const mobilePerformance = process.argv[2] === "performance-mobile";
+if (!mobilePerformance) {
+  await checkStyles();
+  if (process.argv[2] === "css") process.exit(0);
+  execFileSync("pnpm", ["audit", "--prod", "--audit-level=high"], {
+    stdio: "inherit",
+  });
+  if (process.argv[2] === "security") process.exit(0);
+}
 const base = process.env.TEST_URL ?? "http://127.0.0.1:4369",
-  dir = "docs/quality";
+  dir = process.env.LH_DIR ?? "docs/quality";
 await mkdir(dir, { recursive: true });
 const line = await makeFixture();
 const tasks = [
   ["home", "/"],
   ["category", "/catalog/paket-vpp"],
   ["product", "/product/paket-vpp"],
-  ["cart", "/cart"],
+  mobilePerformance ? ["catalog", "/catalog"] : ["cart", "/cart"],
 ];
 const axe = [],
   lh = [];
 const mode = process.argv[2] ?? "all";
-if (mode !== "lighthouse") {
+if (!mobilePerformance && mode !== "lighthouse") {
   const browser = await chromium.launch();
   try {
     for (const width of [375, 1440]) {
@@ -77,7 +80,7 @@ if (mode !== "lighthouse") {
   await writeFile(dir + "/axe.json", JSON.stringify(axe, null, 2));
 }
 if (mode !== "axe") {
-  for (const mobile of [true, false]) {
+  for (const mobile of mobilePerformance ? [true] : [true, false]) {
     const width = mobile ? 375 : 1440;
     for (const [name, url] of tasks) {
       const profile = await mkdtemp(path.join(tmpdir(), "pad-lh-"));
@@ -88,19 +91,18 @@ if (mode !== "axe") {
       });
       try {
         const pg = ctx.pages()[0] ?? (await ctx.newPage());
-        await pg.goto(base + "/robots.txt");
-        await seed(pg, line);
+        if (!mobilePerformance) {
+          await pg.goto(base + "/robots.txt");
+          await seed(pg, line);
+        }
         const flags = {
           port,
           output: "json",
           logLevel: "error",
-          disableStorageReset: true,
-          onlyCategories: [
-            "performance",
-            "accessibility",
-            "best-practices",
-            "seo",
-          ],
+          disableStorageReset: !mobilePerformance,
+          onlyCategories: mobilePerformance
+            ? ["performance"]
+            : ["performance", "accessibility", "best-practices", "seo"],
           maxWaitForLoad: 35000,
         };
         const resp = await lighthouse(base + url, flags, {
@@ -137,6 +139,11 @@ if (mode !== "axe") {
         const row = {
           name,
           width,
+          ...(mobilePerformance && {
+            url,
+            lighthouseVersion: report.lighthouseVersion,
+            warnings: report.runWarnings,
+          }),
           scores: Object.fromEntries(
             Object.entries(report.categories).map(([k, v]) => [
               k,

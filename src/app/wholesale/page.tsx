@@ -2,9 +2,10 @@ import { isPageAvailable } from "@/lib/page-availability";
 import { notFound } from "next/navigation";
 import { bindShortWords } from "@/lib/format/typography";
 import { RouteTransition } from "@/components/layout/RouteTransition";
-import Image from "next/image";
-import Link from "next/link";
-import { Breadcrumbs, Icon } from "@/components/ui";
+import { PhotoImage as Image } from "@/components/ui/PhotoImage";
+import Link from "@/components/ui/StoreLink";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Icon } from "@/components/ui/Icon";
 import { Stat } from "@/components/ui/Stat";
 import {
   WholesaleRequest,

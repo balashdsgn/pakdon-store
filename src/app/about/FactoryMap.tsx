@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Factory } from "@/lib/api/types";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
 
 const AddressMap = dynamic(() => import("@/components/checkout/AddressMap"), {
   ssr: false,

@@ -216,7 +216,7 @@ export function ZoomPhoto({
         <ProductPhoto
           item={item}
           index={index}
-          sizes="(max-width:767px) 100vw, 90vmin"
+          sizes="(max-width:767px) calc(100vw - 2rem), min(34.375rem, 76vw, calc(100vh - 8rem))"
           eager={near}
         />
       </span>

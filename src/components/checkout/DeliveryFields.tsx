@@ -11,14 +11,11 @@ import {
   type CheckoutValues,
   type DeliveryMethod,
 } from "@/lib/schemas/checkout";
-import {
-  Checkbox,
-  Field,
-  Overlay,
-  Radio,
-  RadioGroup,
-  useDialog,
-} from "@/components/ui";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { Field } from "@/components/ui/Field";
+import { Overlay } from "@/components/ui/Overlay";
+import { Radio, RadioGroup } from "@/components/ui/Radio";
+import { useDialog } from "@/components/ui/state";
 import type { MapLocation } from "./AddressMap";
 import { MethodContent } from "./MethodContent";
 import CustomerFields, { TextField } from "./CustomerFields";

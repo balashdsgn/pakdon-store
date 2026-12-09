@@ -6,8 +6,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Overlay } from "@/components/ui";
-import { LeadForm } from "./LeadForm";
+import { Overlay } from "@/components/ui/Overlay";
+import dynamic from "next/dynamic";
+const LeadForm = dynamic(() => import("./LeadForm").then((m) => m.LeadForm));
 
 const title = "Скачать каталог крупного опта";
 const storageKey = "pad-wholesale-catalog-requested";

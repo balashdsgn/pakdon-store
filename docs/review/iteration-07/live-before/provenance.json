@@ -1,0 +1,33 @@
+{
+  "origin": "https://pakdon.balash-design.ru",
+  "homepageHeadStatus": 200,
+  "protocol": "HTTP/2",
+  "homepageEtag": "\"16xdlekh3st6pqs\"",
+  "headDate": "2026-12-09T14:52:07Z",
+  "shots": [
+    {
+      "path": "/catalog/paket-vpp",
+      "width": 390,
+      "file": "390/catalog-paket-vpp.webp",
+      "writtenUTC": "2026-12-09T14:53:30.752953+00:00"
+    },
+    {
+      "path": "/catalog/paket-vpp",
+      "width": 1440,
+      "file": "1440/catalog-paket-vpp.webp",
+      "writtenUTC": "2026-12-09T14:53:32.831387+00:00"
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "file": "390/home.webp",
+      "writtenUTC": "2026-12-09T14:53:28.923453+00:00"
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "file": "1440/home.webp",
+      "writtenUTC": "2026-12-09T14:53:30.547485+00:00"
+    }
+  ]
+}

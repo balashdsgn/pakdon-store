@@ -8,7 +8,7 @@ test("калькулятор сохраняет масштаб пакета, м�
   const calculator = page.locator(".calculator"),
     drawing = calculator.getByRole("img", { name: /Пакет\sВПП/ });
   await expect(drawing).toBeVisible();
-  const layer = drawing.locator("image").first();
+  const layer = drawing.locator("img.bag-photo");
   const original = await layer.boundingBox();
   expect(original).toBeTruthy();
   await calculator.getByRole("spinbutton", { name: "Ширина, см" }).fill("30");
@@ -24,14 +24,15 @@ test("калькулятор сохраняет масштаб пакета, м�
     exact: true,
   });
   await option.click();
-  await expect(drawing.locator('image[href$="/without-flap.webp"]')).toHaveCSS(
-    "opacity",
-    "1",
-  );
-  await expect(drawing.locator('image[href$="/with-flap.webp"]')).toHaveCSS(
-    "opacity",
-    "0",
-  );
+  await expect(drawing.locator("img")).toHaveCount(1);
+  await expect
+    .poll(() =>
+      layer.evaluate((img: HTMLImageElement) =>
+        img.currentSrc ? new URL(img.currentSrc).searchParams.get("url") : null,
+      ),
+    )
+    .toBe("/images/calculator/without-flap.webp");
+  await expect(layer).toHaveCSS("opacity", "1");
   await expect(drawing.locator(".bag-liner")).toHaveCSS("opacity", "0");
   expect(await layer.boundingBox()).toEqual(original);
   await calculator
@@ -104,11 +105,11 @@ test("цвет и клапан выбирают одну из шести илл�
 }) => {
   await page.goto("/calculator");
   const calculator = page.locator(".calculator");
-  const displayed = calculator.locator("image.bag-photo[data-visible=true]");
+  const displayed = calculator.locator("img.bag-photo");
   const drawingBox = () =>
     displayed.evaluate((el) => {
       const { x, y, width, height } = (
-        el as unknown as SVGGraphicsElement
+        el.closest("foreignObject") as SVGGraphicsElement
       ).getBBox();
       return { x, y, width, height };
     });
@@ -134,11 +135,19 @@ test("цвет и клапан выбирают одну из шести илл�
       ["Клапан + клеевой слой", "with"],
     ] as const) {
       await pick("Клеевой клапан", option);
-      const file = prefix + shape + (prefix ? "" : "-flap") + ".webp";
-      await expect(displayed).toHaveAttribute(
-        "href",
-        "/images/calculator/" + file,
-      );
+      const file =
+        prefix +
+        shape +
+        (prefix === "silver-" ? "-q80" : prefix ? "" : "-flap") +
+        ".webp";
+      await expect
+        .poll(() =>
+          displayed.evaluate(
+            (el: HTMLImageElement) =>
+              el.currentSrc && new URL(el.currentSrc).searchParams.get("url"),
+          ),
+        )
+        .toBe("/images/calculator/" + file);
       expect(await drawingBox()).toEqual(original);
       expect(
         (await page.request.get("/images/calculator/" + file)).status(),
