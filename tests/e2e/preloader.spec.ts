@@ -58,6 +58,7 @@ test("секундная заставка при открытии, перехо�
   ).toBe("none");
   await expect(loader).toBeHidden();
   await expect(loader).toHaveAttribute("data-finished", "route-preloader:1");
+  await expect(loader).not.toHaveAttribute("data-playing", "");
   await expect(loader).toHaveAttribute("data-covers-screen", "true");
   await loader.evaluate((el) => {
     el.removeAttribute("data-last-animation");
@@ -72,6 +73,7 @@ test("секундная заставка при открытии, перехо�
   );
   await expect(loader).toBeHidden();
   await expect(loader).toHaveAttribute("data-finished", "route-preloader:1");
+  await expect(loader).not.toHaveAttribute("data-playing", "");
   await expect(loader).toHaveAttribute("data-covers-screen", "true");
 });
 

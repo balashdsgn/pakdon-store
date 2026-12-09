@@ -10,7 +10,6 @@
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-toast) + 1);
-    view-transition-name: brand-preloader;
     background: linear-gradient(
       16deg,
       var(--color-ink),
@@ -32,15 +31,9 @@
   #brand-preloader[data-phase="route"] {
     animation: route-preloader var(--preloader-duration) ease-out both;
   }
-  ::view-transition-group(brand-preloader) {
-    z-index: calc(var(--z-toast) + 1);
-    animation: none;
-  }
-  ::view-transition-old(brand-preloader) {
+  /* WebKit can paint a snapshot of the old page above fixed elements. */
+  html:has(#brand-preloader[data-playing])::view-transition {
     display: none;
-  }
-  ::view-transition-new(brand-preloader) {
-    animation: none;
   }
 }
 @keyframes preloader-frames {
