@@ -4,12 +4,12 @@
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   #brand-preloader {
-    --logo-time: 280ms;
+    --preloader-duration: 1s;
     display: grid;
     place-items: center;
     position: fixed;
     inset: 0;
-    z-index: calc(var(--z-modal) + 1);
+    z-index: calc(var(--z-toast) + 1);
     background: linear-gradient(
       16deg,
       var(--color-ink),
@@ -19,27 +19,21 @@
       var(--color-primary) 70.1%,
       var(--color-primary-pressed)
     );
-    animation: preloader-out 440ms ease-out both;
+    animation: preloader-out var(--preloader-duration) ease-out both;
   }
   #brand-preloader span {
     display: block;
     width: clamp(6.5rem, 27vw, 9.5rem);
     aspect-ratio: 24 / 19;
     background: url("/images/brand/preloader.webp") 0 50% / 1200% 100% no-repeat;
-    animation: preloader-frames var(--logo-time) steps(11, end) both;
+    animation: preloader-frames 680ms steps(11, end) both;
   }
   #brand-preloader[data-phase="route"] {
-    --logo-time: 170ms;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-l);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-float);
-    animation: route-preloader 280ms ease-out both;
+    animation: route-preloader var(--preloader-duration) ease-out both;
   }
-  #brand-preloader[data-phase="route"] span {
-    width: 5rem;
+  /* WebKit can paint a snapshot of the old page above fixed elements. */
+  html:has(#brand-preloader[data-playing])::view-transition {
+    display: none;
   }
 }
 @keyframes preloader-frames {
@@ -49,7 +43,7 @@
 }
 @keyframes preloader-out {
   0%,
-  62% {
+  80% {
     opacity: 1;
     visibility: visible;
   }
@@ -59,13 +53,10 @@
   }
 }
 @keyframes route-preloader {
-  0% {
-    opacity: 0;
-    visibility: visible;
-  }
-  20%,
-  67% {
+  0%,
+  75% {
     opacity: 1;
+    visibility: visible;
   }
   100% {
     opacity: 0;
