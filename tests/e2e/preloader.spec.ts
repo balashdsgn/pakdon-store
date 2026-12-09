@@ -1,0 +1,63 @@
+import { expect, test } from "@playwright/test";
+
+test("короткая заставка при открытии, переходе в каталог и возврате", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    document.addEventListener("animationstart", (event) => {
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.id === "brand-preloader"
+      ) {
+        event.target.setAttribute("data-last-animation", event.animationName);
+      }
+    });
+  });
+  await page.goto("/");
+  const loader = page.locator("#brand-preloader");
+  await expect(loader).toHaveAttribute("data-last-animation", "preloader-out");
+  expect(
+    await loader.evaluate((el) => getComputedStyle(el).animationDuration),
+  ).toBe("0.44s");
+  await expect(loader).toBeHidden();
+  const link = page.locator('a[href="/catalog/vpp-plenka"]:visible').first();
+  await link.click();
+  await expect(page).toHaveURL(/\/catalog\/vpp-plenka$/);
+  await expect(loader).toHaveAttribute(
+    "data-last-animation",
+    "route-preloader",
+  );
+  expect(
+    await loader.evaluate((el) => getComputedStyle(el).animationDuration),
+  ).toBe("0.28s");
+  expect(
+    await loader.evaluate((el) => getComputedStyle(el).pointerEvents),
+  ).toBe("none");
+  await expect(loader).toBeHidden();
+  await loader.evaluate((el) => el.removeAttribute("data-last-animation"));
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(loader).toHaveAttribute(
+    "data-last-animation",
+    "route-preloader",
+  );
+  await expect(loader).toBeHidden();
+});
+
+test("при сокращённом движении заставка скрыта и её изображение не загружается", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("preloader.webp")) requests.push(r.url());
+  });
+  await page.goto("/");
+  const loader = page.locator("#brand-preloader");
+  await expect(loader).toBeHidden();
+  await page.locator('a[href="/catalog/vpp-plenka"]:visible').first().click();
+  await expect(page).toHaveURL(/\/catalog\/vpp-plenka$/);
+  await expect(loader).toBeHidden();
+  expect(requests).toEqual([]);
+});

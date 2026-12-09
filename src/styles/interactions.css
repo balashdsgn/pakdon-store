@@ -356,21 +356,26 @@
 }
 @media (width < 75em) {
   html {
-    --head-visible-h: calc(
-      var(--head-h) - var(--head-top-h, 3.3125rem) + env(safe-area-inset-top)
+    --head-search-gap: 0.5rem;
+    --head-sticky-top: calc(
+      env(safe-area-inset-top) + var(--head-search-gap) - var(--head-top-h, 3.3125rem)
     );
+    --head-visible-h: calc(var(--head-h) + var(--head-sticky-top));
     scroll-padding-top: calc(var(--head-visible-h) + 0.75rem);
   }
+  html[data-head-revealed] {
+    --head-sticky-top: env(safe-area-inset-top);
+  }
   .site-head {
-    /* The top row is in normal flow. Only the search row stays on screen. */
     position: sticky;
-    top: calc(env(safe-area-inset-top) - var(--head-top-h, 3.3125rem));
+    top: var(--head-sticky-top);
     background: transparent;
     isolation: isolate;
     box-shadow: none;
     --menu-close-time: 280ms;
     --menu-depth: calc(var(--menu-h, 0rem) * var(--menu-reveal, 0));
     transition:
+      top 180ms var(--ease-out),
       --menu-reveal var(--menu-close-time) ease-in-out,
       --menu-items 180ms ease-out;
   }
