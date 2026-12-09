@@ -1,7 +1,6 @@
 .frame {
   position: relative;
-  background: var(--color-surface-muted) var(--frame-preview, none) center /
-    contain no-repeat;
+  background: var(--color-surface-muted);
   display: block;
   width: 100%;
   height: 100%;
@@ -27,11 +26,25 @@
   letter-spacing: normal;
 }
 
+/* Keep the actual photo and its SVG together even if the image response arrives
+   before hydration. The tiny preview is in render-blocking CSS and is shared by
+   every matching card on the page. */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--frame-preview, none) center / contain no-repeat;
+  filter: blur(0.2rem);
+}
+.image:not([data-photo-ready]),
 .overlay {
   opacity: 0;
 }
 .image[data-photo-ready] ~ .overlay {
   opacity: 1;
+}
+.frame:has(.image[data-photo-ready])::before {
+  opacity: 0;
 }
 @keyframes reveal {
   from {
@@ -45,9 +58,16 @@
   .image[data-photo-ready="fresh"] ~ .overlay {
     animation: reveal var(--dur-pop) var(--ease-out);
   }
+  .frame:has(.image[data-photo-ready="fresh"])::before {
+    animation: reveal var(--dur-pop) var(--ease-out) reverse;
+  }
 }
 @media (scripting: none) {
+  .image:not([data-photo-ready]),
   .overlay {
     opacity: 1;
+  }
+  .frame::before {
+    display: none;
   }
 }

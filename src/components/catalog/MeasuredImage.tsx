@@ -5,6 +5,7 @@ import {
   measureLabels,
   type MeasureGuide,
 } from "@/lib/catalog/measurements";
+import "@/data/generated/measured-previews.css";
 import styles from "./MeasuredImage.module.css";
 
 type Item = ProductPresentation & { images: ImageAsset[] };
@@ -121,7 +122,7 @@ export function MeasuredImage({
   const description = alt ?? image.alt;
   return (
     <span
-      data-measured-frame=""
+      data-measured-frame={image.src}
       className={[styles.frame, className].filter(Boolean).join(" ")}
     >
       <Image

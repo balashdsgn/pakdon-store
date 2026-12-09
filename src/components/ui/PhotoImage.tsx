@@ -16,7 +16,6 @@ export function PhotoImage({
   className,
   compactPreview = false,
   onLoad,
-  onAnimationEnd,
   ...props
 }: Omit<ImageProps, "src"> & { src: string; compactPreview?: boolean }) {
   const preview = blurFor(src);
@@ -38,24 +37,7 @@ export function PhotoImage({
         const image = event.currentTarget;
         const fresh = image.dataset.photoReady !== "cached";
         image.dataset.photoReady = fresh ? "fresh" : "cached";
-        if (
-          fresh &&
-          preview &&
-          image.parentElement?.hasAttribute("data-measured-frame") &&
-          !matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          image.parentElement.style.setProperty(
-            "--frame-preview",
-            `url("${preview}")`,
-          );
-        }
         onLoad?.(event);
-      }}
-      onAnimationEnd={(event) => {
-        event.currentTarget.parentElement?.style.removeProperty(
-          "--frame-preview",
-        );
-        onAnimationEnd?.(event);
       }}
     />
   );

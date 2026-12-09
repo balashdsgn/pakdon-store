@@ -46,4 +46,15 @@ for (const name of directories)
 const output = "src/data/generated/placeholders.json";
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, JSON.stringify(manifest, null, 2) + "\n");
+const measured = Object.entries(manifest).filter(([src]) =>
+  /^\/images\/(catalog|pakdon)\//.test(src),
+);
+const rules = measured.map(
+  ([src, preview]) =>
+    `[data-measured-frame=${JSON.stringify(src)}] { --frame-preview: url("${preview}"); }`,
+);
+await writeFile(
+  "src/data/generated/measured-previews.css",
+  rules.join("\n") + "\n",
+);
 console.log(`Generated ${Object.keys(manifest).length} image previews.`);
