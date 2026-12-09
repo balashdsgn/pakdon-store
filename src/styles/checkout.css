@@ -1059,3 +1059,13 @@
     background: var(--color-line-light);
   }
 }
+
+.ck-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (width < 48em) {
+  .ck-receipt-actions { width: 100%; }
+  .ck-receipt-actions .ck-button { min-width: 0; flex: 1; padding-inline: 0.5rem; }
+}

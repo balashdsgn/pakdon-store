@@ -161,6 +161,7 @@
       transform var(--dur-base) var(--ease-out),
       background-color var(--dur-base) var(--ease-out);
   }
+  .hero-prev .icon { rotate: 180deg; }
   .hero-prev {
     left: 1rem;
   }
@@ -183,5 +184,98 @@
   .hero-next:hover {
     background: var(--color-surface);
     transform: translateY(-50%) scale(0.98);
+  }
+}
+
+@media (width < 48em) {
+  .hero-window {
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+  .hero-slide {
+    flex-basis: calc(100% - var(--gutter) * 2);
+    margin-right: 0.625rem;
+  }
+  .hero-dots.slide-dots {
+    display: none;
+  }
+  .hero-banner {
+    --banner-h: 11.25rem;
+    --art-h: 11.375rem;
+    --art-w: 14.25rem;
+    --art-right: -3rem;
+    --art-bottom: -0.5rem;
+  }
+  .hero-banner .promo-art {
+    width: var(--art-w);
+    max-width: none;
+  }
+  .hero-banner .promo-copy {
+    max-width: 100%;
+  }
+  .hero-banner .promo-copy h2 {
+    font-size: var(--text-display);
+    line-height: 1.2;
+    text-wrap: initial;
+  }
+  .hero-banner:not(.promo-finance) .promo-copy {
+    max-width: 65%;
+  }
+  .hero-banner .promo-copy p {
+    max-width: 12.5rem;
+    margin-top: 0.25rem;
+  }
+  .hero-banner.promo-promo {
+    --art-right: -0.75rem;
+    --art-bottom: 0;
+    --art-w: 12.5rem;
+  }
+  .hero-banner .btn {
+    width: auto;
+    min-width: 0;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    padding-inline: 1rem;
+    font-size: var(--text-body);
+  }
+}
+@media (width >= 75em) {
+  .hero-prev,
+  .hero-next {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-ink);
+    background: var(--color-chip);
+    box-shadow: none;
+  }
+  .hero-prev { left: 0.5rem; }
+  .hero-next { right: 0.5rem; }
+
+  .hero-prev .icon, .hero-next .icon {
+    max-width: 1rem;
+    max-height: 1rem;
+  }
+  .hero-banner {
+    --banner-pad: 1.5rem 15.414%;
+    height: var(--banner-h);
+    gap: 0.25rem;
+    --art-right: 15.414%;
+    --art-bottom: -1.25rem;
+    --art-h: 16.3125rem;
+    --art-w: 31.4%;
+  }
+  .hero-banner .promo-copy {
+    max-width: max(57%, 25rem);
+  }
+  .hero-banner .promo-copy h2 {
+    font-size: var(--text-display);
+    line-height: 1.2;
+  }
+  .hero-banner:not(.promo-finance) .promo-copy h2 {
+    font-size: var(--text-h2);
+  }
+  .hero-banner .btn {
+    width: 15rem;
+    min-height: var(--control-h);
   }
 }

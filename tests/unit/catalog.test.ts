@@ -18,7 +18,7 @@ describe("ассортимент и фасовка", () => {
     const variants = products.flatMap((p) => p.variants);
     expect(new Set(variants.map((v) => v.article)).size).toBe(variants.length);
     expect(new Set(variants.map((v) => v.id)).size).toBe(variants.length);
-    expect(categories.filter((c) => c.productCount === 0)).toHaveLength(6);
+    expect(categories.filter((c) => c.productCount === 0)).toHaveLength(11);
     expect(categories.reduce((sum, c) => sum + c.productCount, 0)).toBe(
       grid.total,
     );

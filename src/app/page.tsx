@@ -22,11 +22,16 @@ export default async function Home() {
           Интернет-магазин упаковки ПолиАэрПак-Дон
         </h1>
         <Hero banners={banners} />
-        <CategoryTiles categories={categories} />
+        <CategoryTiles categories={categories} storefront />
         <ProductRail priority title="Самые популярные" products={popular} />
         {delivery && <PromoBanner banner={delivery} />}
         <ProductRail title="Скидки до 20%" products={discount} />
         {finance && <PromoBanner banner={finance} />}
+        {banners
+          .filter((b) => b.promoCode)
+          .map((b) => (
+            <PromoBanner key={b.id} banner={b} />
+          ))}
       </div>
     </RouteTransition>
   );

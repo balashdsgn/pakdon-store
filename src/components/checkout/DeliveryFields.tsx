@@ -20,7 +20,6 @@ import {
   useDialog,
 } from "@/components/ui";
 import type { MapLocation } from "./AddressMap";
-import CourierAddress from "./CourierAddress";
 import { MethodContent } from "./MethodContent";
 import CustomerFields, { TextField } from "./CustomerFields";
 import MethodCards, {
@@ -38,7 +37,7 @@ const AddressMap = dynamic(() => import("./AddressMap"), {
     </div>
   ),
 });
-const suggestions = [
+const mappedAddresses = [
   {
     address: "Ростов-на-Дону, ул. Большая Садовая, 46",
     coords: [47.2197, 39.7072],
@@ -94,15 +93,12 @@ export default function DeliveryFields({
       return filtered.map((p) => ({
         id: p.id,
         label: carrierLabels[p.carrier],
-        badge:
-          p.carrier === "cdek" || p.carrier === "ozon" || p.carrier === "dellin"
-            ? p.carrier
-            : undefined,
+        badge: p.carrier,
         address: p.address,
         coords: p.coords,
         free: p.freeDelivery,
       }));
-    const suggestion = suggestions.find((p) => p.address === address);
+    const suggestion = mappedAddresses.find((p) => p.address === address);
     return suggestion
       ? [
           {
@@ -195,7 +191,12 @@ export default function DeliveryFields({
         )}
         {!factory && !pickup && (
           <>
-            <CourierAddress suggestions={suggestions} />
+            <TextField
+              name="address"
+              title="Адрес доставки"
+              required
+              autoComplete="off"
+            />
             <TextField name="apartment" title="Квартира или офис" />
             <TextField name="driverComment" title="Комментарий для водителя" />
           </>
@@ -307,7 +308,12 @@ export default function DeliveryFields({
         open={which === "address"}
         onClose={() => setWhich("closed")}
       >
-        <div className={"ck-modal-body" + (pickup ? " ck-pickup-sheet" : "")}>
+        <div
+          className={
+            "ck-modal-body ck-address-sheet" +
+            (pickup ? " ck-pickup-sheet" : " ck-factory-sheet")
+          }
+        >
           {pickup && (
             <Field
               label="Поиск по адресу"
@@ -346,8 +352,9 @@ export default function DeliveryFields({
                   }}
                 >
                   <span>
-                    <strong>{p.label}</strong>
-                    <span>{typo(p.address)}</span>
+                    <span className="ck-location-address">
+                      {typo(pickup ? p.label + ", " + p.address : p.address)}
+                    </span>
                     {pickup && (
                       <small className={p.free ? "free" : "at-cost"}>
                         {p.free

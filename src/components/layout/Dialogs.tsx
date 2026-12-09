@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button, Overlay, useDialog } from "@/components/ui";
 import type { Contacts } from "@/lib/api/types";
@@ -49,6 +50,13 @@ export function Dialogs({ contacts }: { contacts: Contacts }) {
     <Overlay key={kind + title} open={!!active} title={title} onClose={close}>
       {kind === "account" ? (
         <div className="stack">
+          <Image
+            unoptimized
+            src="/images/icons/user.svg"
+            alt=""
+            width={48}
+            height={48}
+          />
           <p>
             Пока оформите заказ без регистрации. Скидку 10% на первый заказ
             дадим по промокоду.

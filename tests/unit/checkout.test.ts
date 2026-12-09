@@ -16,7 +16,7 @@ import {
   localCourierCity,
 } from "../../src/lib/checkout/pricing";
 import { customProductName } from "../../src/lib/checkout/item-name";
-import { defaultConfig } from "../../src/lib/pricing/calculator";
+import { bagPrice, defaultConfig } from "../../src/lib/pricing/calculator";
 import { DemoOrders, OrderConflict } from "../../src/lib/checkout/order-memory";
 
 const base: CreateOrderDto = {
@@ -158,13 +158,18 @@ describe("Оформление", () => {
   it("даёт повторной отправке тот же заказ, а изменённому телу возвращает конфликт", () => {
     const orders = new DemoOrders(),
       lines = [{ name: "Пакет", units: 2000, amount: 9980 }];
-    const first = orders.commit(base, lines, Date.UTC(2026, 11, 8));
-    expect(orders.commit(base, lines)).toEqual(first);
+    const now = Date.UTC(2026, 11, 8);
+    const first = orders.commit(base, lines, now);
+    expect(orders.commit(base, lines, now + 1000)).toEqual(first);
     expect(() =>
-      orders.commit({ ...base, comment: "изменение" }, lines),
+      orders.commit({ ...base, comment: "изменение" }, lines, now + 2000),
     ).toThrow(OrderConflict);
-    expect(orders.find(first.orderId)?.number).toMatch(/^ПАД-2026-\d{6}$/);
-    expect(orders.find(first.orderId)).not.toHaveProperty("customer");
+    expect(orders.find(first.orderId, now + 3000)?.number).toMatch(
+      /^ПАД-2026-\d{6}$/,
+    );
+    expect(orders.find(first.orderId, now + 3000)).not.toHaveProperty(
+      "customer",
+    );
     expect(orders.find("unknown")).toBeNull();
   });
   it("определяет состояние новых заказов для карты, СБП, счёта и наличных", () => {
@@ -232,6 +237,19 @@ describe("Итоги корзины", () => {
       }).delivery,
     ).toBe(0);
     expect(promoResult("START5").discountPercent).toBe(5);
+    expect(promoResult(" pak2 ")).toMatchObject({
+      valid: true,
+      discountPercent: 2,
+    });
+    const pack = {
+      ...defaultConfig,
+      width: 100,
+      length: 100,
+      valve: "none" as const,
+      quantity: 5000,
+    };
+    expect(bagPrice(pack)).toBe(84);
+    expect(bagPrice({ ...pack, promoCode: " pak2 " })).toBe(82.32);
     expect(promoResult("expired").valid).toBe(false);
     expect(promoResult("constructor").valid).toBe(false);
   });
@@ -268,7 +286,7 @@ describe("Город доставки и промокоды индивидуал
     ).toBeNull();
   });
   it("применяет процент только к строкам, в чью цену он ещё не входит", () => {
-    for (const code of ["PAK10", "START5"]) {
+    for (const code of ["PAK10", "START5", "PAK2"]) {
       const packed = { ...base, pricePerUnit: 90, custom: { promoCode: code } };
       expect(
         cartTotals([packed], "factory_pickup", promoResult("PAK10")),

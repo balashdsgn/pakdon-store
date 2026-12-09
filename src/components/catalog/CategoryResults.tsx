@@ -73,6 +73,17 @@ export function CategoryResults({
       ([key]) => key !== "sort" && key !== "page" && key !== "limit",
     ),
     base = category.filters[0];
+  const chipRow = useRef<HTMLDivElement>(null);
+  const lastApplied = useRef(0);
+  useEffect(() => {
+    const row = chipRow.current;
+    if (row && applied.length > lastApplied.current)
+      row.scrollTo({
+        left: row.scrollWidth,
+        behavior: reduced ? "instant" : "smooth",
+      });
+    lastApplied.current = applied.length;
+  }, [applied.length, reduced]);
   return (
     <div ref={top} className="category-results">
       <div className="filters-row bleed-scroll" data-edge-ok="">
@@ -204,7 +215,7 @@ export function CategoryResults({
         </form>
       </Overlay>
       {applied.length > 0 && (
-        <div className="applied-filters bleed-scroll">
+        <div ref={chipRow} className="applied-filters bleed-scroll">
           {applied.map(([key, v]) => {
             const axis = category.filters.find((x) => x.code === key);
             const text = axis

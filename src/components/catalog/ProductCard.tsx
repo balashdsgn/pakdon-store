@@ -26,7 +26,7 @@ export function ProductCard({
 }) {
   const router = useRouter();
   const [ref, api] = useEmblaCarousel({
-    loop: false,
+    loop: true,
     align: "start",
     containScroll: "trimSnaps",
     duration: 24,

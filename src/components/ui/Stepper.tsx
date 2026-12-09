@@ -87,7 +87,7 @@ export function Stepper({
   );
   function end(save: boolean) {
     if (input === null) return;
-    if (save && /^\d+$/.test(input)) {
+    if (save && /^\d*$/.test(input)) {
       if (Number(input) > max) onLimit?.();
       const next = Math.max(0, Math.min(max, Number(input)));
       number.current = next;

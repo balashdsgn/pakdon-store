@@ -1,0 +1,498 @@
+[
+  {
+    "width": 390,
+    "name": "paket-vpp",
+    "group": "categories",
+    "route": "/catalog/paket-vpp",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "paket-vpp",
+    "group": "categories",
+    "route": "/catalog/paket-vpp",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "paket-vpp",
+    "group": "categories",
+    "route": "/catalog/paket-vpp",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "paket-vpp",
+    "group": "categories",
+    "route": "/catalog/paket-vpp",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "kurerskie-pakety",
+    "group": "categories",
+    "route": "/catalog/kurerskie-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "paket-vpp",
+    "group": "categories",
+    "route": "/catalog/paket-vpp",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "kurerskie-pakety",
+    "group": "categories",
+    "route": "/catalog/kurerskie-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "kurerskie-pakety",
+    "group": "categories",
+    "route": "/catalog/kurerskie-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "kurerskie-pakety",
+    "group": "categories",
+    "route": "/catalog/kurerskie-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "kurerskie-pakety",
+    "group": "categories",
+    "route": "/catalog/kurerskie-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "vpp-plenka",
+    "group": "categories",
+    "route": "/catalog/vpp-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "vpp-plenka",
+    "group": "categories",
+    "route": "/catalog/vpp-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "vpp-plenka",
+    "group": "categories",
+    "route": "/catalog/vpp-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "vpp-plenka",
+    "group": "categories",
+    "route": "/catalog/vpp-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "vpp-plenka",
+    "group": "categories",
+    "route": "/catalog/vpp-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "teploizolyaciya",
+    "group": "categories",
+    "route": "/catalog/teploizolyaciya",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "teploizolyaciya",
+    "group": "categories",
+    "route": "/catalog/teploizolyaciya",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "teploizolyaciya",
+    "group": "categories",
+    "route": "/catalog/teploizolyaciya",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "teploizolyaciya",
+    "group": "categories",
+    "route": "/catalog/teploizolyaciya",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "skotch",
+    "group": "categories",
+    "route": "/catalog/skotch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "teploizolyaciya",
+    "group": "categories",
+    "route": "/catalog/teploizolyaciya",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "skotch",
+    "group": "categories",
+    "route": "/catalog/skotch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "skotch",
+    "group": "categories",
+    "route": "/catalog/skotch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "skotch",
+    "group": "categories",
+    "route": "/catalog/skotch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "stretch",
+    "group": "categories",
+    "route": "/catalog/stretch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "stretch",
+    "group": "categories",
+    "route": "/catalog/stretch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "skotch",
+    "group": "categories",
+    "route": "/catalog/skotch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "stretch",
+    "group": "categories",
+    "route": "/catalog/stretch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "stretch",
+    "group": "categories",
+    "route": "/catalog/stretch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "zip-pakety",
+    "group": "categories",
+    "route": "/catalog/zip-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "zip-pakety",
+    "group": "categories",
+    "route": "/catalog/zip-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "stretch",
+    "group": "categories",
+    "route": "/catalog/stretch",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "zip-pakety",
+    "group": "categories",
+    "route": "/catalog/zip-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "zip-pakety",
+    "group": "categories",
+    "route": "/catalog/zip-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "zip-pakety",
+    "group": "categories",
+    "route": "/catalog/zip-pakety",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "teplichnaya-plenka",
+    "group": "categories",
+    "route": "/catalog/teplichnaya-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "teplichnaya-plenka",
+    "group": "categories",
+    "route": "/catalog/teplichnaya-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "teplichnaya-plenka",
+    "group": "categories",
+    "route": "/catalog/teplichnaya-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "teplichnaya-plenka",
+    "group": "categories",
+    "route": "/catalog/teplichnaya-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "pakety-pvd",
+    "group": "categories",
+    "route": "/catalog/pakety-pvd",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "teplichnaya-plenka",
+    "group": "categories",
+    "route": "/catalog/teplichnaya-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "pakety-pvd",
+    "group": "categories",
+    "route": "/catalog/pakety-pvd",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "pakety-pvd",
+    "group": "categories",
+    "route": "/catalog/pakety-pvd",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "pakety-pvd",
+    "group": "categories",
+    "route": "/catalog/pakety-pvd",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "pvd-plenka",
+    "group": "categories",
+    "route": "/catalog/pvd-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "pakety-pvd",
+    "group": "categories",
+    "route": "/catalog/pakety-pvd",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "pvd-plenka",
+    "group": "categories",
+    "route": "/catalog/pvd-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "pvd-plenka",
+    "group": "categories",
+    "route": "/catalog/pvd-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "pvd-plenka",
+    "group": "categories",
+    "route": "/catalog/pvd-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "pvd-plenka",
+    "group": "categories",
+    "route": "/catalog/pvd-plenka",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "samokleyashchiesya-karmany",
+    "group": "categories",
+    "route": "/catalog/samokleyashchiesya-karmany",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "samokleyashchiesya-karmany",
+    "group": "categories",
+    "route": "/catalog/samokleyashchiesya-karmany",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "samokleyashchiesya-karmany",
+    "group": "categories",
+    "route": "/catalog/samokleyashchiesya-karmany",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "samokleyashchiesya-karmany",
+    "group": "categories",
+    "route": "/catalog/samokleyashchiesya-karmany",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "samokleyashchiesya-karmany",
+    "group": "categories",
+    "route": "/catalog/samokleyashchiesya-karmany",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 360,
+    "name": "vspenennyj-polietilen",
+    "group": "categories",
+    "route": "/catalog/vspenennyj-polietilen",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "vspenennyj-polietilen",
+    "group": "categories",
+    "route": "/catalog/vspenennyj-polietilen",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 768,
+    "name": "vspenennyj-polietilen",
+    "group": "categories",
+    "route": "/catalog/vspenennyj-polietilen",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 2560,
+    "name": "vspenennyj-polietilen",
+    "group": "categories",
+    "route": "/catalog/vspenennyj-polietilen",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "vspenennyj-polietilen",
+    "group": "categories",
+    "route": "/catalog/vspenennyj-polietilen",
+    "selector": ".category-hero",
+    "collisions": []
+  },
+  {
+    "width": 1440,
+    "name": "wholesale",
+    "group": "wholesale",
+    "route": "/wholesale",
+    "selector": ".ed-wholesale-hero",
+    "collisions": []
+  },
+  {
+    "width": 390,
+    "name": "wholesale",
+    "group": "wholesale",
+    "route": "/wholesale",
+    "selector": ".ed-wholesale-hero",
+    "collisions": []
+  }
+]

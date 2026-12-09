@@ -9,11 +9,11 @@ test("главная показывает все категории, равны�
   await page.clock.install();
   await go(page, "/");
   const tiles = page.locator(".cat-tiles .cat-tile");
-  await expect(tiles).toHaveCount(13);
+  await expect(tiles).toHaveCount(18);
   if (!isMobile) {
-    // Desktop: ten tiles in two rows, no scrolling.
+    // Both full rows remain accessible by scrolling.
     const visible = page.locator(".cat-tiles .cat-tile:visible");
-    await expect(visible).toHaveCount(10);
+    await expect(visible).toHaveCount(18);
     const rows = await visible.evaluateAll(
       (nodes) =>
         new Set(nodes.map((el) => Math.round(el.getBoundingClientRect().top)))
@@ -50,6 +50,10 @@ test("главная показывает все категории, равны�
   await expect(active).not.toHaveAttribute("aria-label", chosen!);
   // Inactive dots are equal circles; the active one is a wider bar
   // (measured once the width transition has settled).
+  if (isMobile) {
+    await expect(hero.locator(".slide-dots")).toBeHidden();
+    return;
+  }
   const measure = () =>
     hero
       .locator(".slide-dots i")

@@ -17,6 +17,24 @@ export function PromoBanner({
   priority?: boolean;
 }) {
   const { open } = useDialog();
+  const [copyLabel, setCopyLabel] = useState("");
+  const reset = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (reset.current) clearTimeout(reset.current);
+    },
+    [],
+  );
+  async function copyPromo(code: string) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyLabel("Скопировано");
+    } catch {
+      setCopyLabel(code);
+    }
+    if (reset.current) clearTimeout(reset.current);
+    reset.current = setTimeout(() => setCopyLabel(""), 1500);
+  }
   return (
     <div
       className={
@@ -39,17 +57,19 @@ export function PromoBanner({
       <Button
         size="m"
         onClick={() =>
-          open(
-            banner.target,
-            banner.id === "finance"
-              ? "Отсрочка 0% до 30 дней"
-              : banner.id === "delivery"
-                ? "Условия доставки"
-                : banner.title,
-          )
+          banner.promoCode
+            ? void copyPromo(banner.promoCode)
+            : open(
+                banner.target,
+                banner.id === "finance"
+                  ? "Отсрочка 0% до 30 дней"
+                  : banner.id === "delivery"
+                    ? "Условия доставки"
+                    : banner.title,
+              )
         }
       >
-        {banner.action}
+        {copyLabel || banner.action}
       </Button>
     </div>
   );
@@ -164,14 +184,14 @@ export function Hero({ banners }: { banners: Banner[] }) {
         aria-label="Предыдущий баннер"
         onClick={() => api?.scrollPrev()}
       >
-        <Icon name="left" />
+        <Icon name="chevron" />
       </button>
       <button
         className="hero-next"
         aria-label="Следующий баннер"
         onClick={() => api?.scrollNext()}
       >
-        <Icon name="right" />
+        <Icon name="chevron" />
       </button>
     </section>
   );

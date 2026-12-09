@@ -89,6 +89,9 @@ test("промокод, согласие и самовывоз с наличны
   await code.fill("PAK10");
   await page.getByRole("button", { name: "Применить промокод" }).click();
   await expect(page.getByText(/Скидка\s10%\sприменена/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /(?:Убрать|Удалить) промокод/ }),
+  ).toHaveCount(0);
   await contacts(page);
   await submit(page);
   await expect(
@@ -164,7 +167,7 @@ test("доставка и счёт с автозаполнением", async ({ 
   await cart(page);
   await pick(page, "Способ получения", "Доставка");
   await page
-    .getByRole("combobox", { name: "Адрес доставки" })
+    .getByRole("textbox", { name: "Адрес доставки" })
     .fill("Ростов-на-Дону, ул. Большая Садовая, 46");
   await pick(page, "Способы оплаты", "Счёт");
   await page
@@ -351,7 +354,7 @@ test("стоимость доставки меняется вместе с го�
   await page.getByRole("button", { name: /Увеличить\sколичество/ }).click();
   await page.getByRole("button", { name: /Увеличить\sколичество/ }).click();
   await pick(page, "Способ получения", "Доставка");
-  const address = page.getByRole("combobox", { name: "Адрес доставки" });
+  const address = page.getByRole("textbox", { name: "Адрес доставки" });
   await address.fill("Краснодар, ул. Красная, 100");
   await expect(
     page.getByText("Доставка бесплатная.", { exact: false }),
@@ -428,7 +431,7 @@ test("смешанный заказ сохраняет промокоды и х�
   ).toBeVisible();
   await pick(page, "Способ получения", "Доставка");
   await page
-    .getByRole("combobox", { name: "Адрес доставки" })
+    .getByRole("textbox", { name: "Адрес доставки" })
     .fill("Москва, улица Садовая, 12");
   await expect(
     page.getByText("Доставка бесплатная.", { exact: false }),
@@ -437,6 +440,9 @@ test("смешанный заказ сохраняет промокоды и х�
   await page.getByRole("textbox", { name: "Введите промокод" }).fill("PAK10");
   await page.getByRole("button", { name: "Применить промокод" }).click();
   await expect(page.getByText(/Скидка\s10%\sприменена/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /(?:Убрать|Удалить) промокод/ }),
+  ).toHaveCount(0);
   await pick(page, "Способы оплаты", "Наличными");
   await contacts(page);
   await agree(page);
@@ -543,9 +549,13 @@ test("ошибки ведут к полю, проверка ИНН сохран�
     .getByRole("status")
     .filter({ hasText: "Заполните 4 поля" });
   await expect(errors).toBeVisible();
-  await errors.getByRole("button", { name: "Показать" }).click();
   const name = page.getByRole("textbox", { name: "ФИО", exact: true });
-  await expect(name).toBeFocused();
+  await expect(name).toBeInViewport();
+  await expect(name).not.toBeFocused();
+  await errors.getByRole("button", { name: "Показать" }).click();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(name).toBeInViewport();
+  await expect(name).not.toBeFocused();
   await name.fill("Демо покупатель");
   await expect(name).not.toHaveAttribute("aria-invalid", "true");
   await page

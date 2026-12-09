@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Dialog } from "radix-ui";
 import { useEffect, useRef, useState } from "react";
@@ -35,7 +36,15 @@ export function Header({
   const { open, active, toast } = useDialog(),
     total = cartTotal(useCart((s) => s.lines));
   useScrollDirection(head, menu || phones || !!active);
+  const path = usePathname();
+  const [destination, setDestination] = useState<string | null>(null);
+  useEffect(() => {
+    if (!menu || path !== destination) return;
+    const timeout = setTimeout(() => setMenu(false), 80);
+    return () => clearTimeout(timeout);
+  }, [menu, path, destination]);
   function toggleMenu() {
+    setDestination(null);
     if (!menu) {
       const root = document.documentElement;
       const offset = parseFloat(root.style.getPropertyValue("--head-offset"));
@@ -100,6 +109,7 @@ export function Header({
   }, [menu]);
   return (
     <>
+      <div className="mobile-header-space" aria-hidden="true" />
       <header
         ref={head}
         className="site-head"
@@ -141,7 +151,10 @@ export function Header({
               <Bars open={menu} />
             </button>
           </div>
-          <SearchBox />
+          <SearchBox
+            phone={contacts.factories[0]?.phone}
+            onPhones={() => setPhones(true)}
+          />
           <button
             className="btn secondary head-account"
             onClick={() => open("account")}
@@ -192,7 +205,7 @@ export function Header({
               <Navigation
                 contacts={contacts}
                 categories={categories}
-                onChoose={() => setMenu(false)}
+                onChoose={setDestination}
               />
             </div>
           </Dialog.Content>
@@ -200,7 +213,7 @@ export function Header({
       </Dialog.Root>
       <Overlay
         open={phones}
-        title="Позвонить на завод"
+        title="Связаться с заводом"
         onClose={() => {
           setPhones(false);
           phoneSource.current?.focus({ preventScroll: true });

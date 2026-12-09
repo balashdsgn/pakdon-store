@@ -2,7 +2,7 @@ import { it, expect } from "vitest";
 import { catalog } from "@/lib/api/catalog";
 it("категории с товарами открывают типоразмеры с ценой и фасовкой", async () => {
   const categories = await catalog.getCategories();
-  expect(categories).toHaveLength(12);
+  expect(categories).toHaveLength(17);
   for (const c of categories.filter((c) => c.productCount)) {
     const page = await catalog.getProducts({ category: c.slug });
     expect(page.total).toBe(c.productCount);

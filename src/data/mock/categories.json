@@ -579,10 +579,6 @@
         {
           "label": "Длина намотки",
           "value": "25 м"
-        },
-        {
-          "label": "Площадь",
-          "value": "30 м²"
         }
       ],
       "image": "/images/category-covers/teploizolyaciya.webp"
@@ -863,6 +859,81 @@
       "image": "/images/category-covers/vspenennyj-polietilen.webp"
     },
     "sort": 12,
+    "filters": []
+  },
+  {
+    "id": "korobki",
+    "slug": "korobki",
+    "externalId1C": null,
+    "name": "Коробки",
+    "icon": "paket-vpp",
+    "image": "/images/categories/korobki.webp",
+    "hero": {
+      "title": "Коробки",
+      "specs": [],
+      "image": "/images/category-covers/korobki.webp"
+    },
+    "sort": 13,
+    "filters": []
+  },
+  {
+    "id": "pochtovye-pakety",
+    "slug": "pochtovye-pakety",
+    "externalId1C": null,
+    "name": "Почтовые пакеты",
+    "icon": "paket-vpp",
+    "image": "/images/categories/pochtovye-pakety.webp",
+    "hero": {
+      "title": "Почтовые пакеты",
+      "specs": [],
+      "image": "/images/category-covers/pochtovye-pakety.webp"
+    },
+    "sort": 14,
+    "filters": []
+  },
+  {
+    "id": "termoetiketki",
+    "slug": "termoetiketki",
+    "externalId1C": null,
+    "name": "Термоэтикетки",
+    "icon": "paket-vpp",
+    "image": "/images/categories/termoetiketki.webp",
+    "hero": {
+      "title": "Термоэтикетки",
+      "specs": [],
+      "image": "/images/category-covers/termoetiketki.webp"
+    },
+    "sort": 15,
+    "filters": []
+  },
+  {
+    "id": "doypak",
+    "slug": "doypak",
+    "externalId1C": null,
+    "name": "Пакеты дой-пак",
+    "icon": "paket-vpp",
+    "image": "/images/categories/doypak.webp",
+    "hero": {
+      "title": "Пакеты дой-пак",
+      "specs": [],
+      "image": "/images/category-covers/doypak.webp"
+    },
+    "sort": 16,
+    "filters": []
+  },
+  {
+    "id": "termousadochnaya-plenka",
+    "slug": "termousadochnaya-plenka",
+    "externalId1C": null,
+    "name": "Термоусадочная плёнка",
+    "icon": "paket-vpp",
+    "image": "/images/categories/termousadochnaya-plenka.webp",
+    "hero": {
+      "title": "Термоусадочная плёнка",
+      "specs": [],
+      "image": "/images/category-covers/termousadochnaya-plenka.webp"
+    },
+    "sort": 17,
     "filters": []
   }
 ]

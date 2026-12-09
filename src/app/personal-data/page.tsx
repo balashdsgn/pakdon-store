@@ -8,6 +8,7 @@ export const metadata = editorialMetadata(
   document.title,
   document.description,
   "/personal-data",
+  "/images/banners/finance.webp",
 );
 
 export default function Page() {

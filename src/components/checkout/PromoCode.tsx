@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Accordion, Button, Field, Icon } from "@/components/ui";
+import { Accordion, Button, Field } from "@/components/ui";
 import type { PromoResult } from "@/lib/checkout/pricing";
 
 export default function PromoCode({
@@ -51,18 +51,6 @@ export default function PromoCode({
             <span role="status">
               {value.code} · {value.message}
             </span>
-            <button
-              type="button"
-              className="ck-remove-code"
-              aria-label="Убрать промокод"
-              onClick={() => {
-                onChange(null);
-                setInput("");
-                setMessage("");
-              }}
-            >
-              <Icon name="close" size={20} />
-            </button>
           </div>
         ) : (
           <>

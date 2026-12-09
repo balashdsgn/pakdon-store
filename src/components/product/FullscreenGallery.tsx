@@ -29,7 +29,7 @@ export function FullscreenGallery({
     zoom = useRef(false);
   const [viewport, api] = useEmblaCarousel({
     startIndex: start,
-    loop: false,
+    loop: true,
     duration: 25,
     watchDrag: (_api, evt) =>
       !zoom.current && !("touches" in evt && evt.touches.length > 1),
@@ -154,7 +154,7 @@ export function FullscreenGallery({
       }}
     >
       <div className="lightbox-top">
-        <span aria-live="polite">
+        <span aria-live="polite" className="sr-only">
           {index + 1} / {item.images.length}
         </span>
         <button
@@ -180,7 +180,7 @@ export function FullscreenGallery({
                 item={item}
                 index={n}
                 active={n === index}
-                near={Math.abs(index - n) <= 1}
+                near={Math.abs(index - n) <= 1 || Math.abs(index - n) === item.images.length - 1}
                 onZoom={setZoom}
                 onDismiss={onClose}
               />
@@ -192,7 +192,7 @@ export function FullscreenGallery({
         className="lightbox-control lightbox-prev"
         type="button"
         aria-label="Предыдущая фотография"
-        disabled={index === 0}
+        disabled={item.images.length < 2}
         onClick={() => api?.scrollPrev()}
       >
         <Icon name="left" />
@@ -201,7 +201,7 @@ export function FullscreenGallery({
         className="lightbox-control lightbox-next"
         type="button"
         aria-label="Следующая фотография"
-        disabled={index === item.images.length - 1}
+        disabled={item.images.length < 2}
         onClick={() => api?.scrollNext()}
       >
         <Icon name="right" />

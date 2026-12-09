@@ -348,8 +348,7 @@
   }
 }
 
-/* The square source art is normalized to 85% ink. Position its subject against
-   the lower right corner independently of the caption and parameter columns. */
+/* The artwork reserves its upper-left area for the title and parameters. */
 .category-page .category-hero[data-category] {
   display: flex;
   flex-direction: column;
@@ -363,10 +362,11 @@
 }
 .category-page .category-hero[data-category] > img {
   position: absolute;
-  inset: auto -3rem -6.1rem auto;
+  inset: auto 0 0 auto;
   z-index: -1;
-  width: min(39%, 24rem);
-  height: auto;
+  width: auto;
+  height: 168%;
+  max-width: none;
   max-height: none;
   aspect-ratio: 1;
   object-fit: contain;
@@ -443,14 +443,10 @@
     max-width: 86%;
   }
   .category-page .category-hero[data-category] > img {
-    width: 65%;
-    inset: auto -2.8rem -3.7rem auto;
-    mask-image: radial-gradient(
-      ellipse at bottom left,
-      transparent 15%,
-      rgb(0 0 0 / 30%) 38%,
-      black 72%
-    );
+    width: auto;
+    height: 134%;
+    inset: auto 0 0 auto;
+    mask-image: none;
   }
   .category-page .category-hero[data-category] dl {
     gap: 0.35rem 0.5rem;
@@ -484,6 +480,7 @@
     padding: 1rem;
   }
   .category-page .category-hero[data-category] dl {
+    max-width: 67%;
     column-gap: 1.5rem;
   }
 }

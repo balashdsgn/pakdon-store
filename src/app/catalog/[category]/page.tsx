@@ -52,7 +52,7 @@ export default async function CategoryPage({ params }: Props) {
               Оставьте контакт, чтобы узнать о поступлении или обсудить размер
               упаковки.
             </p>
-            <LeadButton title={"Узнать о поступлении · " + c.name}>
+            <LeadButton title="Узнать о поступлении">
               Узнать о поступлении
             </LeadButton>
           </div>

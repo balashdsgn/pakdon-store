@@ -31,9 +31,9 @@ describe("единицы и фасовка", () => {
     ).toEqual(["шт.", "шт.", "рул.", "кор.", "м²", "кг"]);
     expect(
       formatPack({ packQty: 1000, unit: "шт", packUnitLabel: "уп." }),
-    ).toBe("1\u00a0000 шт. / уп.");
+    ).toBe("1\u00a0000 шт. / уп.");
     expect(formatPack({ packQty: 36, unit: "шт", packUnitLabel: "кор." })).toBe(
-      "36 шт. / кор.",
+      "36 шт. / кор.",
     );
     expect(formatLineQuantity({ packQty: 1500, unit: "шт" }, 3)).toBe(
       "4\u00a0500 шт.",
@@ -42,10 +42,10 @@ describe("единицы и фасовка", () => {
   it("выводит площадь или массу и ширину одного рулона", () => {
     const roll = variant("PAD-D-BASIC-1.2x100"),
       foil = variant("PAD-ISO-AL183-1.2x25");
-    expect(formatPack(roll)).toBe("120 м² в рулоне");
-    expect(formatPack(foil)).toBe("30 м² в рулоне");
-    expect(formatPack(variant("PAD-STR-1.8-H"))).toBe("1,8 кг · 500 мм");
-    expect(formatPack(variant("PAD-STR-15-M"))).toBe("15 кг");
+    expect(formatPack(roll)).toBe("120 м² в рулоне");
+    expect(formatPack(foil)).toBe("30 м² в рулоне");
+    expect(formatPack(variant("PAD-STR-1.8-H"))).toBe("1,8 кг · 500 мм");
+    expect(formatPack(variant("PAD-STR-15-M"))).toBe("15 кг");
     expect(formatPack({ packQty: 1, unit: "рул" })).toBe("");
     expect(formatLineQuantity({ ...roll, unit: "рул" }, 2)).toBe(
       "2 рулона · 240 м²",

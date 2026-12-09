@@ -1,24 +1,15 @@
 import { test, expect } from "./checkout-test";
 import { fillCart, selectMethod } from "./iteration-helpers";
 
-test("адрес допускает свободный ввод и выбор подсказки с клавиатуры", async ({
+test("H7: адрес вводится вручную и сохраняется при смене способа получения", async ({
   page,
 }) => {
   await fillCart(page, 1);
   await selectMethod(page, "Способ получения", "Доставка");
-  const input = page.getByRole("combobox", { name: "Адрес доставки" });
+  const input = page.getByRole("textbox", { name: "Адрес доставки" });
   await input.fill("Краснодар");
   const list = page.getByRole("listbox", { name: "Подсказки адреса" });
-  await expect(list.getByRole("option")).toHaveCount(2);
-  await input.press("ArrowDown");
-  await input.press("ArrowDown");
-  await input.press("Enter");
-  await expect(input).toHaveValue("Краснодар, ул. Сормовская, 204/2");
-  await expect(input).toBeFocused();
-  await input.fill("Ростов");
-  await input.press("ArrowDown");
-  await input.press("Enter");
-  await expect(input).toHaveValue("Ростов-на-Дону, ул. Большая Садовая, 46");
+  await expect(list).toHaveCount(0);
   await input.fill("Москва, ул. Арбат, 14");
   await expect(list).toBeHidden();
   await expect(input).toHaveValue("Москва, ул. Арбат, 14");

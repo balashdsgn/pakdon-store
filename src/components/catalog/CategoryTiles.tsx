@@ -15,8 +15,9 @@ import type { Category } from "@/lib/api/types";
  */
 type Tile = { slug: string; label: string; w: number; span?: number };
 
+const allTile: Tile = { slug: "all", label: "Все", w: 4.5 };
 const rowOne: Tile[] = [
-  { slug: "all", label: "Все", w: 4.5 },
+  allTile,
   { slug: "vpp-plenka", label: "Пузырчатая плёнка", w: 9, span: 3 },
   { slug: "kurerskie-pakety", label: "Курьерские пакеты", w: 8, span: 2 },
   { slug: "teploizolyaciya", label: "Теплоизоляция", w: 8.5, span: 2 },
@@ -45,14 +46,22 @@ const desktopOrder = [
   "pakety-pvd",
   "vspenennyj-polietilen",
 ];
+const storefrontLabels: Record<string, string> = {
+  "vpp-plenka": "Воздушно-пузырчатая плёнка",
+  teploizolyaciya: "Теплоизоляция",
+  stretch: "Стретч плёнка",
+};
+const squareTiles = new Set(["all", "korobki", "skotch", "doypak"]);
 const glow = new Set(["teplichnaya-plenka", "teploizolyaciya"]);
 
 export function CategoryTiles({
   categories,
   expanded = false,
+  storefront = false,
 }: {
   categories: Category[];
   expanded?: boolean;
+  storefront?: boolean;
 }) {
   const known = new Set(categories.map((c) => c.slug));
   const tile = (t: Tile) => {
@@ -65,6 +74,7 @@ export function CategoryTiles({
         href={t.slug === "all" ? "/catalog" : "/catalog/" + t.slug}
         className="cat-tile"
         data-glow={glow.has(t.slug) || undefined}
+        data-square={(storefront && squareTiles.has(t.slug)) || undefined}
         data-desktop={order >= 0 || undefined}
         style={
           {
@@ -90,10 +100,62 @@ export function CategoryTiles({
       </Link>
     );
   };
+  const extra = categories
+    .filter((c) => ![...rowOne, ...rowTwo].some((t) => t.slug === c.slug))
+    .map((c) => ({ slug: c.slug, label: c.name, w: 9 }));
+  if (storefront) {
+    const bySlug = new Map(
+      [allTile, ...categories.map((c) => ({
+        slug: c.slug, label: storefrontLabels[c.slug] ?? c.name, w: 0,
+      }))].map((t) => [t.slug, t]),
+    );
+    const rows = [
+      [
+        "all",
+        "vpp-plenka",
+        "kurerskie-pakety",
+        "zip-pakety",
+        "teplichnaya-plenka",
+        "teploizolyaciya",
+        "korobki",
+        "pochtovye-pakety",
+        "termoetiketki",
+      ],
+      [
+        "paket-vpp",
+        "pakety-pvd",
+        "pvd-plenka",
+        "samokleyashchiesya-karmany",
+        "skotch",
+        "vspenennyj-polietilen",
+        "stretch",
+        "doypak",
+        "termousadochnaya-plenka",
+      ],
+    ];
+    return (
+      <nav
+        className="cat-tiles storefront-tiles"
+        aria-label="Категории товаров"
+        data-edge-ok=""
+      >
+        {rows.map((row) => (
+          <div className="cat-tiles-row" key={row[0]}>
+            {row.flatMap((slug) => {
+              const item = bySlug.get(slug);
+              return item ? [tile(item)] : [];
+            })}
+          </div>
+        ))}
+      </nav>
+    );
+  }
   if (expanded)
     return (
       <div className="cat-grid">
-        {[...rowOne, ...rowTwo].filter((t) => t.slug !== "all").map(tile)}
+        {[...rowOne, ...rowTwo, ...extra]
+          .filter((t) => t.slug !== "all")
+          .map(tile)}
       </div>
     );
   return (

@@ -47,6 +47,7 @@ export function Toast({
       role="status"
       className="toast"
       data-tone={item.tone}
+      data-undo={item.action?.label === "Отменить"}
       initial={{ opacity: 0, y: reduced ? 0 : 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: reduced ? 1 : 0.96 }}

@@ -43,7 +43,7 @@ export function InteractionModality() {
       if (down.pointerType !== "mouse" || down.button !== 0) return;
       const row =
         down.target instanceof Element
-          ? down.target.closest<HTMLElement>(".filters-row,.ed-filterbar")
+          ? down.target.closest<HTMLElement>(".filters-row,.ed-filterbar,.storefront-tiles")
           : null;
       if (!row || row.scrollWidth <= row.clientWidth) return;
       const startX = down.clientX,

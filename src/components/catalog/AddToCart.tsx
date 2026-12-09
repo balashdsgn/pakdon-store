@@ -64,7 +64,7 @@ export function AddToCart({
       <div className="buy-morph" data-filled={qty > 0}>
         <div className="buy-first" inert={qty > 0}>
           <Button onClick={() => void change(1)}>
-            {long ? "Добавить в корзину" : "В корзину"}
+            {long ? "Добавить в корзину" : "В корзину"}
           </Button>
         </div>
         <div className="buy-number" inert={!qty}>

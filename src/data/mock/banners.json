@@ -16,6 +16,16 @@
     "image": "/images/banners/normalized/discount.webp"
   },
   {
+    "id": "promo",
+    "title": "Промокод на скидку 2%",
+    "description": "действует до 12 декабря",
+    "action": "Скопировать промокод",
+    "target": "copy",
+    "promoCode": "PAK2",
+    "discountPercent": 2,
+    "image": "/images/banners/normalized/promo.webp"
+  },
+  {
     "id": "delivery",
     "title": "Доставляем в удобный ПВЗ",
     "description": "",

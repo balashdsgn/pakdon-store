@@ -44,7 +44,7 @@ export function ProductGallery({
     selectedProductPhoto(item.variantId, item.images.length),
   );
   const [viewport, api] = useEmblaCarousel({
-    loop: false,
+    loop: true,
     align: "start",
     duration: 25,
     startIndex: initialPhoto,
@@ -150,8 +150,35 @@ export function ProductGallery({
     if (closing) closing.finished.then(cleanup, cleanup);
     else requestAnimationFrame(cleanup);
   };
+  const names: Record<string, string> = {
+    "paket-vpp": "пакетов ВПП",
+    "kurerskie-pakety": "курьерских пакетов",
+    "vpp-plenka": "воздушно-пузырчатой плёнки",
+    teploizolyaciya: "теплоизоляции ВПП",
+    skotch: "скотча",
+    stretch: "стрейч-плёнки",
+    "zip-pakety": "зип-пакетов",
+    "teplichnaya-plenka": "тепличной плёнки",
+    "pakety-pvd": "пакетов ПВД",
+    "pvd-plenka": "ПВД плёнки",
+    "samokleyashchiesya-karmany": "самоклеящихся карманов",
+    "vspenennyj-polietilen": "вспененного полиэтилена",
+    korobki: "коробок",
+    "pochtovye-pakety": "почтовых пакетов",
+    termoetiketki: "термоэтикеток",
+    doypak: "пакетов дой-пак",
+    "termousadochnaya-plenka": "термоусадочной плёнки",
+  };
+  function back() {
+    if (closeScreen) closeScreen();
+    else navigateBack(router, `/catalog/${item.categoryId}`);
+  }
   return (
     <div ref={gallery} className="gallery" data-gallery>
+      <button type="button" className="desktop-product-back" onClick={back}>
+        <Icon name="chevron" size={20} />
+        {typo("Назад в каталог " + (names[item.categoryId] ?? ""))}
+      </button>
       <div className="thumbs" ref={thumbs} aria-label="Миниатюры товара">
         {item.images.map((image, n) => (
           <button
@@ -220,10 +247,7 @@ export function ProductGallery({
             type="button"
             className="icon-btn"
             aria-label="Назад в каталог"
-            onClick={() => {
-              if (closeScreen) closeScreen();
-              else navigateBack(router, `/catalog/${item.categoryId}`);
-            }}
+            onClick={back}
           >
             <Icon name="left" />
           </button>
