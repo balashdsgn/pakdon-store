@@ -744,16 +744,6 @@ a.nav-item:hover:not(.active) {
   overflow: auto;
   overscroll-behavior: contain;
 }
-.menu-dialog[data-state="open"] .nav-item {
-  animation: menu-item var(--dur-base) var(--ease-out) backwards;
-  animation-delay: calc(0.08s + var(--i) * 0.028s);
-}
-@keyframes menu-item {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-}
 .searchbox .search-clear {
   min-width: var(--tap-min);
   min-height: var(--tap-min);

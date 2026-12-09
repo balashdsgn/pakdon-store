@@ -46,6 +46,50 @@ test("временно закрытые разделы видны в меню и
   ).toHaveCount(0);
 });
 
+test("пункты меню проявляются сверху вниз во время раскрытия панели", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Бургер виден на мобильном экране");
+  await go(page, "/");
+  const stages = await page.locator(".site-head").evaluate(async (head) => {
+    const button = head.querySelector<HTMLButtonElement>(".burger-button")!;
+    button.click();
+    await new Promise(requestAnimationFrame);
+    const motions = head
+      .getAnimations()
+      .filter((motion) => motion instanceof CSSTransition);
+    const rows = [
+      ...head.querySelectorAll(
+        "#mobile-menu .nav-title, #mobile-menu .nav-item, #mobile-menu hr, #mobile-menu .nav-phones",
+      ),
+    ];
+    return [100, 300].map((time) => {
+      motions.forEach((motion) => {
+        motion.pause();
+        motion.currentTime = time;
+      });
+      return {
+        reveal: Number(
+          getComputedStyle(head).getPropertyValue("--menu-reveal"),
+        ),
+        opacity: rows.map((row) => Number(getComputedStyle(row).opacity)),
+      };
+    });
+  });
+  for (const { reveal, opacity } of stages) {
+    expect(reveal).toBeGreaterThan(0);
+    expect(reveal).toBeLessThan(1);
+    expect(opacity.length).toBeGreaterThan(2);
+    expect(opacity).toEqual([...opacity].sort((a, b) => b - a));
+  }
+  const [early, middle] = stages;
+  expect(early!.opacity[0]).toBeGreaterThan(0);
+  expect(early!.opacity[0]).toBeLessThan(1);
+  expect(early!.opacity.at(-1)).toBe(0);
+  expect(middle!.opacity[1]).toBeGreaterThan(early!.opacity[1]!);
+});
+
 test("клавиатура переводит фокус в мобильное меню и возвращает на кнопку", async ({
   page,
   isMobile,

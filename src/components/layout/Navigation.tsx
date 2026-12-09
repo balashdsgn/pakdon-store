@@ -124,8 +124,14 @@ export function Navigation({
     );
   }
   const visible = categories.filter((c) => c.productCount > 0);
+  const dividerOrder = visible.length + 1; // The catalog title opens first.
   return (
-    <nav ref={nav} className="nav-card" aria-label="Каталог и разделы">
+    <nav
+      ref={nav}
+      className="nav-card"
+      aria-label="Каталог и разделы"
+      style={{ "--menu-last-row": dividerOrder + 5 } as CSSProperties}
+    >
       <Link
         href="/catalog"
         className="nav-title"
@@ -135,22 +141,25 @@ export function Navigation({
       </Link>
       <div>
         {visible.map((c, i) =>
-          link("/catalog/" + c.slug, c.name, c.slug, i, c.productCount),
+          link("/catalog/" + c.slug, c.name, c.slug, i + 1, c.productCount),
         )}
       </div>
-      <hr />
+      <hr style={{ "--i": dividerOrder } as CSSProperties} />
       <div>
         {link(
           "/calculator",
           "Калькулятор пакетов",
           "calculator",
-          visible.length,
+          dividerOrder + 1,
         )}
-        {link("/wholesale", "Оптовый каталог", "wholesale", visible.length + 1)}
-        {link("/articles", "Полезные статьи", "articles", visible.length + 2)}
-        {link("/about", "О компании", "info", visible.length + 3)}
+        {link("/wholesale", "Оптовый каталог", "wholesale", dividerOrder + 2)}
+        {link("/articles", "Полезные статьи", "articles", dividerOrder + 3)}
+        {link("/about", "О компании", "info", dividerOrder + 4)}
       </div>
-      <div className="nav-phones">
+      <div
+        className="nav-phones"
+        style={{ "--i": dividerOrder + 5 } as CSSProperties}
+      >
         {contacts.factories.map((f) => (
           <div key={f.id}>
             <small aria-live="polite">
