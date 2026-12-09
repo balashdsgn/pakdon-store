@@ -109,9 +109,6 @@ export function CategoryTiles({
       </Link>
     );
   };
-  const extra = categories
-    .filter((c) => ![...rowOne, ...rowTwo].some((t) => t.slug === c.slug))
-    .map((c) => ({ slug: c.slug, label: c.name, w: 9 }));
   if (storefront) {
     const bySlug = new Map(
       [allTile, ...categories.map((c) => ({
