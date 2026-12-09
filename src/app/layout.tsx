@@ -47,18 +47,7 @@ export default async function Layout({
   const c = await catalog.getContacts();
   return (
     <html lang="ru" className={onest.variable}>
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/images/brand/preloader.webp"
-          media="(prefers-reduced-motion: no-preference) and (scripting: enabled)"
-        />
-      </head>
       <body>
-        <div id="brand-preloader" aria-hidden="true">
-          <span />
-        </div>
         <JsonLd
           data={{
             "@context": "https://schema.org",
