@@ -376,6 +376,8 @@
     --menu-depth: calc(var(--menu-h, 0rem) * var(--menu-reveal, 0));
     transition:
       top 180ms var(--ease-out),
+      border-radius var(--dur-overlay) var(--ease-out),
+      box-shadow var(--dur-overlay),
       --menu-reveal var(--menu-close-time) ease-in-out,
       --menu-items 180ms ease-out;
   }

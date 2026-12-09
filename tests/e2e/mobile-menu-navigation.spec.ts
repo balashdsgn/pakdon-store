@@ -79,7 +79,12 @@ test("меню дожидается выбранного экрана при д�
     await expect(page.locator('[data-menu-page="/articles"]')).toBeVisible();
     await expect(menu).toHaveCount(0);
     const rows = await trace.evaluate((trace) => trace.finish());
-    await test.info().attach("menu-frames", {body: JSON.stringify(rows), contentType:"application/json"});
+    await test
+      .info()
+      .attach("menu-frames", {
+        body: JSON.stringify(rows),
+        contentType: "application/json",
+      });
     const ready = rows.findIndex((row) => row.ready);
     const close = rows.findIndex((row) => row.state === "closed");
     expect(ready).toBeGreaterThan(0);

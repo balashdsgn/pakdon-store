@@ -46,7 +46,7 @@ export function Navigation({
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(null), 1500);
   }
-  const target = pending?.from === path ? pending.to : path;
+  const target = pending && (onChoose || pending.from === path) ? pending.to : path;
   useLayoutEffect(() => {
     const current = nav.current?.querySelector<HTMLElement>(".nav-item.active");
     const previous = previousLink.current;
@@ -73,10 +73,14 @@ export function Navigation({
     return () => animation?.cancel();
   }, [target, productCategory]);
   useEffect(() => {
-    if (!pending) return;
+    if (!pending || onChoose) return;
     const timer = setTimeout(() => setPending(null), 4000);
     return () => clearTimeout(timer);
-  }, [pending]);
+  }, [pending, onChoose]);
+  function choose(href: string) {
+    setPending({ from: path, to: href });
+    onChoose?.(href);
+  }
   const active = (href: string) =>
     target === href ||
     target.startsWith(href + "/") ||
@@ -109,10 +113,7 @@ export function Navigation({
         key={href}
         href={href}
         transitionTypes={onChoose ? ["menu-navigation"] : undefined}
-        onNavigate={() => {
-          setPending({ from: path, to: href });
-          onChoose?.(href);
-        }}
+        onNavigate={() => choose(href)}
         className={"nav-item" + (current ? " active" : "")}
         style={order}
         aria-current={current ? "location" : undefined}
@@ -137,7 +138,7 @@ export function Navigation({
         href="/catalog"
         className="nav-title"
         transitionTypes={onChoose ? ["menu-navigation"] : undefined}
-        onNavigate={() => onChoose?.("/catalog")}
+        onNavigate={() => choose("/catalog")}
       >
         Каталог продукции
       </Link>

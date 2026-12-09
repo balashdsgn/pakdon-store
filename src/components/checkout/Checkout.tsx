@@ -244,11 +244,32 @@ export default function Checkout({
               document.querySelector<HTMLElement>('[name="' + key + '"]'))
             : null);
         if (!target) return;
-        target.scrollIntoView({
-          block: "center",
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
+        // Position the viewport after error messages have changed the layout.
+        // On iOS a keyboard or sticky-bar resize can interrupt a native smooth scroll.
+        requestAnimationFrame(() => {
+          const reduced = matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          const center = (behavior: ScrollBehavior) =>
+            target.scrollIntoView({ block: "center", behavior });
+          center(reduced ? "instant" : "smooth");
+          if (reduced) return;
+          const interaction = new AbortController();
+          const cancel = () => interaction.abort();
+          for (const type of ["pointerdown", "wheel", "keydown"])
+            window.addEventListener(type, cancel, {
+              once: true,
+              passive: true,
+              signal: interaction.signal,
+            });
+          window.setTimeout(() => {
+            const interruptedByUser = interaction.signal.aborted;
+            cancel();
+            if (interruptedByUser || !target.isConnected) return;
+            const bounds = target.getBoundingClientRect();
+            if (bounds.bottom <= 0 || bounds.top >= window.innerHeight)
+              center("instant");
+          }, 900);
         });
       });
     }

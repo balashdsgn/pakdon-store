@@ -19,7 +19,8 @@ function canPrefetch() {
   return (
     !network?.saveData &&
     !["slow-2g", "2g", "3g"].includes(network?.effectiveType ?? "") &&
-    !(network?.downlink && network.downlink <= 1.6)
+    // NetworkInformation rounds and varies the reported downlink between visits.
+    !(network?.downlink && network.downlink <= 2)
   );
 }
 function subscribe(notify: () => void) {
