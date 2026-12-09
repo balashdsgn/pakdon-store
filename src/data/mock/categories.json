@@ -430,12 +430,12 @@
           "value": "2 или 3 слоя"
         },
         {
-          "label": "Длина намотки",
+          "label": "Намотка",
           "value": "5–100 м"
         },
         {
           "label": "Пузырёк",
-          "value": "10 или 25 мм"
+          "value": "10–25 мм"
         }
       ],
       "image": "/images/category-covers/vpp-plenka.webp",
@@ -601,7 +601,7 @@
           "value": "1,2 м"
         },
         {
-          "label": "Длина намотки",
+          "label": "Намотка",
           "value": "25 м"
         }
       ],
