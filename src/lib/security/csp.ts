@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cartMapHint } from "./cart-map-hint";
+import { measuredPhotoReady } from "../measured-photo-ready";
 
 const api = "https://api-maps.yandex.ru";
 const mapConnections = [
@@ -10,8 +11,10 @@ const mapConnections = [
   "https://core-renderer-tiles.maps.yandex.net",
   "https://core-renderer-tiles-browsers.maps.yandex.net",
 ].join(" ");
-const hintHash =
-  "'sha256-" + createHash("sha256").update(cartMapHint).digest("base64") + "'";
+const inlineHints = [cartMapHint, measuredPhotoReady].map(
+  (script) =>
+    "'sha256-" + createHash("sha256").update(script).digest("base64") + "'",
+);
 async function loadManifest() {
   const file = await readFile(
     path.join(process.cwd(), ".next/server/csp-hashes.json"),
@@ -77,7 +80,7 @@ export async function pagePolicy(pathname: string, development: boolean) {
       );
       staticHashes = [
         ...(pages[knownProduct ?? "/_global-error"] ?? []),
-        hintHash,
+        ...inlineHints,
       ];
     }
     if (
@@ -97,7 +100,7 @@ export async function pagePolicy(pathname: string, development: boolean) {
     : [
         "'nonce-" + nonce + "'",
         "'strict-dynamic'",
-        hintHash,
+        ...inlineHints,
         ...errorHashes,
         api,
       ];

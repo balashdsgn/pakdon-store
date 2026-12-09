@@ -15,6 +15,7 @@ const onest = localFont({
 import { pageMeta, siteUrl } from "@/lib/seo/metadata";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { catalog } from "@/lib/api/catalog";
+import { measuredPhotoReady } from "@/lib/measured-photo-ready";
 export const metadata: Metadata = {
   ...pageMeta(
     "Интернет-магазин упаковки",
@@ -48,6 +49,7 @@ export default async function Layout({
   return (
     <html lang="ru" className={onest.variable}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: measuredPhotoReady }} />
         <JsonLd
           data={{
             "@context": "https://schema.org",

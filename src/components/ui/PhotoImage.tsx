@@ -4,7 +4,7 @@ import styles from "./PhotoImage.module.css";
 import { blurFor } from "@/lib/image-preview";
 
 function checkCache(image: HTMLImageElement | null) {
-  if (image?.complete && image.naturalWidth) {
+  if (image?.complete && image.naturalWidth && !image.dataset.photoReady) {
     image.dataset.photoReady = "cached";
   }
 }
@@ -32,6 +32,7 @@ export function PhotoImage({
       ref={checkCache}
       placeholder={placeholder ?? "empty"}
       blurDataURL={preview}
+      suppressHydrationWarning
       data-shop-photo=""
       onLoad={(event) => {
         const image = event.currentTarget;
