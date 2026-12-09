@@ -1,0 +1,58 @@
+[
+  {
+    "id": "catalog-paket-vpp",
+    "label": "Пакеты ВПП",
+    "path": "/catalog/paket-vpp",
+    "w": 390,
+    "h": 844,
+    "file": "390/catalog-paket-vpp.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "label": "Пакеты ВПП",
+    "path": "/catalog/paket-vpp",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/catalog-paket-vpp.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "home",
+    "label": "Главная",
+    "path": "/",
+    "w": 390,
+    "h": 844,
+    "file": "390/home.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "home",
+    "label": "Главная",
+    "path": "/",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/home.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  }
+]

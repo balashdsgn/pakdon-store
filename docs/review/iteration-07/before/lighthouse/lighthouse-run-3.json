@@ -1,0 +1,95 @@
+[
+  {
+    "name": "home",
+    "width": 375,
+    "url": "/",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1279.232,
+    "cls": 0,
+    "tbt": 43.5,
+    "findings": [
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "category",
+    "width": 375,
+    "url": "/catalog/paket-vpp",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 98
+    },
+    "lcp": 2105.9500000000003,
+    "cls": 0,
+    "tbt": 119,
+    "findings": [
+      "max-potential-fid",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "product",
+    "width": 375,
+    "url": "/product/paket-vpp",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 100
+    },
+    "lcp": 1430.8737500000002,
+    "cls": 0,
+    "tbt": 22.5,
+    "findings": [
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "name": "catalog",
+    "width": 375,
+    "url": "/catalog",
+    "lighthouseVersion": "13.7.0",
+    "warnings": [],
+    "scores": {
+      "performance": 95
+    },
+    "lcp": 2932.473,
+    "cls": 0,
+    "tbt": 23,
+    "findings": [
+      "largest-contentful-paint",
+      "interactive",
+      "unused-css-rules",
+      "unused-javascript",
+      "lcp-discovery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

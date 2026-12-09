@@ -1,0 +1,792 @@
+[
+ {
+  "route": "/",
+  "loadMs": 3610,
+  "ttfb": 7,
+  "fcp": 1124,
+  "dcl": 906,
+  "lcp": 1144,
+  "lcpEl": "IMG http://127.0.0.1:4483/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Ffinance.webp&w=64",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 186,
+  "totalKB": 1080,
+  "byTypeKB": {
+   "Document": 36,
+   "Stylesheet": 28,
+   "Image": 466,
+   "Font": 82,
+   "Script": 329,
+   "Fetch": 139
+  },
+  "reqCount": 109,
+  "topImgs": [
+   [
+    47,
+    "/images/brand/footer.svg"
+   ],
+   [
+    32,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fpaket-vpp-lavsan-1.webp&w=640&q=75"
+   ],
+   [
+    26,
+    "/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Fdiscount.webp&w=640&q=75"
+   ],
+   [
+    23,
+    "/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Fpromo.webp&w=640&q=75"
+   ],
+   [
+    21,
+    "/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Ffinance.webp&w=640&q=75"
+   ]
+  ],
+  "scroll": {
+   "total": 18,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 1058667,
+   "byType": {
+    "Document": 36892,
+    "Stylesheet": 24210,
+    "Image": 477298,
+    "Font": 84139,
+    "Script": 337009,
+    "Fetch": 99119
+   },
+   "prefetchBytes": 99119,
+   "prefetchRequests": [
+    "/catalog?_rsc=5CB68i4pnAekjehf",
+    "/catalog/vpp-plenka?_rsc=5CB68i4pnAekjehf",
+    "/catalog/kurerskie-pakety?_rsc=5CB68i4pnAekjehf",
+    "/catalog/zip-pakety?_rsc=5CB68i4pnAekjehf",
+    "/catalog/paket-vpp?_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=5CB68i4pnAekjehf",
+    "/catalog?_rsc=yIp22O3xgPPxC28X",
+    "/catalog?_rsc=xAGq0MVd7wQqVE8E",
+    "/catalog?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/vpp-plenka?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/vpp-plenka?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/kurerskie-pakety?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/kurerskie-pakety?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/zip-pakety?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/zip-pakety?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/paket-vpp?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/paket-vpp?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/pakety-pvd?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/pakety-pvd?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/pvd-plenka?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/pvd-plenka?_rsc=hkKzojOFIiRMdmNj",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=tXyZJ52UQVBCVsD3",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=tXyZJ52UQVBCVsD3"
+   ],
+   "inflight": 8
+  },
+  "afterScroll": {
+   "bytes": 1106337,
+   "byType": {
+    "Document": 36892,
+    "Stylesheet": 28415,
+    "Image": 477298,
+    "Font": 84139,
+    "Script": 337009,
+    "Fetch": 142584
+   },
+   "prefetchBytes": 142584,
+   "prefetchRequests": [
+    "/catalog?_rsc=5CB68i4pnAekjehf",
+    "/catalog/vpp-plenka?_rsc=5CB68i4pnAekjehf",
+    "/catalog/kurerskie-pakety?_rsc=5CB68i4pnAekjehf",
+    "/catalog/zip-pakety?_rsc=5CB68i4pnAekjehf",
+    "/catalog/paket-vpp?_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=5CB68i4pnAekjehf",
+    "/catalog?_rsc=yIp22O3xgPPxC28X",
+    "/catalog?_rsc=xAGq0MVd7wQqVE8E",
+    "/catalog?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/vpp-plenka?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/vpp-plenka?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/kurerskie-pakety?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/kurerskie-pakety?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/zip-pakety?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/zip-pakety?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/paket-vpp?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/paket-vpp?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/pakety-pvd?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/pakety-pvd?_rsc=hkKzojOFIiRMdmNj",
+    "/catalog/pvd-plenka?_rsc=nNAGGCmMSG2sfGK-",
+    "/catalog/pvd-plenka?_rsc=hkKzojOFIiRMdmNj",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=tXyZJ52UQVBCVsD3",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=tXyZJ52UQVBCVsD3",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=tXyZJ52UQVBCVsD3",
+    "/product/paket-vpp?_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-kraft?_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp?w=10&l=10&valve=without&v=pad-vpp-10x10-n&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-kraft?w=110&l=160&valve=with&v=pad-kraft-110x160&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-lavsan?w=220&l=260&valve=with&v=pad-lav-220x260&_rsc=5CB68i4pnAekjehf",
+    "/product/paket-vpp-lavsan?_rsc=5CB68i4pnAekjehf",
+    "/?_rsc=5CB68i4pnAekjehf",
+    "/privacy?_rsc=5CB68i4pnAekjehf",
+    "/personal-data?_rsc=5CB68i4pnAekjehf",
+    "/?_rsc=8nTjltbQWvg6NcbE",
+    "/?_rsc=6ztsByF9EmtOB5O_",
+    "/privacy?_rsc=HrEtqPkwiCQvqKeY",
+    "/privacy?_rsc=hkKzojOFIiRMdmNj",
+    "/personal-data?_rsc=Qtpxq--8WfhKAdrq",
+    "/personal-data?_rsc=hkKzojOFIiRMdmNj"
+   ],
+   "inflight": 11
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 0
+  }
+ },
+ {
+  "route": "/catalog",
+  "loadMs": 4397,
+  "ttfb": 4,
+  "fcp": 1004,
+  "dcl": 891,
+  "lcp": 2016,
+  "lcpEl": "IMG http://127.0.0.1:4483/_next/image?url=%2Fimages%2Fcategory-covers%2Ftiles%2Fteploizolyaciy",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 99,
+  "totalKB": 1101,
+  "byTypeKB": {
+   "Document": 27,
+   "Stylesheet": 28,
+   "Image": 436,
+   "Script": 329,
+   "Font": 82,
+   "Fetch": 199
+  },
+  "reqCount": 110,
+  "topImgs": [
+   [
+    47,
+    "/images/brand/footer.svg"
+   ],
+   [
+    32,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fpaket-vpp-lavsan-1.webp&w=640&q=75"
+   ],
+   [
+    26,
+    "/_next/image?url=%2Fimages%2Fcategory-covers%2Ftiles%2Fteploizolyaciya.webp&w=640&q=75"
+   ],
+   [
+    20,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fvpp-v-rulonah-1.webp&w=640&q=75"
+   ],
+   [
+    18,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fpaket-vpp-2.webp&w=640&q=75"
+   ]
+  ],
+  "scroll": {
+   "total": 23,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 1061204,
+   "byType": {
+    "Document": 27601,
+    "Stylesheet": 24210,
+    "Image": 445166,
+    "Script": 337009,
+    "Font": 84139,
+    "Fetch": 143079
+   },
+   "prefetchBytes": 143079,
+   "prefetchRequests": [
+    "/?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/paket-vpp?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/kurerskie-pakety?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/vpp-plenka?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/teploizolyaciya?_rsc=OYzo7EH3MGwwxBfF",
+    "/?_rsc=RcS6oisnbzlPAi4U",
+    "/?_rsc=bkvWWbm5KW394otH",
+    "/?_rsc=TOKP2Z6Sg0q6M70n",
+    "/catalog/paket-vpp?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/paket-vpp?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/kurerskie-pakety?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/kurerskie-pakety?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/vpp-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/vpp-plenka?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/teploizolyaciya?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/teploizolyaciya?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/skotch?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/skotch?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/stretch?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/stretch?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/zip-pakety?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/zip-pakety?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/teplichnaya-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/teplichnaya-plenka?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/pakety-pvd?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/pakety-pvd?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/pvd-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/pvd-plenka?_rsc=exBipKNQzJu1lSIK"
+   ],
+   "inflight": 0
+  },
+  "afterScroll": {
+   "bytes": 1127526,
+   "byType": {
+    "Document": 27601,
+    "Stylesheet": 28415,
+    "Image": 446592,
+    "Script": 337009,
+    "Font": 84139,
+    "Fetch": 203770
+   },
+   "prefetchBytes": 203770,
+   "prefetchRequests": [
+    "/?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/paket-vpp?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/kurerskie-pakety?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/vpp-plenka?_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/teploizolyaciya?_rsc=OYzo7EH3MGwwxBfF",
+    "/?_rsc=RcS6oisnbzlPAi4U",
+    "/?_rsc=bkvWWbm5KW394otH",
+    "/?_rsc=TOKP2Z6Sg0q6M70n",
+    "/catalog/paket-vpp?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/paket-vpp?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/kurerskie-pakety?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/kurerskie-pakety?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/vpp-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/vpp-plenka?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/teploizolyaciya?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/teploizolyaciya?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/skotch?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/skotch?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/stretch?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/stretch?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/zip-pakety?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/zip-pakety?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/teplichnaya-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/teplichnaya-plenka?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/pakety-pvd?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/pakety-pvd?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/pvd-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/pvd-plenka?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/samokleyashchiesya-karmany?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/samokleyashchiesya-karmany?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/vspenennyj-polietilen?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/vspenennyj-polietilen?_rsc=exBipKNQzJu1lSIK",
+    "/catalog/termoetiketki?_rsc=tlIVaqFWq2K1TpFW",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=OYzo7EH3MGwwxBfF",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=OYzo7EH3MGwwxBfF",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=OYzo7EH3MGwwxBfF",
+    "/catalog/termoetiketki?_rsc=exBipKNQzJu1lSIK",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=O6cAbYUSgs3KBG-F",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=O6cAbYUSgs3KBG-F",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=O6cAbYUSgs3KBG-F",
+    "/catalog/doypak?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/termousadochnaya-plenka?_rsc=tlIVaqFWq2K1TpFW",
+    "/catalog/termousadochnaya-plenka?_rsc=exBipKNQzJu1lSIK",
+    "/product/paket-vpp?_rsc=OYzo7EH3MGwwxBfF",
+    "/privacy?_rsc=OYzo7EH3MGwwxBfF",
+    "/personal-data?_rsc=OYzo7EH3MGwwxBfF",
+    "/product/paket-vpp-kraft?_rsc=OYzo7EH3MGwwxBfF",
+    "/privacy?_rsc=1eeXeDds3FONcf7d",
+    "/privacy?_rsc=exBipKNQzJu1lSIK",
+    "/personal-data?_rsc=2oEbInpCFpvFL00R",
+    "/personal-data?_rsc=exBipKNQzJu1lSIK"
+   ],
+   "inflight": 8
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 0
+  }
+ },
+ {
+  "route": "/catalog/paket-vpp",
+  "loadMs": 7186,
+  "ttfb": 7,
+  "fcp": 1088,
+  "dcl": 863,
+  "lcp": 1324,
+  "lcpEl": "IMG http://127.0.0.1:4483/images/category-covers/banners/paket-vpp-phone.webp",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 396,
+  "totalKB": 1402,
+  "byTypeKB": {
+   "Document": 34,
+   "Stylesheet": 28,
+   "Image": 849,
+   "Font": 82,
+   "Script": 343,
+   "Fetch": 66
+  },
+  "reqCount": 114,
+  "topImgs": [
+   [
+    164,
+    "/images/calculator/silver-with.webp"
+   ],
+   [
+    145,
+    "/images/calculator/silver-without.webp"
+   ],
+   [
+    93,
+    "/images/calculator/with-flap.webp"
+   ],
+   [
+    81,
+    "/images/calculator/without-flap.webp"
+   ],
+   [
+    47,
+    "/images/brand/footer.svg"
+   ]
+  ],
+  "scroll": {
+   "total": 48,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 1403046,
+   "byType": {
+    "Document": 34571,
+    "Stylesheet": 24210,
+    "Image": 867880,
+    "Font": 84139,
+    "Script": 351588,
+    "Fetch": 40658
+   },
+   "prefetchBytes": 40658,
+   "prefetchRequests": [
+    "/?_rsc=y91-Dr-e79yN06fV",
+    "/catalog?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=20&l=20&valve=without&v=pad-vpp-20x20-n&_rsc=y91-Dr-e79yN06fV",
+    "/?_rsc=aGMzfwSe-8DqJqSm",
+    "/?_rsc=ibaqGD3QR7Gf0dF9",
+    "/?_rsc=RtgFB-BM2EhdCFBk",
+    "/catalog?_rsc=mFhIXbuHqk9Kvrx0",
+    "/catalog?_rsc=Enbd_Uq-z4fv364D",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?_rsc=y91-Dr-e79yN06fV"
+   ],
+   "inflight": 10
+  },
+  "afterScroll": {
+   "bytes": 1435624,
+   "byType": {
+    "Document": 34571,
+    "Stylesheet": 28415,
+    "Image": 869306,
+    "Font": 84139,
+    "Script": 351588,
+    "Fetch": 67605
+   },
+   "prefetchBytes": 67605,
+   "prefetchRequests": [
+    "/?_rsc=y91-Dr-e79yN06fV",
+    "/catalog?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=20&l=20&valve=without&v=pad-vpp-20x20-n&_rsc=y91-Dr-e79yN06fV",
+    "/?_rsc=aGMzfwSe-8DqJqSm",
+    "/?_rsc=ibaqGD3QR7Gf0dF9",
+    "/?_rsc=RtgFB-BM2EhdCFBk",
+    "/catalog?_rsc=mFhIXbuHqk9Kvrx0",
+    "/catalog?_rsc=Enbd_Uq-z4fv364D",
+    "/product/paket-vpp?w=15&l=20&valve=with&v=pad-vpp-15x20-v&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?_rsc=y91-Dr-e79yN06fV",
+    "/product/list-vpp?w=30&l=30&v=pad-sheet-30x30&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=10&l=10&valve=without&v=pad-vpp-10x10-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=20&l=25&valve=with&v=pad-vpp-20x25-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=15&l=15&valve=without&v=pad-vpp-15x15-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/list-vpp?w=30&l=30&v=pad-sheet-30x30&_rsc=OT27OLwfQtznl_0R",
+    "/product/paket-vpp?w=25&l=25&valve=without&v=pad-vpp-25x25-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=30&l=30&valve=without&v=pad-vpp-30x30-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/list-vpp?_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=35&l=35&valve=without&v=pad-vpp-35x35-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=40&l=40&valve=without&v=pad-vpp-40x40-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=45&l=45&valve=without&v=pad-vpp-45x45-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=50&l=50&valve=without&v=pad-vpp-50x50-n&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=10&l=10&valve=with&v=pad-vpp-10x10-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=10&l=15&valve=with&v=pad-vpp-10x15-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=15&l=15&valve=with&v=pad-vpp-15x15-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=20&l=20&valve=with&v=pad-vpp-20x20-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=30&l=30&valve=with&v=pad-vpp-30x30-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=30&l=35&valve=with&v=pad-vpp-30x35-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=35&l=35&valve=with&v=pad-vpp-35x35-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=40&l=40&valve=with&v=pad-vpp-40x40-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=40&l=45&valve=with&v=pad-vpp-40x45-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp?w=50&l=55&valve=with&v=pad-vpp-50x55-v&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=110&l=160&valve=with&v=pad-kraft-110x160&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=120&l=210&valve=with&v=pad-kraft-120x210&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=180&l=260&valve=with&v=pad-kraft-180x260&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=220&l=260&valve=with&v=pad-kraft-220x260&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=220&l=330&valve=with&v=pad-kraft-220x330&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=240&l=330&valve=with&v=pad-kraft-240x330&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=270&l=360&valve=with&v=pad-kraft-270x360&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=300&l=440&valve=with&v=pad-kraft-300x440&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-kraft?w=350&l=470&valve=with&v=pad-kraft-350x470&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=110&l=160&valve=with&v=pad-lav-110x160&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=120&l=210&valve=with&v=pad-lav-120x210&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=180&l=260&valve=with&v=pad-lav-180x260&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=220&l=260&valve=with&v=pad-lav-220x260&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=220&l=330&valve=with&v=pad-lav-220x330&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=240&l=330&valve=with&v=pad-lav-240x330&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=270&l=360&valve=with&v=pad-lav-270x360&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=300&l=440&valve=with&v=pad-lav-300x440&_rsc=y91-Dr-e79yN06fV",
+    "/product/paket-vpp-lavsan?w=350&l=470&valve=with&v=pad-lav-350x470&_rsc=y91-Dr-e79yN06fV",
+    "/product/list-vpp?w=40&l=40&v=pad-sheet-40x40&_rsc=y91-Dr-e79yN06fV",
+    "/product/list-vpp?w=50&l=50&v=pad-sheet-50x50&_rsc=y91-Dr-e79yN06fV",
+    "/privacy?_rsc=y91-Dr-e79yN06fV",
+    "/personal-data?_rsc=y91-Dr-e79yN06fV",
+    "/privacy?_rsc=CVKSk_blR2bJ-1lx",
+    "/privacy?_rsc=Enbd_Uq-z4fv364D",
+    "/personal-data?_rsc=0lU8KfVdR7Ng62C6",
+    "/personal-data?_rsc=Enbd_Uq-z4fv364D"
+   ],
+   "inflight": 51
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 0
+  }
+ },
+ {
+  "route": "/product/paket-vpp",
+  "loadMs": 4014,
+  "ttfb": 14,
+  "fcp": 1076,
+  "dcl": 899,
+  "lcp": 1076,
+  "lcpEl": "IMG http://127.0.0.1:4483/_next/image?url=%2Fimages%2Fcatalog%2Fclear-seal.webp&w=1080&q=75",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 121,
+  "totalKB": 808,
+  "byTypeKB": {
+   "Document": 27,
+   "Stylesheet": 31,
+   "Image": 321,
+   "Font": 82,
+   "Script": 298,
+   "Fetch": 49
+  },
+  "reqCount": 63,
+  "topImgs": [
+   [
+    47,
+    "/images/brand/footer.svg"
+   ],
+   [
+    34,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fpaket-vpp-2.webp&w=1080&q=75"
+   ],
+   [
+    32,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fpaket-vpp-lavsan-1.webp&w=640&q=75"
+   ],
+   [
+    24,
+    "/_next/image?url=%2Fimages%2Fcatalog%2Fbubble-sheet-detail.webp&w=640&q=75"
+   ],
+   [
+    18,
+    "/_next/image?url=%2Fimages%2Fpakdon%2Fpaket-vpp-lavsan-2.webp&w=640&q=75"
+   ]
+  ],
+  "scroll": {
+   "total": 9,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 769858,
+   "byType": {
+    "Document": 27886,
+    "Stylesheet": 27750,
+    "Image": 328585,
+    "Font": 84139,
+    "Script": 301498
+   },
+   "prefetchBytes": 0,
+   "prefetchRequests": [],
+   "inflight": 0
+  },
+  "afterScroll": {
+   "bytes": 827264,
+   "byType": {
+    "Document": 27886,
+    "Stylesheet": 31955,
+    "Image": 328585,
+    "Font": 84139,
+    "Script": 304679,
+    "Fetch": 50020
+   },
+   "prefetchBytes": 50020,
+   "prefetchRequests": [
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=9xsPnGGEC_3v7Kv1",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=9xsPnGGEC_3v7Kv1",
+    "/product/paket-vpp?w=20&l=20&valve=without&v=pad-vpp-20x20-n&_rsc=9xsPnGGEC_3v7Kv1",
+    "/product/paket-vpp-kraft?w=150&l=210&valve=with&v=pad-kraft-150x210&_rsc=YWdinKFex2BBJdyv",
+    "/product/paket-vpp-lavsan?w=150&l=210&valve=with&v=pad-lav-150x210&_rsc=YWdinKFex2BBJdyv",
+    "/product/paket-vpp?w=20&l=20&valve=without&v=pad-vpp-20x20-n&_rsc=YWdinKFex2BBJdyv",
+    "/product/paket-vpp-kraft?_rsc=9xsPnGGEC_3v7Kv1",
+    "/product/paket-vpp-lavsan?_rsc=9xsPnGGEC_3v7Kv1",
+    "/product/paket-vpp?_rsc=9xsPnGGEC_3v7Kv1",
+    "/?_rsc=9xsPnGGEC_3v7Kv1",
+    "/privacy?_rsc=9xsPnGGEC_3v7Kv1",
+    "/personal-data?_rsc=9xsPnGGEC_3v7Kv1",
+    "/?_rsc=IPAUeGSH_Bg2qHN-",
+    "/?_rsc=rjwWKSCgD35rdkYJ",
+    "/?_rsc=aA3QIeyMsNE9Kshu",
+    "/privacy?_rsc=Te-6Fo3H6foAE8nQ",
+    "/privacy?_rsc=GwpzfU9MEkWiSgBe",
+    "/personal-data?_rsc=N3Tr1gjpYVr5T72R",
+    "/personal-data?_rsc=GwpzfU9MEkWiSgBe"
+   ],
+   "inflight": 9
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 0
+  }
+ },
+ {
+  "route": "/articles",
+  "loadMs": 3086,
+  "ttfb": 3,
+  "fcp": 1036,
+  "dcl": 878,
+  "lcp": 1948,
+  "lcpEl": "IMG http://127.0.0.1:4483/_next/image?url=%2Fimages%2Feditorial%2Fbag-size.webp&w=1080&q=75",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 14,
+  "totalKB": 751,
+  "byTypeKB": {
+   "Document": 19,
+   "Stylesheet": 26,
+   "Image": 191,
+   "Script": 295,
+   "Font": 82,
+   "Fetch": 138
+  },
+  "reqCount": 56,
+  "topImgs": [
+   [
+    47,
+    "/images/brand/footer.svg"
+   ],
+   [
+    29,
+    "/_next/image?url=%2Fimages%2Feditorial%2Fbubble-film.webp&w=1080&q=75"
+   ],
+   [
+    26,
+    "/_next/image?url=%2Fimages%2Feditorial%2Fmoving.webp&w=1080&q=75"
+   ],
+   [
+    25,
+    "/_next/image?url=%2Fimages%2Feditorial%2Fkraft-bag.webp&w=1080&q=75"
+   ],
+   [
+    24,
+    "/_next/image?url=%2Fimages%2Feditorial%2Fstretch.webp&w=1080&q=75"
+   ]
+  ],
+  "scroll": {
+   "total": 9,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 645151,
+   "byType": {
+    "Document": 19212,
+    "Stylesheet": 26922,
+    "Image": 151795,
+    "Script": 301668,
+    "Font": 84139,
+    "Fetch": 61415
+   },
+   "prefetchBytes": 61415,
+   "prefetchRequests": [
+    "/?_rsc=uoL_tpISeKp1qyTD",
+    "/articles/kak-vybrat-razmer-puzyrchatogo-paketa?_rsc=uoL_tpISeKp1qyTD",
+    "/articles/dvuhsloynaya-ili-trehsloynaya-vpp?_rsc=uoL_tpISeKp1qyTD",
+    "/?_rsc=i7V93JntwpswSvri",
+    "/?_rsc=JhJ03PPYqzPnRFV5",
+    "/?_rsc=87TW-QxmG-NkpLyh",
+    "/articles/kak-vybrat-razmer-puzyrchatogo-paketa?_rsc=WoVY28YCresP2n74",
+    "/articles/kak-vybrat-razmer-puzyrchatogo-paketa?_rsc=S6CAg9Y_4xRIWHMo",
+    "/articles/dvuhsloynaya-ili-trehsloynaya-vpp?_rsc=WoVY28YCresP2n74",
+    "/articles/dvuhsloynaya-ili-trehsloynaya-vpp?_rsc=S6CAg9Y_4xRIWHMo"
+   ],
+   "inflight": 0
+  },
+  "afterScroll": {
+   "bytes": 769232,
+   "byType": {
+    "Document": 19212,
+    "Stylesheet": 26922,
+    "Image": 195944,
+    "Script": 301668,
+    "Font": 84139,
+    "Fetch": 141347
+   },
+   "prefetchBytes": 141347,
+   "prefetchRequests": [
+    "/?_rsc=uoL_tpISeKp1qyTD",
+    "/articles/kak-vybrat-razmer-puzyrchatogo-paketa?_rsc=uoL_tpISeKp1qyTD",
+    "/articles/dvuhsloynaya-ili-trehsloynaya-vpp?_rsc=uoL_tpISeKp1qyTD",
+    "/?_rsc=i7V93JntwpswSvri",
+    "/?_rsc=JhJ03PPYqzPnRFV5",
+    "/?_rsc=87TW-QxmG-NkpLyh",
+    "/articles/kak-vybrat-razmer-puzyrchatogo-paketa?_rsc=WoVY28YCresP2n74",
+    "/articles/kak-vybrat-razmer-puzyrchatogo-paketa?_rsc=S6CAg9Y_4xRIWHMo",
+    "/articles/dvuhsloynaya-ili-trehsloynaya-vpp?_rsc=WoVY28YCresP2n74",
+    "/articles/dvuhsloynaya-ili-trehsloynaya-vpp?_rsc=S6CAg9Y_4xRIWHMo",
+    "/articles/kraft-lavsan-ili-prozrachnyy?_rsc=WoVY28YCresP2n74",
+    "/articles/kraft-lavsan-ili-prozrachnyy?_rsc=S6CAg9Y_4xRIWHMo",
+    "/articles/skolko-plyonki-nuzhno-na-pereezd?_rsc=WoVY28YCresP2n74",
+    "/articles/skolko-plyonki-nuzhno-na-pereezd?_rsc=S6CAg9Y_4xRIWHMo",
+    "/articles/kurerskie-pakety-dlya-marketpleysov?_rsc=WoVY28YCresP2n74",
+    "/articles/kurerskie-pakety-dlya-marketpleysov?_rsc=S6CAg9Y_4xRIWHMo",
+    "/articles/streych-plyonka-ruchnaya-ili-mashinnaya?_rsc=WoVY28YCresP2n74",
+    "/articles/streych-plyonka-ruchnaya-ili-mashinnaya?_rsc=S6CAg9Y_4xRIWHMo",
+    "/privacy?_rsc=uoL_tpISeKp1qyTD",
+    "/personal-data?_rsc=uoL_tpISeKp1qyTD",
+    "/privacy?_rsc=q-Lnao4P8LKNBFRZ",
+    "/privacy?_rsc=S6CAg9Y_4xRIWHMo",
+    "/personal-data?_rsc=1kjFaqpYHJRdAqxN",
+    "/personal-data?_rsc=S6CAg9Y_4xRIWHMo"
+   ],
+   "inflight": 0
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 0
+  }
+ },
+ {
+  "route": "/cart",
+  "loadMs": 2913,
+  "ttfb": 3,
+  "fcp": 972,
+  "dcl": 850,
+  "lcp": 3188,
+  "lcpEl": "H2 ",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 4,
+  "totalKB": 687,
+  "byTypeKB": {
+   "Document": 19,
+   "Stylesheet": 33,
+   "Image": 148,
+   "Script": 355,
+   "Font": 82,
+   "Fetch": 49
+  },
+  "reqCount": 53,
+  "topImgs": [
+   [
+    60,
+    "/images/checkout/map-pin-factory.svg"
+   ],
+   [
+    47,
+    "/images/brand/footer.svg"
+   ],
+   [
+    27,
+    "/images/checkout/map.webp"
+   ],
+   [
+    2,
+    "/images/checkout/locate.svg"
+   ],
+   [
+    1,
+    "/images/icons/yandex.svg"
+   ]
+  ],
+  "scroll": {
+   "total": 5,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 675472,
+   "byType": {
+    "Document": 19525,
+    "Stylesheet": 29942,
+    "Image": 151749,
+    "Script": 363787,
+    "Font": 84139,
+    "Fetch": 26330
+   },
+   "prefetchBytes": 26330,
+   "prefetchRequests": [
+    "/?_rsc=z0wyxdPQsgvRMaIZ",
+    "/?_rsc=tVwX2VaT8ButppUt",
+    "/?_rsc=mZMY06CZw8kr8onK",
+    "/?_rsc=diGqrxMMJZGrPgGY"
+   ],
+   "inflight": 0
+  },
+  "afterScroll": {
+   "bytes": 703367,
+   "byType": {
+    "Document": 19525,
+    "Stylesheet": 34147,
+    "Image": 151749,
+    "Script": 363787,
+    "Font": 84139,
+    "Fetch": 50020
+   },
+   "prefetchBytes": 50020,
+   "prefetchRequests": [
+    "/?_rsc=z0wyxdPQsgvRMaIZ",
+    "/?_rsc=tVwX2VaT8ButppUt",
+    "/?_rsc=mZMY06CZw8kr8onK",
+    "/?_rsc=diGqrxMMJZGrPgGY",
+    "/privacy?_rsc=z0wyxdPQsgvRMaIZ",
+    "/personal-data?_rsc=z0wyxdPQsgvRMaIZ",
+    "/privacy?_rsc=hEdMdIaYaw__y4QI",
+    "/privacy?_rsc=SGyZMnnM-ZB3syJz",
+    "/personal-data?_rsc=_HR8pHcuHKr7L10t",
+    "/personal-data?_rsc=SGyZMnnM-ZB3syJz"
+   ],
+   "inflight": 0
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 3
+  }
+ }
+]

@@ -81,13 +81,21 @@ try {
                 )
                   placeholder = true;
               }
+              const previewLayer =
+                img.parentElement &&
+                getComputedStyle(img.parentElement, "::before");
+              const hasLayer = Boolean(
+                previewLayer?.backgroundImage.includes("data:image") &&
+                previewLayer.content !== "none",
+              );
               const svg =
                 img.parentElement?.querySelector("svg") ||
                 img.closest(".card-photo-slide")?.querySelector("svg");
               return {
                 image: true,
                 ready: img.complete && img.naturalWidth > 0,
-                placeholder,
+                placeholder: placeholder || hasLayer,
+                previewLayerOpacity: hasLayer ? previewLayer.opacity : null,
                 overlay: svg ? getComputedStyle(svg).opacity : null,
                 opacity: getComputedStyle(img).opacity,
               };

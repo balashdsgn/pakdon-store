@@ -287,6 +287,28 @@ async function capture(browser, w, h) {
         await pg.evaluate(() => document.fonts.ready);
         await setup(pg, id);
         if (!state) {
+          // A full-page screenshot does not scroll through the grid. Visit deferred
+          // rows so the image shows the same controls and artwork a reader sees.
+          const previews = pg.locator(
+            '.product-card[data-scope="grid"]:has(> .card-picture > img)',
+          );
+          const pending = await previews.count();
+          for (let i = 0; i < pending && (await previews.count()); i++) {
+            const row = previews.first();
+            const id = await row.getAttribute("data-card");
+            await row.scrollIntoViewIfNeeded();
+            await pg.waitForFunction(
+              (id) =>
+                !Array.from(
+                  document.querySelectorAll('.product-card[data-scope="grid"]'),
+                ).some(
+                  (el) =>
+                    el.getAttribute("data-card") === id &&
+                    el.querySelector(":scope > .card-picture > img"),
+                ),
+              id,
+            );
+          }
           await pg.evaluate(async () => {
             for (const img of document.images) img.loading = "eager";
             await Promise.all(
