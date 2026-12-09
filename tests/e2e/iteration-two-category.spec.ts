@@ -34,7 +34,7 @@ test("обложка обрезает фото в углу, а параметр�
     if (isMobile) expect(gap).toBeGreaterThanOrEqual(bounds.gap - 1);
     else expect(Math.abs(gap - bounds.gap)).toBeLessThan(1);
   }
-  expect(bounds.opacity).toBe("0.6");
+  expect(bounds.opacity).toBe("0.76");
   await go(page, "/catalog/zip-pakety");
   await expect(page.locator(".category-hero img")).toHaveAttribute(
     "src",

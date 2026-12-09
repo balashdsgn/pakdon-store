@@ -64,9 +64,10 @@ export function CategoryTiles({
   expanded?: boolean;
   storefront?: boolean;
 }) {
-  const known = new Set(categories.map((c) => c.slug));
+  const categoriesBySlug = new Map(categories.map((c) => [c.slug, c]));
   const tile = (t: Tile) => {
-    if (t.slug !== "all" && !known.has(t.slug)) return null;
+    if (t.slug !== "all" && !categoriesBySlug.has(t.slug)) return null;
+    const artwork = expanded ? categoriesBySlug.get(t.slug)?.tile : undefined;
     const order = desktopOrder.indexOf(t.slug);
     const placement = storefront ? storefrontPlacements[t.slug] : undefined;
     return (
@@ -75,7 +76,8 @@ export function CategoryTiles({
         key={t.slug}
         href={t.slug === "all" ? "/catalog" : "/catalog/" + t.slug}
         className="cat-tile"
-        data-glow={glow.has(t.slug) || undefined}
+        data-artwork={artwork ? true : undefined}
+        data-glow={(!artwork && glow.has(t.slug)) || undefined}
         data-square={(storefront && squareTiles.has(t.slug)) || undefined}
         data-desktop={order >= 0 || undefined}
         data-rotated={placement?.rotated}
@@ -90,17 +92,17 @@ export function CategoryTiles({
         }
       >
         <span className="cat-tile-label">
-          {storefront && t.slug === "doypak" ? <>Пакеты дой-<br />пак</> : t.label}
+          {storefront && t.slug === "doypak" ? <>Пакеты дой-<br />пак</> : (artwork?.label ?? t.label)}
         </span>
         <Image
           className="cat-tile-art"
-          src={placement?.image ?? "/images/categories/" + t.slug + ".webp"}
-          width={240}
-          height={240}
+          src={artwork?.image ?? placement?.image ?? "/images/categories/" + t.slug + ".webp"}
+          width={artwork ? 696 : 240}
+          height={artwork ? 608 : 240}
           alt=""
           sizes={
             expanded
-              ? "(max-width: 767px) 40vw, 14vw"
+              ? "(max-width: 767px) 46vw, (max-width: 1199px) 32vw, 18vw"
               : storefront ? "(min-width: 1200px) 7rem, 5.5rem" : "(max-width: 1199px) 22vw, 10vw"
           }
         />
@@ -160,9 +162,7 @@ export function CategoryTiles({
   if (expanded)
     return (
       <div className="cat-grid">
-        {[...rowOne, ...rowTwo, ...extra]
-          .filter((t) => t.slug !== "all")
-          .map(tile)}
+        {categories.map((c) => tile({ slug: c.slug, label: c.name, w: 0 }))}
       </div>
     );
   return (

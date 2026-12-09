@@ -38,7 +38,13 @@ export interface Category {
   name: string;
   icon: string;
   image: string;
-  hero: { title: string; specs: Characteristic[]; image: string };
+  tile?: { label: string; image: string };
+  hero: {
+    title: string;
+    specs: Characteristic[];
+    image: string;
+    artwork?: { phone: string; desktop: string };
+  };
   productCount: number;
   sort: number;
   filters: FilterDefinition[];

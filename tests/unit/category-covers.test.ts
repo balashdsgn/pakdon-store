@@ -29,3 +29,19 @@ it("оставляет место для текста на прозрачных 
     expect(occupied, asset).toBeGreaterThan(200);
   }
 });
+
+it("сохраняет отдельные кадры для плитки и двух размеров баннера каждой категории", async () => {
+  for (const { tile, hero } of categories) {
+    for (const [image, width, height] of [
+      [tile.image, 696, 608],
+      [hero.artwork.phone, 750, 540],
+      [hero.artwork.desktop, 1005, 495],
+    ] as const) {
+      const file = path.join(process.cwd(), "public", image);
+      const metadata = await sharp(file).metadata();
+      expect([metadata.width, metadata.height, metadata.hasAlpha], image).toEqual([
+        width, height, true,
+      ]);
+    }
+  }
+});

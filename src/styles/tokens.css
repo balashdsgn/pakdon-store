@@ -1,5 +1,8 @@
 /* Dev · 390:39621, 390:40703, 390:41559, 390:43910, 390:45381. */
 @theme static {
+  --color-category-end: #00a0e3;
+  --text-category-heading: 2.5rem;
+  --radius-category-top: 1.5rem;
   --color-hit: #cfe6f8;
   --color-sale: #ffe5ef;
   --color-new: #d7efe5;
