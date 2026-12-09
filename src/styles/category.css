@@ -84,12 +84,6 @@
     max-width: 72%;
     gap: 1rem;
   }
-  .category-hero[data-category="vpp-plenka"] dl {
-    column-gap: 0.5rem;
-  }
-  .category-hero[data-category="vpp-plenka"] .stat:not(:last-child) {
-    flex-shrink: 0;
-  }
   .category-hero dt {
     font-size: var(--text-label);
   }
