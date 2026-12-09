@@ -99,37 +99,40 @@ test.describe("мобильная навигация итерации 02", () =>
     });
   }
 
-  test("прокрутка вниз прячет верхнюю строку шапки одним движением, вверх — возвращает", async ({
+  test("поиск прилипает нативно, верхняя строка возвращается только у начала страницы", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await go(page, "/");
-    const root = page.locator("html");
-    const step = (top: number) =>
-      page.evaluate(async (y) => {
-        window.scrollTo({ top: y, behavior: "instant" });
-        await new Promise<void>((done) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => done())),
-        );
-      }, top);
-    const header = page.locator("header.site-head");
-    const initial = await bounds(header);
-    for (const y of [8, 18, 30, 20, 6]) {
-      await step(y);
-      await expect(root).toHaveAttribute("data-head", "partial");
+    const tools = page.locator(".mobile-tools"),
+      search = page.locator(".head-inner .searchbox");
+    const initial = await bounds(search),
+      initialTools = await bounds(tools);
+    for (const y of [8, 24, 35, 280, 160, 35, 8, 0]) {
+      await page.evaluate(
+        (top) => window.scrollTo({ top, behavior: "instant" }),
+        y,
+      );
+      await expect
+        .poll(async () => (await bounds(search)).top)
+        .toBeCloseTo(Math.max(0, initial.top - y), 0);
+      expect((await bounds(tools)).top).toBeCloseTo(
+        initialTools.top - Math.min(initial.top, y),
+        0,
+      );
+      expect(await tools.evaluate((el) => getComputedStyle(el).transform)).toBe(
+        "none",
+      );
+      expect(await search.evaluate((el) => getComputedStyle(el).position)).toBe(
+        "sticky",
+      );
       expect(
-        Math.abs(initial.top - (await bounds(header)).top - y),
-      ).toBeLessThan(1.1);
+        await page
+          .locator(".site-head")
+          .evaluate((el) => getComputedStyle(el).transform),
+      ).toBe("none");
+      await expect(page.locator("html")).not.toHaveAttribute("data-head", /.+/);
     }
-    await step(280);
-    await expect(root).toHaveAttribute("data-head", "compact");
-    const compact = await bounds(header);
-    await step(270);
-    expect(
-      Math.abs((await bounds(header)).top - compact.top - 10),
-    ).toBeLessThan(1.1);
-    await step(0);
-    await expect(root).toHaveAttribute("data-head", "full");
   });
 
   test("при возврате из товара шапка остаётся на месте в каждом кадре", async ({
@@ -140,7 +143,13 @@ test.describe("мобильная навигация итерации 02", () =>
     await page.evaluate(() =>
       window.scrollTo({ top: 900, behavior: "instant" }),
     );
-    await expect(page.locator("html")).toHaveAttribute("data-head", "compact");
+    await expect
+      .poll(() =>
+        page
+          .locator(".head-inner .searchbox")
+          .evaluate((el) => el.getBoundingClientRect().top),
+      )
+      .toBeCloseTo(0, 0);
     const header = page.locator("header.site-head");
     const original = (await bounds(header)).top;
     const visibleLink = page

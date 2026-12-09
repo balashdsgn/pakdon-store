@@ -61,8 +61,7 @@
   }
 }
 @media (width < 48em) {
-  html[data-product-sheet="open"],
-  html[data-product-sheet="open"] body {
+  html[data-product-sheet="open"] {
     overflow: hidden;
     overscroll-behavior: none;
   }

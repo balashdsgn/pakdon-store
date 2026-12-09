@@ -728,10 +728,6 @@
 .lightbox-thumbs button {
   width: 3.75rem;
 }
-::view-transition-group(lightbox-photo) {
-  animation-duration: var(--dur-base);
-  animation-timing-function: var(--ease-out);
-}
 @media (max-width: 47.9375em) {
   .lightbox[open] {
     grid-template-rows: 3.85rem minmax(0, 1fr) 4.5rem;
@@ -974,6 +970,11 @@
 .certificates .certificate-track button {
   min-height: 8.5rem;
 }
+@media (width >= 75em) {
+  .certificates .certificate-track button {
+    aspect-ratio: 210 / 297;
+  }
+}
 .lightbox {
   --photo-size: min(34.375rem, 76vw, calc(100dvh - 8rem));
   --thumb-gap: 1rem;
@@ -1065,5 +1066,72 @@
   }
   .lightbox-control {
     border-radius: var(--radius-control);
+  }
+}
+
+/* showModal places both the dialog and its backdrop above every document layer. */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+html:has(.lightbox[open]) body {
+  overflow: clip;
+}
+.lightbox[open]::backdrop {
+  animation: photo-backdrop-in 120ms var(--ease-out) both;
+}
+.lightbox[open] > * {
+  animation: photo-content-in 185ms var(--ease-out) 120ms both;
+}
+.lightbox[data-closing="true"] {
+  animation: photo-dismiss 240ms linear both;
+}
+.lightbox[data-closing="true"]::backdrop {
+  animation: photo-backdrop-out 120ms ease-in 120ms both;
+}
+.lightbox[data-closing="true"] > * {
+  animation: photo-content-out 120ms ease-in both;
+}
+@keyframes photo-backdrop-in {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes photo-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes photo-content-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes photo-content-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes photo-dismiss {
+  from {
+    pointer-events: none;
+  }
+  to {
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open],
+  .lightbox[open]::backdrop,
+  .lightbox[open] > * {
+    animation: none;
   }
 }

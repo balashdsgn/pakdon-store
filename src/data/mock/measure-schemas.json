@@ -18,16 +18,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 552,
-      "y2": 333,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 264,
+      "y2": 304,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -52,16 +52,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 555,
-      "y2": 338,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 282,
+      "y2": 303,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -86,16 +86,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 537,
-      "y2": 412,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 168,
+      "y2": 302,
+      "elbowX": 130,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -120,16 +120,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 559,
-      "y2": 352,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 258,
+      "y2": 300,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -186,16 +186,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 557,
-      "y2": 333,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 207,
+      "y2": 299,
+      "elbowX": 169,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -387,16 +387,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 554,
-      "y2": 340,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 274,
+      "y2": 302,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -428,16 +428,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 551,
-      "y2": 340,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 303,
+      "y2": 300,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -448,12 +448,12 @@
       "axis": "width",
       "kind": "dimension",
       "x1": 121.2,
-      "y1": 381.4,
+      "y1": 397.4,
       "x2": 359.2,
-      "y2": 537.4,
+      "y2": 553.4,
       "label": {
         "x": 240.2,
-        "y": 459.4,
+        "y": 475.4,
         "rotate": 33.2,
         "anchor": "middle",
         "size": 27
@@ -462,16 +462,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 511,
-      "y2": 404,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 238,
+      "y2": 300,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -496,16 +496,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 557,
-      "y2": 357,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 246,
+      "y2": 302,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -555,12 +555,12 @@
       "axis": "width",
       "kind": "dimension",
       "x1": 127.7,
-      "y1": 415.4,
+      "y1": 474.4,
       "x2": 481.7,
-      "y2": 515.4,
+      "y2": 574.4,
       "label": {
         "x": 304.7,
-        "y": 465.4,
+        "y": 524.4,
         "rotate": 15.8,
         "anchor": "middle",
         "size": 27
@@ -569,35 +569,36 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 556,
-      "y2": 342,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 174,
+      "y2": 292,
+      "elbowX": 136,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
     },
     {
       "axis": "mass",
-      "kind": "note",
-      "x1": 630,
-      "y1": 356,
-      "x2": 630,
-      "y2": 356,
+      "kind": "leader",
+      "x1": 28,
+      "y1": 456,
+      "x2": 210,
+      "y2": 323,
       "label": {
-        "x": 630,
-        "y": 356,
+        "x": 28,
+        "y": 404,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 27
       },
-      "caption": "масса рулона"
+      "caption": "масса рулона",
+      "elbowX": 169
     }
   ],
   "stretch-machine": [
@@ -619,35 +620,36 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 560,
-      "y2": 337,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 215,
+      "y2": 301,
+      "elbowX": 177,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
     },
     {
       "axis": "mass",
-      "kind": "note",
-      "x1": 630,
-      "y1": 356,
-      "x2": 630,
-      "y2": 356,
+      "kind": "leader",
+      "x1": 28,
+      "y1": 456,
+      "x2": 245,
+      "y2": 323,
       "label": {
-        "x": 630,
-        "y": 356,
+        "x": 28,
+        "y": 404,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 27
       },
-      "caption": "масса рулона"
+      "caption": "масса рулона",
+      "elbowX": 169
     }
   ],
   "tape-brown": [
@@ -669,16 +671,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 515,
-      "y2": 395,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 217,
+      "y2": 308,
+      "elbowX": 179,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -704,16 +706,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 474,
-      "y2": 371,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 405,
+      "y2": 300,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"
@@ -723,16 +725,16 @@
     {
       "axis": "winding",
       "kind": "leader",
-      "x1": 397,
-      "y1": 585,
-      "x2": 475,
-      "y2": 370,
-      "elbowX": 470,
+      "x1": 28,
+      "y1": 377,
+      "x2": 407,
+      "y2": 299,
+      "elbowX": 185,
       "label": {
-        "x": 415,
-        "y": 610,
+        "x": 28,
+        "y": 324,
         "rotate": 0,
-        "anchor": "middle",
+        "anchor": "start",
         "size": 30
       },
       "caption": "намотка"

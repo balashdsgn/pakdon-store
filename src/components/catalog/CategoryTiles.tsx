@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Category } from "@/lib/api/types";
+import { frameProperties, storefrontPlacements } from "./storefront-placements";
 
 /**
  * Category shortcuts in the spirit of Avito's home grid: short labels,
@@ -67,6 +68,7 @@ export function CategoryTiles({
   const tile = (t: Tile) => {
     if (t.slug !== "all" && !known.has(t.slug)) return null;
     const order = desktopOrder.indexOf(t.slug);
+    const placement = storefront ? storefrontPlacements[t.slug] : undefined;
     return (
       <Link
         transitionTypes={["nav-forward"]}
@@ -76,25 +78,30 @@ export function CategoryTiles({
         data-glow={glow.has(t.slug) || undefined}
         data-square={(storefront && squareTiles.has(t.slug)) || undefined}
         data-desktop={order >= 0 || undefined}
+        data-rotated={placement?.rotated}
         style={
           {
             "--tile-w": t.w + "rem",
             "--tile-span": t.span ?? 2,
             "--tile-order": order,
+            ...(placement && frameProperties("phone", placement.phone)),
+            ...(placement && frameProperties("desktop", placement.desktop)),
           } as CSSProperties
         }
       >
-        <span className="cat-tile-label">{t.label}</span>
+        <span className="cat-tile-label">
+          {storefront && t.slug === "doypak" ? <>Пакеты дой-<br />пак</> : t.label}
+        </span>
         <Image
           className="cat-tile-art"
-          src={"/images/categories/" + t.slug + ".webp"}
+          src={placement?.image ?? "/images/categories/" + t.slug + ".webp"}
           width={240}
           height={240}
           alt=""
           sizes={
             expanded
               ? "(max-width: 767px) 40vw, 14vw"
-              : "(max-width: 1199px) 22vw, 10vw"
+              : storefront ? "(min-width: 1200px) 7rem, 5.5rem" : "(max-width: 1199px) 22vw, 10vw"
           }
         />
       </Link>

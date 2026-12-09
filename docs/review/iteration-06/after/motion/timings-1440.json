@@ -1,0 +1,204 @@
+{
+  "width": 1440,
+  "state": "after",
+  "scroll": [
+    {
+      "scrollY": 0,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 24,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 280,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 160,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 20,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 0,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    }
+  ],
+  "menuOpen": [],
+  "menuClose": [],
+  "photoOpen": [
+    {
+      "ms": 1,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0,
+      "photoScale": "0.96",
+      "backdrop": 0.141774
+    },
+    {
+      "ms": 55,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0,
+      "photoScale": "0.96",
+      "backdrop": 0.955458
+    },
+    {
+      "ms": 115,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0,
+      "photoScale": "0.96",
+      "backdrop": 0.999996
+    },
+    {
+      "ms": 155,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0.664511,
+      "photoScale": "0.98658",
+      "backdrop": 1
+    },
+    {
+      "ms": 220,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0.973851,
+      "photoScale": "0.998954",
+      "backdrop": 1
+    },
+    {
+      "ms": 330,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "1",
+      "backdrop": 1
+    }
+  ],
+  "photoClose": [
+    {
+      "ms": 1,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "1",
+      "backdrop": 1
+    },
+    {
+      "ms": 55,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0.738789,
+      "photoScale": "0.989552",
+      "backdrop": 1
+    },
+    {
+      "ms": 115,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0.0699979,
+      "photoScale": "0.9628",
+      "backdrop": 1
+    },
+    {
+      "ms": 155,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0,
+      "photoScale": "0.96",
+      "backdrop": 0.884512
+    },
+    {
+      "ms": 200,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 0,
+      "photoScale": "0.96",
+      "backdrop": 0.501739
+    },
+    {
+      "ms": 270,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": false,
+      "photoOpacity": null,
+      "photoScale": null,
+      "backdrop": null
+    }
+  ]
+}

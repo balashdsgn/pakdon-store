@@ -1,0 +1,19 @@
+[
+  {
+    "width": 390,
+    "image": "/_next/image?url=%2Fimages%2Feditorial%2Fbag-size.webp&w=3840&q=75",
+    "mobileToc": "none",
+    "desktopToc": "none",
+    "reading": {
+      "whitespace": "nowrap",
+      "overflow": "ellipsis"
+    }
+  },
+  {
+    "width": 1440,
+    "image": "/_next/image?url=%2Fimages%2Feditorial%2Fbag-size.webp&w=3840&q=75",
+    "mobileToc": "none",
+    "desktopToc": "block",
+    "reading": null
+  }
+]

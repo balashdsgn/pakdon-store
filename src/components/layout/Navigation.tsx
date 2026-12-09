@@ -1,4 +1,5 @@
 "use client";
+import { isPageAvailable } from "@/lib/page-availability";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -86,6 +87,21 @@ export function Navigation({
     index: number,
     count?: number,
   ) {
+    const order = { "--i": index } as CSSProperties;
+    if (!isPageAvailable(href)) {
+      return (
+        <span
+          key={href}
+          role="link"
+          aria-disabled="true"
+          className="nav-item"
+          style={order}
+        >
+          <Icon name={icon} size={20} />
+          <span>{label}</span>
+        </span>
+      );
+    }
     const current = active(href);
     return (
       <Link
@@ -97,7 +113,7 @@ export function Navigation({
           onChoose?.(href);
         }}
         className={"nav-item" + (current ? " active" : "")}
-        style={{ "--i": index } as CSSProperties}
+        style={order}
         aria-current={current ? "location" : undefined}
       >
         {current && <i aria-hidden="true" className="nav-pill" />}

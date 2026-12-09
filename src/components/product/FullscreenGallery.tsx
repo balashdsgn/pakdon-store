@@ -26,6 +26,7 @@ export function FullscreenGallery({
   const [start] = useState(initial),
     [index, setIndex] = useState(initial),
     [zoomed, setZoomed] = useState(false),
+    [closing, setClosing] = useState(false),
     zoom = useRef(false);
   const [viewport, api] = useEmblaCarousel({
     startIndex: start,
@@ -46,12 +47,7 @@ export function FullscreenGallery({
     const el = dialog.current;
     if (!el) return;
     el.showModal();
-    const before = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      el.close();
-      document.body.style.overflow = before;
-    };
+    return () => el.close();
   }, []);
   useEffect(() => {
     if (!api) return;
@@ -103,10 +99,22 @@ export function FullscreenGallery({
         : "smooth",
     });
   }, [index]);
+  function dismiss() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) onClose();
+    else setClosing(true);
+  }
   return createPortal(
     <dialog
       ref={dialog}
       className="lightbox"
+      data-closing={closing}
+      onAnimationEnd={(event) => {
+        if (
+          event.target === event.currentTarget &&
+          event.animationName === "photo-dismiss"
+        )
+          onClose();
+      }}
       aria-label="Фотографии товара"
       onClick={(e) => {
         if (
@@ -114,7 +122,7 @@ export function FullscreenGallery({
           e.target instanceof Element &&
           !e.target.closest("button, .lightbox-thumbs, .lightbox-top span")
         )
-          onClose();
+          dismiss();
       }}
       onTouchStart={(e) => {
         const t = e.touches[0];
@@ -139,11 +147,11 @@ export function FullscreenGallery({
           t.clientY - start.y > 90 &&
           t.clientY - start.y > 1.6 * Math.abs(t.clientX - start.x)
         )
-          onClose();
+          dismiss();
       }}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        dismiss();
       }}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -162,7 +170,7 @@ export function FullscreenGallery({
           className="lightbox-control"
           aria-label="Закрыть"
           autoFocus
-          onClick={onClose}
+          onClick={dismiss}
         >
           <Icon name="close" />
         </button>
@@ -180,9 +188,12 @@ export function FullscreenGallery({
                 item={item}
                 index={n}
                 active={n === index}
-                near={Math.abs(index - n) <= 1 || Math.abs(index - n) === item.images.length - 1}
+                near={
+                  Math.abs(index - n) <= 1 ||
+                  Math.abs(index - n) === item.images.length - 1
+                }
                 onZoom={setZoom}
-                onDismiss={onClose}
+                onDismiss={dismiss}
               />
             </div>
           ))}

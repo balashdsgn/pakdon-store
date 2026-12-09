@@ -133,10 +133,7 @@ test("строка активных фильтров плавно сдвигае
   await go(page, "/articles");
   const grid = page.locator(".ed-grid");
   const bar = page.getByRole("group", { name: "Фильтры статей" });
-  const category = bar.getByRole("button", {
-    name: "Фильтры",
-    exact: true,
-  });
+  const category = bar.getByRole("button", { name: "Пакеты ВПП", exact: true });
   const firstY = await top(grid);
   const naturalGap = await page
     .locator(".ed-page")
@@ -145,17 +142,7 @@ test("строка активных фильтров плавно сдвигае
     (el) => el.getBoundingClientRect().bottom,
   );
   expect(Math.abs(firstY - belowBar - naturalGap)).toBeLessThan(1);
-  await category.click();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "Пакеты ВПП", exact: true })
-    .click();
-  await followGrid(
-    page,
-    page
-      .getByRole("dialog")
-      .getByRole("button", { name: "Применить", exact: true }),
-  );
+  await followGrid(page, category);
   const applied = page.getByRole("group", { name: "Применённые фильтры" });
   const clear = applied.getByRole("button", {
     name: "Убрать фильтр Пакеты ВПП",
@@ -192,20 +179,34 @@ test("при уменьшении движения фильтры статей �
   expect(Math.abs((await top(grid)) - y)).toBeLessThan(1);
 });
 
-test("можно применить две категории статей и снять каждую отдельно", async ({
+test("категории статей можно сочетать без ограничения и отключать по одной", async ({
   page,
 }) => {
   await go(page, "/articles");
-  const filters = page.getByRole("button", { name: "Фильтры", exact: true });
-  await filters.click();
-  const panel = page.getByRole("dialog", { name: "Фильтры" });
-  const choices = panel.locator("button[aria-pressed]");
-  const labels = await choices.allTextContents();
-  for (const index of [0, 1]) await choices.nth(index).click();
-  await panel.getByRole("button", { name: "Применить" }).click();
-  await expect(filters).toHaveAttribute("data-active", "true");
-  for (const label of labels.slice(0, 2)) {
-    await page.getByRole("button", { name: "Убрать фильтр " + label }).click();
-  }
-  await expect(filters).toHaveAttribute("data-active", "false");
+  const filters = page.getByRole("group", { name: "Фильтры статей" });
+  await expect(
+    filters.getByRole("button", { name: /сортировка|фильтры/i }),
+  ).toHaveCount(0);
+  const options = filters
+    .getByRole("group", { name: "Категории товаров" })
+    .getByRole("button");
+  const count = await options.count();
+  expect(count).toBeGreaterThanOrEqual(3);
+  const cards = page.locator(".ed-card-link");
+  const initial = await cards.count();
+  const first = options.first();
+  await first.click();
+  const firstCount = await cards.count();
+  expect(firstCount).toBeGreaterThan(0);
+  expect(firstCount).toBeLessThan(initial);
+  for (let i = 1; i < count; i++) await options.nth(i).click();
+  await expect(
+    filters.locator(
+      '[aria-labelledby="article-categories"] [aria-pressed="true"]',
+    ),
+  ).toHaveCount(count);
+  await expect(cards).toHaveCount(initial);
+  await first.click();
+  await expect(cards).toHaveCount(initial - firstCount);
+  await expect(options.nth(1)).toHaveAttribute("aria-pressed", "true");
 });

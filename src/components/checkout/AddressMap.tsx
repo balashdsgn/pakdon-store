@@ -15,6 +15,24 @@ export interface MapLocation {
   free?: boolean;
   route?: string;
 }
+const pinAssets = {
+  cdek: { name: "cdek", width: 79, height: 31 },
+  dellin: { name: "dellin", width: 111, height: 31 },
+  ozon: { name: "ozon", width: 107, height: 38 },
+  factory: { name: "factory", width: 138, height: 38 },
+  point: { name: "point", width: 33, height: 38 },
+};
+function mapPin(location: MapLocation) {
+  const badge = location.badge;
+  const asset =
+    badge === "cdek" ||
+    badge === "dellin" ||
+    badge === "ozon" ||
+    badge === "factory"
+      ? pinAssets[badge]
+      : pinAssets.point;
+  return { ...asset, src: `/images/checkout/map-pin-${asset.name}.svg` };
+}
 type Coordinate = [number, number];
 interface YMapInstance {
   addChild(entity: unknown): void;
@@ -139,11 +157,16 @@ export default function AddressMap({
         for (const location of items) {
           const pin = document.createElement("button");
           pin.type = "button";
+          const asset = mapPin(location);
           pin.className =
-            "ck-live-pin badge-" +
-            (location.badge ?? "address") +
-            (location.id === selected ? " selected" : "");
-          pin.textContent = location.label;
+            "ck-live-pin" + (location.id === selected ? " selected" : "");
+          pin.dataset.asset = asset.name;
+          const artwork = document.createElement("img");
+          artwork.src = asset.src;
+          artwork.width = asset.width;
+          artwork.height = asset.height;
+          artwork.alt = "";
+          pin.append(artwork);
           pin.setAttribute(
             "aria-label",
             location.label + ", " + location.address,
@@ -213,32 +236,29 @@ export default function AddressMap({
         />
         {!interactive && (
           <div className="ck-pins">
-            {preview.map((p, i) => (
-              <button
-                type="button"
-                className={
-                  "ck-pin pin-" +
-                  i +
-                  (p.badge ? " badge-" + p.badge : "") +
-                  (p.id === selected ? " selected" : "")
-                }
-                key={p.id}
-                onClick={() => setFocused(p.id)}
-                aria-label={p.label + ", " + p.address}
-              >
-                {p.badge === "factory" ? (
+            {preview.map((p, i) => {
+              const asset = mapPin(p);
+              return (
+                <button
+                  type="button"
+                  className={
+                    "ck-pin pin-" + i + (p.id === selected ? " selected" : "")
+                  }
+                  data-asset={asset.name}
+                  key={p.id}
+                  onClick={() => setFocused(p.id)}
+                  aria-label={p.label + ", " + p.address}
+                >
                   <Image
-                    src="/images/checkout/factory-logo.webp"
-                    className="ck-brand-pin"
-                    width={88}
-                    height={17}
-                    alt="Завод"
+                    src={asset.src}
+                    loading="eager"
+                    width={asset.width}
+                    height={asset.height}
+                    alt=""
                   />
-                ) : (
-                  p.label
-                )}
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         )}
         {onFilter && (

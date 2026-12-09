@@ -1,0 +1,204 @@
+{
+  "width": 1440,
+  "state": "before",
+  "scroll": [
+    {
+      "scrollY": 0,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 24,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 280,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 160,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 20,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    },
+    {
+      "scrollY": 0,
+      "top": 0,
+      "bottom": 0,
+      "transform": "none",
+      "searchTop": 13,
+      "searchPosition": "relative"
+    }
+  ],
+  "menuOpen": [],
+  "menuClose": [],
+  "photoOpen": [
+    {
+      "ms": 1,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    },
+    {
+      "ms": 55,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    },
+    {
+      "ms": 115,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    },
+    {
+      "ms": 155,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    },
+    {
+      "ms": 220,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    },
+    {
+      "ms": 330,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    }
+  ],
+  "photoClose": [
+    {
+      "ms": 1,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": true,
+      "photoOpacity": 1,
+      "photoScale": "none",
+      "backdrop": 1
+    },
+    {
+      "ms": 55,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": false,
+      "photoOpacity": null,
+      "photoScale": null,
+      "backdrop": null
+    },
+    {
+      "ms": 115,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": false,
+      "photoOpacity": null,
+      "photoScale": null,
+      "backdrop": null
+    },
+    {
+      "ms": 155,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": false,
+      "photoOpacity": null,
+      "photoScale": null,
+      "backdrop": null
+    },
+    {
+      "ms": 200,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": false,
+      "photoOpacity": null,
+      "photoScale": null,
+      "backdrop": null
+    },
+    {
+      "ms": 270,
+      "headerTop": 0,
+      "menuBackground": "none",
+      "menuPanel": null,
+      "itemOpacity": null,
+      "scrim": 0,
+      "nativeModal": false,
+      "photoOpacity": null,
+      "photoScale": null,
+      "backdrop": null
+    }
+  ]
+}

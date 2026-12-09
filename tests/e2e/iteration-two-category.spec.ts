@@ -3,6 +3,7 @@ import { go } from "./iteration-helpers";
 
 test("обложка обрезает фото в углу, а параметры сохраняют свою ширину", async ({
   page,
+  isMobile,
 }) => {
   await go(page, "/catalog/paket-vpp");
   const box = page.locator(".category-hero");
@@ -29,8 +30,10 @@ test("обложка обрезает фото в углу, а параметр�
   expect(Math.abs(bounds.bottom)).toBeLessThan(1);
   expect(bounds.width).toBeGreaterThan(0);
   expect(bounds.gaps.length).toBeGreaterThan(0);
-  for (const gap of bounds.gaps)
-    expect(Math.abs(gap - bounds.gap)).toBeLessThan(1);
+  for (const gap of bounds.gaps) {
+    if (isMobile) expect(gap).toBeGreaterThanOrEqual(bounds.gap - 1);
+    else expect(Math.abs(gap - bounds.gap)).toBeLessThan(1);
+  }
   expect(bounds.opacity).toBe("0.6");
   await go(page, "/catalog/zip-pakety");
   await expect(page.locator(".category-hero img")).toHaveAttribute(

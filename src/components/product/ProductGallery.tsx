@@ -1,10 +1,10 @@
 "use client";
 import { useContext } from "react";
+import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
 import { ProductBack } from "./ProductBack";
 import { formatPack } from "@/lib/format/pack";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
@@ -23,16 +23,6 @@ const FullscreenGallery = dynamic(
   { ssr: false },
 );
 
-function transition(update: () => void) {
-  if (
-    !document.startViewTransition ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    update();
-    return;
-  }
-  return document.startViewTransition(() => flushSync(update));
-}
 export function ProductGallery({
   item,
   share,
@@ -50,8 +40,7 @@ export function ProductGallery({
     startIndex: initialPhoto,
   });
   const [index, setIndex] = useState(initialPhoto),
-    [full, setFull] = useState(false),
-    [morph, setMorph] = useState(false);
+    [full, setFull] = useState(false);
   const gallery = useRef<HTMLDivElement>(null),
     thumbs = useRef<HTMLDivElement>(null),
     panel = useRef<HTMLDivElement>(null);
@@ -132,23 +121,12 @@ export function ProductGallery({
     },
     [api],
   );
-  const open = () => {
-    // The lightbox owns its transition independently of route navigation.
-    flushSync(() => setMorph(true));
-    transition(() => setFull(true));
-  };
+  const open = () => setFull(true);
   const close = () => {
-    const closing = transition(() => {
-      setFull(false);
-      requestAnimationFrame(() =>
-        panel.current
-          ?.querySelector<HTMLButtonElement>(`[data-index="${index}"]`)
-          ?.focus({ preventScroll: true }),
-      );
-    });
-    const cleanup = () => setMorph(false);
-    if (closing) closing.finished.then(cleanup, cleanup);
-    else requestAnimationFrame(cleanup);
+    flushSync(() => setFull(false));
+    panel.current
+      ?.querySelector<HTMLButtonElement>(`.photo-open[tabindex="0"]`)
+      ?.focus({ preventScroll: true });
   };
   const names: Record<string, string> = {
     "paket-vpp": "пакетов ВПП",
@@ -206,12 +184,6 @@ export function ProductGallery({
                   data-product-photo={
                     n === index && !full ? item.variantId : undefined
                   }
-                  style={{
-                    viewTransitionName:
-                      n === index && morph && !full
-                        ? "lightbox-photo"
-                        : undefined,
-                  }}
                 >
                   <ProductPhoto
                     item={item}

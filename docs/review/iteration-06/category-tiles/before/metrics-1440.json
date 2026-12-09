@@ -1,0 +1,434 @@
+[
+  {
+    "slug": "all",
+    "href": "/catalog",
+    "label": "Все",
+    "origin": [
+      8,
+      441.125
+    ],
+    "tile": [
+      265.078125,
+      17
+    ],
+    "photo": [
+      25.078125,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 25.078125,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fall.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "vpp-plenka",
+    "href": "/catalog/vpp-plenka",
+    "label": "Воздушно-пузырчатая плёнка",
+    "origin": [
+      273.078125,
+      441.125
+    ],
+    "tile": [
+      443.515625,
+      17
+    ],
+    "photo": [
+      203.515625,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 203.515625,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fvpp-plenka.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "kurerskie-pakety",
+    "href": "/catalog/kurerskie-pakety",
+    "label": "Курьерские пакеты",
+    "origin": [
+      716.59375,
+      441.125
+    ],
+    "tile": [
+      370.296875,
+      17
+    ],
+    "photo": [
+      130.296875,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 130.296875,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fkurerskie-pakety.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "zip-pakety",
+    "href": "/catalog/zip-pakety",
+    "label": "Зип-пакеты",
+    "origin": [
+      1086.890625,
+      441.125
+    ],
+    "tile": [
+      318.359375,
+      17
+    ],
+    "photo": [
+      78.359375,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 78.359375,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fzip-pakety.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "teplichnaya-plenka",
+    "href": "/catalog/teplichnaya-plenka",
+    "label": "Тепличная плёнка",
+    "origin": [
+      8,
+      685.125
+    ],
+    "tile": [
+      363.296875,
+      17
+    ],
+    "photo": [
+      123.296875,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 123.296875,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fteplichnaya-plenka.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "teploizolyaciya",
+    "href": "/catalog/teploizolyaciya",
+    "label": "Теплоизоляция",
+    "origin": [
+      371.296875,
+      685.125
+    ],
+    "tile": [
+      343.21875,
+      17
+    ],
+    "photo": [
+      103.21875,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 103.21875,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fteploizolyaciya.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "korobki",
+    "href": "/catalog/korobki",
+    "label": "Коробки",
+    "origin": [
+      714.515625,
+      685.125
+    ],
+    "tile": [
+      298.359375,
+      17
+    ],
+    "photo": [
+      58.359375,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 58.359375,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fkorobki.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "pochtovye-pakety",
+    "href": "/catalog/pochtovye-pakety",
+    "label": "Почтовые пакеты",
+    "origin": [
+      1012.875,
+      685.125
+    ],
+    "tile": [
+      359.265625,
+      17
+    ],
+    "photo": [
+      119.265625,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 119.265625,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fpochtovye-pakety.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "termoetiketki",
+    "href": "/catalog/termoetiketki",
+    "label": "Термоэтикетки",
+    "origin": [
+      8,
+      441.125
+    ],
+    "tile": [
+      342.578125,
+      17
+    ],
+    "photo": [
+      102.578125,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 102.578125,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Ftermoetiketki.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "paket-vpp",
+    "href": "/catalog/paket-vpp",
+    "label": "Пакеты ВПП",
+    "origin": [
+      8,
+      685.125
+    ],
+    "tile": [
+      328.65625,
+      17
+    ],
+    "photo": [
+      88.65625,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 88.65625,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fpaket-vpp.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "pakety-pvd",
+    "href": "/catalog/pakety-pvd",
+    "label": "Пакеты ПВД",
+    "origin": [
+      336.65625,
+      685.125
+    ],
+    "tile": [
+      327.40625,
+      17
+    ],
+    "photo": [
+      87.40625,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 87.40625,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fpakety-pvd.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "pvd-plenka",
+    "href": "/catalog/pvd-plenka",
+    "label": "ПВД плёнка",
+    "origin": [
+      664.0625,
+      685.125
+    ],
+    "tile": [
+      323.375,
+      17
+    ],
+    "photo": [
+      83.375,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 83.375,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fpvd-plenka.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "samokleyashchiesya-karmany",
+    "href": "/catalog/samokleyashchiesya-karmany",
+    "label": "Самоклеящиеся карманы",
+    "origin": [
+      987.4375,
+      685.125
+    ],
+    "tile": [
+      411.78125,
+      17
+    ],
+    "photo": [
+      171.78125,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 171.78125,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fsamokleyashchiesya-karmany.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "skotch",
+    "href": "/catalog/skotch",
+    "label": "Скотч",
+    "origin": [
+      8,
+      441.125
+    ],
+    "tile": [
+      280.46875,
+      17
+    ],
+    "photo": [
+      40.46875,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 40.46875,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fskotch.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "vspenennyj-polietilen",
+    "href": "/catalog/vspenennyj-polietilen",
+    "label": "Вспененный полиэтилен",
+    "origin": [
+      288.46875,
+      441.125
+    ],
+    "tile": [
+      408.515625,
+      17
+    ],
+    "photo": [
+      168.515625,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 168.515625,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fvspenennyj-polietilen.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "stretch",
+    "href": "/catalog/stretch",
+    "label": "Стретч плёнка",
+    "origin": [
+      696.984375,
+      441.125
+    ],
+    "tile": [
+      338.640625,
+      17
+    ],
+    "photo": [
+      98.640625,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 98.640625,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fstretch.webp&w=3840&q=75",
+    "loaded": 124,
+    "fit": "fill"
+  },
+  {
+    "slug": "doypak",
+    "href": "/catalog/doypak",
+    "label": "Пакеты дой-пак",
+    "origin": [
+      1035.625,
+      441.125
+    ],
+    "tile": [
+      348.34375,
+      17
+    ],
+    "photo": [
+      108.34375,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 108.34375,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Fdoypak.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  },
+  {
+    "slug": "termousadochnaya-plenka",
+    "href": "/catalog/termousadochnaya-plenka",
+    "label": "Термоусадочная плёнка",
+    "origin": [
+      8,
+      685.125
+    ],
+    "tile": [
+      401.578125,
+      17
+    ],
+    "photo": [
+      161.578125,
+      -226,
+      240,
+      240
+    ],
+    "labelWidth": 161.578125,
+    "rotation": "none",
+    "source": "/_next/image?url=%2Fimages%2Fcategories%2Ftermousadochnaya-plenka.webp&w=3840&q=75",
+    "loaded": 144,
+    "fit": "fill"
+  }
+]

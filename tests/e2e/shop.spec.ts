@@ -1,3 +1,4 @@
+import { isPageAvailable } from "../../src/lib/page-availability";
 import { test, expect } from "@playwright/test";
 test("каталог, фильтр, вариант, корзина и восстановление URL", async ({
   page,
@@ -58,7 +59,7 @@ test("поиск с клавиатуры, синонимы и пустая вы�
     page.getByRole("heading", { name: /ничего\sне\sнашлось/ }),
   ).toBeVisible();
 });
-test("кабинет, промокод и работающая форма оптового каталога", async ({
+test("кабинет, промокод и доступность временно закрытых разделов", async ({
   page,
 }) => {
   await page.goto("/");
@@ -69,6 +70,20 @@ test("кабинет, промокод и работающая форма опт
   await expect(page.getByRole("dialog")).toContainText("PAK10");
   await page.getByRole("link", { name: "Перейти в каталог" }).click();
   await expect(page).toHaveURL(/\/catalog$/);
+  for (const path of ["/wholesale", "/about"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: "Такой страницы нет" }),
+    ).toBeVisible();
+  }
+  const sitemap = await page.request.get("/sitemap.xml");
+  expect(await sitemap.text()).not.toMatch(/\/(?:wholesale|about)<\/loc>/);
+});
+test("оптовая форма принимает заявку, когда раздел открыт", async ({
+  page,
+}) => {
+  test.skip(!isPageAvailable("/wholesale"), "Оптовый каталог временно закрыт");
   await page.goto("/wholesale");
   await page.getByLabel("Имя", { exact: true }).fill("Демо");
   await page.locator("input[type=tel]").last().fill("79991234567");

@@ -258,9 +258,26 @@ html[data-page="cart"] .floating-dock :is(a, button:not(:disabled)) {
   .ck-summary .ck-lines {
     flex: 1;
     grid-auto-rows: max-content;
+    margin-inline-end: calc(var(--checkout-scrollbar-size) - 1rem);
+    padding-inline-end: calc(1rem - var(--checkout-scrollbar-size));
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
     overflow-y: auto;
     overscroll-behavior: contain;
     min-height: 0;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    .ck-summary .ck-lines { scrollbar-width: auto; scrollbar-color: auto; }
+    .ck-summary .ck-lines::-webkit-scrollbar { width: var(--checkout-scrollbar-size); }
+    .ck-summary .ck-lines::-webkit-scrollbar-track { background: transparent; }
+    .ck-summary .ck-lines::-webkit-scrollbar-thumb {
+      border-radius: var(--radius-xs);
+      background: var(--color-line);
+    }
+    .ck-summary .ck-lines::-webkit-scrollbar-thumb:hover { background: var(--color-secondary); }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .ck-summary .ck-lines:hover { scrollbar-color: var(--color-secondary) transparent; }
   }
 }
 @media (max-width: 47.9375em) {
@@ -296,7 +313,6 @@ html[data-page="cart"] .floating-dock :is(a, button:not(:disabled)) {
   padding: 1rem 0.75rem;
 }
 .ck-location + .ck-location { border-top: thin solid var(--color-border); }
-.ck-location:has([data-state="checked"]) { box-shadow: var(--shadow-location-selected); }
 .ck-address-sheet .ck-location label { min-height: 0; }
 .ck-address-sheet .ck-location-address { line-height: 1.375; }
 .ck-factory-sheet .ck-location-address { opacity: 0.6; }
@@ -306,41 +322,6 @@ html[data-page="cart"] .floating-dock :is(a, button:not(:disabled)) {
   color: var(--color-surface);
 }
 .ck-address-sheet .ck-button { width: 100%; flex-shrink: 0; }
-
-.ck-pin, .ck-live-pin {
-  --pin-color: var(--color-primary);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  border: thin solid var(--pin-color);
-  transform: translate(-50%, calc(-100% - 0.25rem));
-}
-.ck-pin::after, .ck-live-pin::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  transform: translateX(-50%);
-  border: 0.3rem solid transparent;
-  border-bottom: 0;
-  border-top: 0.45rem solid var(--pin-color);
-}
-.ck-pin::before, .ck-live-pin::before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  flex: none;
-  border-radius: var(--shape-circle);
-  background: var(--pin-color);
-}
-.ck-pin.selected, .ck-live-pin.selected { outline: 0.1rem solid var(--pin-color); }
-.badge-cdek { --pin-color: var(--color-brand-cdek); }
-.badge-ozon { --pin-color: var(--color-brand-ozon); }
-.badge-yandex { --pin-color: var(--color-brand-yandex); }
-.badge-dellin { --pin-color: var(--color-brand-dellin); }
-.badge-pek { --pin-color: var(--color-brand-pek); }
-.badge-dpd { --pin-color: var(--color-brand-dpd); }
-.badge-baikal { --pin-color: var(--color-brand-baikal); }
-.badge-kit { --pin-color: var(--color-brand-kit); }
 
 .ck-address-sheet .form-field { background: var(--color-surface); }
 .ck-pickup-sheet .ck-location-list { max-height: none; }
