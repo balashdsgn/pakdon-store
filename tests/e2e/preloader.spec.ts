@@ -11,6 +11,14 @@ test("секундная заставка при открытии, перехо�
         event.target.id === "brand-preloader"
       ) {
         event.target.setAttribute("data-last-animation", event.animationName);
+        const rect = event.target.getBoundingClientRect();
+        const coversScreen =
+          rect.left === 0 &&
+          rect.top === 0 &&
+          rect.right >= document.documentElement.clientWidth &&
+          rect.bottom >= document.documentElement.clientHeight &&
+          Number(getComputedStyle(event.target).opacity) > 0.95;
+        event.target.setAttribute("data-covers-screen", String(coversScreen));
       }
     });
     document.addEventListener("animationend", (event) => {
@@ -33,6 +41,8 @@ test("секундная заставка при открытии, перехо�
   ).toBe("1s");
   await expect(loader).toBeHidden();
   await expect(loader).toHaveAttribute("data-finished", "preloader-out:1");
+  await expect(loader).toHaveAttribute("data-covers-screen", "true");
+  await loader.evaluate((el) => el.removeAttribute("data-covers-screen"));
   const link = page.locator('a[href="/catalog/vpp-plenka"]:visible').first();
   await link.click();
   await expect(page).toHaveURL(/\/catalog\/vpp-plenka$/);
@@ -48,9 +58,11 @@ test("секундная заставка при открытии, перехо�
   ).toBe("none");
   await expect(loader).toBeHidden();
   await expect(loader).toHaveAttribute("data-finished", "route-preloader:1");
+  await expect(loader).toHaveAttribute("data-covers-screen", "true");
   await loader.evaluate((el) => {
     el.removeAttribute("data-last-animation");
     el.removeAttribute("data-finished");
+    el.removeAttribute("data-covers-screen");
   });
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
@@ -60,6 +72,7 @@ test("секундная заставка при открытии, перехо�
   );
   await expect(loader).toBeHidden();
   await expect(loader).toHaveAttribute("data-finished", "route-preloader:1");
+  await expect(loader).toHaveAttribute("data-covers-screen", "true");
 });
 
 test("при сокращённом движении заставка скрыта и её изображение не загружается", async ({
