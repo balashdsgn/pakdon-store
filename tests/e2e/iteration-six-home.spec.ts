@@ -46,6 +46,26 @@ test("временно закрытые разделы видны в меню и
   ).toHaveCount(0);
 });
 
+test("клавиатура переводит фокус в мобильное меню и возвращает на кнопку", async ({
+  page,
+  isMobile,
+  browserName,
+}) => {
+  test.skip(!isMobile, "Бургер виден на мобильном экране");
+  await go(page, "/");
+  const burger = page.locator(".burger-button");
+  await burger.focus();
+  await page.keyboard.press("Enter");
+  const menu = page.getByRole("dialog", { name: "Меню" });
+  await expect(menu.locator(".nav-title")).toBeFocused();
+  // Safari uses Option+Tab to include links in keyboard navigation by default.
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await expect(menu.locator(".nav-item[href]").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(burger).toBeFocused();
+});
+
 test("ссылки заводов сохраняют оформление при наведении, почта подчёркивается", async ({
   page,
   isMobile,

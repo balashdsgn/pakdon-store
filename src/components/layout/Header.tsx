@@ -202,6 +202,9 @@ export function Header({
             }}
             onOpenAutoFocus={(event) => {
               event.preventDefault();
+              panel.current
+                ?.querySelector<HTMLAnchorElement>(".nav-title")
+                ?.focus({ preventScroll: true });
             }}
             aria-describedby={undefined}
             onCloseAutoFocus={(e) => {
