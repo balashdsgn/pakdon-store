@@ -27,11 +27,6 @@ export default async function Home() {
         {delivery && <PromoBanner banner={delivery} />}
         <ProductRail title="Скидки до 20%" products={discount} />
         {finance && <PromoBanner banner={finance} />}
-        {banners
-          .filter((b) => b.promoCode)
-          .map((b) => (
-            <PromoBanner key={b.id} banner={b} />
-          ))}
       </div>
     </RouteTransition>
   );

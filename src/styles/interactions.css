@@ -32,7 +32,7 @@
   border-radius: var(--radius-m);
 }
 :is(.applied-filters, .ed-applied, .home-stack > .row) .chip:not(.selected),
-.ed-filterbar > button:not(.ed-filter-icon):not([aria-pressed="true"]) {
+.ed-filterbar > button:not([aria-pressed="true"]) {
   background: var(--color-chip);
   border: 0;
   border-radius: var(--radius-m);
@@ -43,7 +43,7 @@
   }
   :is(.applied-filters, .ed-applied, .home-stack > .row)
     .chip:not(.selected):hover,
-  .ed-filterbar > button:not(.ed-filter-icon):not([aria-pressed="true"]):hover {
+  .ed-filterbar > button:not([aria-pressed="true"]):hover {
     background: var(--color-chip-hover);
   }
 }
@@ -167,67 +167,6 @@
   > :last-child {
   margin-bottom: 0;
 }
-@media (width < 75em) {
-  /* One smooth slide instead of following every scroll pixel. */
-  html {
-    --head-visible-h: var(--head-h);
-  }
-  html[data-head="compact"] {
-    --head-visible-h: calc(var(--head-h) - var(--head-top-h, 0rem));
-  }
-  .site-head {
-    transform: translateY(0);
-    transition:
-      transform 360ms var(--ease-out),
-      box-shadow var(--dur-overlay);
-  }
-  html[data-head="compact"] .site-head {
-    transform: translateY(calc(-1 * var(--head-top-h, 0rem)));
-  }
-  .mobile-tools {
-    transition:
-      opacity 240ms var(--ease-out),
-      transform 360ms var(--ease-out);
-  }
-  html[data-head="compact"] .mobile-tools {
-    opacity: 0;
-    transform: translateY(0.375rem) scale(0.98);
-  }
-}
-@media (width < 75em) and (prefers-reduced-motion: reduce) {
-  .site-head,
-  .mobile-tools {
-    transition: none;
-  }
-}
-body:has(.site-head[data-menu-open="true"]) {
-  overflow: hidden;
-}
-.site-head[data-menu-open="true"] {
-  z-index: var(--z-modal);
-  border-radius: 0;
-}
-.menu-scrim {
-  position: fixed;
-  inset: var(--head-visible-h) 0 0;
-  background: var(--color-overlay);
-  z-index: var(--z-overlay);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 260ms,
-    visibility 260ms;
-}
-.menu-scrim[data-open="true"] {
-  opacity: 1;
-  visibility: visible;
-}
-.menu-dialog#mobile-menu {
-  min-height: 0;
-  max-height: calc(100dvh - var(--head-visible-h));
-  padding: 0.5rem var(--gutter) 0.875rem;
-  overflow: hidden;
-}
 #mobile-menu .nav-card {
   padding: 0;
   border-radius: 0;
@@ -248,51 +187,6 @@ body:has(.site-head[data-menu-open="true"]) {
   font-weight: var(--font-semibold);
   letter-spacing: -0.045em;
   white-space: nowrap;
-}
-/* The menu reads as the header growing downward: the same white surface
-   continues under the search row (no seam, no shadow between them), its
-   bottom edge slides down, then the items fade in one after another.
-   Closing plays the exact reverse. Radix only waits for an exit animation
-   whose name differs from the entry one, hence menu-unfold / menu-fold. */
-.menu-dialog#mobile-menu {
-  inset: var(--head-visible-h) 0 auto;
-  margin: 0;
-  width: 100%;
-  height: auto;
-  border-radius: 0 0 var(--radius-l) var(--radius-l);
-  box-shadow: var(--shadow-pop);
-}
-.site-head[data-menu-open="true"] {
-  box-shadow: none;
-}
-#mobile-menu[data-state="open"] {
-  animation: menu-unfold 420ms var(--ease-out);
-}
-#mobile-menu[data-state="closed"] {
-  animation: menu-fold 320ms var(--ease-in-out) forwards;
-}
-#mobile-menu[data-state="open"] :is(.nav-title, .nav-item, hr, .nav-phones) {
-  animation: nav-entry 280ms var(--ease-out) backwards;
-  animation-delay: calc(90ms + var(--i, 0) * 28ms);
-}
-#mobile-menu[data-state="closed"] :is(.nav-title, .nav-item, hr, .nav-phones) {
-  animation: nav-exit 140ms var(--ease-in) forwards;
-}
-@keyframes menu-unfold {
-  from {
-    clip-path: inset(0 0 100% 0 round 0 0 var(--radius-l) var(--radius-l));
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 0 0 var(--radius-l) var(--radius-l));
-  }
-}
-@keyframes menu-fold {
-  from {
-    clip-path: inset(0 0 0 0 round 0 0 var(--radius-l) var(--radius-l));
-  }
-  to {
-    clip-path: inset(0 0 100% 0 round 0 0 var(--radius-l) var(--radius-l));
-  }
 }
 @keyframes nav-exit {
   to {
@@ -435,29 +329,6 @@ body:has(.site-head[data-menu-open="true"]) {
     padding-bottom: 0;
   }
 }
-/* Dynamic scroll padding makes WebKit adjust the document position while the header moves. */
-@media (width < 75em) {
-  html {
-    scroll-padding-top: calc(var(--head-h) + 0.75rem);
-  }
-}
-.site-head[data-menu-open="true"] {
-  transition: transform 200ms var(--ease-out);
-}
-#mobile-menu[data-state="open"] {
-  animation-delay: var(--menu-delay, 0ms);
-  animation-fill-mode: backwards;
-}
-#mobile-menu[data-state="open"] :is(.nav-title, .nav-item, hr, .nav-phones) {
-  animation-delay: calc(var(--menu-delay, 0ms) + 90ms + var(--i, 0) * 28ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  #mobile-menu[data-state="open"],
-  #mobile-menu[data-state="open"] :is(.nav-title, .nav-item, hr, .nav-phones) {
-    animation-delay: 0s;
-  }
-}
-
 /* Footer text links: no underline at rest (only the hover line). */
 .footer-link {
   display: block;
@@ -493,62 +364,164 @@ body:has(.site-head[data-menu-open="true"]) {
 #mobile-menu .nav-phones {
   --i: 12;
 }
-.menu-scrim {
-  transition:
-    opacity 320ms var(--ease-in-out),
-    visibility 320ms;
-}
-
-.mobile-header-space,
 .nav-copy {
   display: none;
 }
-@media (width < 48em) {
-  .mobile-header-space {
-    display: block;
-    height: var(--head-h);
+@media (width < 75em) {
+  html {
+    --head-visible-h: calc(
+      var(--head-h) - var(--head-top-h, 3.3125rem) + env(safe-area-inset-top)
+    );
+    scroll-padding-top: calc(var(--head-visible-h) + 0.75rem);
   }
-  html:has(.canonical-product):not([data-product-sheet="open"])
-    .mobile-header-space {
-    display: none;
+  .site-head {
+    /* The top row is in normal flow. Only the search row stays on screen. */
+    position: sticky;
+    top: calc(env(safe-area-inset-top) - var(--head-top-h, 3.3125rem));
+    background: transparent;
+    isolation: isolate;
+    box-shadow: none;
   }
-  html[data-head] {
-    --head-visible-h: calc(var(--head-h) - var(--head-offset, 0rem));
+  .head-inner .searchbox {
+    position: sticky;
+    top: env(safe-area-inset-top);
   }
-  html[data-head] .site-head {
-    position: fixed;
+  .site-head::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
     inset: 0 0 auto;
-    transform: translate3d(0, calc(-1 * var(--head-offset, 0rem)), 0);
-    transition: box-shadow var(--dur-overlay);
+    height: 100dvh;
+    background: var(--color-surface);
+    clip-path: inset(
+      0 0 calc(100% - var(--head-h)) round 0 0 var(--radius-l) var(--radius-l)
+    );
+    transition: clip-path 240ms var(--ease-in-out) 120ms;
   }
-  html[data-head] .mobile-tools {
-    opacity: var(--head-opacity, 1);
-    transform: translateY(calc(var(--head-offset, 0rem) * 0.28));
-    transition: none;
+  .site-head:has(#mobile-menu) {
+    top: var(--menu-pin-top, 0rem);
+    z-index: var(--z-modal);
   }
-  html[data-head="compact"] .mobile-tools {
+  .site-head[data-menu-open="true"]::before {
+    clip-path: inset(
+      0 0 max(0rem, calc(100% - var(--head-h) - var(--menu-h, 0rem))) round 0 0
+        var(--radius-l) var(--radius-l)
+    );
+    transition: clip-path 280ms var(--ease-out);
+  }
+  .site-head::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    animation: sticky-shadow linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0rem var(--head-top-h, 3.3125rem);
+  }
+  .site-head:has(#mobile-menu)::after {
     visibility: hidden;
   }
-  #mobile-menu[data-state="open"] {
-    animation-duration: 280ms;
+  @keyframes sticky-shadow {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
-  #mobile-menu[data-state="open"] :is(.nav-title, .nav-item, hr, .nav-phones) {
-    animation-delay: calc(var(--menu-delay, 0ms) + 280ms + var(--i, 0) * 22ms);
+  html:has(#mobile-menu[data-state="open"]) {
+    overflow: hidden;
+  }
+  html:has(#mobile-menu[data-state="open"]) body,
+  html[data-product-sheet="open"] body {
+    overflow: clip;
+  }
+  .menu-dialog#mobile-menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    width: 100%;
+    margin: 0;
+    height: auto;
+    min-height: 0;
+    max-height: calc(100dvh - var(--head-h));
+    padding: 0.5rem var(--gutter) 0.875rem;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: hidden;
+    transform: none;
+  }
+  #mobile-menu .nav-card {
+    background: transparent;
+  }
+  #mobile-menu[data-state="open"] {
+    animation: none;
   }
   #mobile-menu[data-state="closed"] {
-    animation: menu-fold 320ms var(--ease-in-out) 150ms both;
+    animation: menu-presence 360ms both;
+  }
+  @keyframes menu-presence {
+    from {
+      pointer-events: none;
+    }
+    to {
+      pointer-events: none;
+    }
+  }
+  #mobile-menu[data-state="open"] :is(.nav-title, .nav-item, hr, .nav-phones) {
+    animation: nav-entry 200ms var(--ease-out) backwards;
+    animation-delay: calc(280ms + var(--i, 0) * 22ms);
+  }
+  #mobile-menu[data-state="closed"]
+    :is(.nav-title, .nav-item, hr, .nav-phones) {
+    animation: nav-exit 120ms var(--ease-in) forwards;
   }
   html:has(.site-head[data-menu-open="true"])::view-transition-old(
       .route-fade
     ) {
     display: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    #mobile-menu[data-state],
-    #mobile-menu[data-state] :is(.nav-title, .nav-item, hr, .nav-phones) {
-      animation-duration: 1ms;
-      animation-delay: 0s;
-    }
+}
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  z-index: var(--z-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--ease-in-out) 120ms,
+    visibility 0s 360ms;
+}
+.menu-scrim[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 280ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-head::before,
+  .menu-scrim {
+    transition: none;
+  }
+  #mobile-menu[data-state],
+  #mobile-menu[data-state] :is(.nav-title, .nav-item, hr, .nav-phones) {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
+@media (width >= 75em) {
+  .site-head {
+    animation: desktop-header-shadow linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0rem 0.25rem;
+  }
+  @keyframes desktop-header-shadow {
+    from { box-shadow: none; }
+    to { box-shadow: var(--shadow-float); }
   }
 }
 @media (width >= 75em) {
@@ -665,7 +638,7 @@ html[data-search="open"] body {
 @media (width < 48em) {
   html[data-product-sheet="open"]
     :is(.product-sheet-panel, .product-sheet-dimmer) {
-    top: var(--head-visible-h);
+    top: var(--sheet-header-h, var(--head-visible-h));
   }
   .recent-row button {
     font-size: var(--text-body);

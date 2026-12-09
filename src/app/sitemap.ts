@@ -1,3 +1,4 @@
+import { isPageAvailable } from "@/lib/page-availability";
 import type { MetadataRoute } from "next";
 import { catalog } from "@/lib/api/catalog";
 import { content } from "@/lib/content";
@@ -21,5 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...categories.map((c) => "/catalog/" + c.slug),
     ...products.map((p) => "/product/" + p.slug),
     ...articles.map((a) => "/articles/" + a.slug),
-  ].map((path) => ({ url: new URL(path, siteUrl).href }));
+  ]
+    .filter(isPageAvailable)
+    .map((path) => ({ url: new URL(path, siteUrl).href }));
 }

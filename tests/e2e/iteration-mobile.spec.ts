@@ -56,6 +56,8 @@ test("шапка сворачивает верхнюю строку при пр�
   await expect.poll(() => bottom(phone)).toBeLessThanOrEqual(1);
   await expect(headerSearch).toBeInViewport();
   await page.evaluate(() => scrollBy(0, -50));
+  await expect.poll(() => bottom(phone)).toBeLessThanOrEqual(1);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await expect(phone).toBeInViewport();
   await page.getByRole("button", { name: /Открыть\sменю/ }).click();
   const menu = page.getByRole("dialog");

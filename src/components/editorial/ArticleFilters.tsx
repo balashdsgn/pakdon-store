@@ -4,9 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import Image from "next/image";
-import { SortControl } from "@/components/ui/SortControl";
-import { Icon, Overlay } from "@/components/ui";
+import { Icon } from "@/components/ui";
 import {
   topics,
   type ArticleListItem,
@@ -14,12 +12,6 @@ import {
 } from "@/lib/content/types";
 import { ArticleCard } from "./ArticleCard";
 
-const sorts = [
-  { value: "newest", label: "Сначала новые" },
-  { value: "oldest", label: "Сначала ранние" },
-  { value: "shortest", label: "По времени чтения" },
-] as const;
-type Sort = (typeof sorts)[number]["value"];
 export interface FilterCategory {
   slug: string;
   name: string;
@@ -36,15 +28,9 @@ export function ArticleFilters({
     topic: ArticleTopic[];
     category: string[];
   }>({ topic: [], category: [] });
-  const [sort, setSort] = useState<Sort>("newest");
-  const [panel, setPanel] = useState(false);
-  const [draft, setDraft] = useState<string[]>([]);
   const body = useRef<HTMLDivElement>(null);
   const chips = useRef<HTMLDivElement>(null);
-  const categoryTrigger = useRef<HTMLButtonElement>(null);
-  const topicTriggers = useRef<
-    Partial<Record<ArticleTopic, HTMLButtonElement | null>>
-  >({});
+  const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
   const active = Boolean(topic.length || category.length);
   const reduced = useReducedMotion();
   const footerMotion = useRef<Animation | undefined>(undefined);
@@ -102,68 +88,65 @@ export function ArticleFilters({
             (!topic.length || topic.includes(entry.category)) &&
             (!category.length || category.includes(entry.catalogCategory)),
         )
-        .sort((a, b) =>
-          sort === "oldest"
-            ? a.date.localeCompare(b.date)
-            : sort === "shortest"
-              ? a.readingTime - b.readingTime || b.date.localeCompare(a.date)
-              : b.date.localeCompare(a.date),
-        ),
-    [articles, category, sort, topic],
+        .sort((a, b) => b.date.localeCompare(a.date)),
+    [articles, category, topic],
   );
 
   return (
     <>
       <div
-        className="ed-filterbar bleed-scroll"
+        className="ed-article-filters"
         role="group"
         aria-label="Фильтры статей"
       >
-        <SortControl
-          value={sort}
-          options={sorts}
-          onChange={setSort}
-          defaultValue="newest"
-        />
-        <button
-          ref={categoryTrigger}
-          type="button"
-          className="ed-filter-icon"
-          aria-label="Фильтры"
-          aria-haspopup="dialog"
-          aria-expanded={panel}
-          data-active={active}
-          onClick={() => {
-            setDraft(category);
-            setPanel(true);
-          }}
-        >
-          <Image
-            src="/images/editorial/filter.svg"
-            width={20}
-            height={20}
-            alt=""
-          />
-        </button>
-        {topics.map((item) => (
-          <button
-            key={item}
-            ref={(node) => {
-              topicTriggers.current[item] = node;
-            }}
-            type="button"
-            aria-pressed={topic.includes(item)}
-            onClick={() =>
-              apply({
-                topic: topic.includes(item)
-                  ? topic.filter((value) => value !== item)
-                  : [...topic, item],
-              })
-            }
-          >
-            {item}
-          </button>
-        ))}
+        <div role="group" aria-labelledby="article-categories">
+          <span id="article-categories">Категории товаров</span>
+          <div className="ed-filterbar">
+            {categories.map(({ slug, name }) => (
+              <button
+                key={slug}
+                ref={(node) => {
+                  triggers.current[slug] = node;
+                }}
+                type="button"
+                aria-pressed={category.includes(slug)}
+                onClick={() =>
+                  apply({
+                    category: category.includes(slug)
+                      ? category.filter((value) => value !== slug)
+                      : [...category, slug],
+                  })
+                }
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div role="group" aria-labelledby="article-topics">
+          <span id="article-topics">Темы статей</span>
+          <div className="ed-filterbar">
+            {topics.map((item) => (
+              <button
+                key={item}
+                ref={(node) => {
+                  triggers.current[item] = node;
+                }}
+                type="button"
+                aria-pressed={topic.includes(item)}
+                onClick={() =>
+                  apply({
+                    topic: topic.includes(item)
+                      ? topic.filter((value) => value !== item)
+                      : [...topic, item],
+                  })
+                }
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
       <div className="ed-filter-results" ref={body}>
         <div
@@ -188,7 +171,7 @@ export function ArticleFilters({
                     key={item}
                     className="chip"
                     onClick={() => {
-                      topicTriggers.current[item]?.focus({
+                      triggers.current[item]?.focus({
                         preventScroll: true,
                       });
                       apply({ topic: topic.filter((value) => value !== item) });
@@ -204,7 +187,7 @@ export function ArticleFilters({
                     key={slug}
                     className="chip"
                     onClick={() => {
-                      categoryTrigger.current?.focus({ preventScroll: true });
+                      triggers.current[slug]?.focus({ preventScroll: true });
                       apply({
                         category: category.filter((value) => value !== slug),
                       });
@@ -227,7 +210,7 @@ export function ArticleFilters({
         </p>
         <div className="ed-filtered-list">
           {results.length ? (
-            <div className="ed-grid" key={`${topic}/${category}/${sort}`}>
+            <div className="ed-grid" key={`${topic}/${category}`}>
               {results.map((entry) => (
                 <ArticleCard article={entry} key={entry.slug} />
               ))}
@@ -239,7 +222,9 @@ export function ArticleFilters({
                 className="ed-primary"
                 type="button"
                 onClick={() => {
-                  categoryTrigger.current?.focus({ preventScroll: true });
+                  Object.values(triggers.current)
+                    .find(Boolean)
+                    ?.focus({ preventScroll: true });
                   apply({ category: [], topic: [] });
                 }}
               >
@@ -249,36 +234,6 @@ export function ArticleFilters({
           )}
         </div>
       </div>
-      <Overlay title="Фильтры" open={panel} onClose={() => setPanel(false)}>
-        <div className="ed-options">
-          {categories.map((item) => (
-            <button
-              key={item.slug}
-              type="button"
-              aria-pressed={draft.includes(item.slug)}
-              onClick={() => {
-                setDraft((previous) =>
-                  previous.includes(item.slug)
-                    ? previous.filter((s) => s !== item.slug)
-                    : [...previous, item.slug],
-                );
-              }}
-            >
-              {item.name}
-            </button>
-          ))}
-          <button
-            type="button"
-            className="ed-primary"
-            onClick={() => {
-              apply({ category: draft });
-              setPanel(false);
-            }}
-          >
-            Применить
-          </button>
-        </div>
-      </Overlay>
     </>
   );
 }

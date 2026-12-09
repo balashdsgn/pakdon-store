@@ -211,7 +211,6 @@ export function ZoomPhoto({
         className="lightbox-image"
         style={{
           transform: `translate(${pose.x}px,${pose.y}px) scale(${pose.scale})`,
-          viewTransitionName: active ? "lightbox-photo" : undefined,
         }}
       >
         <ProductPhoto

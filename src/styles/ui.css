@@ -271,11 +271,9 @@
 .field:has([aria-invalid="true"]) {
   border-color: var(--color-danger);
 }
-/* Same gap below the breadcrumbs as above them (the grid's top padding). */
 .crumbs {
   font-size: var(--text-body-l);
   color: var(--color-muted);
-  margin-bottom: 1.5rem;
 }
 .crumbs + * {
   margin-top: 0;
@@ -487,7 +485,8 @@
   .segment:disabled {
     filter: none;
   }
-  :is(.crumbs, .nav-phones, .footer, .article-copy, .plain-link) a:hover,
+  :is(.crumbs, .nav-phones, .article-copy, .plain-link) a:hover,
+  .footer a:where(:not(.rating)):hover,
   .plain-link:hover {
     color: var(--color-primary-text);
     text-decoration: underline;
@@ -604,8 +603,14 @@ html[data-input="keyboard"] .field input:focus-visible {
 .crumbs {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
-  margin: 0 0 1.5rem;
+  --crumb-content-gap: 1rem;
+  margin: 0 0 calc(var(--crumb-content-gap) - var(--ed-gap, 0rem));
   min-width: 0;
+}
+@media (width < 48em) {
+  .crumbs {
+    --crumb-content-gap: 0.75rem;
+  }
 }
 .crumbs ol,
 .crumbs li {

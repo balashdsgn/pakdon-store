@@ -307,6 +307,7 @@
   position: absolute;
   inset: 0;
 }
+.ck-pins { isolation: isolate; }
 .ck-map-live {
   opacity: 0;
   pointer-events: none;
@@ -345,43 +346,40 @@
 .ck-pin,
 .ck-live-pin {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.22rem;
+  display: block;
   border: 0;
-  border-radius: var(--radius-l);
-  padding: 0.23rem 0.55rem;
-  white-space: nowrap;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font-weight: var(--font-semibold);
-  font-size: var(--text-label);
-  line-height: 1.1;
-  box-shadow: var(--shadow-float);
-  transform: translate(-50%, -50%);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
-.ck-live-pin {
-  transform: translate(-50%, -100%);
+.ck-live-pin { transform: translate(-1rem, -86%); }
+:is(.ck-pin, .ck-live-pin) img {
+  display: block;
+  max-width: none;
+  transform-origin: 12% 86%;
 }
-.ck-pin.selected,
-.ck-live-pin.selected {
-  color: var(--color-surface);
-  background: var(--color-primary);
+:is(.ck-pin, .ck-live-pin):is([data-asset="ozon"], [data-asset="factory"], [data-asset="point"]):not(.selected) img {
+  transform: scale(0.8);
 }
-.ck-pin.selected span {
-  color: var(--color-surface);
+:is(.ck-pin, .ck-live-pin):is([data-asset="cdek"], [data-asset="dellin"]).selected img {
+  transform: scale(1.25);
 }
+.ck-pin.selected, .ck-live-pin.selected { z-index: 1; }
 .ck-pin.pin-0 {
-  left: 46%;
-  top: 44%;
+  left: 48%;
+  top: 25%;
+}
+.ck-pin[data-asset="factory"].pin-0 {
+  left: 44%;
+  top: 41%;
 }
 .ck-pin.pin-1 {
-  left: 64%;
-  top: 62%;
+  left: 53%;
+  top: 49%;
 }
 .ck-pin.pin-2 {
-  left: 24%;
-  top: 65%;
+  left: 14%;
+  top: 51%;
 }
 .ck-pin.pin-3 {
   left: 30%;
@@ -910,21 +908,6 @@
   .ck-accordion .ck-icon {
     transition: none;
   }
-}
-.ck-pin {
-  padding-left: 1.75rem;
-  min-height: 1.35rem;
-}
-.ck-pin .ck-brand-pin {
-  width: 4.5rem;
-  height: auto;
-}
-.ck-pin,
-.ck-live-pin {
-  min-height: 1.5rem;
-  padding: 0.3rem 0.55rem;
-  box-shadow: var(--shadow-pop);
-  font-size: var(--text-caption);
 }
 .ck-fixed-wrap .ck-bottom-bar {
   padding: 0 0 env(safe-area-inset-bottom);

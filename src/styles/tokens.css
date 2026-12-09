@@ -41,6 +41,8 @@
   --color-chip-hover: rgb(255 255 255 / 90%);
   --color-light: #f6f8fa;
   --color-skeleton: #e1e7eb;
+  --color-line: var(--color-border);
+  --checkout-scrollbar-size: 4px;
   --color-line-light: #dce4e9;
   --color-brand-ozon: #005bff;
   --color-brand-yandex: #a74d00;
@@ -112,7 +114,6 @@
     0 0.25rem 1rem color-mix(in srgb, var(--color-ink) 10%, transparent),
     0 0.0625rem 0.1875rem color-mix(in srgb, var(--color-ink) 6%, transparent);
   --shadow-autofill: inset 0 0 0 100rem var(--color-surface);
-  --shadow-location-selected: inset 0.2rem 0 var(--color-primary);
   --shadow-pop: 0 0.5rem 1.5rem
     color-mix(in srgb, var(--color-ink) 18%, transparent);
   --z-sticky: 10;
@@ -164,7 +165,6 @@
   }
 }
 :root {
-  --category-stat-gap:24px;
   --dur-card-hover:250ms;
   --shadow-card-hover:0 .5rem 1.75rem rgb(35 55 108 / 9%);
 }

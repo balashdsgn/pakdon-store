@@ -1,3 +1,4 @@
+import { isPageAvailable } from "@/lib/page-availability";
 import Image from "next/image";
 import Link from "next/link";
 import type { Contacts } from "@/lib/api/types";
@@ -66,12 +67,16 @@ export function Footer({
           </section>
         ))}
         <section>
-          <Link className="footer-link" href="/about">
-            О компании
-          </Link>
+          {isPageAvailable("/about") && (
+            <Link className="footer-link" href="/about">
+              О компании
+            </Link>
+          )}
           <div>
             <small>Сотрудничество</small>
-            <a href={"mailto:" + c.email}>{c.email}</a>
+            <a className="footer-link" href={"mailto:" + c.email}>
+              {c.email}
+            </a>
           </div>
           <div>
             <small>Режим работы</small>

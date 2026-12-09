@@ -3,14 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Dialog } from "radix-ui";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Category, Contacts } from "@/lib/api/types";
 import { cartTotal, useCart } from "@/store/cart";
 import { Icon, IconButton, Overlay, useDialog } from "@/components/ui";
 import { money } from "@/lib/money";
 import { Navigation } from "./Navigation";
 import { SearchBox } from "./SearchBox";
-import { useScrollDirection } from "./useScrollDirection";
 function Bars({ open }: { open: boolean }) {
   return (
     <span className="burger-bars" data-open={open} aria-hidden="true">
@@ -30,12 +29,31 @@ export function Header({
   const [menu, setMenu] = useState(false),
     [phones, setPhones] = useState(false);
   const head = useRef<HTMLElement>(null),
+    panel = useRef<HTMLDivElement>(null),
     burger = useRef<HTMLButtonElement>(null),
     phoneSource = useRef<HTMLElement | null>(null),
     redirectingFocus = useRef(false);
-  const { open, active, toast } = useDialog(),
+  const { open, toast } = useDialog(),
     total = cartTotal(useCart((s) => s.lines));
-  useScrollDirection(head, menu || phones || !!active);
+  useLayoutEffect(() => {
+    const header = head.current;
+    if (!header) return;
+    const inner = header.querySelector<HTMLElement>(".head-inner")!;
+    const search = inner.querySelector<HTMLElement>(".searchbox")!;
+    const root = document.documentElement;
+    const measure = () => {
+      if (!header.offsetHeight) return;
+      root.style.setProperty("--head-h", `${header.offsetHeight}px`);
+      root.style.setProperty("--head-top-h", `${search.offsetTop}px`);
+      if (panel.current)
+        header.style.setProperty("--menu-h", `${panel.current.offsetHeight}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(inner);
+    if (panel.current) observer.observe(panel.current);
+    measure();
+    return () => observer.disconnect();
+  }, [menu]);
   const path = usePathname();
   const [destination, setDestination] = useState<string | null>(null);
   useEffect(() => {
@@ -45,11 +63,12 @@ export function Header({
   }, [menu, path, destination]);
   function toggleMenu() {
     setDestination(null);
-    if (!menu) {
-      const root = document.documentElement;
-      const offset = parseFloat(root.style.getPropertyValue("--head-offset"));
-      root.style.setProperty("--menu-delay", offset > 1 ? "200ms" : "0ms");
-    }
+    const header = head.current;
+    if (!menu && header)
+      header.style.setProperty(
+        "--menu-pin-top",
+        `${header.getBoundingClientRect().top}px`,
+      );
     setMenu(!menu);
   }
   const phone = (
@@ -109,7 +128,6 @@ export function Header({
   }, [menu]);
   return (
     <>
-      <div className="mobile-header-space" aria-hidden="true" />
       <header
         ref={head}
         className="site-head"
@@ -173,16 +191,9 @@ export function Header({
             </span>
           </Link>
         </div>
-      </header>
-      <div
-        className="menu-scrim"
-        data-open={menu}
-        aria-hidden="true"
-        onClick={() => setMenu(false)}
-      />
-      <Dialog.Root modal={false} open={menu} onOpenChange={setMenu}>
-        <Dialog.Portal>
+        <Dialog.Root modal={false} open={menu} onOpenChange={setMenu}>
           <Dialog.Content
+            ref={panel}
             className="dialog menu-dialog"
             id="mobile-menu"
             onInteractOutside={(event) => {
@@ -209,8 +220,14 @@ export function Header({
               />
             </div>
           </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+        </Dialog.Root>
+      </header>
+      <div
+        className="menu-scrim"
+        data-open={menu}
+        aria-hidden="true"
+        onClick={() => setMenu(false)}
+      />
       <Overlay
         open={phones}
         title="Связаться с заводом"

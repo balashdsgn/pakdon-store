@@ -18,8 +18,9 @@ interface Props {
 function Dimension({ guide, value }: { guide: MeasureGuide; value: string }) {
   const { x1, y1, x2, y2, label } = guide;
   const length = Math.hypot(x2 - x1, y2 - y1);
-  const nx = (-(y2 - y1) / length) * 6.8,
-    ny = ((x2 - x1) / length) * 6.8;
+  // Quantize the normal so WebKit and the server serialize the same SVG ticks.
+  const nx = Number(((-(y2 - y1) / length) * 6.8).toFixed(2)),
+    ny = Number((((x2 - x1) / length) * 6.8).toFixed(2));
   // Match the white break in Figma's dimensional rail. Vary its width with the selected value.
   const labelWidth =
     [...value].reduce(

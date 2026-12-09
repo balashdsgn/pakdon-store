@@ -174,6 +174,8 @@ export function ProductSheetStack({
       query = matchMedia("(max-width:767px)");
     const sync = () => {
       if (query.matches) {
+        const header = document.querySelector(".site-head");
+        if (header) html.style.setProperty("--sheet-header-h", `${header.getBoundingClientRect().bottom}px`);
         html.dataset.productSheet = "open";
         if (stack.length === 1 && window.scrollY !== baseScroll.current)
           window.scrollTo({ top: baseScroll.current, behavior: "instant" });

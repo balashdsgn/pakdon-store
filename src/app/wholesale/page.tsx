@@ -1,3 +1,5 @@
+import { isPageAvailable } from "@/lib/page-availability";
+import { notFound } from "next/navigation";
 import { bindShortWords } from "@/lib/format/typography";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import Image from "next/image";
@@ -39,6 +41,7 @@ const features = [
 ];
 
 export default async function WholesalePage() {
+  if (!isPageAvailable("/wholesale")) notFound();
   const [categories, products] = await Promise.all([
     catalog.getCategories(),
     catalog.getAllProducts(),

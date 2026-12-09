@@ -178,3 +178,71 @@ test("страница товара сохраняет фотографию, в�
     "true",
   );
 });
+
+test("полноэкранная подложка покрывает шапку и плавающие кнопки с первого кадра", async ({
+  page,
+}) => {
+  await page.goto("/catalog/paket-vpp");
+  await page.locator(".product-grid .photo-link").first().click();
+  const open = page
+    .getByRole("button", { name: "Открыть фотографии товара" })
+    .first();
+  await expect(open).toBeVisible();
+  const firstFrame = page.evaluate(
+    () =>
+      new Promise<{
+        modal: boolean;
+        covers: boolean[];
+        backdrop: number;
+        photo: number;
+        controls: number;
+      }>((resolve) => {
+        const observer = new MutationObserver(() => {
+          const dialog = document.querySelector<HTMLDialogElement>(
+            "dialog.lightbox:modal",
+          );
+          if (!dialog) return;
+          observer.disconnect();
+          const centers = [".site-head", ".floating-dock"].map((selector) => {
+            const box = document
+              .querySelector(selector)!
+              .getBoundingClientRect();
+            return [
+              Math.min(innerWidth - 1, Math.max(1, box.right - 6)),
+              Math.min(innerHeight - 1, Math.max(1, box.bottom - 6)),
+            ];
+          });
+          resolve({
+            modal: dialog.matches(":modal"),
+            covers: centers.map(([x, y]) =>
+              dialog.contains(document.elementFromPoint(x!, y!)),
+            ),
+            backdrop: Number(getComputedStyle(dialog, "::backdrop").opacity),
+            photo: Number(
+              getComputedStyle(dialog.querySelector(".lightbox-window")!)
+                .opacity,
+            ),
+            controls: Number(
+              getComputedStyle(dialog.querySelector(".lightbox-top")!).opacity,
+            ),
+          });
+        });
+        observer.observe(document.body, {
+          subtree: true,
+          attributes: true,
+          childList: true,
+        });
+      }),
+  );
+  await open.click();
+  const first = await firstFrame;
+  expect(first.modal).toBe(true);
+  expect(first.covers).toEqual([true, true]);
+  expect(first.backdrop).toBeGreaterThan(0);
+  expect(first.photo).toBe(0);
+  expect(first.controls).toBe(0);
+  const dialog = page.locator("dialog.lightbox");
+  await expect(dialog.locator(".lightbox-window")).toHaveCSS("opacity", "1");
+  await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+});

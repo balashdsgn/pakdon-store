@@ -1,3 +1,5 @@
+import { isPageAvailable } from "@/lib/page-availability";
+import { notFound } from "next/navigation";
 import { bindShortWords } from "@/lib/format/typography";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +25,7 @@ export function generateMetadata() {
 }
 const clients = ["М.Видео", "Яндекс", "Почта России", "Ozon", "СДЭК"];
 export default async function AboutPage() {
+  if (!isPageAvailable("/about")) notFound();
   const [contacts, categories] = await Promise.all([
     catalog.getContacts(),
     catalog.getCategories(),

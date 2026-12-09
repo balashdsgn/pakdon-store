@@ -1,3 +1,4 @@
+import { isPageAvailable } from "../../src/lib/page-availability";
 import { expect, test } from "@playwright/test";
 import { go } from "./iteration-helpers";
 
@@ -55,12 +56,13 @@ test("страницы сохраняют ширину на пяти мобил�
       "/",
       "/catalog/paket-vpp",
       "/catalog/teplichnaya-plenka",
+      "/catalog/teploizolyaciya",
       "/wholesale",
       "/calculator",
       "/articles",
       "/product/paket-vpp",
       "/cart",
-    ]) {
+    ].filter(isPageAvailable)) {
       await go(page, path);
       await page.evaluate(() => document.fonts.ready);
       const results = await page.evaluate(async () => {
