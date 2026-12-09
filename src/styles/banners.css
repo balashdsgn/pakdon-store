@@ -98,6 +98,17 @@
   background-repeat: no-repeat;
 }
 
+.promo-first-preview {
+  filter: blur(0.2rem);
+}
+.promo-banner:has(> img[data-hero-priority][data-photo-ready]) > .promo-first-preview {
+  opacity: 0;
+  transition: opacity var(--dur-pop) var(--ease-out);
+}
+@media (scripting: none) {
+  .promo-first-preview { display: none; }
+}
+
 /* Carousel banners: the picture keeps its top inside the banner. */
 .hero-banner {
   --banner-h: 10.5rem;

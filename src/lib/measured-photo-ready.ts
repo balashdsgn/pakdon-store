@@ -2,7 +2,7 @@
 // paint together even when the JavaScript bundles are still in flight.
 export const measuredPhotoReady = `document.addEventListener('load', function (event) {
   const img = event.target;
-  if (!(img instanceof HTMLImageElement) || !img.parentElement?.hasAttribute('data-measured-frame') || img.dataset.photoReady) return;
+  if (!(img instanceof HTMLImageElement) || (!img.parentElement?.hasAttribute('data-measured-frame') && !img.hasAttribute('data-hero-priority')) || img.dataset.photoReady) return;
   const src = img.currentSrc || img.src;
   function show() {
     if (!img.naturalWidth || (img.currentSrc || img.src) !== src || img.dataset.photoReady) return;

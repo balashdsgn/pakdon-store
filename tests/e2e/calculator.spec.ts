@@ -27,8 +27,8 @@ test("калькулятор сохраняет масштаб пакета, м�
   await expect(drawing.locator("img")).toHaveCount(1);
   await expect
     .poll(() =>
-      layer.evaluate((img) =>
-        new URL((img as HTMLImageElement).currentSrc).searchParams.get("url"),
+      layer.evaluate((img: HTMLImageElement) =>
+        img.currentSrc ? new URL(img.currentSrc).searchParams.get("url") : null,
       ),
     )
     .toBe("/images/calculator/without-flap.webp");

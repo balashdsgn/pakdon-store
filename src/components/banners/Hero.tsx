@@ -50,6 +50,13 @@ export function PromoBanner({
         "promo-banner " + (hero ? "hero-banner " : "") + "promo-" + banner.id
       }
     >
+      {priority && preview && (
+        <span
+          aria-hidden="true"
+          className="promo-art promo-art-preview promo-first-preview"
+          style={{ backgroundImage: `url("${preview}")` }}
+        />
+      )}
       {renderArt ? (
         <Image
           className="promo-art"
@@ -59,7 +66,9 @@ export function PromoBanner({
           height={400}
           sizes={bannerPhotoSizes(banner.id, hero)}
           loading={warm && !priority ? "eager" : undefined}
-          fetchPriority={warm && !priority ? "low" : undefined}
+          fetchPriority={priority ? "high" : warm ? "low" : undefined}
+          placeholder={priority ? "empty" : undefined}
+          data-hero-priority={priority || undefined}
           preload={priority}
         />
       ) : preview ? (

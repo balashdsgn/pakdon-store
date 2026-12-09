@@ -15,13 +15,14 @@ export function PhotoImage({
   alt,
   className,
   compactPreview = false,
+  placeholder,
   onLoad,
   ...props
 }: Omit<ImageProps, "src"> & { src: string; compactPreview?: boolean }) {
   const preview = blurFor(src);
   // Offscreen rows reuse their 16px WebP directly, avoiding a repeated SVG filter
   // in the document. Their interactive cards mount well before entering view.
-  const placeholder = compactPreview ? preview : preview && "blur";
+  const fallback = compactPreview ? preview : preview && "blur";
   return (
     <Image
       {...props}
@@ -30,7 +31,7 @@ export function PhotoImage({
       alt={alt}
       className={[styles.photo, className].filter(Boolean).join(" ")}
       ref={checkCache}
-      placeholder={placeholder ?? "empty"}
+      placeholder={placeholder ?? fallback ?? "empty"}
       blurDataURL={preview}
       suppressHydrationWarning
       data-shop-photo=""

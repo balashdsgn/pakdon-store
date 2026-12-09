@@ -159,11 +159,16 @@ test.describe("мобильная навигация итерации 02", () =>
       );
     const header = page.locator("header.site-head");
     const original = (await bounds(header)).top;
-    const visibleLink = page
-      .locator(".product-grid .card-picture .photo-link")
-      .first();
-    // Programmatic activation preserves the measured list position at exactly 900 px.
-    await visibleLink.evaluate((a: HTMLAnchorElement) => a.click());
+    const links = page.locator(".product-grid .card-picture .photo-link");
+    // Tap a photo already on screen so Playwright does not scroll the catalogue.
+    const index = await links.evaluateAll((items) => items.findIndex((link) => {
+      const rect = link.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      return rect.top >= 0 && rect.bottom <= innerHeight && document.elementFromPoint(x, y) === link;
+    }));
+    expect(index).toBeGreaterThanOrEqual(0);
+    await links.nth(index).tap();
     const sheet = page.locator('.product-sheet-panel[data-current="true"]');
     await expect(sheet).toBeVisible();
     const headerRect = await bounds(header);
