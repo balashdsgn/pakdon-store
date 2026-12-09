@@ -55,8 +55,11 @@ test("шапка сворачивает верхнюю строку при пр�
   await page.evaluate(() => scrollBy(0, 400));
   await expect.poll(() => bottom(phone)).toBeLessThanOrEqual(1);
   await expect(headerSearch).toBeInViewport();
-  await page.evaluate(() => scrollBy(0, -50));
-  await expect.poll(() => bottom(phone)).toBeLessThanOrEqual(1);
+  await page.evaluate(() => scrollBy(0, -6));
+  await expect
+    .poll(() => phone.evaluate((el) => el.getBoundingClientRect().top))
+    .toBeGreaterThan(0);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await expect(phone).toBeInViewport();
   await page.getByRole("button", { name: /Открыть\sменю/ }).click();

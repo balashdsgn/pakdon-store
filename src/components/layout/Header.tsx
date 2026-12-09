@@ -54,6 +54,41 @@ export function Header({
     measure();
     return () => observer.disconnect();
   }, [menu]);
+  useEffect(() => {
+    const root = document.documentElement;
+    const mobile = matchMedia("(width < 75em)");
+    const scrollPosition = () =>
+      Math.max(
+        0,
+        Math.min(window.scrollY, root.scrollHeight - root.clientHeight),
+      );
+    let previous = scrollPosition();
+    const onScroll = () => {
+      if (!mobile.matches) return;
+      const y = scrollPosition();
+      if (Math.abs(y - previous) < 2 && y !== 0) return;
+      const upward = y < previous;
+      previous = y;
+      if (
+        root.dataset.productSheet === "open" ||
+        root.dataset.search === "open" ||
+        head.current?.querySelector("#mobile-menu")
+      )
+        return;
+      root.toggleAttribute("data-head-revealed", upward || y === 0);
+    };
+    const reset = () => {
+      previous = scrollPosition();
+      root.removeAttribute("data-head-revealed");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    mobile.addEventListener("change", reset);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      mobile.removeEventListener("change", reset);
+      reset();
+    };
+  }, []);
   const path = usePathname();
   const [destination, setDestination] = useState<string | null>(null);
   useEffect(() => {

@@ -99,40 +99,42 @@ test.describe("мобильная навигация итерации 02", () =>
     });
   }
 
-  test("поиск прилипает нативно, верхняя строка возвращается только у начала страницы", async ({
+  test("поиск сохраняет отступ, верхняя строка возвращается при смене направления", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await go(page, "/");
-    const tools = page.locator(".mobile-tools"),
-      search = page.locator(".head-inner .searchbox");
-    const initial = await bounds(search),
-      initialTools = await bounds(tools);
-    for (const y of [8, 24, 35, 280, 160, 35, 8, 0]) {
-      await page.evaluate(
-        (top) => window.scrollTo({ top, behavior: "instant" }),
-        y,
+    const tools = page.locator(".mobile-tools");
+    const search = page.locator(".head-inner .searchbox");
+    const initial = await bounds(search);
+    const initialTools = await bounds(tools);
+    const gap = await page
+      .locator("html")
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) / 2);
+    const scroll = (top: number) =>
+      page.evaluate(
+        (y) => window.scrollTo({ top: y, behavior: "instant" }),
+        top,
       );
+    for (const y of [8, 24, 35, 800]) {
+      await scroll(y);
       await expect
         .poll(async () => (await bounds(search)).top)
-        .toBeCloseTo(Math.max(0, initial.top - y), 0);
-      expect((await bounds(tools)).top).toBeCloseTo(
-        initialTools.top - Math.min(initial.top, y),
-        0,
-      );
-      expect(await tools.evaluate((el) => getComputedStyle(el).transform)).toBe(
-        "none",
-      );
-      expect(await search.evaluate((el) => getComputedStyle(el).position)).toBe(
-        "sticky",
-      );
-      expect(
-        await page
-          .locator(".site-head")
-          .evaluate((el) => getComputedStyle(el).transform),
-      ).toBe("none");
-      await expect(page.locator("html")).not.toHaveAttribute("data-head", /.+/);
+        .toBeCloseTo(Math.max(gap, initial.top - y), 0);
     }
+    await scroll(794);
+    await expect
+      .poll(async () => (await bounds(tools)).top)
+      .toBeCloseTo(initialTools.top, 0);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(700);
+    await scroll(806);
+    await expect
+      .poll(async () => (await bounds(search)).top)
+      .toBeCloseTo(gap, 0);
+    await scroll(0);
+    await expect
+      .poll(async () => (await bounds(tools)).top)
+      .toBeCloseTo(initialTools.top, 0);
   });
 
   test("при возврате из товара шапка остаётся на месте в каждом кадре", async ({
@@ -149,7 +151,12 @@ test.describe("мобильная навигация итерации 02", () =>
           .locator(".head-inner .searchbox")
           .evaluate((el) => el.getBoundingClientRect().top),
       )
-      .toBeCloseTo(0, 0);
+      .toBeCloseTo(
+        await page
+          .locator("html")
+          .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) / 2),
+        0,
+      );
     const header = page.locator("header.site-head");
     const original = (await bounds(header)).top;
     const visibleLink = page
