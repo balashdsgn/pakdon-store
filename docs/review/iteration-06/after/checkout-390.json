@@ -1,0 +1,39 @@
+{
+  "measurements": {
+    "inset": 7.984375,
+    "thumb": "auto",
+    "color": "rgba(0, 0, 0, 0)",
+    "track": "rgba(0, 0, 0, 0)",
+    "scroll": 0,
+    "total": 366,
+    "height": 366
+  },
+  "selection": [
+    {
+      "selected": true,
+      "shadow": "none",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "selected": false,
+      "shadow": "none",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/checkout/map-pin-ozon.svg",
+      "loaded": true
+    },
+    {
+      "src": "/images/checkout/map-pin-dellin.svg",
+      "loaded": true
+    },
+    {
+      "src": "/images/checkout/map-pin-cdek.svg",
+      "loaded": true
+    }
+  ]
+}

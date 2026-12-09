@@ -1,0 +1,26 @@
+{
+  "measurements": {
+    "inset": 15.984375,
+    "thumb": "auto",
+    "color": "rgba(0, 0, 0, 0)",
+    "track": "rgba(0, 0, 0, 0)",
+    "scroll": 804,
+    "total": 1915,
+    "height": 480
+  },
+  "selection": [
+    {
+      "selected": true,
+      "shadow": "rgb(71, 158, 221) 3.2px 0px 0px 0px inset",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "selected": false,
+      "shadow": "none",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "images": []
+}
