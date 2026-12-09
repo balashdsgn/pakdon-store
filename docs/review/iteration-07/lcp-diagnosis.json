@@ -1,0 +1,143 @@
+{
+  "observations": [
+    {
+      "version": "before",
+      "resource": "http://127.0.0.1:4483/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Ffinance.webp&w=384&q=75",
+      "lcpNode": "div.hero-track > div.hero-slide > div.promo-banner > img.promo-art",
+      "observedLcpMs": 197,
+      "simulatedLcpMs": 1394,
+      "observedRequestStartMs": 42,
+      "observedRequestEndMs": 129,
+      "bytes": 12624,
+      "priority": "Low",
+      "tracePhases": [
+        {
+          "subpart": "timeToFirstByte",
+          "label": "Time to first byte",
+          "duration": 32.172
+        },
+        {
+          "subpart": "resourceLoadDelay",
+          "label": "Resource load delay",
+          "duration": 6.842
+        },
+        {
+          "subpart": "resourceLoadDuration",
+          "label": "Resource load duration",
+          "duration": 90.347
+        },
+        {
+          "subpart": "elementRenderDelay",
+          "label": "Element render delay",
+          "duration": 67.975
+        }
+      ],
+      "modeledLoadDelayMs": 300,
+      "modeledLoadDurationMs": 627
+    },
+    {
+      "version": "inlineBlur",
+      "resource": "http://127.0.0.1:4495/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Ffinance.webp&w=640&q=75",
+      "lcpNode": "div.hero-track > div.hero-slide > div.promo-banner > img.HmCm2a_photo",
+      "observedLcpMs": 168,
+      "simulatedLcpMs": 4079,
+      "observedRequestStartMs": 19,
+      "observedRequestEndMs": 26,
+      "bytes": 21421,
+      "priority": "Low",
+      "tracePhases": [
+        {
+          "subpart": "timeToFirstByte",
+          "label": "Time to first byte",
+          "duration": 7.911
+        },
+        {
+          "subpart": "elementRenderDelay",
+          "label": "Element render delay",
+          "duration": 160.04
+        }
+      ],
+      "modeledLoadDelayMs": null,
+      "modeledLoadDurationMs": null
+    },
+    {
+      "version": "final",
+      "resource": "http://127.0.0.1:4497/_next/image?url=%2Fimages%2Fbanners%2Fnormalized%2Ffinance.webp&w=640&q=75",
+      "lcpNode": "div.hero-track > div.hero-slide > div.promo-banner > img.HmCm2a_photo",
+      "observedLcpMs": 75,
+      "simulatedLcpMs": 1581,
+      "observedRequestStartMs": 11,
+      "observedRequestEndMs": 17,
+      "bytes": 21421,
+      "priority": "High",
+      "tracePhases": [
+        {
+          "subpart": "timeToFirstByte",
+          "label": "Time to first byte",
+          "duration": 5.378
+        },
+        {
+          "subpart": "resourceLoadDelay",
+          "label": "Resource load delay",
+          "duration": 4.817
+        },
+        {
+          "subpart": "resourceLoadDuration",
+          "label": "Resource load duration",
+          "duration": 7.24
+        },
+        {
+          "subpart": "elementRenderDelay",
+          "label": "Element render delay",
+          "duration": 57.08
+        }
+      ],
+      "modeledLoadDelayMs": 300,
+      "modeledLoadDurationMs": 829
+    }
+  ],
+  "localExperiments": [
+    {
+      "variant": "control",
+      "score": 100,
+      "simulatedLcpMs": 1590,
+      "observedLcpMs": 92,
+      "attributedLoadDurationMs": 834
+    },
+    {
+      "variant": "priority",
+      "score": 88,
+      "simulatedLcpMs": 3952,
+      "observedLcpMs": 163,
+      "attributedLoadDurationMs": null
+    },
+    {
+      "variant": "blur",
+      "score": 100,
+      "simulatedLcpMs": 1761,
+      "observedLcpMs": 124,
+      "attributedLoadDurationMs": 999
+    },
+    {
+      "variant": "both",
+      "score": 100,
+      "simulatedLcpMs": 1615,
+      "observedLcpMs": 177,
+      "attributedLoadDurationMs": 849
+    },
+    {
+      "variant": "noanimation",
+      "score": 88,
+      "simulatedLcpMs": 3821,
+      "observedLcpMs": 228,
+      "attributedLoadDurationMs": null
+    },
+    {
+      "variant": "plain",
+      "score": 99,
+      "simulatedLcpMs": 1592,
+      "observedLcpMs": 123,
+      "attributedLoadDurationMs": 835
+    }
+  ]
+}

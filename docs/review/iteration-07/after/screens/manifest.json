@@ -1,0 +1,310 @@
+[
+  {
+    "id": "about",
+    "label": "О компании (раздел на паузе)",
+    "path": "/about",
+    "w": 390,
+    "h": 844,
+    "file": "390/about.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "about",
+    "label": "О компании (раздел на паузе)",
+    "path": "/about",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/about.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "articles",
+    "label": "Статьи",
+    "path": "/articles",
+    "w": 390,
+    "h": 844,
+    "file": "390/articles.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "articles",
+    "label": "Статьи",
+    "path": "/articles",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/articles.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "label": "kak-vybrat-razmer-puzyrchatogo-paketa",
+    "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+    "w": 390,
+    "h": 844,
+    "file": "390/articles-kak-vybrat-razmer-puzyrchatogo-paketa.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "label": "kak-vybrat-razmer-puzyrchatogo-paketa",
+    "path": "/articles/kak-vybrat-razmer-puzyrchatogo-paketa",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/articles-kak-vybrat-razmer-puzyrchatogo-paketa.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "calculator",
+    "label": "Калькулятор",
+    "path": "/calculator",
+    "w": 390,
+    "h": 844,
+    "file": "390/calculator.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "calculator",
+    "label": "Калькулятор",
+    "path": "/calculator",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/calculator.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "catalog",
+    "label": "Каталог",
+    "path": "/catalog",
+    "w": 390,
+    "h": 844,
+    "file": "390/catalog.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "catalog",
+    "label": "Каталог",
+    "path": "/catalog",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/catalog.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "label": "Пакеты ВПП",
+    "path": "/catalog/paket-vpp",
+    "w": 390,
+    "h": 844,
+    "file": "390/catalog-paket-vpp.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "label": "Пакеты ВПП",
+    "path": "/catalog/paket-vpp",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/catalog-paket-vpp.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "checkout",
+    "label": "Оформление",
+    "path": "/cart",
+    "w": 390,
+    "h": 844,
+    "file": "390/checkout.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "checkout",
+    "label": "Оформление",
+    "path": "/cart",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/checkout.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "empty-cart",
+    "label": "Пустая корзина",
+    "path": "/cart",
+    "w": 390,
+    "h": 844,
+    "file": "390/empty-cart.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "empty-cart",
+    "label": "Пустая корзина",
+    "path": "/cart",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/empty-cart.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "home",
+    "label": "Главная",
+    "path": "/",
+    "w": 390,
+    "h": 844,
+    "file": "390/home.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "home",
+    "label": "Главная",
+    "path": "/",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/home.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "product-paket-vpp",
+    "label": "Пакет ВПП",
+    "path": "/product/paket-vpp",
+    "w": 390,
+    "h": 844,
+    "file": "390/product-paket-vpp.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "product-paket-vpp",
+    "label": "Пакет ВПП",
+    "path": "/product/paket-vpp",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/product-paket-vpp.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "wholesale",
+    "label": "Опт (раздел на паузе)",
+    "path": "/wholesale",
+    "w": 390,
+    "h": 844,
+    "file": "390/wholesale.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  },
+  {
+    "id": "wholesale",
+    "label": "Опт (раздел на паузе)",
+    "path": "/wholesale",
+    "w": 1440,
+    "h": 900,
+    "file": "1440/wholesale.webp",
+    "state": false,
+    "diagnostics": {
+      "overflow": false,
+      "missing": [],
+      "h1": 1
+    }
+  }
+]

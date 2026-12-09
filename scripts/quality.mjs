@@ -83,6 +83,12 @@ if (mode !== "axe") {
   for (const mobile of mobilePerformance ? [true] : [true, false]) {
     const width = mobile ? 375 : 1440;
     for (const [name, url] of tasks) {
+      if (
+        mobilePerformance &&
+        process.env.LH_PAGES &&
+        !process.env.LH_PAGES.split(",").includes(name)
+      )
+        continue;
       const profile = await mkdtemp(path.join(tmpdir(), "pad-lh-"));
       const port = process.env.LH_PORT ? Number(process.env.LH_PORT) : 4394;
       const ctx = await chromium.launchPersistentContext(profile, {
@@ -136,6 +142,35 @@ if (mode !== "axe") {
         if (!resp || resp.lhr.runtimeError)
           throw Error(resp?.lhr.runtimeError?.message ?? "Lighthouse failed");
         const report = resp.lhr;
+        if (mobilePerformance && process.env.LH_DETAILS === "1" && (!process.env.LH_DETAIL_PAGE || process.env.LH_DETAIL_PAGE === name)) {
+          const audits = {};
+          for (const id of [
+            "metrics",
+            "lcp-breakdown-insight",
+            "lcp-discovery-insight",
+            "network-requests",
+            "network-dependency-tree-insight",
+            "long-tasks",
+            "render-blocking-insight",
+          ]) {
+            const audit = report.audits[id];
+            if (audit)
+              audits[id] = { score: audit.score, details: audit.details };
+          }
+          await writeFile(
+            dir + "/details-" + name + (process.env.LH_ROUND ? "-" + process.env.LH_ROUND : "") + ".json",
+            JSON.stringify(
+              {
+                url,
+                version: report.lighthouseVersion,
+                settings: report.configSettings,
+                audits,
+              },
+              null,
+              2,
+            ),
+          );
+        }
         const row = {
           name,
           width,

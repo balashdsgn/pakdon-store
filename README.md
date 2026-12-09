@@ -48,6 +48,18 @@ docker compose exec -T storefront node scripts/warm-images.mjs http://127.0.0.1:
 
 На этом сервере в `/opt/pakdon-store` хранится Compose с готовым образом. После обновления образа выполните последнюю команду в этой папке. Скрипт обходит sitemap, каталог и корзину, запрашивает варианты AVIF и WebP и одновременно держит до двух запросов. Именованный том `next-cache` сохраняет результат между пересозданиями контейнера. Кэш изображений действует 30 дней. При замене фотографии используйте новое имя файла и обновите ссылку. Для локальной проверки скелетонов можно включить `MOCK_LATENCY=true`.
 
+На публичном демо Timeweb контейнер магазина ограничен 480 МиБ. Для прогрева из `/opt/pakdon-store` запустите клиент отдельно. Он использует образ работающей сборки, подключается к магазину по внутреннему адресу и выводит число успешных запросов и попаданий в кэш.
+
+```sh
+storefront=$(docker compose ps -q storefront)
+store_image=$(docker inspect --format '{{.Image}}' "$storefront")
+docker run --rm --init --network "container:$storefront" \
+  --cpus 0.20 --memory 150m --memory-swap 150m --pids-limit 50 \
+  --cap-drop ALL --security-opt no-new-privileges:true \
+  --env NODE_OPTIONS=--max-old-space-size=64 "$store_image" \
+  node scripts/warm-images.mjs http://127.0.0.1:3000
+```
+
 На другом Node-хостинге установите зависимости, выполните `pnpm build`, затем запустите `DEMO_HOST=0.0.0.0 pnpm start` с портом платформы. Для развёртывания из артефакта скопируйте `.next/standalone`, `.next/static`, `public` и `scripts/warm-images.mjs` по схеме в Dockerfile.
 
 ## Переменные

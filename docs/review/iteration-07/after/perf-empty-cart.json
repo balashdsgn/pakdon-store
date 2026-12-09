@@ -1,0 +1,226 @@
+[
+ {
+  "route": "/cart",
+  "loadMs": 2485,
+  "httpStatus": 200,
+  "ttfb": 4,
+  "fcp": 1112,
+  "dcl": 862,
+  "lcp": 1344,
+  "lcpEl": "IMG data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 716 716'%3E%",
+  "lcpUrl": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3",
+  "cls": 0,
+  "shifts": [],
+  "tbt": 127,
+  "totalKB": 424,
+  "byTypeKB": {
+   "Document": 25,
+   "Stylesheet": 36,
+   "Image": 65,
+   "Font": 82,
+   "Script": 215
+  },
+  "reqCount": 51,
+  "topImgs": [
+   [
+    11,
+    "/_next/image?url=%2Fimages%2Fcatalog%2Fmetal-seal.webp&w=640&q=75"
+   ],
+   [
+    11,
+    "/_next/image?url=%2Fimages%2Fcatalog%2Fbubble-double.webp&w=640&q=75"
+   ],
+   [
+    10,
+    "/_next/image?url=%2Fimages%2Fcatalog%2Fclear-seal.webp&w=640&q=75"
+   ],
+   [
+    10,
+    "/images/brand/footer-2x.webp"
+   ],
+   [
+    10,
+    "/_next/image?url=%2Fimages%2Fcatalog%2Fclear-open.webp&w=640&q=75"
+   ]
+  ],
+  "scroll": {
+   "total": 6,
+   "lateCount": 0,
+   "late": []
+  },
+  "initial": {
+   "bytes": 433943,
+   "byType": {
+    "Document": 25501,
+    "Stylesheet": 37293,
+    "Image": 67046,
+    "Font": 84139,
+    "Script": 219964
+   },
+   "scripts": [
+    {
+     "url": "/_next/static/chunks/2ldxun90cedpb.js",
+     "bytes": 2802,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/1h6fh1vu023zb.js",
+     "bytes": 9146,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+     "bytes": 5277,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/39aszlmjok_mk.js",
+     "bytes": 4444,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/1h-117nhpoqxi.js",
+     "bytes": 11343,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/07f1bz3dbtkmt.js",
+     "bytes": 9461,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/3sjo6rhtg5p27.js",
+     "bytes": 1569,
+     "encoding": "identity"
+    },
+    {
+     "url": "/_next/static/chunks/42sg_48m1dca-.js",
+     "bytes": 16199,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/0x4kq3q-59kdh.js",
+     "bytes": 23830,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/3a11367sig8dl.js",
+     "bytes": 45852,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/3is3qft7oyg9b.js",
+     "bytes": 10944,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/2u4vijlhk5n_7.js",
+     "bytes": 3282,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/29ykf5-tiw0fx.js",
+     "bytes": 1344,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/0czs02vpobiyd.js",
+     "bytes": 74471,
+     "encoding": "gzip"
+    }
+   ],
+   "prefetchBytes": 0,
+   "prefetchRequests": [],
+   "inflight": 0
+  },
+  "afterScroll": {
+   "bytes": 433943,
+   "byType": {
+    "Document": 25501,
+    "Stylesheet": 37293,
+    "Image": 67046,
+    "Font": 84139,
+    "Script": 219964
+   },
+   "scripts": [
+    {
+     "url": "/_next/static/chunks/2ldxun90cedpb.js",
+     "bytes": 2802,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/1h6fh1vu023zb.js",
+     "bytes": 9146,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+     "bytes": 5277,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/39aszlmjok_mk.js",
+     "bytes": 4444,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/1h-117nhpoqxi.js",
+     "bytes": 11343,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/07f1bz3dbtkmt.js",
+     "bytes": 9461,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/3sjo6rhtg5p27.js",
+     "bytes": 1569,
+     "encoding": "identity"
+    },
+    {
+     "url": "/_next/static/chunks/42sg_48m1dca-.js",
+     "bytes": 16199,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/0x4kq3q-59kdh.js",
+     "bytes": 23830,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/3a11367sig8dl.js",
+     "bytes": 45852,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/3is3qft7oyg9b.js",
+     "bytes": 10944,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/2u4vijlhk5n_7.js",
+     "bytes": 3282,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/29ykf5-tiw0fx.js",
+     "bytes": 1344,
+     "encoding": "gzip"
+    },
+    {
+     "url": "/_next/static/chunks/0czs02vpobiyd.js",
+     "bytes": 74471,
+     "encoding": "gzip"
+    }
+   ],
+   "prefetchBytes": 0,
+   "prefetchRequests": [],
+   "inflight": 0
+  },
+  "browserState": {
+   "connection": "4g",
+   "cartLines": 0
+  }
+ }
+]

@@ -1,0 +1,3124 @@
+{
+  "beforeCount": 445,
+  "afterCount": 445,
+  "beforeErrors": [],
+  "afterErrors": [],
+  "missing": [],
+  "rows": [
+    {
+      "id": "404",
+      "width": 375,
+      "beforeHeight": 2697,
+      "afterHeight": 2696,
+      "changedPercent": 2.07
+    },
+    {
+      "id": "404",
+      "width": 390,
+      "beforeHeight": 2804,
+      "afterHeight": 2804,
+      "changedPercent": 0.13
+    },
+    {
+      "id": "404",
+      "width": 768,
+      "beforeHeight": 2506,
+      "afterHeight": 2506,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "404",
+      "width": 1024,
+      "beforeHeight": 2874,
+      "afterHeight": 2874,
+      "changedPercent": 0
+    },
+    {
+      "id": "404",
+      "width": 1440,
+      "beforeHeight": 2042,
+      "afterHeight": 2042,
+      "changedPercent": 0
+    },
+    {
+      "id": "404",
+      "width": 1920,
+      "beforeHeight": 2722,
+      "afterHeight": 2722,
+      "changedPercent": 0
+    },
+    {
+      "id": "about",
+      "width": 375,
+      "beforeHeight": 2697,
+      "afterHeight": 2696,
+      "changedPercent": 2.07
+    },
+    {
+      "id": "about",
+      "width": 390,
+      "beforeHeight": 2804,
+      "afterHeight": 2804,
+      "changedPercent": 0.13
+    },
+    {
+      "id": "about",
+      "width": 768,
+      "beforeHeight": 2506,
+      "afterHeight": 2506,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "about",
+      "width": 1024,
+      "beforeHeight": 2874,
+      "afterHeight": 2874,
+      "changedPercent": 0
+    },
+    {
+      "id": "about",
+      "width": 1440,
+      "beforeHeight": 2042,
+      "afterHeight": 2042,
+      "changedPercent": 0
+    },
+    {
+      "id": "about",
+      "width": 1920,
+      "beforeHeight": 2722,
+      "afterHeight": 2722,
+      "changedPercent": 0
+    },
+    {
+      "id": "account",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0.16
+    },
+    {
+      "id": "account",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0.37
+    },
+    {
+      "id": "account",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "account",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0.26
+    },
+    {
+      "id": "account",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0.07
+    },
+    {
+      "id": "articles",
+      "width": 375,
+      "beforeHeight": 3497,
+      "afterHeight": 3497,
+      "changedPercent": 0.14
+    },
+    {
+      "id": "articles",
+      "width": 390,
+      "beforeHeight": 3636,
+      "afterHeight": 3636,
+      "changedPercent": 0.32
+    },
+    {
+      "id": "articles",
+      "width": 768,
+      "beforeHeight": 2494,
+      "afterHeight": 2494,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "articles",
+      "width": 1024,
+      "beforeHeight": 2390,
+      "afterHeight": 2390,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles",
+      "width": 1440,
+      "beforeHeight": 1597,
+      "afterHeight": 1597,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles",
+      "width": 1920,
+      "beforeHeight": 2130,
+      "afterHeight": 2130,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "width": 375,
+      "beforeHeight": 5510,
+      "afterHeight": 5510,
+      "changedPercent": 0.16
+    },
+    {
+      "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "width": 390,
+      "beforeHeight": 5728,
+      "afterHeight": 5728,
+      "changedPercent": 0.19
+    },
+    {
+      "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "width": 768,
+      "beforeHeight": 4887,
+      "afterHeight": 4887,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "width": 1024,
+      "beforeHeight": 4459,
+      "afterHeight": 4459,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "width": 1440,
+      "beforeHeight": 3708,
+      "afterHeight": 3708,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-dvuhsloynaya-ili-trehsloynaya-vpp",
+      "width": 1920,
+      "beforeHeight": 4945,
+      "afterHeight": 4945,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 375,
+      "beforeHeight": 5461,
+      "afterHeight": 5461,
+      "changedPercent": 0.08
+    },
+    {
+      "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 390,
+      "beforeHeight": 5678,
+      "afterHeight": 5678,
+      "changedPercent": 0.05
+    },
+    {
+      "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 768,
+      "beforeHeight": 4863,
+      "afterHeight": 4863,
+      "changedPercent": 0.02
+    },
+    {
+      "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 1024,
+      "beforeHeight": 4458,
+      "afterHeight": 4458,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 1440,
+      "beforeHeight": 3636,
+      "afterHeight": 3636,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+      "width": 1920,
+      "beforeHeight": 4849,
+      "afterHeight": 4849,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kraft-lavsan-ili-prozrachnyy",
+      "width": 375,
+      "beforeHeight": 5764,
+      "afterHeight": 5764,
+      "changedPercent": 0.15
+    },
+    {
+      "id": "articles-kraft-lavsan-ili-prozrachnyy",
+      "width": 390,
+      "beforeHeight": 5992,
+      "afterHeight": 5992,
+      "changedPercent": 0.18
+    },
+    {
+      "id": "articles-kraft-lavsan-ili-prozrachnyy",
+      "width": 768,
+      "beforeHeight": 5086,
+      "afterHeight": 5086,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kraft-lavsan-ili-prozrachnyy",
+      "width": 1024,
+      "beforeHeight": 4583,
+      "afterHeight": 4583,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kraft-lavsan-ili-prozrachnyy",
+      "width": 1440,
+      "beforeHeight": 3846,
+      "afterHeight": 3846,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kraft-lavsan-ili-prozrachnyy",
+      "width": 1920,
+      "beforeHeight": 5157,
+      "afterHeight": 5157,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+      "width": 375,
+      "beforeHeight": 5591,
+      "afterHeight": 5591,
+      "changedPercent": 0.08
+    },
+    {
+      "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+      "width": 390,
+      "beforeHeight": 5813,
+      "afterHeight": 5813,
+      "changedPercent": 0.05
+    },
+    {
+      "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+      "width": 768,
+      "beforeHeight": 4921,
+      "afterHeight": 4921,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+      "width": 1024,
+      "beforeHeight": 4450,
+      "afterHeight": 4450,
+      "changedPercent": 0.02
+    },
+    {
+      "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+      "width": 1440,
+      "beforeHeight": 3698,
+      "afterHeight": 3698,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-kurerskie-pakety-dlya-marketpleysov",
+      "width": 1920,
+      "beforeHeight": 4932,
+      "afterHeight": 4932,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "width": 375,
+      "beforeHeight": 5602,
+      "afterHeight": 5602,
+      "changedPercent": 0.07
+    },
+    {
+      "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "width": 390,
+      "beforeHeight": 5824,
+      "afterHeight": 5824,
+      "changedPercent": 0.18
+    },
+    {
+      "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "width": 768,
+      "beforeHeight": 4944,
+      "afterHeight": 4944,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "width": 1024,
+      "beforeHeight": 4471,
+      "afterHeight": 4471,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "width": 1440,
+      "beforeHeight": 3741,
+      "afterHeight": 3741,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-skolko-plyonki-nuzhno-na-pereezd",
+      "width": 1920,
+      "beforeHeight": 4989,
+      "afterHeight": 4989,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "width": 375,
+      "beforeHeight": 5591,
+      "afterHeight": 5591,
+      "changedPercent": 0.08
+    },
+    {
+      "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "width": 390,
+      "beforeHeight": 5813,
+      "afterHeight": 5813,
+      "changedPercent": 0.05
+    },
+    {
+      "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "width": 768,
+      "beforeHeight": 4939,
+      "afterHeight": 4939,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "width": 1024,
+      "beforeHeight": 4467,
+      "afterHeight": 4467,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "width": 1440,
+      "beforeHeight": 3687,
+      "afterHeight": 3687,
+      "changedPercent": 0
+    },
+    {
+      "id": "articles-streych-plyonka-ruchnaya-ili-mashinnaya",
+      "width": 1920,
+      "beforeHeight": 4917,
+      "afterHeight": 4917,
+      "changedPercent": 0
+    },
+    {
+      "id": "calculator",
+      "width": 375,
+      "beforeHeight": 1759,
+      "afterHeight": 1758,
+      "changedPercent": 2.83
+    },
+    {
+      "id": "calculator",
+      "width": 390,
+      "beforeHeight": 1829,
+      "afterHeight": 1828,
+      "changedPercent": 3.31
+    },
+    {
+      "id": "calculator",
+      "width": 768,
+      "beforeHeight": 1513,
+      "afterHeight": 1513,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "calculator",
+      "width": 1024,
+      "beforeHeight": 1366,
+      "afterHeight": 1366,
+      "changedPercent": 0
+    },
+    {
+      "id": "calculator",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "calculator",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "carrier",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "carrier",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "carrier",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "carrier",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "carrier",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "cart-scroll",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0.02
+    },
+    {
+      "id": "cart-scroll",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0.03
+    },
+    {
+      "id": "cart-scroll",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "cart-scroll",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "cart-scroll",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog",
+      "width": 375,
+      "beforeHeight": 2864,
+      "afterHeight": 2863,
+      "changedPercent": 2.07
+    },
+    {
+      "id": "catalog",
+      "width": 390,
+      "beforeHeight": 2978,
+      "afterHeight": 2978,
+      "changedPercent": 0.09
+    },
+    {
+      "id": "catalog",
+      "width": 768,
+      "beforeHeight": 2768,
+      "afterHeight": 2768,
+      "changedPercent": 0.11
+    },
+    {
+      "id": "catalog",
+      "width": 1024,
+      "beforeHeight": 3210,
+      "afterHeight": 3210,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog",
+      "width": 1440,
+      "beforeHeight": 2312,
+      "afterHeight": 2312,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog",
+      "width": 1920,
+      "beforeHeight": 3083,
+      "afterHeight": 3083,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-doypak",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-doypak",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.72
+    },
+    {
+      "id": "catalog-doypak",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-doypak",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-doypak",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-doypak",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-korobki",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-korobki",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-korobki",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-korobki",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-korobki",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-korobki",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-kurerskie-pakety",
+      "width": 375,
+      "beforeHeight": 5699,
+      "afterHeight": 5699,
+      "changedPercent": 0.06
+    },
+    {
+      "id": "catalog-kurerskie-pakety",
+      "width": 390,
+      "beforeHeight": 5926,
+      "afterHeight": 5926,
+      "changedPercent": 0.18
+    },
+    {
+      "id": "catalog-kurerskie-pakety",
+      "width": 768,
+      "beforeHeight": 5284,
+      "afterHeight": 5284,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "catalog-kurerskie-pakety",
+      "width": 1024,
+      "beforeHeight": 5699,
+      "afterHeight": 5699,
+      "changedPercent": 0.02
+    },
+    {
+      "id": "catalog-kurerskie-pakety",
+      "width": 1440,
+      "beforeHeight": 4053,
+      "afterHeight": 4053,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-kurerskie-pakety",
+      "width": 1920,
+      "beforeHeight": 5405,
+      "afterHeight": 5405,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-paket-vpp",
+      "width": 375,
+      "beforeHeight": 9353,
+      "afterHeight": 9353,
+      "changedPercent": 0.04
+    },
+    {
+      "id": "catalog-paket-vpp",
+      "width": 390,
+      "beforeHeight": 9726,
+      "afterHeight": 9726,
+      "changedPercent": 0.11
+    },
+    {
+      "id": "catalog-paket-vpp",
+      "width": 768,
+      "beforeHeight": 8612,
+      "afterHeight": 8612,
+      "changedPercent": 0.03
+    },
+    {
+      "id": "catalog-paket-vpp",
+      "width": 1024,
+      "beforeHeight": 9392,
+      "afterHeight": 9392,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-paket-vpp",
+      "width": 1440,
+      "beforeHeight": 6404,
+      "afterHeight": 6404,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-paket-vpp",
+      "width": 1920,
+      "beforeHeight": 8540,
+      "afterHeight": 8540,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pakety-pvd",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.31
+    },
+    {
+      "id": "catalog-pakety-pvd",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-pakety-pvd",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-pakety-pvd",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pakety-pvd",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pakety-pvd",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pochtovye-pakety",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-pochtovye-pakety",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-pochtovye-pakety",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-pochtovye-pakety",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pochtovye-pakety",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pochtovye-pakety",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pvd-plenka",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-pvd-plenka",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.72
+    },
+    {
+      "id": "catalog-pvd-plenka",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-pvd-plenka",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pvd-plenka",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-pvd-plenka",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-samokleyashchiesya-karmany",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-samokleyashchiesya-karmany",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-samokleyashchiesya-karmany",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-samokleyashchiesya-karmany",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-samokleyashchiesya-karmany",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-samokleyashchiesya-karmany",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-skotch",
+      "width": 375,
+      "beforeHeight": 3307,
+      "afterHeight": 3307,
+      "changedPercent": 0.28
+    },
+    {
+      "id": "catalog-skotch",
+      "width": 390,
+      "beforeHeight": 3439,
+      "afterHeight": 3438,
+      "changedPercent": 3.86
+    },
+    {
+      "id": "catalog-skotch",
+      "width": 768,
+      "beforeHeight": 2958,
+      "afterHeight": 2958,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "catalog-skotch",
+      "width": 1024,
+      "beforeHeight": 3093,
+      "afterHeight": 3093,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-skotch",
+      "width": 1440,
+      "beforeHeight": 2151,
+      "afterHeight": 2151,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-skotch",
+      "width": 1920,
+      "beforeHeight": 2868,
+      "afterHeight": 2868,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-stretch",
+      "width": 375,
+      "beforeHeight": 1912,
+      "afterHeight": 1912,
+      "changedPercent": 0.26
+    },
+    {
+      "id": "catalog-stretch",
+      "width": 390,
+      "beforeHeight": 1988,
+      "afterHeight": 1988,
+      "changedPercent": 0.18
+    },
+    {
+      "id": "catalog-stretch",
+      "width": 768,
+      "beforeHeight": 1538,
+      "afterHeight": 1538,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "catalog-stretch",
+      "width": 1024,
+      "beforeHeight": 1536,
+      "afterHeight": 1536,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-stretch",
+      "width": 1440,
+      "beforeHeight": 1234,
+      "afterHeight": 1234,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "catalog-stretch",
+      "width": 1920,
+      "beforeHeight": 1645,
+      "afterHeight": 1645,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-teplichnaya-plenka",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-teplichnaya-plenka",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.72
+    },
+    {
+      "id": "catalog-teplichnaya-plenka",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-teplichnaya-plenka",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-teplichnaya-plenka",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-teplichnaya-plenka",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-teploizolyaciya",
+      "width": 375,
+      "beforeHeight": 2286,
+      "afterHeight": 2286,
+      "changedPercent": 0.13
+    },
+    {
+      "id": "catalog-teploizolyaciya",
+      "width": 390,
+      "beforeHeight": 2377,
+      "afterHeight": 2377,
+      "changedPercent": 0.16
+    },
+    {
+      "id": "catalog-teploizolyaciya",
+      "width": 768,
+      "beforeHeight": 2023,
+      "afterHeight": 2023,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "catalog-teploizolyaciya",
+      "width": 1024,
+      "beforeHeight": 2054,
+      "afterHeight": 2054,
+      "changedPercent": 0.04
+    },
+    {
+      "id": "catalog-teploizolyaciya",
+      "width": 1440,
+      "beforeHeight": 1699,
+      "afterHeight": 1699,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-teploizolyaciya",
+      "width": 1920,
+      "beforeHeight": 2266,
+      "afterHeight": 2266,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-termoetiketki",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-termoetiketki",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-termoetiketki",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-termoetiketki",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-termoetiketki",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-termoetiketki",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-termousadochnaya-plenka",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-termousadochnaya-plenka",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.72
+    },
+    {
+      "id": "catalog-termousadochnaya-plenka",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-termousadochnaya-plenka",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-termousadochnaya-plenka",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-termousadochnaya-plenka",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-vpp-plenka",
+      "width": 375,
+      "beforeHeight": 5249,
+      "afterHeight": 5249,
+      "changedPercent": 0.1
+    },
+    {
+      "id": "catalog-vpp-plenka",
+      "width": 390,
+      "beforeHeight": 5458,
+      "afterHeight": 5458,
+      "changedPercent": 0.06
+    },
+    {
+      "id": "catalog-vpp-plenka",
+      "width": 768,
+      "beforeHeight": 4736,
+      "afterHeight": 4736,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "catalog-vpp-plenka",
+      "width": 1024,
+      "beforeHeight": 5158,
+      "afterHeight": 5158,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-vpp-plenka",
+      "width": 1440,
+      "beforeHeight": 3486,
+      "afterHeight": 3486,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-vpp-plenka",
+      "width": 1920,
+      "beforeHeight": 4649,
+      "afterHeight": 4649,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-vspenennyj-polietilen",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "catalog-vspenennyj-polietilen",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-vspenennyj-polietilen",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-vspenennyj-polietilen",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-vspenennyj-polietilen",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-vspenennyj-polietilen",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-zip-pakety",
+      "width": 375,
+      "beforeHeight": 1411,
+      "afterHeight": 1411,
+      "changedPercent": 0.32
+    },
+    {
+      "id": "catalog-zip-pakety",
+      "width": 390,
+      "beforeHeight": 1467,
+      "afterHeight": 1467,
+      "changedPercent": 0.73
+    },
+    {
+      "id": "catalog-zip-pakety",
+      "width": 768,
+      "beforeHeight": 1316,
+      "afterHeight": 1316,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "catalog-zip-pakety",
+      "width": 1024,
+      "beforeHeight": 1227,
+      "afterHeight": 1227,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-zip-pakety",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "catalog-zip-pakety",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "chat",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "chat",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0.18
+    },
+    {
+      "id": "chat",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "chat",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "chat",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "checkout",
+      "width": 375,
+      "beforeHeight": 2994,
+      "afterHeight": 2994,
+      "changedPercent": 0.11
+    },
+    {
+      "id": "checkout",
+      "width": 390,
+      "beforeHeight": 3109,
+      "afterHeight": 3109,
+      "changedPercent": 0.36
+    },
+    {
+      "id": "checkout",
+      "width": 768,
+      "beforeHeight": 3118,
+      "afterHeight": 3118,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "checkout",
+      "width": 1024,
+      "beforeHeight": 2213,
+      "afterHeight": 2213,
+      "changedPercent": 0
+    },
+    {
+      "id": "checkout",
+      "width": 1440,
+      "beforeHeight": 1975,
+      "afterHeight": 1975,
+      "changedPercent": 0
+    },
+    {
+      "id": "checkout",
+      "width": 1920,
+      "beforeHeight": 2633,
+      "afterHeight": 2633,
+      "changedPercent": 0
+    },
+    {
+      "id": "company",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "company",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "company",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "company",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "company",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier",
+      "width": 375,
+      "beforeHeight": 3151,
+      "afterHeight": 3150,
+      "changedPercent": 2.98
+    },
+    {
+      "id": "courier",
+      "width": 390,
+      "beforeHeight": 3273,
+      "afterHeight": 3273,
+      "changedPercent": 0.08
+    },
+    {
+      "id": "courier",
+      "width": 768,
+      "beforeHeight": 3288,
+      "afterHeight": 3288,
+      "changedPercent": 0.47
+    },
+    {
+      "id": "courier",
+      "width": 1024,
+      "beforeHeight": 2358,
+      "afterHeight": 2358,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier",
+      "width": 1440,
+      "beforeHeight": 2122,
+      "afterHeight": 2122,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier-cash",
+      "width": 375,
+      "beforeHeight": 3083,
+      "afterHeight": 3083,
+      "changedPercent": 0.14
+    },
+    {
+      "id": "courier-cash",
+      "width": 390,
+      "beforeHeight": 3203,
+      "afterHeight": 3203,
+      "changedPercent": 0.2
+    },
+    {
+      "id": "courier-cash",
+      "width": 768,
+      "beforeHeight": 3229,
+      "afterHeight": 3229,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier-cash",
+      "width": 1024,
+      "beforeHeight": 2287,
+      "afterHeight": 2287,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier-cash",
+      "width": 1440,
+      "beforeHeight": 2066,
+      "afterHeight": 2066,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier-sbp",
+      "width": 375,
+      "beforeHeight": 3099,
+      "afterHeight": 3098,
+      "changedPercent": 2.26
+    },
+    {
+      "id": "courier-sbp",
+      "width": 390,
+      "beforeHeight": 3219,
+      "afterHeight": 3219,
+      "changedPercent": 0.09
+    },
+    {
+      "id": "courier-sbp",
+      "width": 768,
+      "beforeHeight": 3229,
+      "afterHeight": 3229,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier-sbp",
+      "width": 1024,
+      "beforeHeight": 2287,
+      "afterHeight": 2287,
+      "changedPercent": 0
+    },
+    {
+      "id": "courier-sbp",
+      "width": 1440,
+      "beforeHeight": 2066,
+      "afterHeight": 2066,
+      "changedPercent": 0
+    },
+    {
+      "id": "empty-cart",
+      "width": 375,
+      "beforeHeight": 1695,
+      "afterHeight": 1695,
+      "changedPercent": 0.28
+    },
+    {
+      "id": "empty-cart",
+      "width": 390,
+      "beforeHeight": 1762,
+      "afterHeight": 1762,
+      "changedPercent": 0.59
+    },
+    {
+      "id": "empty-cart",
+      "width": 768,
+      "beforeHeight": 1650,
+      "afterHeight": 1650,
+      "changedPercent": 0.02
+    },
+    {
+      "id": "empty-cart",
+      "width": 1024,
+      "beforeHeight": 1630,
+      "afterHeight": 1630,
+      "changedPercent": 0.07
+    },
+    {
+      "id": "empty-cart",
+      "width": 1440,
+      "beforeHeight": 1334,
+      "afterHeight": 1334,
+      "changedPercent": 0
+    },
+    {
+      "id": "empty-cart",
+      "width": 1920,
+      "beforeHeight": 1779,
+      "afterHeight": 1779,
+      "changedPercent": 0
+    },
+    {
+      "id": "empty-search",
+      "width": 375,
+      "beforeHeight": 1871,
+      "afterHeight": 1871,
+      "changedPercent": 0.21
+    },
+    {
+      "id": "empty-search",
+      "width": 390,
+      "beforeHeight": 1946,
+      "afterHeight": 1946,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "empty-search",
+      "width": 768,
+      "beforeHeight": 1953,
+      "afterHeight": 1953,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "empty-search",
+      "width": 1024,
+      "beforeHeight": 1869,
+      "afterHeight": 1869,
+      "changedPercent": 0
+    },
+    {
+      "id": "empty-search",
+      "width": 1440,
+      "beforeHeight": 1584,
+      "afterHeight": 1584,
+      "changedPercent": 0
+    },
+    {
+      "id": "empty-search",
+      "width": 1920,
+      "beforeHeight": 2112,
+      "afterHeight": 2112,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory-card",
+      "width": 375,
+      "beforeHeight": 2994,
+      "afterHeight": 2994,
+      "changedPercent": 0.78
+    },
+    {
+      "id": "factory-card",
+      "width": 390,
+      "beforeHeight": 3109,
+      "afterHeight": 3109,
+      "changedPercent": 0.36
+    },
+    {
+      "id": "factory-card",
+      "width": 768,
+      "beforeHeight": 3118,
+      "afterHeight": 3118,
+      "changedPercent": 0.43
+    },
+    {
+      "id": "factory-card",
+      "width": 1024,
+      "beforeHeight": 2213,
+      "afterHeight": 2213,
+      "changedPercent": 0
+    },
+    {
+      "id": "factory-card",
+      "width": 1440,
+      "beforeHeight": 1975,
+      "afterHeight": 1975,
+      "changedPercent": 0.37
+    },
+    {
+      "id": "filters",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 1.76
+    },
+    {
+      "id": "filters",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0.43
+    },
+    {
+      "id": "filters",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.81
+    },
+    {
+      "id": "filters",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "filters",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "gallery",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "gallery",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "gallery",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "gallery",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "gallery",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "home",
+      "width": 375,
+      "beforeHeight": 2520,
+      "afterHeight": 2520,
+      "changedPercent": 0.27
+    },
+    {
+      "id": "home",
+      "width": 390,
+      "beforeHeight": 2620,
+      "afterHeight": 2620,
+      "changedPercent": 0.23
+    },
+    {
+      "id": "home",
+      "width": 768,
+      "beforeHeight": 3009,
+      "afterHeight": 3009,
+      "changedPercent": 0.09
+    },
+    {
+      "id": "home",
+      "width": 1024,
+      "beforeHeight": 2909,
+      "afterHeight": 2909,
+      "changedPercent": 0
+    },
+    {
+      "id": "home",
+      "width": 1440,
+      "beforeHeight": 2586,
+      "afterHeight": 2586,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "home",
+      "width": 1920,
+      "beforeHeight": 3449,
+      "afterHeight": 3449,
+      "changedPercent": 0
+    },
+    {
+      "id": "invoice",
+      "width": 375,
+      "beforeHeight": 3103,
+      "afterHeight": 3103,
+      "changedPercent": 0.08
+    },
+    {
+      "id": "invoice",
+      "width": 390,
+      "beforeHeight": 3223,
+      "afterHeight": 3223,
+      "changedPercent": 0.07
+    },
+    {
+      "id": "invoice",
+      "width": 768,
+      "beforeHeight": 3258,
+      "afterHeight": 3258,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "invoice",
+      "width": 1024,
+      "beforeHeight": 2328,
+      "afterHeight": 2328,
+      "changedPercent": 0.03
+    },
+    {
+      "id": "invoice",
+      "width": 1440,
+      "beforeHeight": 2107,
+      "afterHeight": 2107,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "lead",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead-success",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead-success",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead-success",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.09
+    },
+    {
+      "id": "lead-success",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "lead-success",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-article",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-article",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-article",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.02
+    },
+    {
+      "id": "loading-article",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-article",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-cart",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-cart",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-cart",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.29
+    },
+    {
+      "id": "loading-cart",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-cart",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-catalog",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-catalog",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-catalog",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-catalog",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-catalog",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-product",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-product",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-product",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-product",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "loading-product",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "map-filter",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "map-filter",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "map-filter",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "map-filter",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "map-filter",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "menu",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 2.38
+    },
+    {
+      "id": "menu",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 1.94
+    },
+    {
+      "id": "menu",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 2.24
+    },
+    {
+      "id": "menu",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 2.77
+    },
+    {
+      "id": "no-products",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "no-products",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "no-products",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "no-products",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "no-products",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "offer",
+      "width": 375,
+      "beforeHeight": 2622,
+      "afterHeight": 2621,
+      "changedPercent": 3.3
+    },
+    {
+      "id": "offer",
+      "width": 390,
+      "beforeHeight": 2726,
+      "afterHeight": 2726,
+      "changedPercent": 0.22
+    },
+    {
+      "id": "offer",
+      "width": 768,
+      "beforeHeight": 2258,
+      "afterHeight": 2258,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "offer",
+      "width": 1024,
+      "beforeHeight": 2011,
+      "afterHeight": 2011,
+      "changedPercent": 0
+    },
+    {
+      "id": "offer",
+      "width": 1440,
+      "beforeHeight": 1787,
+      "afterHeight": 1787,
+      "changedPercent": 0
+    },
+    {
+      "id": "offer",
+      "width": 1920,
+      "beforeHeight": 2383,
+      "afterHeight": 2383,
+      "changedPercent": 0
+    },
+    {
+      "id": "order-success",
+      "width": 375,
+      "beforeHeight": 1552,
+      "afterHeight": 1552,
+      "changedPercent": 0.32
+    },
+    {
+      "id": "order-success",
+      "width": 390,
+      "beforeHeight": 1613,
+      "afterHeight": 1613,
+      "changedPercent": 0.17
+    },
+    {
+      "id": "order-success",
+      "width": 768,
+      "beforeHeight": 1362,
+      "afterHeight": 1362,
+      "changedPercent": 0.22
+    },
+    {
+      "id": "order-success",
+      "width": 1024,
+      "beforeHeight": 1270,
+      "afterHeight": 1270,
+      "changedPercent": 0
+    },
+    {
+      "id": "order-success",
+      "width": 1440,
+      "beforeHeight": 1175,
+      "afterHeight": 1175,
+      "changedPercent": 0
+    },
+    {
+      "id": "order-success",
+      "width": 1920,
+      "beforeHeight": 1566,
+      "afterHeight": 1566,
+      "changedPercent": 0
+    },
+    {
+      "id": "personal-data",
+      "width": 375,
+      "beforeHeight": 2318,
+      "afterHeight": 2318,
+      "changedPercent": 0.39
+    },
+    {
+      "id": "personal-data",
+      "width": 390,
+      "beforeHeight": 2410,
+      "afterHeight": 2410,
+      "changedPercent": 0.17
+    },
+    {
+      "id": "personal-data",
+      "width": 768,
+      "beforeHeight": 2032,
+      "afterHeight": 2032,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "personal-data",
+      "width": 1024,
+      "beforeHeight": 1804,
+      "afterHeight": 1804,
+      "changedPercent": 0
+    },
+    {
+      "id": "personal-data",
+      "width": 1440,
+      "beforeHeight": 1579,
+      "afterHeight": 1579,
+      "changedPercent": 0
+    },
+    {
+      "id": "personal-data",
+      "width": 1920,
+      "beforeHeight": 2106,
+      "afterHeight": 2106,
+      "changedPercent": 0
+    },
+    {
+      "id": "pickup-invoice",
+      "width": 375,
+      "beforeHeight": 3136,
+      "afterHeight": 3136,
+      "changedPercent": 0.14
+    },
+    {
+      "id": "pickup-invoice",
+      "width": 390,
+      "beforeHeight": 3258,
+      "afterHeight": 3258,
+      "changedPercent": 0.09
+    },
+    {
+      "id": "pickup-invoice",
+      "width": 768,
+      "beforeHeight": 3305,
+      "afterHeight": 3305,
+      "changedPercent": 0.08
+    },
+    {
+      "id": "pickup-invoice",
+      "width": 1024,
+      "beforeHeight": 2358,
+      "afterHeight": 2358,
+      "changedPercent": 0.03
+    },
+    {
+      "id": "pickup-invoice",
+      "width": 1440,
+      "beforeHeight": 2137,
+      "afterHeight": 2137,
+      "changedPercent": 0
+    },
+    {
+      "id": "points",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "points",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "points",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "points",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "points",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "privacy",
+      "width": 375,
+      "beforeHeight": 2626,
+      "afterHeight": 2626,
+      "changedPercent": 0.16
+    },
+    {
+      "id": "privacy",
+      "width": 390,
+      "beforeHeight": 2731,
+      "afterHeight": 2730,
+      "changedPercent": 3.85
+    },
+    {
+      "id": "privacy",
+      "width": 768,
+      "beforeHeight": 2207,
+      "afterHeight": 2207,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "privacy",
+      "width": 1024,
+      "beforeHeight": 2011,
+      "afterHeight": 2011,
+      "changedPercent": 0
+    },
+    {
+      "id": "privacy",
+      "width": 1440,
+      "beforeHeight": 1787,
+      "afterHeight": 1787,
+      "changedPercent": 0
+    },
+    {
+      "id": "privacy",
+      "width": 1920,
+      "beforeHeight": 2383,
+      "afterHeight": 2383,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-kleykaya-lenta",
+      "width": 375,
+      "beforeHeight": 2699,
+      "afterHeight": 2699,
+      "changedPercent": 0.11
+    },
+    {
+      "id": "product-kleykaya-lenta",
+      "width": 390,
+      "beforeHeight": 2807,
+      "afterHeight": 2807,
+      "changedPercent": 0.24
+    },
+    {
+      "id": "product-kleykaya-lenta",
+      "width": 768,
+      "beforeHeight": 2811,
+      "afterHeight": 2811,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-kleykaya-lenta",
+      "width": 1024,
+      "beforeHeight": 2623,
+      "afterHeight": 2623,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-kleykaya-lenta",
+      "width": 1440,
+      "beforeHeight": 2327,
+      "afterHeight": 2327,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-kleykaya-lenta",
+      "width": 1920,
+      "beforeHeight": 3103,
+      "afterHeight": 3103,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-kurerskiy-paket",
+      "width": 375,
+      "beforeHeight": 3103,
+      "afterHeight": 3103,
+      "changedPercent": 0.1
+    },
+    {
+      "id": "product-kurerskiy-paket",
+      "width": 390,
+      "beforeHeight": 3227,
+      "afterHeight": 3226,
+      "changedPercent": 2.35
+    },
+    {
+      "id": "product-kurerskiy-paket",
+      "width": 768,
+      "beforeHeight": 3207,
+      "afterHeight": 3207,
+      "changedPercent": 0.1
+    },
+    {
+      "id": "product-kurerskiy-paket",
+      "width": 1024,
+      "beforeHeight": 3028,
+      "afterHeight": 3028,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-kurerskiy-paket",
+      "width": 1440,
+      "beforeHeight": 2766,
+      "afterHeight": 2766,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-kurerskiy-paket",
+      "width": 1920,
+      "beforeHeight": 3688,
+      "afterHeight": 3688,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-list-vpp",
+      "width": 375,
+      "beforeHeight": 2532,
+      "afterHeight": 2532,
+      "changedPercent": 0.26
+    },
+    {
+      "id": "product-list-vpp",
+      "width": 390,
+      "beforeHeight": 2633,
+      "afterHeight": 2633,
+      "changedPercent": 0.65
+    },
+    {
+      "id": "product-list-vpp",
+      "width": 768,
+      "beforeHeight": 2483,
+      "afterHeight": 2483,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-list-vpp",
+      "width": 1024,
+      "beforeHeight": 2368,
+      "afterHeight": 2368,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-list-vpp",
+      "width": 1440,
+      "beforeHeight": 2090,
+      "afterHeight": 2090,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-list-vpp",
+      "width": 1920,
+      "beforeHeight": 2786,
+      "afterHeight": 2786,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-mini-rulon",
+      "width": 375,
+      "beforeHeight": 2449,
+      "afterHeight": 2449,
+      "changedPercent": 0.12
+    },
+    {
+      "id": "product-mini-rulon",
+      "width": 390,
+      "beforeHeight": 2547,
+      "afterHeight": 2546,
+      "changedPercent": 2.5
+    },
+    {
+      "id": "product-mini-rulon",
+      "width": 768,
+      "beforeHeight": 2427,
+      "afterHeight": 2427,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-mini-rulon",
+      "width": 1024,
+      "beforeHeight": 2328,
+      "afterHeight": 2328,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-mini-rulon",
+      "width": 1440,
+      "beforeHeight": 2050,
+      "afterHeight": 2050,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-mini-rulon",
+      "width": 1920,
+      "beforeHeight": 2733,
+      "afterHeight": 2733,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp",
+      "width": 375,
+      "beforeHeight": 2714,
+      "afterHeight": 2714,
+      "changedPercent": 0.19
+    },
+    {
+      "id": "product-paket-vpp",
+      "width": 390,
+      "beforeHeight": 2822,
+      "afterHeight": 2822,
+      "changedPercent": 0.1
+    },
+    {
+      "id": "product-paket-vpp",
+      "width": 768,
+      "beforeHeight": 2834,
+      "afterHeight": 2834,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-paket-vpp",
+      "width": 1024,
+      "beforeHeight": 2601,
+      "afterHeight": 2601,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp",
+      "width": 1440,
+      "beforeHeight": 2325,
+      "afterHeight": 2325,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp",
+      "width": 1920,
+      "beforeHeight": 3100,
+      "afterHeight": 3100,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp-kraft",
+      "width": 375,
+      "beforeHeight": 2648,
+      "afterHeight": 2648,
+      "changedPercent": 0.2
+    },
+    {
+      "id": "product-paket-vpp-kraft",
+      "width": 390,
+      "beforeHeight": 2753,
+      "afterHeight": 2753,
+      "changedPercent": 0.61
+    },
+    {
+      "id": "product-paket-vpp-kraft",
+      "width": 768,
+      "beforeHeight": 2786,
+      "afterHeight": 2786,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-paket-vpp-kraft",
+      "width": 1024,
+      "beforeHeight": 2562,
+      "afterHeight": 2562,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp-kraft",
+      "width": 1440,
+      "beforeHeight": 2285,
+      "afterHeight": 2285,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp-kraft",
+      "width": 1920,
+      "beforeHeight": 3046,
+      "afterHeight": 3046,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp-lavsan",
+      "width": 375,
+      "beforeHeight": 2665,
+      "afterHeight": 2664,
+      "changedPercent": 3.05
+    },
+    {
+      "id": "product-paket-vpp-lavsan",
+      "width": 390,
+      "beforeHeight": 2771,
+      "afterHeight": 2770,
+      "changedPercent": 3.09
+    },
+    {
+      "id": "product-paket-vpp-lavsan",
+      "width": 768,
+      "beforeHeight": 2807,
+      "afterHeight": 2807,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-paket-vpp-lavsan",
+      "width": 1024,
+      "beforeHeight": 2562,
+      "afterHeight": 2562,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp-lavsan",
+      "width": 1440,
+      "beforeHeight": 2285,
+      "afterHeight": 2285,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-paket-vpp-lavsan",
+      "width": 1920,
+      "beforeHeight": 3046,
+      "afterHeight": 3046,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-sticky",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-sticky",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-sticky",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-sticky",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-sticky",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-stretch-plenka",
+      "width": 375,
+      "beforeHeight": 2516,
+      "afterHeight": 2516,
+      "changedPercent": 0.13
+    },
+    {
+      "id": "product-stretch-plenka",
+      "width": 390,
+      "beforeHeight": 2616,
+      "afterHeight": 2616,
+      "changedPercent": 0.26
+    },
+    {
+      "id": "product-stretch-plenka",
+      "width": 768,
+      "beforeHeight": 2513,
+      "afterHeight": 2513,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-stretch-plenka",
+      "width": 1024,
+      "beforeHeight": 2427,
+      "afterHeight": 2427,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-stretch-plenka",
+      "width": 1440,
+      "beforeHeight": 2110,
+      "afterHeight": 2110,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-stretch-plenka",
+      "width": 1920,
+      "beforeHeight": 2813,
+      "afterHeight": 2813,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-teploizolyaciya",
+      "width": 375,
+      "beforeHeight": 2507,
+      "afterHeight": 2507,
+      "changedPercent": 0.33
+    },
+    {
+      "id": "product-teploizolyaciya",
+      "width": 390,
+      "beforeHeight": 2606,
+      "afterHeight": 2606,
+      "changedPercent": 0.1
+    },
+    {
+      "id": "product-teploizolyaciya",
+      "width": 768,
+      "beforeHeight": 2510,
+      "afterHeight": 2510,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-teploizolyaciya",
+      "width": 1024,
+      "beforeHeight": 2357,
+      "afterHeight": 2357,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-teploizolyaciya",
+      "width": 1440,
+      "beforeHeight": 2090,
+      "afterHeight": 2090,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-teploizolyaciya",
+      "width": 1920,
+      "beforeHeight": 2787,
+      "afterHeight": 2787,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-vpp-v-rulonah",
+      "width": 375,
+      "beforeHeight": 2956,
+      "afterHeight": 2956,
+      "changedPercent": 0.18
+    },
+    {
+      "id": "product-vpp-v-rulonah",
+      "width": 390,
+      "beforeHeight": 3073,
+      "afterHeight": 3073,
+      "changedPercent": 0.09
+    },
+    {
+      "id": "product-vpp-v-rulonah",
+      "width": 768,
+      "beforeHeight": 2976,
+      "afterHeight": 2976,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "product-vpp-v-rulonah",
+      "width": 1024,
+      "beforeHeight": 2866,
+      "afterHeight": 2866,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-vpp-v-rulonah",
+      "width": 1440,
+      "beforeHeight": 2524,
+      "afterHeight": 2524,
+      "changedPercent": 0
+    },
+    {
+      "id": "product-vpp-v-rulonah",
+      "width": 1920,
+      "beforeHeight": 3364,
+      "afterHeight": 3364,
+      "changedPercent": 0
+    },
+    {
+      "id": "promo",
+      "width": 375,
+      "beforeHeight": 3121,
+      "afterHeight": 3121,
+      "changedPercent": 0.17
+    },
+    {
+      "id": "promo",
+      "width": 390,
+      "beforeHeight": 3241,
+      "afterHeight": 3241,
+      "changedPercent": 0.34
+    },
+    {
+      "id": "promo",
+      "width": 768,
+      "beforeHeight": 3271,
+      "afterHeight": 3271,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "promo",
+      "width": 1024,
+      "beforeHeight": 2356,
+      "afterHeight": 2356,
+      "changedPercent": 0
+    },
+    {
+      "id": "promo",
+      "width": 1440,
+      "beforeHeight": 2119,
+      "afterHeight": 2119,
+      "changedPercent": 0
+    },
+    {
+      "id": "promo-invalid",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 1.19
+    },
+    {
+      "id": "promo-invalid",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 1.08
+    },
+    {
+      "id": "promo-invalid",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.03
+    },
+    {
+      "id": "promo-invalid",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0.14
+    },
+    {
+      "id": "promo-invalid",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "search",
+      "width": 375,
+      "beforeHeight": 3212,
+      "afterHeight": 3212,
+      "changedPercent": 0.1
+    },
+    {
+      "id": "search",
+      "width": 390,
+      "beforeHeight": 3340,
+      "afterHeight": 3340,
+      "changedPercent": 0.11
+    },
+    {
+      "id": "search",
+      "width": 768,
+      "beforeHeight": 2909,
+      "afterHeight": 2909,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "search",
+      "width": 1024,
+      "beforeHeight": 3047,
+      "afterHeight": 3047,
+      "changedPercent": 0
+    },
+    {
+      "id": "search",
+      "width": 1440,
+      "beforeHeight": 2112,
+      "afterHeight": 2112,
+      "changedPercent": 0
+    },
+    {
+      "id": "search",
+      "width": 1920,
+      "beforeHeight": 2817,
+      "afterHeight": 2817,
+      "changedPercent": 0
+    },
+    {
+      "id": "server-error",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "server-error",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "server-error",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.3
+    },
+    {
+      "id": "server-error",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "server-error",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "sort",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "sort",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "sort",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 1.88
+    },
+    {
+      "id": "sort",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "sort",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "swipe",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "swipe",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "ui",
+      "width": 375,
+      "beforeHeight": 5894,
+      "afterHeight": 5893,
+      "changedPercent": 2.35
+    },
+    {
+      "id": "ui",
+      "width": 390,
+      "beforeHeight": 6128,
+      "afterHeight": 6127,
+      "changedPercent": 2.32
+    },
+    {
+      "id": "ui",
+      "width": 768,
+      "beforeHeight": 4637,
+      "afterHeight": 4637,
+      "changedPercent": 0
+    },
+    {
+      "id": "ui",
+      "width": 1024,
+      "beforeHeight": 3615,
+      "afterHeight": 3615,
+      "changedPercent": 0
+    },
+    {
+      "id": "ui",
+      "width": 1440,
+      "beforeHeight": 3404,
+      "afterHeight": 3404,
+      "changedPercent": 0
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "beforeHeight": 4541,
+      "afterHeight": 4541,
+      "changedPercent": 0
+    },
+    {
+      "id": "unavailable",
+      "width": 375,
+      "beforeHeight": 812,
+      "afterHeight": 812,
+      "changedPercent": 0
+    },
+    {
+      "id": "unavailable",
+      "width": 390,
+      "beforeHeight": 844,
+      "afterHeight": 844,
+      "changedPercent": 0
+    },
+    {
+      "id": "unavailable",
+      "width": 768,
+      "beforeHeight": 1024,
+      "afterHeight": 1024,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "unavailable",
+      "width": 1024,
+      "beforeHeight": 768,
+      "afterHeight": 768,
+      "changedPercent": 0
+    },
+    {
+      "id": "unavailable",
+      "width": 1440,
+      "beforeHeight": 900,
+      "afterHeight": 900,
+      "changedPercent": 0
+    },
+    {
+      "id": "wholesale",
+      "width": 375,
+      "beforeHeight": 2697,
+      "afterHeight": 2696,
+      "changedPercent": 2.07
+    },
+    {
+      "id": "wholesale",
+      "width": 390,
+      "beforeHeight": 2804,
+      "afterHeight": 2804,
+      "changedPercent": 0.13
+    },
+    {
+      "id": "wholesale",
+      "width": 768,
+      "beforeHeight": 2506,
+      "afterHeight": 2506,
+      "changedPercent": 0.01
+    },
+    {
+      "id": "wholesale",
+      "width": 1024,
+      "beforeHeight": 2874,
+      "afterHeight": 2874,
+      "changedPercent": 0
+    },
+    {
+      "id": "wholesale",
+      "width": 1440,
+      "beforeHeight": 2042,
+      "afterHeight": 2042,
+      "changedPercent": 0
+    },
+    {
+      "id": "wholesale",
+      "width": 1920,
+      "beforeHeight": 2722,
+      "afterHeight": 2722,
+      "changedPercent": 0
+    }
+  ]
+}

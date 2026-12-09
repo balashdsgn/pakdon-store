@@ -1,0 +1,222 @@
+[
+  {
+    "id": "about",
+    "width": 390,
+    "beforeHeight": 2804,
+    "afterHeight": 2804,
+    "changedPercent": 0.17,
+    "firstScreenPercent": 0,
+    "cropTop": 1960,
+    "comparison": "about-390.webp"
+  },
+  {
+    "id": "about",
+    "width": 1440,
+    "beforeHeight": 2042,
+    "afterHeight": 2042,
+    "changedPercent": 0.196,
+    "firstScreenPercent": 0.203,
+    "cropTop": 1142,
+    "comparison": "about-1440.webp"
+  },
+  {
+    "id": "articles",
+    "width": 390,
+    "beforeHeight": 3636,
+    "afterHeight": 3636,
+    "changedPercent": 0.319,
+    "firstScreenPercent": 0,
+    "cropTop": 2792,
+    "comparison": "articles-390.webp"
+  },
+  {
+    "id": "articles",
+    "width": 1440,
+    "beforeHeight": 1597,
+    "afterHeight": 1597,
+    "changedPercent": 0.061,
+    "firstScreenPercent": 0.024,
+    "cropTop": 697,
+    "comparison": "articles-1440.webp"
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 390,
+    "beforeHeight": 5678,
+    "afterHeight": 5678,
+    "changedPercent": 0.071,
+    "firstScreenPercent": 0,
+    "cropTop": 4834,
+    "comparison": "articles-kak-vybrat-razmer-puzyrchatogo-paketa-390.webp"
+  },
+  {
+    "id": "articles-kak-vybrat-razmer-puzyrchatogo-paketa",
+    "width": 1440,
+    "beforeHeight": 3636,
+    "afterHeight": 3636,
+    "changedPercent": 0.039,
+    "firstScreenPercent": 0.026,
+    "cropTop": 2736,
+    "comparison": "articles-kak-vybrat-razmer-puzyrchatogo-paketa-1440.webp"
+  },
+  {
+    "id": "calculator",
+    "width": 390,
+    "beforeHeight": 1829,
+    "afterHeight": 1828,
+    "changedPercent": 0.214,
+    "firstScreenPercent": 0.015,
+    "cropTop": 984,
+    "comparison": "calculator-390.webp"
+  },
+  {
+    "id": "calculator",
+    "width": 1440,
+    "beforeHeight": 1175,
+    "afterHeight": 1175,
+    "changedPercent": 0.106,
+    "firstScreenPercent": 0.138,
+    "cropTop": 275,
+    "comparison": "calculator-1440.webp"
+  },
+  {
+    "id": "catalog",
+    "width": 390,
+    "beforeHeight": 2978,
+    "afterHeight": 2978,
+    "changedPercent": 0.131,
+    "firstScreenPercent": 0.001,
+    "cropTop": 2134,
+    "comparison": "catalog-390.webp"
+  },
+  {
+    "id": "catalog",
+    "width": 1440,
+    "beforeHeight": 2312,
+    "afterHeight": 2312,
+    "changedPercent": 0.177,
+    "firstScreenPercent": 0.233,
+    "cropTop": 120,
+    "comparison": "catalog-1440.webp"
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "width": 390,
+    "beforeHeight": 9726,
+    "afterHeight": 9726,
+    "changedPercent": 0.12,
+    "firstScreenPercent": 0.106,
+    "cropTop": 8882,
+    "comparison": "catalog-paket-vpp-390.webp"
+  },
+  {
+    "id": "catalog-paket-vpp",
+    "width": 1440,
+    "beforeHeight": 6404,
+    "afterHeight": 6404,
+    "changedPercent": 0.182,
+    "firstScreenPercent": 0.169,
+    "cropTop": 4440,
+    "comparison": "catalog-paket-vpp-1440.webp"
+  },
+  {
+    "id": "checkout",
+    "width": 390,
+    "beforeHeight": 3109,
+    "afterHeight": 3109,
+    "changedPercent": 0.38,
+    "firstScreenPercent": 0,
+    "cropTop": 2265,
+    "comparison": "checkout-390.webp"
+  },
+  {
+    "id": "checkout",
+    "width": 1440,
+    "beforeHeight": 1975,
+    "afterHeight": 1975,
+    "changedPercent": 0.062,
+    "firstScreenPercent": 0.052,
+    "cropTop": 1075,
+    "comparison": "checkout-1440.webp"
+  },
+  {
+    "id": "empty-cart",
+    "width": 390,
+    "beforeHeight": 1762,
+    "afterHeight": 1762,
+    "changedPercent": 0.599,
+    "firstScreenPercent": 0,
+    "cropTop": 918,
+    "comparison": "empty-cart-390.webp"
+  },
+  {
+    "id": "empty-cart",
+    "width": 1440,
+    "beforeHeight": 1334,
+    "afterHeight": 1334,
+    "changedPercent": 0.133,
+    "firstScreenPercent": 0.112,
+    "cropTop": 360,
+    "comparison": "empty-cart-1440.webp"
+  },
+  {
+    "id": "home",
+    "width": 390,
+    "beforeHeight": 2620,
+    "afterHeight": 2620,
+    "changedPercent": 0.326,
+    "firstScreenPercent": 0.175,
+    "cropTop": 1776,
+    "comparison": "home-390.webp"
+  },
+  {
+    "id": "home",
+    "width": 1440,
+    "beforeHeight": 2586,
+    "afterHeight": 2586,
+    "changedPercent": 0.281,
+    "firstScreenPercent": 0.271,
+    "cropTop": 1686,
+    "comparison": "home-1440.webp"
+  },
+  {
+    "id": "product-paket-vpp",
+    "width": 390,
+    "beforeHeight": 2822,
+    "afterHeight": 2822,
+    "changedPercent": 0.136,
+    "firstScreenPercent": 0,
+    "cropTop": 1978,
+    "comparison": "product-paket-vpp-390.webp"
+  },
+  {
+    "id": "product-paket-vpp",
+    "width": 1440,
+    "beforeHeight": 2325,
+    "afterHeight": 2325,
+    "changedPercent": 0.086,
+    "firstScreenPercent": 0.024,
+    "cropTop": 1320,
+    "comparison": "product-paket-vpp-1440.webp"
+  },
+  {
+    "id": "wholesale",
+    "width": 390,
+    "beforeHeight": 2804,
+    "afterHeight": 2804,
+    "changedPercent": 0.17,
+    "firstScreenPercent": 0,
+    "cropTop": 1960,
+    "comparison": "wholesale-390.webp"
+  },
+  {
+    "id": "wholesale",
+    "width": 1440,
+    "beforeHeight": 2042,
+    "afterHeight": 2042,
+    "changedPercent": 0.196,
+    "firstScreenPercent": 0.203,
+    "cropTop": 1142,
+    "comparison": "wholesale-1440.webp"
+  }
+]
