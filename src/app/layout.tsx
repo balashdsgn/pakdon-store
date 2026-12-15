@@ -10,7 +10,8 @@ const onest = localFont({
     { path: "./fonts/Bold.woff2", weight: "700" },
   ],
   variable: "--onest",
-  display: "swap",
+  // Allow the preloaded face a short head start to avoid rewrapping addresses.
+  display: "fallback",
 });
 import { pageMeta, siteUrl } from "@/lib/seo/metadata";
 import { JsonLd } from "@/lib/seo/JsonLd";
