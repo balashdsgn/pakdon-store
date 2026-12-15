@@ -52,12 +52,11 @@ test("подвал сохраняет сетку макета и не перек
       }
     } else {
       const side = page.locator(".side .nav-card");
-      await expect
-        .poll(async () => {
-          const nav = await box(side);
-          return (await box(footer)).y - nav.y - nav.height;
-        })
-        .toBeGreaterThan(0);
+      const menuGap = async () => {
+        const nav = await box(side);
+        return (await box(footer)).y - nav.y - nav.height;
+      };
+      await expect.poll(menuGap).toBeGreaterThan(0);
       expect(logo.y).toBeCloseTo(first.y, 0);
       expect(legal[0].x).toBeCloseTo(first.x, 0);
       for (const item of legal) expect(item.y).toBeCloseTo(legal[0].y, 0);
@@ -69,6 +68,13 @@ test("подвал сохраняет сетку макета и не перек
         expect(legal.map((r) => Math.round(r.x))).toEqual([
           378, 634, 903, 1089,
         ]);
+        await page.setViewportSize({ width, height: 400 });
+        await page.evaluate(() =>
+          window.scrollTo(0, document.documentElement.scrollHeight),
+        );
+        await expect(page.locator(".footer-brand")).toBeInViewport();
+        await expect.poll(menuGap).toBeGreaterThan(0);
+        await page.locator(".footer-brand").click({ trial: true });
       }
     }
     expect(

@@ -54,8 +54,9 @@ export function Navigation({
       window.removeEventListener("resize", update);
       side.style.removeProperty("--footer-top");
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return stop();
+    const observer = new IntersectionObserver((entries) => {
+      // A resize and a scroll can queue both an exit and a re-entry in one frame.
+      if (!entries.at(-1)?.isIntersecting) return stop();
       update();
       resize.observe(grid);
       window.addEventListener("scroll", update, { passive: true });
