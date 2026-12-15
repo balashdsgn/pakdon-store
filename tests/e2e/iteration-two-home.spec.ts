@@ -1,36 +1,20 @@
 import { expect, test } from "@playwright/test";
 import { go, drag } from "./iteration-helpers";
 
-test("главная показывает все категории, равные точки и паузу после взаимодействия", async ({
+test("после баннера сразу идут популярные товары, точки и пауза работают", async ({
   page,
   isMobile,
   browserName,
 }) => {
   await page.clock.install();
   await go(page, "/");
-  const tiles = page.locator(".cat-tiles .cat-tile");
-  await expect(tiles).toHaveCount(18);
-  if (!isMobile) {
-    // Both full rows remain accessible by scrolling.
-    const visible = page.locator(".cat-tiles .cat-tile:visible");
-    await expect(visible).toHaveCount(18);
-    const rows = await visible.evaluateAll(
-      (nodes) =>
-        new Set(nodes.map((el) => Math.round(el.getBoundingClientRect().top)))
-          .size,
-    );
-    expect(rows).toBe(2);
-  } else {
-    // Phone: both rows end at the same point.
-    const ends = await page
-      .locator(".cat-tiles-row")
-      .evaluateAll((rows) =>
-        rows.map((row) =>
-          Math.round(row.lastElementChild!.getBoundingClientRect().right),
-        ),
-      );
-    expect(Math.abs(ends[0]! - ends[1]!)).toBeLessThanOrEqual(2);
-  }
+  await expect(page.locator("main .cat-tiles, main .cat-grid")).toHaveCount(0);
+  await expect(
+    page
+      .locator(".home-stack > .product-rail")
+      .first()
+      .getByRole("heading", { name: "Самые популярные" }),
+  ).toBeVisible();
   const hero = page.locator(".hero-carousel");
   if (isMobile)
     await drag(

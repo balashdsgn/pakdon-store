@@ -20,13 +20,13 @@ export function Footer({
             unoptimized
             src="/images/brand/footer-2x.webp"
             loading="lazy"
-            width={316}
-            height={60}
+            width={632}
+            height={117}
             alt="ПолиАэрПак"
           />
         </Link>
         {contacts.factories.map((f) => (
-          <section key={f.id}>
+          <section key={f.id} className="footer-factory">
             <a
               className="rating"
               href={f.yandexUrl}
@@ -40,15 +40,24 @@ export function Footer({
                 width={41}
                 height={41}
               />
-              <span>
+              <span className="footer-city">
                 <b>{f.city}</b>
-                <small>
-                  {f.rating.toLocaleString("ru-RU")}{" "}
-                  <span className="stars" aria-label="звёзд">
-                    ★★★★★
-                  </span>{" "}
-                  · {f.reviews} отзывов
-                </small>
+                <span className="footer-rating">
+                  <small>{f.rating.toLocaleString("ru-RU")}</small>
+                  <span className="footer-stars" aria-hidden="true">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Image
+                        key={i}
+                        unoptimized
+                        src="/images/icons/star.svg"
+                        alt=""
+                        width={13}
+                        height={13}
+                      />
+                    ))}
+                  </span>
+                  <small>· {f.reviews} отзывов</small>
+                </span>
               </span>
             </a>
             <div>
@@ -66,7 +75,7 @@ export function Footer({
             </div>
           </section>
         ))}
-        <section>
+        <section className="footer-contact">
           {isPageAvailable("/about") && (
             <Link className="footer-link" href="/about">
               О компании
@@ -81,9 +90,9 @@ export function Footer({
           <div>
             <small>Режим работы</small>
             <p>
-              Пн–Пт с 9:00 до 17:00
-              <br />
-              Сб–Вс выходной
+              {c.schedule.split(", ").map((line) => (
+                <span key={line}>{typo(line)}</span>
+              ))}
             </p>
           </div>
         </section>

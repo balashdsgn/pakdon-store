@@ -30,9 +30,6 @@
   }
 }
 @media (max-width: 47.9375em) {
-  .footer-legal .text-button {
-    text-align: left;
-  }
   .empty-state .action-group {
     justify-content: center;
   }

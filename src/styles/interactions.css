@@ -271,53 +271,10 @@
 .stat > :is(dt, dd) {
   margin: 0;
 }
-.footer-ids {
-  display: grid;
-  gap: 0.45rem;
-  justify-items: start;
-}
-.footer-legal .text-button {
-  padding: 0;
-  text-align: start;
-}
 @media (width >= 75em) {
-  .footer {
-    --footer-columns: 22.125rem repeat(3, minmax(0, 1fr));
-  }
-  .footer-grid,
-  .footer-legal {
-    grid-template-columns: var(--footer-columns);
-    column-gap: 1.5rem;
-  }
-  .footer-legal {
-    padding-inline-start: 0;
-    align-items: start;
-  }
-  .footer-legal > :first-child {
-    grid-column: 2;
-  }
-  .footer-grid > section:last-child {
-    align-self: end;
-  }
   .side .nav-phones :is(a, button) {
     font-size: var(--text-price-m);
   }
-}
-@media (width < 48em) {
-  .footer-legal {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 0.65rem;
-    padding-bottom: 0;
-  }
-}
-/* Footer text links: no underline at rest (only the hover line). */
-.footer-link {
-  display: block;
-  width: fit-content;
-  font-size: var(--text-body-l);
-  text-decoration: none;
-  color: inherit;
 }
 
 /* Search suggestions: a light-grey plate under the row on press, hover

@@ -37,6 +37,36 @@ export function Navigation({
     },
     [],
   );
+  // Keep the desktop panel pinned, but give the full-width footer its space.
+  useEffect(() => {
+    const side = nav.current?.closest<HTMLElement>(".side");
+    const grid = side?.parentElement;
+    const footer = grid?.nextElementSibling;
+    if (!side || !grid || !footer?.matches(".footer")) return;
+    const update = () => {
+      const top = footer.getBoundingClientRect().top;
+      side.style.setProperty("--footer-top", top + "px");
+    };
+    const resize = new ResizeObserver(update);
+    const stop = () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      side.style.removeProperty("--footer-top");
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return stop();
+      update();
+      resize.observe(grid);
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    });
+    observer.observe(footer);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
+  }, []);
   async function copyNumber(number: string) {
     try {
       await navigator.clipboard.writeText(number);

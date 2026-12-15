@@ -3,9 +3,10 @@ import { test, expect } from "@playwright/test";
 test("каталог, фильтр, вариант, корзина и восстановление URL", async ({
   page,
 }, info) => {
-  await page.goto("/");
+  await page.goto("/catalog");
+  await expect(page.locator(".cat-grid .cat-tile")).toHaveCount(17);
   await page
-    .locator('.cat-tiles .cat-tile[href$="/catalog/paket-vpp"]')
+    .locator('.cat-grid .cat-tile[href$="/catalog/paket-vpp"]')
     .filter({ visible: true })
     .first()
     .click();

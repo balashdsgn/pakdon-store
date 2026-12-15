@@ -4,13 +4,11 @@ import { getBanners } from "@/lib/api/site";
 import { WarmPhotoTemplate } from "@/components/ui/WarmPhotoTemplate";
 import { bannerPhotoSizes } from "@/lib/catalog/banner-photos";
 import { Hero, PromoBanner } from "@/components/banners/Hero";
-import { CategoryTiles } from "@/components/catalog/CategoryTiles";
 import { ProductRail } from "@/components/catalog/ProductRail";
 // The mock catalogue and its hashed prerendered HTML ship together in each build.
 export const revalidate = false;
 export default async function Home() {
-  const [categories, popular, discount, banners] = await Promise.all([
-    catalog.getCategories(),
+  const [popular, discount, banners] = await Promise.all([
     catalog.getPopular(),
     catalog.getDiscounted(),
     getBanners(),
@@ -32,7 +30,6 @@ export default async function Home() {
             sizes: bannerPhotoSizes(banner.id),
           }))}
         />
-        <CategoryTiles categories={categories} storefront />
         <ProductRail priority title="Самые популярные" products={popular} />
         {delivery && <PromoBanner banner={delivery} />}
         <ProductRail title="Скидки до 20%" products={discount} />
