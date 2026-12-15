@@ -644,10 +644,6 @@ html[data-search="open"] body {
 }
 
 @media (width < 48em) {
-  html[data-product-sheet="open"]
-    :is(.product-sheet-panel, .product-sheet-dimmer) {
-    top: var(--sheet-header-h, var(--head-visible-h));
-  }
   .recent-row button {
     font-size: var(--text-body);
   }

@@ -49,7 +49,7 @@ test("возврат со страницы товара восстанавлив
     page.locator(".product-panel").getByRole("heading", { level: 1 }),
   ).toBeVisible();
   if (info.project.use.isMobile)
-    await page.getByRole("button", { name: "Назад в каталог" }).click();
+    await page.getByRole("button", { name: "Закрыть карточку товара" }).click();
   else await page.goBack();
   await expect(page).toHaveURL(/\/search\?q=/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("скотч");

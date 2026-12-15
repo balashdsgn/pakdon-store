@@ -46,7 +46,10 @@ export function ProductSpecs({
   return (
     <>
       <section className="detail-specs">
-        <h2>Описание и характеристики</h2>
+        <h2>
+          <span className="specs-full-title">Описание и характеристики</span>
+          <span className="specs-short-title">Характеристики</span>
+        </h2>
         <p>{typo(product.description)}</p>
         <VariantValue version={variant.id}>
           <Rows rows={specs.slice(0, 4)} />

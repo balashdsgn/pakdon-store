@@ -3,91 +3,125 @@
   min-width: 0;
   color: var(--color-ink);
 }
+/* Figma 495:1726 / 496:4404. The baseline stays put when the label floats. */
+.form-control {
+  --form-height: 3rem;
+  --field-size: var(--text-body-l);
+  --field-inset: 0.875rem;
+  --label-scale: 0.875;
+  --field-offset: 0.125rem;
+  --field-right: 1.75rem;
+  --field-stroke: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --field-muted: color-mix(in srgb, var(--color-ink) 50%, var(--color-surface));
+}
 .form-field,
 .form-select {
-  --form-height: var(--control-h, 3.75rem);
-  --form-pad: 1rem;
   display: block;
   position: relative;
   width: 100%;
   min-width: 0;
   min-height: var(--form-height);
-  background: var(--color-surface-muted);
-  border: 1px solid transparent;
-  border-radius: var(--radius-m);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--field-stroke);
+  border-radius: 0;
   text-align: left;
   color: var(--color-ink);
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+  font-size: var(--field-size);
+  line-height: 1.2;
+  font-weight: var(--font-medium);
+  letter-spacing: -0.04em;
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 .form-field input,
 .form-field textarea {
   display: block;
   width: 100%;
   min-width: 0;
-  height: calc(var(--form-height) - 2px);
+  height: calc(var(--form-height) - 1px);
   margin: 0;
-  padding: 1.15rem var(--form-pad) 0.15rem;
+  padding: var(--field-inset) 0 0.5625rem;
   border: 0;
-  border-radius: inherit;
+  border-radius: 0;
   font: inherit;
-  font-size: var(--field-text);
-  line-height: 1.2;
+  letter-spacing: inherit;
   color: inherit;
   background: transparent;
   outline: none;
   box-shadow: none;
 }
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-select:focus-visible {
   outline: none;
   box-shadow: none;
 }
 .form-field input:-webkit-autofill {
   -webkit-text-fill-color: var(--color-ink);
-  outline: 1px solid var(--color-primary);
 }
 .form-field textarea {
-  min-height: calc(var(--form-height) - 2px);
   height: auto;
-  padding-top: 1.7rem;
+  padding-top: 1.125rem;
   resize: vertical;
 }
 .form-field-label {
   position: absolute;
   pointer-events: none;
-  top: 50%;
-  left: var(--form-pad);
-  right: var(--form-pad);
-  color: var(--color-secondary);
-  font-size: var(--field-text);
-  line-height: 1.15;
-  transform-origin: left center;
+  top: calc(var(--form-height) / 2 - var(--field-offset));
+  left: 0;
+  right: 0;
+  color: var(--field-muted);
+  font-size: var(--field-size);
+  line-height: 1.2;
+  transform-origin: left top;
   transform: translateY(-50%);
-  transition:
-    transform var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.form-field[data-multiline="true"] .form-field-label {
-  top: calc(var(--form-height) / 2);
-}
 .form-field:focus-within .form-field-label,
 .form-field :is(input, textarea):not(:placeholder-shown) ~ .form-field-label,
 .form-field input:-webkit-autofill ~ .form-field-label,
-.form-select[data-filled="true"] .form-field-label {
-  transform: translateY(calc(-100% - 0.125rem)) scale(0.75);
+.form-select:is(
+    [data-filled="true"],
+    :focus-visible,
+    [aria-expanded="true"]
+  ):not(.form-transition)
+  .form-field-label,
+.form-transition[data-filled="true"] .form-field-label {
+  transform: translateY(calc(var(--field-offset) - var(--form-height) / 2))
+    scale(var(--label-scale));
+}
+.form-field:has(input[type="tel"]:placeholder-shown):not(:focus-within) label {
+  opacity: 0;
+}
+.form-field input[type="tel"]:placeholder-shown:not(:focus) {
+  padding: 0 0 calc(2 * var(--field-offset));
+}
+.form-field input[type="tel"]::placeholder,
+.form-field input[type="tel"][data-empty="true"] {
+  opacity: 1;
+  color: var(--field-muted);
 }
 .form-field:focus-within,
-.form-select:focus-visible {
-  border-color: var(--color-primary);
+.form-select:is(:focus-visible, [aria-expanded="true"]) {
+  border-color: var(--color-category-end);
+  --line-color: var(--color-category-end);
 }
 .form-field[data-error="true"],
 .form-select[data-error="true"] {
   border-color: var(--color-danger);
+  --line-color: var(--color-danger);
+}
+.form-field:focus-within::after,
+.form-select:is(:focus-visible, [aria-expanded="true"])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line-color);
 }
 .form-field:has(:disabled),
 .form-select:disabled,
@@ -101,7 +135,7 @@
 }
 .form-field-trailing {
   position: absolute;
-  right: 1rem;
+  right: 0;
   top: 50%;
   display: grid;
   transform: translateY(-50%);
@@ -265,28 +299,29 @@
   }
 }
 .form-select {
-  height: var(--form-height);
-  padding: 1.15rem 2.75rem 0.15rem var(--form-pad);
+  padding: var(--field-inset) var(--field-right) 0.5625rem 0;
 }
 .form-select .form-field-label {
-  right: 2.75rem;
-}
-.form-select[data-filled="true"] .form-field-label {
-  right: auto;
-  width: calc((100% - var(--form-pad) - 2.75rem) / 0.75);
+  right: var(--field-right);
 }
 .form-select-value {
   display: block;
-  width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--field-text);
+  font-size: var(--field-size);
+}
+.form-transition[data-filled="true"] {
+  padding-top: 1.0625rem;
+}
+.form-transition .form-select-value {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .form-select > .icon {
   position: absolute;
-  right: 1rem;
-  top: 50%;
+  right: 0;
+  top: calc(50% - var(--field-offset));
   transform: translateY(-50%);
   transition: transform var(--dur-base) var(--ease-out);
 }
@@ -415,21 +450,53 @@
 @media (hover: hover) {
   .form-check-box:hover:not(:disabled),
   .form-radio-dot:hover:not(:disabled),
-  .form-select:hover:not(:disabled),
+  .form-select:hover:not(
+      :disabled,
+      :focus-visible,
+      [aria-expanded="true"],
+      [data-error="true"]
+    ),
   .form-field:hover:not(:focus-within):not([data-error="true"]) {
     border-color: var(--color-secondary);
   }
 }
-@media (max-width: 47.9375em) {
-  .form-field,
-  .form-select {
-    --form-height: 3.75rem;
-    --form-pad: 0.8rem;
+@media (width < 48em) {
+  .form-control {
+    --form-height: 2.5625rem;
+    --field-size: var(--text-body);
+    --field-inset: 0.75rem;
+    --label-scale: 0.714286;
+    --field-offset: 0.25rem;
+    --field-right: 1.5rem;
   }
+  /* A 16px native input avoids iOS zoom. Scale its text to the 14px design. */
   .form-field input,
-  .form-field textarea,
-  .form-select-value {
+  .form-field textarea {
+    --input-scale: min(1, tan(atan2(var(--field-size), var(--field-text))));
     font-size: var(--field-text);
+    transform: scale(var(--input-scale));
+    transform-origin: left top;
+    width: calc(100% / var(--input-scale));
+    height: calc((var(--form-height) - 1px) / var(--input-scale));
+    padding-top: 0.875rem;
+    padding-bottom: 0.75rem;
+  }
+  .form-field:not([data-multiline="true"]) {
+    height: var(--form-height);
+  }
+  .form-field {
+    overflow: clip;
+  }
+  .form-field textarea {
+    height: auto;
+    min-height: 5.5rem;
+  }
+  .form-transition[data-filled="true"] {
+    padding-top: 0.75rem;
+  }
+  .form-select > .icon {
+    width: 1.0625rem !important;
+    height: 1.0625rem !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -493,14 +560,19 @@ form fieldset > legend + .row {
   box-shadow: none;
 }
 
-.lead-form .form-field:not([data-error="true"]):has(:is(input,textarea):not(:placeholder-shown)) {
-  border-color: var(--color-primary);
+.lead-form.stack {
+  gap: 0.75rem;
 }
-.lead-form .form-field :is(input,textarea):-webkit-autofill {
-  box-shadow: var(--shadow-autofill);
-  -webkit-text-fill-color: var(--color-ink);
+@media (width < 48em) {
+  .lead-form.stack {
+    gap: 0.5rem;
+  }
 }
 @media (hover: hover) {
-  .lead-form .chip:hover { background: var(--color-border); }
-  .lead-form .chip.selected:hover { background: var(--color-primary-hover); }
+  .lead-form .chip:hover {
+    background: var(--color-border);
+  }
+  .lead-form .chip.selected:hover {
+    background: var(--color-primary-hover);
+  }
 }

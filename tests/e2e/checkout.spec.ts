@@ -119,20 +119,28 @@ test("ПВЗ и СБП", async ({ page }) => {
     page.getByRole("radio", { name: "По карте", exact: true }),
   ).toBeChecked();
   await expect(page.getByRole("radio", { name: "Наличными" })).toHaveCount(0);
-  await page.getByRole("button", { name: /Служба\sдоставки/ }).click();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "СДЭК", exact: true })
-    .click();
-  await page
-    .getByRole("button", { name: /Адрес\sпункта\sвыдачи\sзаказов/ })
-    .click();
-  const dialog = page.getByRole("dialog");
+  const open = page.getByRole("button", { name: "Выбрать ПВЗ" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "Выбрать ПВЗ" });
+  const done = dialog.getByRole("button", { name: "Готово" });
+  await expect(done).toBeDisabled();
+  await dialog.getByRole("button", { name: /Служба\sдоставки/ }).click();
+  await dialog.getByRole("radio", { name: "СДЭК", exact: true }).click();
+  await expect(done).toBeDisabled();
+  await dialog.getByRole("button", { name: /Адрес\sПВЗ/ }).click();
   await dialog.getByRole("searchbox").fill("нет такого адреса");
   await expect(dialog.getByText(/Пункты\sвыдачи\sне\sнайдены/)).toBeVisible();
   await dialog.getByRole("searchbox").fill("");
-  await dialog.locator(".ck-location").first().click();
+  await expect(dialog.getByRole("radio")).toHaveCount(2);
+  await dialog.getByRole("searchbox").fill("сдэк Ленина");
+  await expect(dialog.getByRole("radio")).toHaveCount(1);
+  await dialog.getByRole("radio", { name: /Ленина, 43/ }).click();
+  await expect(done).toBeEnabled();
+  await done.click();
   await expect(dialog).toHaveCount(0);
+  await expect(page.locator("#ck-pointId")).toContainText(
+    "СДЭК, г. Ростов-на-Дону, ул. Ленина, 43",
+  );
   await pick(page, "Способы оплаты", "СБП");
   await contacts(page);
   await agree(page);
@@ -229,10 +237,19 @@ test("кнопка чата не перекрывает нижний бар и �
   for (const width of mobile ? [375, 390] : [1200, 1440]) {
     await page.setViewportSize({ width, height: mobile ? 812 : 760 });
     for (const dy of [0, 250, 650, 1100]) {
-      await page.evaluate(
-        (y) => window.scrollTo({ top: y, behavior: "instant" }),
-        dy,
-      );
+      if (mobile) {
+        await page.locator(".ck-sheet-scroll").evaluate(
+          (el, y) => el.scrollTo({ top: y, behavior: "instant" }),
+          dy,
+        );
+        await expect(page.locator(".floating-dock")).toHaveJSProperty("inert", true);
+        await expect(page.locator(".ck-bottom-bar")).toBeInViewport({ ratio: 0.99 });
+      } else {
+        await page.evaluate(
+          (y) => window.scrollTo({ top: y, behavior: "instant" }),
+          dy,
+        );
+      }
       await page.evaluate(
         () =>
           new Promise<void>((r) =>
@@ -240,7 +257,7 @@ test("кнопка чата не перекрывает нижний бар и �
           ),
       );
       const button = await page
-        .getByRole("button", { name: "Чат с консультантом" })
+        .locator(".floating-dock .dock-chat")
         .boundingBox();
       const target = await (
         mobile
@@ -280,18 +297,14 @@ test("выбор второго завода, возврат к карте и К
     if (req.url().endsWith("/api/orders") && req.method() === "POST") orders++;
   });
   await cart(page);
-  await page
-    .getByRole("button", { name: /Адрес\sзавода/ })
-    .first()
-    .click();
-  await page
-    .getByRole("dialog")
-    .locator(".ck-location")
-    .filter({ hasText: "Краснодар" })
-    .click();
+  const factory = page.locator("#ck-factoryId");
+  await expect(factory).toHaveAccessibleName(/Адрес\sзавода/);
+  await factory.click();
+  await page.locator(".form-option").filter({ hasText: "Краснодар" }).click();
+  await expect(factory).toContainText("Краснодар");
   await expect(
-    page.getByRole("button", { name: /Адрес\sзавода/ }).first(),
-  ).toContainText("Краснодар");
+    page.getByRole("region", { name: "Карта адресов" }).getByRole("button", { name: /Краснодар/ }),
+  ).toBeVisible();
   await pick(page, "Способы оплаты", "Счёт");
   await page
     .getByRole("textbox", { name: "ИНН", exact: true })

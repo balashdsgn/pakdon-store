@@ -1,0 +1,95 @@
+@property --checkout-close {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.ck-sheet-heading,
+.ck-dimmer {
+  display: none;
+}
+@media (width >= 48em) {
+  .ck-home,
+  .shop-page-content:has(~ .ck-stage) {
+    display: none;
+  }
+}
+@media (width < 48em) {
+  html[data-checkout-sheet="open"] {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .ck-home {
+    min-height: 100svh;
+  }
+  .ck-stage {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-bar) + 2);
+    display: flex;
+    flex-direction: column;
+    padding-top: max(1.5rem, env(safe-area-inset-top));
+  }
+  .ck-dimmer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: black;
+    opacity: calc((1 - var(--checkout-close)) * 0.45);
+  }
+  .ck-sheet {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(0, calc(var(--checkout-close) * 100%), 0);
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    border-radius: var(--radius-category-top) var(--radius-category-top) 0 0;
+    outline: none;
+    overflow: hidden;
+  }
+  .ck-sheet .crumbs,
+  .ck-sheet > .ck-sheet-scroll > h1.ck-sr {
+    display: none;
+  }
+  .ck-sheet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1rem 0.75rem;
+    gap: 0.5rem;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ck-sheet-heading h1 {
+    font-size: var(--text-h1);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-weight: var(--font-medium);
+    margin: 0;
+  }
+  .ck-sheet-heading button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.125rem;
+    height: 3.125rem;
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .ck-sheet-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+    padding: 0.75rem 1rem calc(1.5rem + var(--bottom-bar-h));
+    scroll-padding-bottom: var(--bottom-bar-h);
+  }
+  .ck-sheet .ck-fixed-wrap .ck-bottom-bar {
+    view-transition-name: none;
+  }
+}

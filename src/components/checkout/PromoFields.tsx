@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { sessionRead, sessionWrite, sessionRemove } from "@/lib/checkout/draft";
 import { Field } from "@/components/ui/Field";
 import type { PromoResult } from "@/lib/checkout/pricing";
 
@@ -13,7 +13,10 @@ export default function PromoFields({
   onChange: (v: PromoResult | null) => void;
   subtotal: number;
 }) {
-  const [input, setInput] = useState(value?.code ?? ""),
+  const [input, setInput] = useState(() => {
+      const draft = sessionRead<string>("checkout-promo-input");
+      return value?.code ?? (typeof draft === "string" ? draft : "");
+    }),
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
   async function apply() {
@@ -32,6 +35,7 @@ export default function PromoFields({
       });
       if (!res.ok) throw new Error();
       const offer = (await res.json()) as PromoResult;
+      if (offer.valid) sessionRemove("checkout-promo-input");
       onChange(offer.valid ? offer : null);
       setMessage(offer.valid ? "" : offer.message);
     } catch {
@@ -49,28 +53,39 @@ export default function PromoFields({
           </span>
         </div>
       ) : (
-        <>
-          <Field
-            label="Введите промокод"
-            value={input}
-            maxLength={30}
-            autoCapitalize="characters"
-            error={message}
-            onChange={(e) => {
-              setInput(e.target.value.toUpperCase());
-              setMessage("");
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                void apply();
-              }
-            }}
-          />
-          <Button size="m" tone="secondary" loading={busy} onClick={apply}>
-            Применить промокод
-          </Button>
-        </>
+        <Field
+          label="Введите промокод"
+          value={input}
+          maxLength={30}
+          autoCapitalize="characters"
+          error={message}
+          readOnly={busy}
+          trailing={
+            input.trim() ? (
+              <button
+                type="button"
+                className="ck-apply-promo"
+                aria-label="Применить промокод"
+                disabled={busy}
+                onClick={apply}
+              >
+                {busy ? "Проверяем…" : "Применить"}
+              </button>
+            ) : undefined
+          }
+          onChange={(e) => {
+            const next = e.target.value.toUpperCase();
+            setInput(next);
+            sessionWrite("checkout-promo-input", next);
+            setMessage("");
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              void apply();
+            }
+          }}
+        />
       )}
     </div>
   );

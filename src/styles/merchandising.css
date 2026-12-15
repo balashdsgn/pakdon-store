@@ -45,7 +45,7 @@
 }
 .card-body .buy-morph .stepper {
   display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr) 2.2rem;
+  grid-template-columns: var(--step-size) minmax(0, 1fr) var(--step-size);
   align-items: center;
   padding-inline: 0.05rem;
   width: 100%;
@@ -61,18 +61,39 @@
   white-space: nowrap;
 }
 .card-body .buy-morph {
-  width: min(100%, 9.5rem);
+  --step-size: 2.5rem;
+  --control-h-s: 3rem;
+  --color-action: var(--color-category-end);
+  width: min(100%, 8.5rem);
+  font-size: var(--text-body-l);
+}
+.card-body .buy-morph :is(.stepper, .btn) {
+  padding: 0;
+  border-radius: var(--radius-m);
+  font-size: inherit;
+  letter-spacing: -0.04em;
+}
+.card-body .buy-first {
+  position: relative;
+}
+.card-body .buy-first .btn::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
 }
 .card-body .buy-morph .btn {
   min-width: 0;
 }
 @media (width < 48em) {
   .card-body .buy-morph {
-    width: min(100%, 6.05rem);
+    --step-size: 2rem;
+    --control-h-s: 2.25rem;
+    width: min(100%, 6.125rem);
+    font-size: var(--text-body);
     transition: width 280ms var(--ease-out);
   }
   .card-body .buy-morph[data-filled="true"] {
-    width: min(100%, 7.9rem);
+    width: min(100%, 7.25rem);
   }
   .card-body .buy-morph[data-filled="true"] .buy-number {
     transition-delay: 80ms;
@@ -81,7 +102,8 @@
     transition-delay: 70ms;
   }
   .card-body .shop-price > strong {
-    font-size: var(--text-price-l);
+    font-size: var(--text-h2);
+    font-weight: var(--font-medium);
   }
   .rail-window .rail-track {
     padding-left: var(--gutter);

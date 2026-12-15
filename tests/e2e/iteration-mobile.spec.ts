@@ -291,11 +291,9 @@ test("оформление показывает пояснения, заполн
     .filter({ visible: true })
     .last();
   const firstError = page.getByRole("textbox", { name: "ФИО", exact: true });
-  await page.evaluate(() =>
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: "instant",
-    }),
+  await page.setViewportSize({ width: 390, height: 568 });
+  await page.locator(".ck-sheet-scroll").evaluate((el) =>
+    el.scrollTo({ top: el.scrollHeight, behavior: "instant" }),
   );
   await expect(firstError).not.toBeInViewport();
   await submit.click();

@@ -103,10 +103,13 @@ test("перехваченный товар хранит предыдущий э
   await expect.poll(() => page.url()).not.toBe(first);
   if (isMobile) {
     await expect(current).toHaveAttribute("aria-modal", "true");
-    const box = await current.boundingBox();
-    const header = await page.locator("header.site-head").boundingBox();
-    expect(box!.y).toBeCloseTo(header!.y + header!.height, 0);
-    await current.getByRole("button", { name: "Назад в каталог" }).click();
+    await expect(page.locator("header.site-head")).toBeHidden();
+    await expect
+      .poll(async () => (await current.boundingBox())!.y)
+      .toBeLessThan(32);
+    await current
+      .getByRole("button", { name: "Закрыть карточку товара" })
+      .click();
   } else {
     const share = current.getByRole("button", { name: "Поделиться товаром" });
     const box = await share.boundingBox();
@@ -115,12 +118,20 @@ test("перехваченный товар хранит предыдущий э
   }
   await expect(page).toHaveURL(first);
   await expect(page.locator(".product-sheet-panel")).toHaveCount(1);
-  if (isMobile)
+  if (isMobile) {
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          parseFloat(document.body.style.getPropertyValue("--bottom-bar-h")),
+        ),
+      )
+      .toBeGreaterThan(0);
     expect(
       await current
         .locator(".product-sheet-scroll")
         .evaluate((el) => el.scrollTop),
     ).toBeCloseTo(originalScroll, 0);
+  }
   await page.goBack();
   await expect(page.locator(".product-sheet-panel")).toHaveCount(0);
 });
@@ -176,15 +187,17 @@ test("краевой жест закрывает товар, свайп гале
     photo!.y + photo!.height * 0.6,
     true,
   );
-  await expect(panel.locator(".thumbs button").nth(1)).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    panel.locator(".product-gallery-dots button").nth(1),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(panel.locator(".product-gallery-slide").first()).toHaveAttribute(
     "aria-hidden",
     "true",
   );
-  await expect(panel.getByRole("heading", { level: 1 })).toHaveCount(0);
+  await expect(panel.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(panel.locator(".main-photo").getByRole("heading")).toHaveCount(
+    0,
+  );
   if (browserName === "chromium") {
     await swipe(6, 23, 200, true);
     await page.waitForTimeout(350);

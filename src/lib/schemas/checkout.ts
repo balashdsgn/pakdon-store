@@ -2,13 +2,14 @@ import { z } from "zod";
 
 export const carrierCodes = [
   "cdek",
-  "yandex",
+  "avito",
   "ozon",
   "dellin",
   "pek",
   "dpd",
   "baikal",
   "kit",
+  "yandex",
 ] as const;
 export type Carrier = (typeof carrierCodes)[number];
 export const deliveryCodes = [

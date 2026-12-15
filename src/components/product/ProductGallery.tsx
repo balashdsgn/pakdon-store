@@ -3,7 +3,8 @@ import { useContext } from "react";
 import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
 import { ProductBack } from "./ProductBack";
-import { formatPack } from "@/lib/format/pack";
+import { Dots } from "@/components/ui/Dots";
+import { useSheetSwipe } from "@/components/ui/useSheetSwipe";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PhotoImage as Image } from "@/components/ui/PhotoImage";
@@ -151,6 +152,22 @@ export function ProductGallery({
     if (closeScreen) closeScreen();
     else navigateBack(router, `/catalog/${item.categoryId}`);
   }
+  // A shared URL opens the canonical page without a layer under it.
+  useSheetSwipe(
+    null,
+    !closeScreen && !full,
+    (fraction) => {
+      const page = gallery.current?.closest<HTMLElement>(".canonical-product");
+      if (page) page.style.top = `${fraction * innerHeight}px`;
+    },
+    (_, dismiss) => {
+      gallery.current
+        ?.closest<HTMLElement>(".canonical-product")
+        ?.style.removeProperty("top");
+      if (dismiss) back();
+    },
+    gallery,
+  );
   return (
     <div ref={gallery} className="gallery" data-gallery>
       <button type="button" className="desktop-product-back" onClick={back}>
@@ -166,7 +183,13 @@ export function ProductGallery({
             aria-pressed={n === index}
             onClick={() => api?.scrollTo(n)}
           >
-            <Image src={image.src} alt="" width={80} height={80} sizes="(max-width:767px) 4rem, 5rem" />
+            <Image
+              src={image.src}
+              alt=""
+              width={80}
+              height={80}
+              sizes="(max-width:767px) 4rem, 5rem"
+            />
           </button>
         ))}
       </div>
@@ -188,19 +211,13 @@ export function ProductGallery({
                   <ProductPhoto
                     item={item}
                     index={n}
-                    sizes="(max-width:767px) calc(100vw - 2rem), (max-width:1199px) 43vw, 26rem"
-                    eager={n === index || n === (index + 1) % item.images.length}
+                    sizes="(max-width:767px) calc(100vw - 1rem), (max-width:1199px) 43vw, 26rem"
+                    eager={
+                      n === index || n === (index + 1) % item.images.length
+                    }
                     priority={n === 0}
                   />
                 </span>
-                {n === 0 && (
-                  <div className="gallery-product-heading">
-                    <span role="heading" aria-level={1}>
-                      {typo(item.shortName || item.name)}
-                    </span>
-                    <p>{formatPack(item)}</p>
-                  </div>
-                )}
                 <button
                   type="button"
                   className="photo-open"
@@ -219,21 +236,28 @@ export function ProductGallery({
           <button
             type="button"
             className="icon-btn"
-            aria-label="Назад в каталог"
-            onClick={back}
-          >
-            <Icon name="left" />
-          </button>
-          <button
-            type="button"
-            className="icon-btn"
             aria-label="Поделиться"
             onClick={share}
           >
             <Icon name="share" />
           </button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Закрыть карточку товара"
+            onClick={back}
+          >
+            <Icon name="close" />
+          </button>
         </div>
       </div>
+      <Dots
+        className="product-gallery-dots"
+        count={item.images.length}
+        active={index}
+        disabled={!api}
+        onSelect={(n) => api?.scrollTo(n)}
+      />
       {full && (
         <FullscreenGallery
           item={item}

@@ -2,8 +2,9 @@ import { figmaIcons } from "./FigmaIcons";
 
 const strokes: Record<string, string> = {
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 10v7m0-10v.1",
-  filter: "M3 5h18l-7 8v5l-4 2v-7z",
-  sort: "M4 5h16M4 11h11M4 17h6m8-5v8m-3-3 3 3 3-3",
+  filter:
+    "M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
+  sort: "M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4",
   share: "M12 15V3m-4 4 4-4 4 4M6 10H4v10h16V10h-2",
   chat: "M4 3.5h16c.8 0 1.5.7 1.5 1.5v11c0 .8-.7 1.5-1.5 1.5H9L4 21v-3.5H3.5A1.5 1.5 0 0 1 2 16V5c0-.8.8-1.5 2-1.5ZM7 8h10M7 12h7",
   file: "M5 2h10l4 4v16H5zM14 2v5h5M8 11h8m-8 4h8",

@@ -39,10 +39,11 @@ export function PhoneField({
         type="tel"
         inputMode="tel"
         autoComplete="tel"
-        mask="+{7} (000) 000-00-00"
+        mask="+{7} (000) 000 00 00"
         lazy={!focused}
         value={value}
-        placeholder=" "
+        placeholder="+7 (___) ___ __ __"
+        data-empty={!value}
         onFocus={() => setFocused(true)}
         onBlur={(event) => {
           setFocused(false);

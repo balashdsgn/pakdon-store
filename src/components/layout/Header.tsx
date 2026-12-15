@@ -337,6 +337,8 @@ export function Header({
           <Link
             className="btn primary head-cart"
             href="/cart"
+            intent
+            scroll={false}
             aria-label={total ? "Корзина, " + money(total, 0) : "Корзина"}
           >
             <Icon name="cart" />

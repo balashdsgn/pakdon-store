@@ -148,7 +148,8 @@ async function setup(page, id) {
   }
   if (id === "map-filter") {
     await pick("Способ получения", "ПВЗ");
-    await page.locator(".ck-map-control.filter").click();
+    await page.locator("#ck-pointId").click();
+    await page.locator(".ck-destination .ck-map").waitFor();
   }
   if (id === "promo-invalid") {
     await button("Промокод").click();
@@ -224,16 +225,17 @@ async function setup(page, id) {
       .getByRole("heading", { name: "Нет товаров с такими фильтрами" })
       .waitFor();
   if (id === "gallery") await button("Открыть фотографии товара").click();
-  if (id === "factory")
-    await page.getByRole("button", { name: /Адрес завода/ }).click();
+  if (id === "factory") await page.locator("#ck-factoryId").click();
   if (id === "carrier" || id === "points") {
     await pick("Способ получения", "ПВЗ");
-    await page
+    await page.locator("#ck-pointId").click();
+    const modal = page.getByRole("dialog", { name: "Выбрать ПВЗ" });
+    await modal
       .getByRole("button", {
-        name:
-          id === "carrier" ? /Служба доставки/ : /Адрес пункта выдачи заказов/,
+        name: id === "carrier" ? /Служба доставки/ : /Адрес ПВЗ/,
       })
       .click();
+    await modal.getByRole("radiogroup").waitFor();
   }
   if (id === "promo") {
     await button("Промокод").click();

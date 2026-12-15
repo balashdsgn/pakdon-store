@@ -66,6 +66,11 @@ test("видимые крошки ближе к контенту, чем к ша
     "/search",
   ].filter(isPageAvailable)) {
     await go(page, url);
+    if (url === "/cart" && isMobile) {
+      await expect(page.locator(".ck-sheet .crumbs")).toBeHidden();
+      await expect(page.locator(".ck-sheet-heading h1")).toHaveText("Оформление заказа");
+      continue;
+    }
     const gaps = await page.locator(".crumbs").evaluate((el) => {
       const header = document
         .querySelector(".site-head")!

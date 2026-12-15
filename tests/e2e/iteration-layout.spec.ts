@@ -170,7 +170,7 @@ test("товар открывается поверх сохранённого с
   await expect(grid).toHaveAttribute("data-state-probe", "present");
   if (isMobile) {
     await expect(panel).toHaveCSS("position", "fixed");
-    await panel.getByRole("button", { name: "Назад в каталог" }).click();
+    await panel.getByRole("button", { name: "Закрыть карточку товара" }).click();
   } else {
     await expect(panel.locator(".product-sticky")).toHaveCount(0);
     await page.goBack();

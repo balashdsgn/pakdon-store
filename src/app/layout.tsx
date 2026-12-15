@@ -40,9 +40,11 @@ export const viewport: Viewport = {
 };
 export default async function Layout({
   children,
+  checkout,
   sheet,
 }: {
   children: ReactNode;
+  checkout?: ReactNode;
   sheet?: ReactNode;
 }) {
   const c = await catalog.getContacts();
@@ -62,7 +64,7 @@ export default async function Layout({
             address: c.company.legalAddress,
           }}
         />
-        <Shell sheet={sheet}>{children}</Shell>
+        <Shell checkout={checkout} sheet={sheet}>{children}</Shell>
       </body>
     </html>
   );

@@ -1,5 +1,14 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
+import {
+  useSyncExternalStore,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { SortControl } from "@/components/ui/SortControl";
@@ -30,15 +39,25 @@ const loadGridMotion = () =>
   gridInteraction
     .then(() => import("./grid-motion"))
     .then((module) => module.gridMotion);
+// Only the mounted category owns the options and selected values. The persistent
+// sidebar is a second view of those same controls, including history navigation.
+function subscribeSidebar(notify: () => void) {
+  const desktop = matchMedia("(min-width: 75em)");
+  desktop.addEventListener("change", notify);
+  return () => desktop.removeEventListener("change", notify);
+}
 export function CategoryResults({
   category,
   payload,
   count: initialCount,
 }: {
-  category: Pick<Category, "filters">;
+  category: Pick<Category, "filters" | "slug">;
   payload: CardPayload;
   count: number;
 }) {
+  const categoryPath = "/catalog/" + category.slug;
+  const pathname = usePathname();
+  const router = useRouter();
   const all = useMemo(() => unpackCards(payload), [payload]);
   const initial = useMemo(
     () => all.slice(0, initialCount),
@@ -53,11 +72,15 @@ export function CategoryResults({
   const top = useRef<HTMLDivElement>(null),
     reduced = useReducedMotion();
   useEffect(() => {
-    const read = () => setQuery(location.search.slice(1));
+    if (pathname !== categoryPath) return;
+    const read = () => {
+      if (location.pathname === categoryPath)
+        setQuery(location.search.slice(1));
+    };
     read();
     window.addEventListener("popstate", read);
     return () => window.removeEventListener("popstate", read);
-  }, []);
+  }, [categoryPath, pathname]);
   const params = new URLSearchParams(query),
     items = categorySelection(initial, category, params);
   async function apply(next: URLSearchParams) {
@@ -68,7 +91,12 @@ export function CategoryResults({
     const s = next.toString();
     setOpen(false);
     if (s === query) return;
-    const href = location.pathname + (s ? "?" + s : "");
+    const href = categoryPath + (s ? "?" + s : "");
+    // A product can be open over this grid. Its URL describes the variant.
+    if (location.pathname !== categoryPath) {
+      router.push(href);
+      return;
+    }
     history.pushState(null, "", href);
     start(() => setQuery(s));
     if (top.current && top.current.getBoundingClientRect().top < 0)
@@ -84,6 +112,14 @@ export function CategoryResults({
       ([key]) => key !== "sort" && key !== "page" && key !== "limit",
     ),
     base = category.filters[0];
+  const sidebar = useSyncExternalStore(
+    subscribeSidebar,
+    () =>
+      matchMedia("(min-width: 75em)").matches
+        ? document.getElementById("nav-filters-" + category.slug)
+        : null,
+    () => null,
+  );
   const chipRow = useRef<HTMLDivElement>(null);
   const lastApplied = useRef(0);
   useEffect(() => {
@@ -97,6 +133,24 @@ export function CategoryResults({
   }, [applied.length, reduced]);
   return (
     <div ref={top} className="category-results">
+      {sidebar &&
+        base &&
+        createPortal(
+          <div role="group" aria-label={base.label}>
+            {base.values.map((o) => (
+              <button
+                type="button"
+                key={o.value}
+                aria-label={base.label + " · " + o.label}
+                aria-pressed={params.getAll(base.code).includes(o.value)}
+                onClick={() => apply(toggleOption(params, base.code, o.value))}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>,
+          sidebar,
+        )}
       <div
         className="filters-row bleed-scroll"
         data-edge-ok=""

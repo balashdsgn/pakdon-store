@@ -16,6 +16,7 @@ import {
 export interface CartLine {
   id: string;
   productId: string;
+  productSlug?: string;
   variantId: string;
   article: string;
   name: string;

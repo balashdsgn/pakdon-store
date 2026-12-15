@@ -36,7 +36,4 @@
   .empty-state .action-group {
     justify-content: center;
   }
-  .product-bottom {
-    padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
-  }
 }

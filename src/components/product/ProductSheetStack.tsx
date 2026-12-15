@@ -18,6 +18,7 @@ import { flushSync } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import type { ProductContent, ProductScreenData } from "./ProductContent";
 import { ProductBack } from "./ProductBack";
+import { useSheetSwipe } from "@/components/ui/useSheetSwipe";
 import {
   releaseProductScroll,
   restoreListScroll,
@@ -40,6 +41,26 @@ type Layer = {
   content: Content;
   scroll: number;
 };
+
+function SheetScroll({
+  current,
+  onMove,
+  onEnd,
+  children,
+}: {
+  current: boolean;
+  onMove: (fraction: number) => void;
+  onEnd: (fraction: number, dismiss: boolean) => void;
+  children: ReactNode;
+}) {
+  const scroll = useRef<HTMLDivElement>(null);
+  useSheetSwipe(scroll, current, onMove, onEnd);
+  return (
+    <div className="product-sheet-scroll" ref={scroll}>
+      {children}
+    </div>
+  );
+}
 
 function movePanel(from: number, to: number, duration: number, spring = false) {
   const html = document.documentElement;
@@ -96,10 +117,10 @@ export function ProductSheetStack({
   const pathname = usePathname(),
     router = useRouter();
   const [stack, setStack] = useState<Layer[]>([]);
-  const restoreDesktopPosition = useRef<(() => void) | null>(null);
+  const restorePosition = useRef<(() => void) | null>(null);
   useLayoutEffect(() => {
-    restoreDesktopPosition.current?.();
-    restoreDesktopPosition.current = null;
+    restorePosition.current?.();
+    restorePosition.current = null;
   }, [stack]);
   const latest = useRef<Layer[]>([]),
     animation = useRef<Animation | null>(null),
@@ -139,6 +160,15 @@ export function ProductSheetStack({
           ];
     if (!prev) {
       baseScroll.current = window.scrollY;
+      if (mobile) {
+        const base = document.querySelector(".shop-page-content");
+        const top = base?.getBoundingClientRect().top ?? 0;
+        // Scale around the visible part of a long listing, even far down the page.
+        document.documentElement.style.setProperty(
+          "--sheet-content-top",
+          `${top}px`,
+        );
+      }
       if (document.activeElement instanceof HTMLElement)
         lastActive.current = document.activeElement;
     } else if (!back) {
@@ -156,14 +186,16 @@ export function ProductSheetStack({
     clickedScroll.current = null;
     latest.current = next;
     const apply = () => {
+      if (latest.current !== next) return;
       setStack(next);
       closing.current = false;
       if (!mobile)
-        restoreDesktopPosition.current = () =>
+        restorePosition.current = () =>
           window.scrollTo({ top: next.at(-1)!.scroll, behavior: "instant" });
     };
     if (mobile) {
       apply();
+      delete document.documentElement.dataset.productEdge;
       animation.current?.cancel();
       if (!back) animation.current = movePanel(1, 0, 380);
       else movePanel(0, 0, 0);
@@ -186,12 +218,15 @@ export function ProductSheetStack({
         lastActive.current.focus({ preventScroll: true });
     };
     const apply = () => {
+      if (latest.current.length) return;
       animation.current?.cancel();
       document.documentElement.style.removeProperty("--sheet-close");
+      document.documentElement.style.removeProperty("--sheet-content-top");
+      delete document.documentElement.dataset.productEdge;
       setStack([]);
       closing.current = false;
-      if (phone()) restore();
-      else restoreDesktopPosition.current = restore;
+      // The listing must have lost its inert attribute before focus is restored.
+      restorePosition.current = restore;
     };
     if (phone()) apply();
     else changeDesktop("back", apply);
@@ -203,12 +238,6 @@ export function ProductSheetStack({
       query = matchMedia("(max-width:767px)");
     const sync = () => {
       if (query.matches) {
-        const header = document.querySelector(".site-head");
-        if (header)
-          html.style.setProperty(
-            "--sheet-header-h",
-            `${header.getBoundingClientRect().bottom}px`,
-          );
         html.dataset.productSheet = "open";
         if (stack.length === 1 && window.scrollY !== baseScroll.current)
           window.scrollTo({ top: baseScroll.current, behavior: "instant" });
@@ -230,7 +259,9 @@ export function ProductSheetStack({
   useLayoutEffect(() => {
     if (!active || !mobileViewport) return;
     const background = Array.from(
-      document.querySelectorAll<HTMLElement>(".site-head,.side,.footer"),
+      document.querySelectorAll<HTMLElement>(
+        ".site-head,.side,.footer,.floating-dock",
+      ),
     ).filter((el) => !el.closest(".product-sheet-panel"));
     const previous = background.map((el) => el.inert);
     background.forEach((el) => {
@@ -266,7 +297,7 @@ export function ProductSheetStack({
       if (
         event.defaultPrevented ||
         document.querySelector(
-          '.lightbox,[data-radix-popper-content-wrapper],[role="dialog"]:not(.product-sheet-panel)',
+          '.lightbox,[data-radix-popper-content-wrapper],[role="dialog"]:not(.product-sheet-panel, [inert], [inert] *)',
         )
       )
         return;
@@ -312,10 +343,25 @@ export function ProductSheetStack({
       document.removeEventListener("keydown", keyboard);
       cancelAnimationFrame(frame);
     };
-  }, [active, close]);
+  }, [active, close, mobileViewport]);
+  function dragDown(fraction: number) {
+    if (closing.current) return;
+    animation.current?.cancel();
+    delete document.documentElement.dataset.productEdge;
+    document.documentElement.style.setProperty(
+      "--sheet-close",
+      String(fraction),
+    );
+  }
+  function finishDown(fraction: number, dismiss: boolean) {
+    if (closing.current) return;
+    if (dismiss) close(fraction);
+    else animation.current = movePanel(fraction, 0, 280, true);
+  }
   function start(e: PointerEvent<HTMLDivElement>) {
     if (closing.current || e.clientX > 24 || e.button !== 0) return;
     animation.current?.cancel();
+    document.documentElement.dataset.productEdge = "true";
     gesture.current = {
       id: e.pointerId,
       start: e.clientX,
@@ -339,10 +385,19 @@ export function ProductSheetStack({
     gesture.current = null;
     const speed = (e.clientX - g.start) / Math.max(1, e.timeStamp - g.time);
     if (!cancel && (g.fraction > 0.35 || speed > 0.5)) close(g.fraction);
-    else animation.current = movePanel(g.fraction, 0, 320, true);
+    else {
+      animation.current = movePanel(g.fraction, 0, 320, true);
+      const reset = () => delete document.documentElement.dataset.productEdge;
+      if (animation.current) animation.current.finished.then(reset, () => {});
+      else reset();
+    }
   }
   return (
-    <RegisterProductSheet.Provider value={register}>
+    // App Router may restore a previous product slot on history traversal.
+    // Only the product route may present it over the page or checkout.
+    <RegisterProductSheet.Provider
+      value={pathname.startsWith("/product/") ? register : null}
+    >
       <div
         className="product-presentation"
         data-has-sheet={Boolean(active)}
@@ -385,7 +440,11 @@ export function ProductSheetStack({
                 aria-hidden={!current}
                 hidden={index < stack.length - 2}
               >
-                <div className="product-sheet-scroll">
+                <SheetScroll
+                  current={current && mobileViewport}
+                  onMove={dragDown}
+                  onEnd={finishDown}
+                >
                   <div className="product-sheet-main">
                     <layer.content
                       data={layer.data}
@@ -398,7 +457,7 @@ export function ProductSheetStack({
                       <SheetFooter contacts={contacts} anchored={false} />
                     </div>
                   )}
-                </div>
+                </SheetScroll>
                 {current && (
                   <div
                     aria-hidden="true"

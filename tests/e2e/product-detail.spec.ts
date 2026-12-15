@@ -124,7 +124,7 @@ test("покупка с клавиатуры на ПК или через ниж�
   await page.goto(url);
   if (info.project.use.isMobile) {
     const bar = page.locator(".product-bottom");
-    await bar.getByRole("button", { name: "Добавить в корзину" }).click();
+    await bar.getByRole("button", { name: "В корзину", exact: true }).click();
     await expect(bar.locator(".product-buy-bar")).toHaveAttribute(
       "data-filled",
       "true",
@@ -184,7 +184,7 @@ test("страница товара сохраняет фотографию, в�
   await expect(second).toHaveAttribute("aria-pressed", "true");
   await card.locator("h3 a").click();
   await expect(page).toHaveURL(/\/product\//);
-  await expect(page.locator(".gallery .thumbs button").nth(1)).toHaveAttribute(
+  await expect(page.locator(".gallery").getByRole("button", { name: "Фото 2", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
