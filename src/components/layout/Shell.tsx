@@ -12,9 +12,11 @@ import { Dialogs } from "./Dialogs";
 import { FloatingActions } from "./FloatingActions";
 export async function Shell({
   children,
+  checkout,
   sheet,
 }: {
   children: ReactNode;
+  checkout: ReactNode;
   sheet: ReactNode;
 }) {
   const [categories, contacts] = await Promise.all([
@@ -40,7 +42,12 @@ export async function Shell({
         </aside>
         <main id="main">
           <ProductSheetStack
-            base={<PageTransition>{children}</PageTransition>}
+            base={
+              <PageTransition>
+                <div className="shop-page-content">{children}</div>
+                {checkout}
+              </PageTransition>
+            }
             outlet={sheet}
             contacts={contacts}
           />

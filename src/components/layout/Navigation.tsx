@@ -7,6 +7,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  Fragment,
   type CSSProperties,
 } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -46,7 +47,8 @@ export function Navigation({
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(null), 1500);
   }
-  const target = pending && (onChoose || pending.from === path) ? pending.to : path;
+  const target =
+    pending && (onChoose || pending.from === path) ? pending.to : path;
   useLayoutEffect(() => {
     const current = nav.current?.querySelector<HTMLElement>(".nav-item.active");
     const previous = previousLink.current;
@@ -143,9 +145,14 @@ export function Navigation({
         Каталог продукции
       </Link>
       <div>
-        {visible.map((c, i) =>
-          link("/catalog/" + c.slug, c.name, c.slug, i + 1, c.productCount),
-        )}
+        {visible.map((c, i) => (
+          <Fragment key={c.slug}>
+            {link("/catalog/" + c.slug, c.name, c.slug, i + 1, c.productCount)}
+            {!onChoose && (
+              <div id={"nav-filters-" + c.slug} className="nav-filters" />
+            )}
+          </Fragment>
+        ))}
       </div>
       <hr style={{ "--i": dividerOrder } as CSSProperties} />
       <div>

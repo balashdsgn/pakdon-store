@@ -106,7 +106,7 @@ export default function PaymentFields() {
           : "После оформления откроется защищённая страница оплаты банка. Чек придёт на почту.";
   return (
     <section className="ck-panel ck-method-panel">
-      <h2>Способы оплаты</h2>
+      <h2>Способ оплаты</h2>
       <MethodCards
         name="payment"
         legend="Способы оплаты"

@@ -43,7 +43,7 @@ export default async function CategoryPage({ params }: Props) {
         {c.productCount ? (
           <CategoryResults
             key={category}
-            category={{ filters: c.filters }}
+            category={{ slug: c.slug, filters: c.filters }}
             payload={packCards([...page.items, ...popular])}
             count={page.items.length}
           />

@@ -50,8 +50,11 @@ test("калькулятор сохраняет масштаб пакета, м�
   await expect(line).toContainText(/1\s?000/);
   await expect(line).toContainText("30×40");
   await expect(line).toContainText("без клапана", { ignoreCase: true });
-  // Order lines show name, quantity and price only — no photo.
-  await expect(line.locator("img")).toHaveCount(0);
+  await expect(line.locator(".ck-photo img")).toBeVisible();
+  await line.locator(".ck-photo").click();
+  const details = page.getByRole("dialog", { name: "Пакет по вашим размерам" });
+  await expect(details).toContainText("30×40");
+  await expect(details).toContainText("без клапана", { ignoreCase: true });
 });
 
 test("помощь с подбором получает текущий расчёт или открывает форму заявки", async ({

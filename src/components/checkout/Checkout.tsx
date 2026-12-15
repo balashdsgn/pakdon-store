@@ -349,6 +349,7 @@ export default function Checkout({
       sessionRemove("checkout-attempt");
       sessionRemove("checkout-draft");
       sessionRemove("checkout-promo");
+      sessionRemove("checkout-promo-input");
       if (
         result.status === "awaiting_payment" &&
         (v.paymentMethod === "sbp" || v.paymentMethod === "card")

@@ -81,7 +81,7 @@ export function AddToCart({
         </div>
       </div>
       {showLink && qty > 0 && (
-        <Link href="/cart" className="plain-link">
+        <Link href="/cart" intent scroll={false} className="plain-link">
           В корзине · Перейти
         </Link>
       )}

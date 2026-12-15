@@ -1,5 +1,24 @@
 "use client";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+
+// A product can sit over another product or checkout. Closing the top layer
+// must restore the remaining bar's safe area before the next paint.
+function syncBottomBar() {
+  const bar = [
+    ...document.querySelectorAll<HTMLElement>(".bottom-bar"),
+  ].findLast((el) => el.offsetHeight > 0 && !el.closest("[inert]"));
+  if (!bar) {
+    document.body.style.removeProperty("--bottom-bar-h");
+    return;
+  }
+  document.body.style.setProperty(
+    "--bottom-bar-h",
+    bar.getBoundingClientRect().height /
+      parseFloat(getComputedStyle(document.documentElement).fontSize) +
+      "rem",
+  );
+}
+
 export function BottomBar({
   children,
   className = "",
@@ -8,22 +27,15 @@ export function BottomBar({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const sync = () =>
-      document.body.style.setProperty(
-        "--bottom-bar-h",
-        el.getBoundingClientRect().height /
-          parseFloat(getComputedStyle(document.documentElement).fontSize) +
-          "rem",
-      );
-    const ob = new ResizeObserver(sync);
+    const ob = new ResizeObserver(syncBottomBar);
     ob.observe(el);
-    sync();
+    syncBottomBar();
     return () => {
       ob.disconnect();
-      document.body.style.removeProperty("--bottom-bar-h");
+      queueMicrotask(syncBottomBar);
     };
   }, []);
   return (

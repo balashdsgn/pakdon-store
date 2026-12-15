@@ -440,70 +440,146 @@
     padding: 0.5rem 0.7rem;
   }
 }
-@media (max-width: 47.9375em) {
+.product-gallery-dots,
+.product-description,
+.pack-price,
+.specs-short-title {
+  display: none;
+}
+@media (width < 48em) {
+  .canonical-product {
+    position: relative;
+  }
+  /* The measured square must shrink with the viewport, including when
+     WebKit has cached the carousel's pre-rotation intrinsic width. */
+  .product-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-page {
+    --product-bold: 700;
+    min-width: 0;
+  }
   .product-panel {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    background: none;
-    padding: 0;
+    gap: 0.25rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.5rem var(--gutter) var(--gutter);
+    border-radius: var(--radius-category-top);
   }
-  .gallery,
-  .product-info {
-    width: 100%;
+  .gallery {
+    flex-direction: column;
+    gap: 0;
+    width: calc(100% + 1rem);
+    margin-inline: -0.5rem;
   }
-  .thumbs button {
-    width: 4rem;
+  .gallery .thumbs,
+  .detail-specs > p,
+  .specs-full-title {
+    display: none;
   }
-  /* Back and share stay above every slide. Safari composites the moving
-     Embla track above later siblings unless they get their own layer. */
+  .specs-short-title {
+    display: inline;
+  }
+  /* A separate layer keeps the tools above Embla's track on iOS. */
   .main-photo {
     isolation: isolate;
+    outline: none;
+    border-radius: var(--radius-category-top);
   }
   .photo-tools {
     position: absolute;
     z-index: 3;
-    inset: 0.5rem 0.5rem auto;
+    inset: 0.5rem 0.5rem auto auto;
     display: flex;
-    justify-content: space-between;
-    pointer-events: none;
+    gap: 0.5rem;
     transform: translateZ(0);
-    will-change: transform;
   }
   .photo-tools .icon-btn {
-    pointer-events: auto;
-    width: 3rem;
-    height: 3rem;
-    background: rgb(236 240 242/0.92);
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: var(--shape-circle);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-float);
   }
-  .product-photo-badges {
-    top: 1.05rem;
-    left: 4.15rem;
+  .gallery .product-gallery-dots {
+    display: flex;
+    align-self: center;
+    color: var(--color-secondary);
+    gap: 0;
+  }
+  .gallery .product-gallery-dots button {
+    width: 1.5rem;
+    height: 1.875rem;
+  }
+  .gallery .product-gallery-dots button[aria-pressed="true"] i {
+    width: 0.375rem;
   }
   .product-info {
-    gap: 1.45rem;
+    width: 100%;
+    gap: 1rem;
   }
   .product-heading h1 {
-    font-size: var(--text-h3);
+    display: inline;
+    font-size: var(--text-h1);
     line-height: 1.12;
+    font-weight: var(--product-bold);
   }
   .product-heading p {
-    font-size: var(--text-body);
+    display: inline-block;
+    font-size: var(--text-h3);
+    font-weight: var(--font-semibold);
+    line-height: 1.15;
+    letter-spacing: var(--tracking-price);
+    margin: 0;
+    color: var(--color-muted);
   }
-  .product-heading[data-compact="true"] {
+  .product-description {
+    display: flex;
+    align-items: flex-end;
+    column-gap: 0.25rem;
+    font-size: var(--text-body-l);
+    line-height: 1.25;
+  }
+  .product-description[data-expanded="false"] p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-description[data-expanded="true"] {
+    display: block;
+  }
+  .product-description button {
+    flex: none;
+    color: var(--color-muted);
+    background: none;
+    padding: 0;
+    text-align: left;
+    position: relative;
+  }
+  .product-description button::after {
+    content: "";
     position: absolute;
-    z-index: 1;
-    top: 4.05rem;
-    left: 0.5rem;
-    max-width: 42%;
-    pointer-events: none;
+    inset: -0.5rem 0;
   }
   .product-pricing {
     gap: 0.55rem;
   }
-  .detail-price {
-    --product-price: 2rem;
-    font-size: var(--product-price);
+  .product-pricing .detail-price,
+  .product-pricing .variant-value:not(:has(.pack-price)) {
+    display: none;
+  }
+  .product-pricing .pack-price {
+    display: block;
+    font-size: var(--text-body);
+    color: var(--color-secondary);
+  }
+  .pack-price strong {
+    color: var(--color-ink);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-price-l);
+    letter-spacing: var(--tracking-price);
   }
   .detail-actions,
   .product-sticky {
@@ -517,18 +593,14 @@
   }
   .segments .segment {
     min-height: 3.125rem;
-    background: var(--color-surface);
     padding: 0.5rem 0.75rem;
   }
   .detail-specs {
-    padding: 1rem 0.65rem;
-    background: var(--color-surface);
-    border-radius: var(--radius-l);
+    padding-top: 0.5rem;
   }
   .detail-specs h2 {
     font-size: var(--text-h3);
   }
-  .detail-specs p,
   .detail-specs dd,
   .specs-toggle {
     font-size: var(--text-body);
@@ -547,79 +619,77 @@
   .certificates button {
     width: 8rem;
     border: none;
-    min-height: 5.15rem;
+    background: var(--color-surface-muted);
   }
   .product-page .product-bottom {
     display: block;
-    padding: 0 0 env(safe-area-inset-bottom);
-    background: var(--color-action);
-    border-radius: var(--radius-l) var(--radius-l) 0 0;
-    color: var(--color-on-primary);
+    padding: 0.625rem var(--gutter) calc(0.625rem + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    border-radius: var(--radius-category-top) var(--radius-category-top) 0 0;
+    z-index: var(--z-bar);
+    box-shadow: var(--shadow-float);
+    view-transition-name: none;
   }
   .product-buy-bar {
-    position: relative;
-    width: 100%;
-    height: 4.65rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--control-h);
+  }
+  .product-buy-bar .bar-price {
+    min-width: 0;
+    gap: 0.125rem 0.375rem;
+    line-height: 1.15;
+  }
+  .product-buy-bar .bar-price strong {
+    font-size: var(--text-h1);
+    font-weight: var(--product-bold);
+  }
+  .product-buy-bar .price-unit {
+    font-size: var(--text-body);
+    color: var(--color-secondary);
   }
   .product-buy-bar .bar-add,
   .product-buy-bar .bar-count {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 2;
+    height: var(--control-h);
     transition:
       opacity var(--dur-base) var(--ease-out),
       transform var(--dur-base) var(--ease-out);
   }
-  .product-buy-bar .bar-add {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .product-buy-bar .bar-count,
-  .product-buy-bar[data-filled="true"] .bar-add {
+  .product-buy-bar [inert] {
     opacity: 0;
     pointer-events: none;
     transform: scale(0.96);
   }
-  .product-buy-bar[data-filled="true"] .bar-count {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-  }
-  .bar-add > button {
-    width: 100%;
-    height: 100%;
-    padding: 0 1rem 1rem;
-    color: var(--color-on-primary);
-    background: transparent;
-    font-size: var(--text-price-l);
-    font-weight: var(--font-semibold);
-  }
+  .bar-add > button,
   .product-buy-bar .stepper {
     width: 100%;
     height: 100%;
-    background: transparent;
     color: var(--color-on-primary);
-    border: 0;
-    justify-content: space-between;
-    padding-inline: var(--gutter);
+    background: var(--color-action);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-l);
   }
-  .product-buy-bar .stepper > span,
-  .product-buy-bar .stepper .stepper-value {
-    align-self: center;
-    transform: translateY(-0.45rem);
-    font-size: var(--text-h3);
+  .bar-add > button {
+    font-size: var(--text-body-l);
+  }
+  .product-buy-bar .stepper {
+    display: grid;
+    grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min);
+    padding: 0;
+    gap: 0;
+  }
+  .product-buy-bar .stepper .step-count {
+    justify-self: center;
+    font-size: var(--text-body-l);
   }
   .product-buy-bar .stepper > button {
-    color: var(--color-on-primary);
-    min-width: 3.5rem;
-    min-height: 3.5rem;
-  }
-  .product-buy-bar small {
-    position: absolute;
-    inset: auto 0 0.45rem;
-    text-align: center;
-    pointer-events: none;
-    font-size: var(--text-label);
-    color: var(--color-on-primary);
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
   }
 }
 .lightbox {
@@ -780,9 +850,6 @@
   min-width: 0;
   overflow: clip;
 }
-.gallery-product-heading {
-  display: none;
-}
 .detail-actions > .icon-btn {
   width: var(--control-h);
   height: var(--control-h);
@@ -826,30 +893,6 @@
   filter: none;
 }
 @media (width < 48em) {
-  .product-info > .product-heading {
-    display: none;
-  }
-  .gallery-product-heading {
-    display: block;
-    position: absolute;
-    z-index: 1;
-    top: 4.15rem;
-    left: 0.5rem;
-    pointer-events: none;
-    max-width: 76%;
-    color: var(--color-ink);
-  }
-  .gallery-product-heading [role="heading"] {
-    display: block;
-    letter-spacing: -0.04em;
-    font-size: var(--text-h2);
-    line-height: 1.13;
-  }
-  .gallery-product-heading p {
-    font-size: var(--text-body);
-    color: var(--color-secondary);
-    margin-top: 0.25rem;
-  }
   .certificates {
     scroll-snap-type: x proximity;
     touch-action: pan-x pan-y pinch-zoom;
@@ -864,45 +907,6 @@
   .certificate-track > * {
     scroll-snap-align: start;
     flex: none;
-  }
-  .product-page .product-bottom {
-    background: var(--color-primary);
-    z-index: var(--z-bar);
-  }
-  .product-buy-bar {
-    height: 5rem;
-  }
-  .product-buy-bar .bar-count .stepper {
-    display: grid;
-    grid-template-columns: 3.125rem minmax(0, 8.75rem) 3.125rem;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(1rem, 10vw, 4rem);
-  }
-  .product-buy-bar .bar-count .stepper > button {
-    width: 3.125rem;
-    height: 3.125rem;
-    min-width: 0;
-    min-height: 0;
-  }
-  .product-buy-bar .bar-count .stepper > button svg {
-    width: 1.625rem;
-    height: 1.625rem;
-  }
-  .product-buy-bar .stepper > .step-count {
-    justify-self: center;
-    text-align: center;
-    font-size: var(--text-h2);
-    font-weight: var(--font-medium);
-    transform: translateY(-0.55rem);
-  }
-  .product-buy-bar small {
-    bottom: 0.98rem;
-    opacity: 0.6;
-    line-height: 1.2;
-  }
-  .product-buy-bar .bar-add > button {
-    padding-bottom: 1.05rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -941,9 +945,6 @@
   }
   .gallery {
     row-gap: 1.5rem;
-  }
-  .photo-tools button:first-child {
-    display: none;
   }
 }
 .product-tier-tags .badge {

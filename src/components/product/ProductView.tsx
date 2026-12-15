@@ -3,6 +3,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useState,
 } from "react";
@@ -10,10 +11,7 @@ import { useSearchParams } from "next/navigation";
 import { Price } from "@/components/ui/Price";
 import { VariantValue } from "./VariantValue";
 import { TierTags } from "./TierTags";
-import type {
-  Product,
-  ProductVariant,
-} from "@/lib/api/types";
+import type { Product, ProductVariant } from "@/lib/api/types";
 import { formatPack, formatPriceUnit } from "@/lib/format/pack";
 import { money } from "@/lib/money";
 import {
@@ -32,6 +30,24 @@ import { Stepper } from "@/components/ui/Stepper";
 import { ProductGallery } from "./ProductGallery";
 import { ProductSpecs } from "./ProductSpecs";
 import { typo } from "@/lib/format/typo";
+
+function ProductDescription({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  return (
+    <div className="product-description" data-expanded={expanded}>
+      <p id={id}>{typo(text)}</p>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? "Свернуть" : "Развернуть"}
+      </button>
+    </div>
+  );
+}
 
 function VariantLocation({
   product,
@@ -73,8 +89,7 @@ export function ProductView({
   const item = productItem(p, v),
     line = toCartLine(item),
     packLabel = formatPack(item);
-  const unitPrice = lineUnitPrice(v.pricePerUnit, qty, p.priceTiers),
-    packPrice = money(unitPrice * v.packQty, 0);
+  const unitPrice = lineUnitPrice(v.pricePerUnit, qty, p.priceTiers);
   useEffect(() => {
     if (!active) return;
     setProductCategory(p.categoryId);
@@ -151,9 +166,10 @@ export function ProductView({
         <ProductGallery item={item} share={share} />
         <div className="product-info">
           <VariantValue version={v.id} className="product-heading">
-            <h1>{typo(v.name)}</h1>
+            <h1>{typo(v.name)}</h1>{" "}
             {packLabel && <p>{packLabel}</p>}
           </VariantValue>
+          {p.description && <ProductDescription text={p.description} />}
           <div className="product-pricing">
             <VariantValue version={v.id + ":" + unitPrice}>
               <Price
@@ -162,6 +178,12 @@ export function ProductView({
                 old={v.oldPricePerUnit}
                 unit={formatPriceUnit(p.unit)}
               />
+              {v.packQty > 1 && (
+                <p className="pack-price">
+                  <strong>{money(unitPrice * v.packQty)}</strong>{" "}
+                  {p.packUnitLabel === "кор." ? "за коробку" : "за упаковку"}
+                </p>
+              )}
             </VariantValue>
             <TierTags tiers={p.priceTiers} qty={qty} unit={p.packUnitLabel} />
           </div>
@@ -210,28 +232,30 @@ export function ProductView({
       </div>
       <BottomBar className="product-bottom">
         <div className="product-buy-bar" data-filled={qty > 0}>
+          <Price
+            className="bar-price"
+            value={unitPrice}
+            old={v.oldPricePerUnit ?? v.pricePerUnit}
+            unit={formatPriceUnit(p.unit)}
+          />
           <div className="bar-add" inert={qty > 0} aria-hidden={qty > 0}>
             <button
               type="button"
               onClick={() => (v.available ? change(1) : requestOrder())}
             >
-              {v.available ? "Добавить в корзину" : "Под заказ"}
+              {v.available ? "В корзину" : "Под заказ"}
             </button>
           </div>
           <div className="bar-count" inert={!qty} aria-hidden={!qty}>
             <Stepper
               key={qty > 0 ? "filled" : "empty"}
               variant="bar"
-              light
               max={999}
               value={qty || 1}
               onChange={change}
               label={p.packUnitLabel}
             />
           </div>
-          <small aria-hidden="true">
-            {packPrice} / {p.packUnitLabel}
-          </small>
         </div>
       </BottomBar>
     </div>

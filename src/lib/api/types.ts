@@ -2,8 +2,7 @@ export type Money = number;
 export type Badge = "hit" | "new" | "sale";
 export type Unit = "шт" | "рул" | "м²" | "кг";
 export type PackUnit = "уп." | "кор." | "рул.";
-export type CarrierCode =
-  "cdek" | "yandex" | "ozon" | "dellin" | "pek" | "dpd" | "baikal" | "kit";
+export type CarrierCode = import("@/lib/schemas/checkout").Carrier;
 
 export interface ImageAsset {
   src: string;

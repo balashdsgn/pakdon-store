@@ -149,7 +149,7 @@ export function BagCalculator({
   async function add() {
     if (!valid || !validPromo || pending || adding.current) return;
     if (alreadyAdded) {
-      router.push("/cart");
+      router.push("/cart", { scroll: false });
       return;
     }
     adding.current = true;
@@ -204,6 +204,9 @@ export function BagCalculator({
             <SelectField
               label="Клеевой клапан"
               options={valves}
+              compactValue={
+                cfg.valve === "adhesive" ? "С клеевым слоем" : undefined
+              }
               value={cfg.valve}
               onChange={(v) =>
                 change({ valve: v as CalculatorConfig["valve"] })

@@ -15,13 +15,16 @@ test("H7: адрес вводится вручную и сохраняется �
   await expect(input).toHaveValue("Москва, ул. Арбат, 14");
   await expect(page.locator("datalist")).toHaveCount(0);
   await selectMethod(page, "Способ получения", "ПВЗ");
-  await expect(page.locator(".ck-pin").first()).toBeVisible();
+  await page.getByRole("button", { name: "Выбрать ПВЗ" }).click();
+  const dialog = page.getByRole("dialog", { name: "Выбрать ПВЗ" });
+  await expect(dialog.locator(".ck-pin,.ck-live-pin").first()).toBeVisible();
   const carrierPin = page.getByRole("button", { name: /^СДЭК,/ }).first();
   await expect(carrierPin).toBeVisible();
   await expect(carrierPin.locator("img")).toHaveAttribute(
     "src",
     "/images/checkout/map-pin-cdek.svg",
   );
+  await dialog.getByRole("button", { name: "Закрыть" }).click();
   await selectMethod(page, "Способ получения", "Доставка");
   await expect(input).toHaveValue("Москва, ул. Арбат, 14");
 });

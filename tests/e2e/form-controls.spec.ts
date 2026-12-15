@@ -38,12 +38,12 @@ test("мобильные поля сохраняют масштаб, телеф�
   const phone = page.getByRole("textbox", { name: "Телефон", exact: true });
   await expect(phone).toHaveValue("");
   await phone.focus();
-  await expect(phone).toHaveValue("+7 (___) ___-__-__");
+  await expect(phone).toHaveValue("+7 (___) ___ __ __");
   await phone.pressSequentially("9991234567");
   await phone.blur();
-  await expect(phone).toHaveValue("+7 (999) 123-45-67");
+  await expect(phone).toHaveValue("+7 (999) 123 45 67");
   await page.reload();
-  await expect(phone).toHaveValue("+7 (999) 123-45-67");
+  await expect(phone).toHaveValue("+7 (999) 123 45 67");
   await page
     .getByRole("group", { name: "Способ получения" })
     .locator("label")

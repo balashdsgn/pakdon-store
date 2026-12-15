@@ -1,4 +1,6 @@
 .calculator {
+  --calc-price-text: 1.75rem;
+  border-radius: var(--radius-m);
   display: grid;
   grid-template: "title art" auto "fields art" 1fr / minmax(0, 1fr) minmax(
       0,
@@ -34,7 +36,7 @@
   min-height: 0;
   border-radius: var(--radius-m);
   color: var(--color-ink);
-  background: var(--color-surface-muted);
+  background: var(--color-surface);
   overflow: hidden;
 }
 .bag-illustration > svg {
@@ -60,18 +62,18 @@
 .calc-result {
   display: grid;
   align-content: center;
-  gap: 0.5rem;
-  min-height: 7rem;
+  gap: 0.75rem;
+  min-height: 7.125rem;
   border-radius: var(--radius-m);
   padding: 0.75rem;
-  background: var(--color-primary);
+  background: var(--color-category-end);
   color: var(--color-on-primary);
 }
 .calc-result strong {
   display: flex;
   align-items: baseline;
   gap: 0.3em;
-  font-size: var(--text-h2);
+  font-size: var(--calc-price-text);
   font-weight: var(--font-medium);
   line-height: 1.15;
   letter-spacing: var(--text-price-l--letter-spacing);
@@ -85,7 +87,7 @@
   grid-area: 1/1;
 }
 .calc-result small {
-  font-size: var(--text-label);
+  font-size: var(--text-body);
 }
 .calc-result p {
   display: flex;
@@ -93,7 +95,7 @@
   gap: 0.5rem;
   margin: 0;
   color: inherit;
-  font-size: var(--text-caption);
+  font-size: var(--text-body);
 }
 .calc-result p .icon {
   flex: none;
@@ -105,11 +107,34 @@
 }
 .calc-actions .btn {
   width: 100%;
+  border-radius: var(--radius-m);
+  letter-spacing: -0.04em;
+}
+.calc-actions .primary {
+  background: var(--color-category-end);
+}
+.calc-fields .calc-result {
+  margin-top: 0.75rem;
+}
+@media (width >= 48em) {
+  .calculator {
+    min-height: 36.8125rem;
+  }
+  .calc-fields .two-fields {
+    gap: 0.75rem;
+  }
+  .calc-fields .calc-actions {
+    margin-top: 0.75rem;
+  }
+  .bag-illustration {
+    align-self: start;
+    height: 32.3125rem;
+  }
 }
 @media (width < 48em) {
   .bag-illustration {
     --drawing-band-font: var(--text-h1);
-    --drawing-measure-font: calc(var(--text-h1) * 1.75);
+    --drawing-measure-font: 2.375rem;
   }
   .bag-illustration .bag-liner {
     font-size: var(--drawing-band-font);
@@ -117,10 +142,26 @@
   .bag-illustration .bag-measure text {
     font-size: var(--drawing-measure-font);
   }
+  .calculator .form-control {
+    --form-height: 2.625rem;
+  }
+  .calc-fields .calc-result {
+    margin-top: 0.875rem;
+  }
+  .bag-illustration > svg {
+    transform: translate(-3%, 2%) scale(0.93);
+    transform-origin: center top;
+  }
   .calculator {
+    --calc-price-text: 1.5rem;
+    border-radius: var(--radius-l);
     grid-template: "title" auto "art" auto "fields" auto / minmax(0, 1fr);
     gap: 1rem;
     padding: 1rem 0.5rem;
+  }
+  .calc-actions .btn {
+    min-height: 3.125rem;
+    font-size: var(--text-body);
   }
   .calc-title {
     font-size: var(--text-h2);
@@ -135,11 +176,20 @@
     gap: 0.625rem;
   }
   .calc-actions {
+    scroll-margin-bottom: 5rem;
     grid-template-columns: minmax(0, 1fr);
   }
+  .calc-result p .icon {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+  }
+  .calc-result p {
+    font-size: var(--text-caption);
+  }
   .calc-result {
+    gap: 0.625rem;
     min-height: 5.3125rem;
-    padding: 0.75rem 0.5rem;
+    padding: 1rem 0.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

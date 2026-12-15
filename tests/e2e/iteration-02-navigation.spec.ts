@@ -137,7 +137,7 @@ test.describe("мобильная навигация итерации 02", () =>
       .toBeCloseTo(initialTools.top, 0);
   });
 
-  test("при возврате из товара шапка остаётся на месте в каждом кадре", async ({
+  test("товар перекрывает шапку, при возврате она сохраняет положение", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -171,9 +171,9 @@ test.describe("мобильная навигация итерации 02", () =>
     await links.nth(index).tap();
     const sheet = page.locator('.product-sheet-panel[data-current="true"]');
     await expect(sheet).toBeVisible();
-    const headerRect = await bounds(header);
-    const sheetRect = await bounds(sheet);
-    expect(sheetRect.top).toBeCloseTo(headerRect.bottom, 0);
+    await expect(header).toBeHidden();
+    await expect.poll(async () => (await bounds(sheet)).top).toBeLessThan(32);
+    expect((await bounds(sheet)).top).toBeGreaterThan(0);
     const samples = page.evaluate(
       () =>
         new Promise<number[]>((resolve) => {
@@ -189,10 +189,11 @@ test.describe("мобильная навигация итерации 02", () =>
         }),
     );
     await sheet
-      .getByRole("button", { name: /Назад в каталог/ })
+      .getByRole("button", { name: "Закрыть карточку товара" })
       .first()
       .click();
     await expect(sheet).toHaveCount(0);
+    await expect(header).toBeVisible();
     const positions = await samples;
     expect(positions.length).toBeGreaterThan(2);
     expect(

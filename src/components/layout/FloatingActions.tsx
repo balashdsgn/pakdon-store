@@ -46,19 +46,70 @@ export function FloatingActions() {
       document.body.style.removeProperty("--dock-h");
     };
   }, []);
-  const show =
-    total > 0 &&
-    !path.startsWith("/order/") &&
-    path !== "/cart";
+  const show = total > 0 && !path.startsWith("/order/") && path !== "/cart";
+  // Check only the narrow strip occupied by the dock when scrolling stops.
+  // This also works for cards hydrated later or inside a horizontal rail.
+  useEffect(() => {
+    const node = dock.current;
+    if (!node) return;
+    let timer: ReturnType<typeof setTimeout>;
+    function avoidButtons() {
+      if (!node) return;
+      const cart = node.querySelector<HTMLElement>(".dock-cart");
+      if (
+        !matchMedia("(width < 75em)").matches ||
+        path === "/cart" ||
+        path.startsWith("/product/")
+      ) {
+        node.style.removeProperty("--dock-lift");
+        return;
+      }
+      const top = node.offsetTop;
+      const left = (cart ?? node).getBoundingClientRect().left;
+      const right = node.getBoundingClientRect().right;
+      const bottom = top + node.offsetHeight;
+      let lift = 0;
+      for (let x = left + 1; x < right; x += 32) {
+        for (const y of [top + 1, (top + bottom) / 2, bottom - 1]) {
+          const button = document
+            .elementsFromPoint(x, y)
+            .find((el) => el.matches(".card-body .buy-action, .calc-actions"));
+          if (button)
+            lift = Math.max(
+              lift,
+              bottom - button.getBoundingClientRect().top + 8,
+            );
+        }
+      }
+      node.style.setProperty("--dock-lift", lift + "px");
+    }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(avoidButtons, 110);
+    }
+    schedule();
+    window.addEventListener("scroll", schedule, {
+      passive: true,
+      capture: true,
+    });
+    window.addEventListener("resize", schedule);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [show, path, total]);
   return (
     <div ref={dock} className="floating-dock">
       {show && (
         <Link
           className="btn primary dock-cart"
           href="/cart"
+          intent
+          scroll={false}
           aria-label={"Корзина, " + money(total, 0)}
         >
-          <Icon name="cart" />
+          <Icon name="cart" size={20} />
           <span key={total} className="dock-sum">
             {money(total, 0)}
           </span>
@@ -79,7 +130,7 @@ export function FloatingActions() {
           assistantEnabled ? () => openAssistant({ source: "chat" }) : undefined
         }
       >
-        <Icon name="chat" />
+        <Icon name="chat" size={20} />
       </button>
     </div>
   );

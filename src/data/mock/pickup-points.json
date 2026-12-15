@@ -108,5 +108,49 @@
       39.038
     ],
     "freeDelivery": true
+  },
+  {
+    "id": "avito-11",
+    "carrier": "avito",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, ул. Большая Садовая, 46",
+    "coords": [
+      47.2197,
+      39.7072
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "avito-12",
+    "carrier": "avito",
+    "city": "Ростов-на-Дону",
+    "address": "г. Ростов-на-Дону, просп. Стачки, 25",
+    "coords": [
+      47.2048,
+      39.6571
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "avito-13",
+    "carrier": "avito",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Красная, 100",
+    "coords": [
+      45.0353,
+      38.9756
+    ],
+    "freeDelivery": false
+  },
+  {
+    "id": "avito-14",
+    "carrier": "avito",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Сормовская, 204/2",
+    "coords": [
+      45.0428,
+      39.0716
+    ],
+    "freeDelivery": false
   }
 ]

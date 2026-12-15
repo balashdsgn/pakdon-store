@@ -10,6 +10,7 @@ export function SelectField({
   label,
   value,
   options,
+  compactValue,
   onChange,
   error,
   disabled,
@@ -18,6 +19,7 @@ export function SelectField({
   label: string;
   value: string;
   options: readonly Choice[];
+  compactValue?: string;
   onChange: (v: string) => void;
   disabled?: boolean;
   error?: string;
@@ -36,7 +38,7 @@ export function SelectField({
         {label}
       </span>{" "}
       <span id={valueId} className="form-select-value">
-        {selected?.label}
+        {mobile && compactValue ? compactValue : selected?.label}
       </span>
       <Icon name="down" size={20} />
     </>

@@ -4,6 +4,7 @@ export function toCartLine(p: ProductListItem): CartLine {
   return {
     id: p.variantId,
     productId: p.id,
+    productSlug: p.slug,
     variantId: p.variantId,
     article: p.article,
     name: p.name,

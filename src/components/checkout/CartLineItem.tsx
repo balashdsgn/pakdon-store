@@ -1,5 +1,15 @@
 "use client";
-import { useEffect, useRef, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import Link from "@/components/ui/StoreLink";
+import { Overlay } from "@/components/ui/Overlay";
+import { PhotoImage } from "@/components/ui/PhotoImage";
+import { money } from "@/lib/money";
 import { usePresence } from "motion/react";
 import { Icon } from "@/components/ui/Icon";
 import { Stepper } from "@/components/ui/Stepper";
@@ -35,6 +45,8 @@ export default function CartLineItem({
   onRemovingLast: () => void;
 }) {
   const { toast } = useDialog();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const dragged = useRef(false);
   const [present, finishExit] = usePresence();
   const row = useRef<HTMLLIElement>(null),
     front = useRef<HTMLDivElement>(null),
@@ -108,12 +120,13 @@ export default function CartLineItem({
     });
   }
   function down(e: PointerEvent<HTMLDivElement>) {
+    dragged.current = false;
     if (
       !present ||
       !e.isPrimary ||
       e.button !== 0 ||
       !matchMedia("(max-width:767px)").matches ||
-      (e.target as Element).closest("button,input,a")
+      (e.target as Element).closest("button:not(.ck-product),input")
     )
       return;
     const reveal = removeButton.current?.offsetWidth || 1;
@@ -127,7 +140,9 @@ export default function CartLineItem({
       latest: 0,
       samples: [{ x: e.clientX, t: e.timeStamp }],
     };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // Keep an ordinary tap targeted at the link. Claim only actual swipes.
+    if (!(e.target as Element).closest(".ck-product"))
+      e.currentTarget.setPointerCapture(e.pointerId);
     if (!open) onOpen(null);
   }
   function move(e: PointerEvent<HTMLDivElement>) {
@@ -142,6 +157,10 @@ export default function CartLineItem({
       return;
     }
     if (!g.axis) return;
+    if (!dragged.current) {
+      dragged.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
     if (row.current) row.current.dataset.dragging = "true";
     g.samples = g.samples.filter((p) => e.timeStamp - p.t < 125);
     g.samples.push({ x: e.clientX, t: e.timeStamp });
@@ -184,6 +203,43 @@ export default function CartLineItem({
   }
   const step = line.custom ? 100 : 1;
   const prices = linePrices(line);
+  const name = typo(line.shortName || line.name);
+  const image =
+    typeof line.image === "string" && line.image.startsWith("/images/")
+      ? line.image
+      : "/images/categories/all.webp";
+  function product(children: ReactNode, photo = false) {
+    const props = {
+      className: photo ? "ck-product ck-photo" : "ck-product ck-name",
+      tabIndex: photo ? -1 : undefined,
+      "aria-label": photo ? name : undefined,
+    };
+    if (line.custom)
+      return (
+        <button
+          {...props}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setDetailsOpen(true)}
+        >
+          {children}
+        </button>
+      );
+    // Earlier stored carts predate productSlug. Mock IDs match their slugs.
+    const slug = encodeURIComponent(line.productSlug || line.productId);
+    const variant = encodeURIComponent(line.variantId);
+    return (
+      <Link
+        {...props}
+        intent
+        href={`/product/${slug}?v=${variant}`}
+        scroll={false}
+        draggable={false}
+      >
+        {children}
+      </Link>
+    );
+  }
   return (
     <li
       className="ck-line"
@@ -213,11 +269,32 @@ export default function CartLineItem({
             onPointerMove={move}
             onPointerUp={end}
             onPointerCancel={(e) => end(e, true)}
-            onLostPointerCapture={(e) => end(e, true)}
+            onLostPointerCapture={(e) => {
+              if (e.target === e.currentTarget) end(e, true);
+            }}
+            onClickCapture={(e) => {
+              if (dragged.current && e.detail) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            }}
           >
+            {product(
+              <PhotoImage
+                src={image}
+                alt=""
+                draggable={false}
+                width={80}
+                height={80}
+                sizes="(max-width:767px) 57px, 80px"
+              />,
+              true,
+            )}
             <div className="ck-line-body">
-              <p>{typo(line.shortName || line.name)}</p>
-              <small>{formatLineQuantity(line, line.packs)}</small>
+              <p>{product(name)}</p>
+              <span className="ck-sr">
+                {formatLineQuantity(line, line.packs)}
+              </span>
               <div className="ck-line-lower">
                 <Stepper
                   value={line.packs}
@@ -238,6 +315,22 @@ export default function CartLineItem({
           </div>
         </div>
       </div>
+      {line.custom && detailsOpen && (
+        <Overlay
+          title="Пакет по вашим размерам"
+          open
+          onClose={() => setDetailsOpen(false)}
+        >
+          <div className="ck-custom-product">
+            <PhotoImage src={image} alt="" width={320} height={320} />
+            <p>{name}</p>
+            <p>
+              {formatLineQuantity(line, line.packs)} × {money(prices.unitPrice)}
+            </p>
+            <strong>{money(prices.total)}</strong>
+          </div>
+        </Overlay>
+      )}
     </li>
   );
 }

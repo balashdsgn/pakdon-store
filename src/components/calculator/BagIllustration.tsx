@@ -78,12 +78,12 @@ export function BagIllustration({
       }
     >
       <svg
-        viewBox="0 0 500 540"
+        viewBox="0 0 500 517"
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
         focusable="false"
       >
-        <foreignObject x="100" y="24" width="338" height="435">
+        <foreignObject x="106" y="6" width="340" height="432">
           <PhotoImage
             {...bagPhotoProps}
             src={bagImage(valve, color)}
@@ -109,11 +109,11 @@ export function BagIllustration({
           strokeWidth="1.7"
           strokeLinecap="round"
         >
-          <path d="M66 114H84 M75 114V457 M66 457H84" />
-          <path d="M102 475V495 M102 485H436 M436 475V495" />
+          <path d="M66 106H84 M75 106V436 M66 436H84" />
+          <path d="M113 452V472 M113 462H438 M438 452V472" />
         </g>
-        <Measure value={l} position="translate(48 286) rotate(90)" />
-        <Measure value={w} position="translate(269 517)" />
+        <Measure value={l} position="translate(48 271) rotate(90)" />
+        <Measure value={w} position="translate(276 497)" />
       </svg>
     </div>
   );

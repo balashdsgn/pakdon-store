@@ -2,6 +2,12 @@
 import Image from "next/image";
 import type { CarrierCode } from "@/lib/api/types";
 import { MapPreview } from "./MapPreview";
+import { useDialog } from "@/components/ui/state";
+import {
+  nearestFirst,
+  previewPosition,
+  type Coordinates,
+} from "@/lib/checkout/locations";
 import { useEffect, useRef, useState } from "react";
 import { CheckoutIcon } from "./MethodCards";
 import { typo } from "@/lib/format/typo";
@@ -11,8 +17,7 @@ export interface MapLocation {
   label: string;
   badge?: "factory" | CarrierCode;
   address: string;
-  coords: [number, number];
-  free?: boolean;
+  coords: Coordinates;
   route?: string;
 }
 const pinAssets = {
@@ -95,35 +100,50 @@ function loadApi(key: string): Promise<YMapApi> {
   });
   return library;
 }
-const xy = (point: MapLocation): Coordinate => [
-  point.coords[1],
-  point.coords[0],
+const xy = ([latitude, longitude]: Coordinates): Coordinate => [
+  longitude,
+  latitude,
 ];
+const userLabel = "Вы здесь";
 export default function AddressMap({
   locations,
   selected,
   onPick,
-  onFilter,
-  filterLabel = "Выбрать адрес",
   factory = false,
+  hidden = false,
+  position,
+  followUser = false,
+  onLocate,
 }: {
   locations: MapLocation[];
   selected?: string;
   onPick: (id: string) => void;
-  onFilter?: () => void;
-  filterLabel?: string;
   factory?: boolean;
+  hidden?: boolean;
+  position?: Coordinates;
+  followUser?: boolean;
+  onLocate?: (position: Coordinates) => void;
 }) {
+  const { toast } = useDialog();
   const area = useRef<HTMLDivElement>(null),
     mount = useRef<HTMLDivElement>(null),
     liveMap = useRef<YMapInstance | null>(null);
   const [visible, setVisible] = useState(false),
     [interactive, setInteractive] = useState(false),
     [focused, setFocused] = useState(""),
-    [hint, setHint] = useState("");
+    [locating, setLocating] = useState(false);
   const current = locations.find((p) => p.id === focused);
-  const selectedPoint =
-    locations.find((p) => p.id === selected) ?? locations[0];
+  const selectedPoint = locations.find((p) => p.id === selected);
+  const center =
+    (followUser && position) || selectedPoint?.coords || locations[0]?.coords;
+  const userPin = position && center && previewPosition(position, center);
+  const pick = factory ? setFocused : onPick;
+  const pickRef = useRef(pick);
+  const latestSelection = useRef(selected);
+  useEffect(() => {
+    pickRef.current = pick;
+    latestSelection.current = selected;
+  }, [pick, selected]);
   const signature = JSON.stringify(
     locations.map((p) => [p.id, p.coords, p.label]),
   );
@@ -147,7 +167,6 @@ export default function AddressMap({
     const key = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY,
       target = mount.current,
       items = locationsRef.current;
-    const center = items.find((p) => p.id === selected) ?? items[0];
     if (!visible || !key || !target || !center) return;
     let alive = true,
       local: YMapInstance | undefined;
@@ -156,7 +175,10 @@ export default function AddressMap({
         if (!alive) return;
         local = new api.YMap(target, {
           mode: "raster",
-          location: { center: xy(center), zoom: 13 },
+          location: {
+            center: xy(center),
+            zoom: selected || followUser ? 14 : 11,
+          },
         });
         local.addChild(new api.YMapDefaultSchemeLayer({}));
         local.addChild(new api.YMapDefaultFeaturesLayer({}));
@@ -177,9 +199,21 @@ export default function AddressMap({
             "aria-label",
             location.label + ", " + location.address,
           );
-          pin.onclick = () => setFocused(location.id);
+          if (!factory)
+            pin.setAttribute("aria-pressed", String(location.id === selected));
+          pin.onclick = () => pickRef.current(location.id);
           local.addChild(
-            new api.YMapMarker({ coordinates: xy(location) }, pin),
+            new api.YMapMarker({ coordinates: xy(location.coords) }, pin),
+          );
+        }
+        if (position) {
+          const user = document.createElement("span");
+          user.className = "ck-user-pin";
+          const text = document.createElement("span");
+          text.textContent = userLabel;
+          user.append(text);
+          local.addChild(
+            new api.YMapMarker({ coordinates: xy(position) }, user),
           );
         }
         liveMap.current = local;
@@ -194,126 +228,134 @@ export default function AddressMap({
       liveMap.current = null;
       setInteractive(false);
     };
-  }, [visible, signature, selected]);
+  }, [visible, signature, selected, position, followUser, center, factory]);
+
   function locate() {
-    if (!navigator.geolocation) {
-      setHint("Геолокация недоступна. Выберите адрес из списка.");
-      return;
+    function fail() {
+      if (!area.current) return;
+      setLocating(false);
+      toast("Не удалось определить местоположение", {
+        tone: "danger",
+        duration: 4500,
+      });
     }
-    setHint("Определяем ближайший адрес…");
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        const distance = (p: MapLocation) =>
-          (p.coords[0] - coords.latitude) ** 2 +
-          (Math.cos((coords.latitude * Math.PI) / 180) *
-            (p.coords[1] - coords.longitude)) **
-            2;
-        const nearest = [...locations].sort(
-          (a, b) => distance(a) - distance(b),
-        )[0];
-        if (nearest) {
-          setFocused(nearest.id);
-          liveMap.current?.setLocation({ center: xy(nearest), zoom: 14 });
-          setHint("Ближайший адрес в списке");
-        } else setHint("Для этого адреса пока нет точек на карте.");
-      },
-      () => setHint("Местоположение недоступно. Выберите адрес из списка."),
-      { timeout: 6000, maximumAge: 60_000 },
-    );
+    if (!navigator.geolocation) return fail();
+    setLocating(true);
+    try {
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          if (!area.current) return;
+          setLocating(false);
+          if (selected !== latestSelection.current) return;
+          const origin: Coordinates = [coords.latitude, coords.longitude];
+          if (factory) {
+            const nearest = nearestFirst(locations, origin)[0];
+            if (nearest) {
+              setFocused(nearest.id);
+              liveMap.current?.setLocation({
+                center: xy(nearest.coords),
+                zoom: 14,
+              });
+            }
+          } else {
+            onLocate?.(origin);
+          }
+        },
+        fail,
+        { timeout: 6000, maximumAge: 60_000 },
+      );
+    } catch {
+      fail();
+    }
   }
-  const preferred = ["ozon", "dellin", "cdek"]
-    .map((code) => locations.find((p) => p.badge === code))
-    .filter((p): p is MapLocation => Boolean(p));
-  const preview = (preferred.length > 1 ? preferred : locations).slice(0, 5);
-  if (selectedPoint && !preview.some((p) => p.id === selectedPoint.id))
-    preview[preview.length - 1] = selectedPoint;
+
   return (
-    <div>
+    <div
+      className="ck-map"
+      role="region"
+      ref={area}
+      hidden={hidden}
+      aria-label="Карта адресов"
+      data-selected={!!selectedPoint}
+    >
+      <MapPreview />
       <div
-        className="ck-map"
-        role="region"
-        ref={area}
-        aria-label="Карта адресов"
+        ref={mount}
+        className={"ck-map-live" + (interactive ? " active" : "")}
+      />
+      {!interactive && center && (
+        <div className="ck-pins">
+          {locations.map((p, i) => {
+            const asset = mapPin(p);
+            const style = factory
+              ? undefined
+              : previewPosition(p.coords, center);
+            if (style === null) return null;
+            return (
+              <button
+                type="button"
+                className={
+                  "ck-pin" +
+                  (factory ? " pin-" + i : "") +
+                  (p.id === selected ? " selected" : "")
+                }
+                style={style}
+                data-asset={asset.name}
+                key={p.id}
+                onClick={() => pick(p.id)}
+                aria-pressed={factory ? undefined : p.id === selected}
+                aria-label={p.label + ", " + p.address}
+              >
+                <Image
+                  src={asset.src}
+                  loading="eager"
+                  width={asset.width}
+                  height={asset.height}
+                  alt=""
+                />
+              </button>
+            );
+          })}
+          {userPin && (
+            <span className="ck-user-pin" style={userPin}>
+              <span>{userLabel}</span>
+            </span>
+          )}
+        </div>
+      )}
+      <button
+        type="button"
+        className="ck-map-control locate"
+        onClick={locate}
+        disabled={locating}
+        aria-busy={locating}
+        aria-label={factory ? "Найти ближайший адрес" : "Моё местоположение"}
       >
-        <MapPreview />
-        <div
-          ref={mount}
-          className={"ck-map-live" + (interactive ? " active" : "")}
-        />
-        {!interactive && (
-          <div className="ck-pins">
-            {preview.map((p, i) => {
-              const asset = mapPin(p);
-              return (
-                <button
-                  type="button"
-                  className={
-                    "ck-pin pin-" + i + (p.id === selected ? " selected" : "")
-                  }
-                  data-asset={asset.name}
-                  key={p.id}
-                  onClick={() => setFocused(p.id)}
-                  aria-label={p.label + ", " + p.address}
-                >
-                  <Image
-                    src={asset.src}
-                    loading="eager"
-                    width={asset.width}
-                    height={asset.height}
-                    alt=""
-                  />
-                </button>
-              );
-            })}
-          </div>
-        )}
-        {onFilter && (
+        <CheckoutIcon name="locate" />
+      </button>
+      {current && (
+        <div className="ck-map-card">
           <button
+            aria-label="Закрыть адрес"
             type="button"
-            className="ck-map-control filter"
-            onClick={onFilter}
-            aria-label={filterLabel}
+            className="ck-map-close"
+            onClick={() => setFocused("")}
           >
-            <CheckoutIcon name="filter" />
+            ×
           </button>
-        )}
-        <button
-          type="button"
-          className="ck-map-control locate"
-          onClick={locate}
-          aria-label="Найти ближайший адрес"
-        >
-          <CheckoutIcon name="locate" />
-        </button>
-        {current && (
-          <div className="ck-map-card">
-            <button
-              aria-label="Закрыть адрес"
-              type="button"
-              className="ck-map-close"
-              onClick={() => setFocused("")}
-            >
-              ×
-            </button>
-            <strong>{current.label}</strong>
-            <p>{typo(current.address)}</p>
-            <button
-              className="ck-button"
-              type="button"
-              onClick={() => {
-                onPick(current.id);
-                setFocused("");
-              }}
-            >
-              {factory ? "Выбрать завод" : "Заберу здесь"}
-            </button>
-          </div>
-        )}
-      </div>
-      {hint && (
-        <p className="ck-note" role="status">
-          {hint}
-        </p>
+          <strong>{current.label}</strong>
+          <p>{typo(current.address)}</p>
+          <button
+            className="ck-button"
+            type="button"
+            onClick={() => {
+              onPick(current.id);
+              setFocused("");
+            }}
+          >
+            Выбрать завод
+          </button>
+        </div>
       )}
     </div>
   );

@@ -33,29 +33,36 @@
     overflow: hidden;
     overscroll-behavior: none;
   }
-  /* The header stays put: the product screen slides in over it and away
-     again, so the header never disappears or pops back on return. */
-  html[data-product-sheet="open"] .shop-page-base {
-    transform: translateX(calc((var(--sheet-close) - 1) * 20%));
+  /* Keep the header's place in the document so closing restores the same row. */
+  html[data-product-sheet="open"] :is(.site-head, .floating-dock) {
+    visibility: hidden;
   }
-  html[data-product-sheet="open"] .floating-dock {
-    z-index: var(--z-overlay);
+  /* The checkout sheet is fixed, so its containing block must not be scaled. */
+  html[data-product-sheet="open"] .shop-page-content:not(:has(.ck-sheet)) {
+    transform-origin: 50% calc(-1 * var(--sheet-content-top, 0rem));
+    transform: translateY(
+        calc(
+          (var(--sheet-close) - 1) * max(0rem, var(--sheet-content-top, 0rem))
+        )
+      )
+      scale(calc(0.94 + var(--sheet-close) * 0.06));
   }
   .product-sheet-dimmer {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: calc(var(--z-bar) + 1);
+    z-index: calc(var(--z-sheet, 45) - 1);
     pointer-events: none;
     background: black;
-    opacity: calc((1 - var(--sheet-close)) * 0.15);
+    opacity: calc((1 - var(--sheet-close)) * 0.45);
   }
   .product-sheet-panel {
     display: block;
     position: fixed;
-    inset: 0;
+    inset: calc(env(safe-area-inset-top) + 1.25rem) 0 0;
     z-index: var(--z-sheet, 45);
     background: var(--color-page);
+    border-radius: var(--radius-category-top) var(--radius-category-top) 0 0;
     outline: 0;
     overflow: hidden;
   }
@@ -63,21 +70,27 @@
     display: none;
   }
   .product-sheet-panel[data-current="true"] {
+    transform: translateY(calc(var(--sheet-close) * 100%));
+  }
+  html[data-product-edge] .product-sheet-panel[data-current="true"] {
     transform: translateX(calc(var(--sheet-close) * 100%));
   }
   .product-sheet-panel[data-current="false"] {
-    transform: translateX(calc((var(--sheet-close) - 1) * 20%));
-    filter: brightness(calc(0.85 + var(--sheet-close) * 0.15));
+    transform-origin: top;
+    transform: translateY(calc((var(--sheet-close) - 1) * 1rem))
+      scale(calc(0.94 + var(--sheet-close) * 0.06));
+    filter: brightness(calc(0.55 + var(--sheet-close) * 0.45));
   }
   .product-sheet-scroll {
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
+    scroll-padding-bottom: var(--bottom-bar-h);
     scrollbar-width: none;
   }
   .product-sheet-main {
-    padding: 1rem var(--gutter) var(--section);
+    padding: 0 var(--gutter) var(--section);
   }
   .product-sheet-footer {
     display: block;
@@ -90,11 +103,11 @@
     touch-action: pan-y;
     z-index: 2;
   }
-  html:has(.canonical-product):not([data-product-sheet="open"]) .site-head {
+  html:has(.canonical-product) .site-head {
     display: none;
   }
-  html:has(.canonical-product):not([data-product-sheet="open"]) .site-grid {
-    padding-top: 1rem;
+  html:has(.canonical-product) .site-grid {
+    padding-top: env(safe-area-inset-top);
   }
   html[data-product-sheet="open"] main {
     padding-bottom: 0;
@@ -116,10 +129,14 @@
   html[data-product-layer]::view-transition-group(floating-dock) {
     z-index: 2;
   }
-  html[data-product-layer="product"]::view-transition-group(product-foreground) {
+  html[data-product-layer="product"]::view-transition-group(
+      product-foreground
+    ) {
     animation: product-rise 340ms var(--ease-out) both;
   }
-  html[data-product-layer="background"]::view-transition-group(product-foreground) {
+  html[data-product-layer="background"]::view-transition-group(
+      product-foreground
+    ) {
     animation: product-lower 300ms var(--ease-in-out) both;
   }
 }

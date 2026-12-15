@@ -7,6 +7,7 @@ import { SelectField } from "@/components/ui/SelectField";
 import { Stepper } from "@/components/ui/Stepper";
 import { useDialog } from "@/components/ui/state";
 import { Field } from "@/components/ui/Field";
+import { TransitionField } from "@/components/ui/TransitionField";
 import { PhoneField } from "@/components/ui/PhoneField";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Radio, RadioGroup } from "@/components/ui/Radio";
@@ -76,6 +77,13 @@ function ControlExamples({ profile }: { profile: "desktop" | "mobile" }) {
         <Field label="Длина, см" defaultValue="20" />
         <Field label="Ширина клапана" error="Введите число от 1 до 10" />
         <Field label="Артикул" disabled />
+        <TransitionField label="Выбрать ПВЗ" onClick={() => setDialog(true)} />
+        <TransitionField
+          label="Выбрать ПВЗ"
+          filledLabel="ПВЗ"
+          value="СДЭК, ул. Ленина, 43"
+          onClick={() => setDialog(true)}
+        />
         <PhoneField label="Телефон" value={phone} onValueChange={setPhone} />
       </section>
       <section>

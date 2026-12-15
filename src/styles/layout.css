@@ -556,7 +556,9 @@ a.nav-item:hover:not(.active) {
   z-index: var(--z-floating);
   right: var(--gutter);
   bottom: calc(0.75rem + env(safe-area-inset-bottom));
-  transform: translateY(calc(-1 * var(--bottom-bar-h, 0rem)));
+  transform: translateY(
+    calc(-1 * var(--bottom-bar-h, 0rem) - var(--dock-lift, 0rem))
+  );
   transition: transform var(--dur-base) var(--ease-out);
   display: flex;
   align-items: center;
@@ -975,9 +977,105 @@ html[data-search="open"] :is(.floating-dock, .toast-region) {
   color: var(--color-muted);
 }
 
-/* The sidebar scrolls on short screens, which clipped the card's shadow
-   into a square box. Room around the card keeps the shadow rounded. */
-.side {
-  padding: 0 1.5rem 1.5rem 0;
-  margin: 0 -1.5rem -1.5rem 0;
+/* Keep the same navigation mounted, even when the footer comes into view. */
+@media (width >= 75em) {
+  .site-grid > main {
+    grid-column: 2;
+  }
+  .side {
+    position: fixed;
+    left: 0;
+    width: 22.125rem;
+    overflow: visible;
+    z-index: 4;
+  }
+  .side .nav-card {
+    max-height: inherit;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  }
+  .side .nav-card::-webkit-scrollbar {
+    width: var(--checkout-scrollbar-size);
+  }
+  .side .nav-card::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-s);
+  }
+  .side .nav-pill,
+  .head-inner .btn.head-cart {
+    background: var(--color-category-end);
+  }
+  .nav-filters {
+    display: none;
+  }
+  .nav-item.active + .nav-filters:not(:empty) {
+    display: block;
+    padding: 0.25rem 0 0.5rem 1.75rem;
+  }
+  .nav-filters button {
+    display: block;
+    min-height: 2.25rem;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    text-align: left;
+    font-size: var(--text-body);
+    border-radius: var(--radius-s);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .nav-filters button:hover {
+    background: var(--color-page);
+  }
+  .nav-filters button[aria-pressed="true"] {
+    color: var(--color-primary-text);
+    background: var(--color-primary-soft);
+  }
+  .site-grid + .footer {
+    margin: 0 var(--gutter) 0 23.625rem;
+    padding-left: var(--gutter);
+  }
+  .site-grid + .footer .footer-legal > :first-child {
+    grid-column: 1;
+  }
+  .site-grid + .footer .footer-legal,
+  .site-grid + .footer .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .site-grid + .footer .footer-brand {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+  .site-grid + .footer .footer-legal {
+    padding-left: 0;
+  }
+  .site-grid + .footer .footer-legal::before {
+    left: 0;
+  }
+}
+@media (width < 75em) {
+  .floating-dock {
+    right: calc(var(--gutter) + 0.5rem);
+  }
+  .floating-dock :is(.dock-chat, .dock-cart) {
+    background: var(--color-category-end);
+    height: 3.125rem;
+    min-height: 3.125rem;
+    border-radius: var(--radius-m);
+  }
+  .floating-dock .dock-chat {
+    width: 3.125rem;
+  }
+  .floating-dock .dock-cart {
+    right: calc(100% + 0.625rem);
+    padding: 0 1rem;
+    font-size: var(--text-price-l);
+    letter-spacing: -0.02em;
+  }
+  .card-body .buy-action {
+    scroll-margin-bottom: calc(
+      var(--dock-h, 3.125rem) + 1.5rem + env(safe-area-inset-bottom)
+    );
+  }
 }
